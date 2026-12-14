@@ -125,58 +125,11 @@
       </dialog>
     </header>
 
-    <section class="replay-entries container" id="replay-entries" aria-labelledby="replay-entries-heading">
-      <div class="re-head">
-        <div>
-          <h2 id="replay-entries-heading" class="section-title" data-i18n="re_title">Experiments in Action</h2>
-          <p class="re-intro" data-i18n="re_intro">See how agents use instrument readings to decide what to do next.</p>
-        </div>
-        <a class="re-all-cta" href="replays.html#replay=tab=serial_dilution&amp;step=2" data-replay-link="replays.html#replay=tab=serial_dilution&amp;step=2"><span data-i18n="re_open_all">Explore full replay</span> ↗</a>
-      </div>
-      <div class="re-player" tabindex="-1">
-        <p class="re-loading" role="status" data-i18n="re_loading">Loading recorded simulation…</p>
-        <button class="rs-chip-btn" type="button" hidden data-i18n="re_retry">Retry</button>
-      </div>
-      <nav class="re-choices" data-i18n-label="re_more" aria-label="More experiments">
-        <a class="re-choice" data-case="serial_dilution" data-start="2" href="replays.html#replay=tab=serial_dilution&amp;step=2" data-replay-link="replays.html#replay=tab=serial_dilution&amp;step=2" hidden>
-          <img loading="lazy" src="assets/instrument-scale/screening_cell.webp" alt="">
-          <span><strong data-i18n="re_c1_title">Closed-loop dilution</strong><span data-i18n="re_c1_body">Adjust liquid handling from a test read</span></span>
-        </a>
-        <a class="re-choice" data-case="schedule_two_plates" data-start="16" href="replays.html#replay=tab=schedule_two_plates&amp;step=16" data-replay-link="replays.html#replay=tab=schedule_two_plates&amp;step=16">
-          <img loading="lazy" src="assets/instrument-scale/plate_analysis_cell.webp" alt="">
-          <span><strong data-i18n="re_c2_title">Two-plate scheduling</strong><span data-i18n="re_c2_body">Share seven devices between two plates</span></span>
-        </a>
-        <a class="re-choice" data-case="device_fault_recovery" data-start="7" href="replays.html#replay=tab=device_fault_recovery&amp;step=7" data-replay-link="replays.html#replay=tab=device_fault_recovery&amp;step=7">
-          <img loading="lazy" src="assets/instrument-scale/centrifuge.webp" alt="">
-          <span><strong data-i18n="re_c3_title">Fault recovery</strong><span data-i18n="re_c3_body">Respond to a centrifuge imbalance</span></span>
-        </a>
-        <a class="re-choice" data-case="unknown_wide_range" data-start="4" href="replays.html#replay=tab=unknown_wide_range&amp;step=4" data-replay-link="replays.html#replay=tab=unknown_wide_range&amp;step=4">
-          <img loading="lazy" src="assets/instrument-scale/absorbance_reader.webp" alt="">
-          <span><strong data-i18n="re_c4_title">Wide-range quantification</strong><span data-i18n="re_c4_body">Switch from absorbance to fluorescence</span></span>
-        </a>
-        <a class="re-choice re-dispatch" data-case="foundry_optics" data-start="1" href="replays.html#replay=tab=foundry_optics&amp;step=1&amp;t=0" data-replay-link="replays.html#replay=tab=foundry_optics&amp;step=1&amp;t=0">
-          <img loading="lazy" src="assets/instrument-scale/l5_biofoundry_hall.webp" alt="">
-          <span><strong data-i18n="re_c5_title">Foundry One</strong><span data-i18n="re_c5_body">Inspect eight plates across four zones</span></span>
-        </a>
-      </nav>
-      <div class="sample-links">
-        <a class="link-inline" href="replays.html#replay=tab=scale_pool" data-replay-link="replays.html#replay=tab=scale_pool" data-i18n="re_arch_title">Two policies across four work zones</a>
-        <button class="link-inline" id="inert-open" type="button" aria-haspopup="dialog" aria-controls="recorded-run" disabled data-i18n="inert_open">Inert beads · Compare two runs</button>
-        <a class="link-inline" href="docs/concepts/samples-and-clock/" data-wiki-link="docs/concepts/samples-and-clock/" data-i18n="sample_link">Samples and simulation clock</a>
-        <a class="link-inline" href="docs/getting-started/installation/" data-wiki-link="docs/getting-started/installation/" data-i18n="sample_setup_link">Access scope &amp; local setup</a>
-      </div>
-    </section>
-
     <section class="decision" id="decision" aria-labelledby="decision-title">
       <div class="container">
         <div class="how-header">
-          <div>
-            <h2 id="decision-title" data-i18n="dc_title">How an agent runs a wet experiment</h2>
-            <p class="section-note" data-i18n="dc_goal">LabDojo tracks the same sample across instruments. The agent uses each reading to choose its next action.</p>
-          </div>
-          <a href="replays.html" data-replay-link="replays.html">
-            <span data-i18n="dc_replay">Watch a replay</span> <span aria-hidden="true">↗</span>
-          </a>
+          <h2 id="decision-title" data-i18n="dc_title">How an agent runs a wet experiment</h2>
+          <p class="section-note" data-i18n="dc_goal">LabDojo schedules virtual instruments on a shared clock and tracks how each operation changes a sample’s composition. It traces each sample back to its source and models the measurement errors and instrument faults an agent may encounter.</p>
         </div>
         <div class="how-map">
           <div class="how-exchange">
@@ -503,6 +456,48 @@
             </figcaption>
           </figure>
         </div>
+
+        <section class="replay-entries" id="replay-entries" aria-labelledby="replay-entries-heading">
+          <div class="re-head">
+            <div>
+              <h2 id="replay-entries-heading" class="section-title" data-i18n="re_title">Experiments in Action</h2>
+              <p class="re-intro" data-i18n="re_intro">See how agents use instrument readings to decide what to do next.</p>
+            </div>
+            <a class="re-all-cta" href="replays.html#replay=tab=serial_dilution&amp;step=2" data-replay-link="replays.html#replay=tab=serial_dilution&amp;step=2"><span data-i18n="re_open_all">Explore full replay</span> ↗</a>
+          </div>
+          <div class="re-player" tabindex="-1">
+            <p class="re-loading" role="status" data-i18n="re_loading">Loading recorded simulation…</p>
+            <button class="rs-chip-btn" type="button" hidden data-i18n="re_retry">Retry</button>
+          </div>
+          <nav class="re-choices" data-i18n-label="re_more" aria-label="More experiments">
+            <a class="re-choice" data-case="serial_dilution" data-start="2" href="replays.html#replay=tab=serial_dilution&amp;step=2" data-replay-link="replays.html#replay=tab=serial_dilution&amp;step=2" hidden>
+              <img loading="lazy" src="assets/instrument-scale/screening_cell.webp" alt="">
+              <span><strong data-i18n="re_c1_title">Closed-loop dilution</strong><span data-i18n="re_c1_body">Adjust liquid handling from a test read</span></span>
+            </a>
+            <a class="re-choice" data-case="schedule_two_plates" data-start="16" href="replays.html#replay=tab=schedule_two_plates&amp;step=16" data-replay-link="replays.html#replay=tab=schedule_two_plates&amp;step=16">
+              <img loading="lazy" src="assets/instrument-scale/plate_analysis_cell.webp" alt="">
+              <span><strong data-i18n="re_c2_title">Two-plate scheduling</strong><span data-i18n="re_c2_body">Share seven devices between two plates</span></span>
+            </a>
+            <a class="re-choice" data-case="device_fault_recovery" data-start="7" href="replays.html#replay=tab=device_fault_recovery&amp;step=7" data-replay-link="replays.html#replay=tab=device_fault_recovery&amp;step=7">
+              <img loading="lazy" src="assets/instrument-scale/centrifuge.webp" alt="">
+              <span><strong data-i18n="re_c3_title">Fault recovery</strong><span data-i18n="re_c3_body">Respond to a centrifuge imbalance</span></span>
+            </a>
+            <a class="re-choice" data-case="unknown_wide_range" data-start="4" href="replays.html#replay=tab=unknown_wide_range&amp;step=4" data-replay-link="replays.html#replay=tab=unknown_wide_range&amp;step=4">
+              <img loading="lazy" src="assets/instrument-scale/absorbance_reader.webp" alt="">
+              <span><strong data-i18n="re_c4_title">Wide-range quantification</strong><span data-i18n="re_c4_body">Switch from absorbance to fluorescence</span></span>
+            </a>
+            <a class="re-choice re-dispatch" data-case="foundry_optics" data-start="1" href="replays.html#replay=tab=foundry_optics&amp;step=1&amp;t=0" data-replay-link="replays.html#replay=tab=foundry_optics&amp;step=1&amp;t=0">
+              <img loading="lazy" src="assets/instrument-scale/l5_biofoundry_hall.webp" alt="">
+              <span><strong data-i18n="re_c5_title">Foundry One</strong><span data-i18n="re_c5_body">Inspect eight plates across four zones</span></span>
+            </a>
+          </nav>
+          <div class="sample-links">
+            <a class="link-inline" href="replays.html#replay=tab=scale_pool" data-replay-link="replays.html#replay=tab=scale_pool" data-i18n="re_arch_title">Two policies across four work zones</a>
+            <button class="link-inline" id="inert-open" type="button" aria-haspopup="dialog" aria-controls="recorded-run" disabled data-i18n="inert_open">Inert beads · Compare two runs</button>
+            <a class="link-inline" href="docs/concepts/samples-and-clock/" data-wiki-link="docs/concepts/samples-and-clock/" data-i18n="sample_link">Samples and simulation clock</a>
+            <a class="link-inline" href="docs/getting-started/installation/" data-wiki-link="docs/getting-started/installation/" data-i18n="sample_setup_link">Access scope &amp; local setup</a>
+          </div>
+        </section>
       </div>
     </section>
   </main>

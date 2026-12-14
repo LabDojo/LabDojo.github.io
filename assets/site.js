@@ -9,8 +9,7 @@ import { initRecordedReplay } from './recorded-replay.js';
   const STRINGS = {
     en: {
       dc_title: 'How an agent runs a wet experiment',
-      dc_goal: 'LabDojo tracks the same sample across instruments. The agent uses each reading to choose its next action.',
-      dc_replay: 'Watch a replay',
+      dc_goal: 'LabDojo schedules virtual instruments on a shared clock and tracks how each operation changes a sample’s composition. It traces each sample back to its source and models the measurement errors and instrument faults an agent may encounter.',
       dc_agent: 'Agent',
       dc_command: 'CLI / MCP commands',
       dc_observe: 'Observations',
@@ -209,8 +208,7 @@ import { initRecordedReplay } from './recorded-replay.js';
     },
     zh: {
       dc_title: '智能体如何做实验？',
-      dc_goal: 'LabDojo 持续追踪同一份样品在不同设备上的变化。智能体根据仪器读数，决定下一步怎么做。',
-      dc_replay: '查看实验回放',
+      dc_goal: 'LabDojo 用统一的仿真时钟调度仪器，记录每份样品的来源，追踪每一步操作如何改变样品组成。智能体根据带有测量误差的仪器读数和故障提示，决定下一步操作。',
       dc_agent: '智能体',
       dc_command: '下达 CLI / MCP 指令',
       dc_observe: '返回观测结果',
@@ -1199,6 +1197,10 @@ import { initRecordedReplay } from './recorded-replay.js';
       state.catalogScale = installCatalogScale(grid, studio, instruments, state.catalogExtras?.workcell_footprints_m);
       state.scaleEntries = scale?.entries ?? null;
       applyLanguage();
+      // The async catalog above the replay moves the initial fragment target.
+      if (showcase && location.hash === '#replay-entries') {
+        showcase.scrollIntoView({ behavior: 'instant', block: 'start' });
+      }
       await initRecordedReplay(instruments, openInstrumentDialog, state.scaleEntries, workstations);
     } catch (err) {
       const p = document.createElement('p');

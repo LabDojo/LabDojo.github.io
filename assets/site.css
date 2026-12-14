@@ -591,17 +591,8 @@ samp {
   background: var(--surface-hi);
   scroll-margin-top: 4rem;
 }
-.how-header {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 1rem;
-  flex-wrap: wrap;
-}
 .how-header h2 { margin: 0; font-size: clamp(28px, 2.8vw, 40px); line-height: 1.15; }
 .how-header .section-note { max-width: none; margin: .65rem 0 0; font-size: 1.06rem; }
-.how-header a { color: var(--accent); text-decoration: none; font-weight: 600; font-size: 1.1rem; }
-.how-header a:hover { text-decoration: underline; text-underline-offset: .25em; }
 
 .how-map {
   display: grid;
@@ -4142,7 +4133,8 @@ body.replays-page .footer-meta {
   display: flex;
   flex-direction: column;
   gap: 1.1rem;
-  padding-block: clamp(2rem, 3.6vw, 4rem);
+  grid-column: 1 / -1;
+  min-width: 0;
   scroll-margin-top: 4rem;
 }
 
@@ -4154,17 +4146,8 @@ body.replays-page .footer-meta {
   gap: 0.8rem 1.5rem;
 }
 
-.re-head h2 {
-  margin: 0 0 0.35rem;
-  font-size: clamp(1.8rem, 3vw, 2.55rem);
-  font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: -0.025em;
-  color: var(--ink);
-}
-
 .re-intro {
-  margin: 0;
+  margin: .65rem 0 0;
   max-width: 68ch;
   font-size: var(--sz-body);
   line-height: 1.5;
