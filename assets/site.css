@@ -4474,7 +4474,7 @@ body.replays-page .footer-meta {
   background-color: var(--ink);
   color: var(--bg);
   padding-top: clamp(3.5rem, 6vw, 5rem);
-  padding-bottom: 2.5rem;
+  padding-bottom: clamp(3rem, 5vw, 4rem);
 }
 
 .footer-top {
@@ -4494,10 +4494,39 @@ body.replays-page .footer-meta {
 
 .footer-desc {
   margin: 0;
-  max-width: 38ch;
+  max-width: 44ch;
   font-size: var(--sz-body);
+  font-weight: 600;
   line-height: 1.55;
+  color: var(--terminal-ink);
+}
+
+.footer-features {
+  margin: 0.9rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.45rem;
+  max-width: 46ch;
+  font-size: var(--sz-small);
+  line-height: 1.5;
   color: var(--terminal-muted);
+}
+
+.footer-features li {
+  position: relative;
+  padding-left: 0.95rem;
+}
+
+.footer-features li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.56em;
+  width: 0.36rem;
+  height: 0.36rem;
+  border-radius: 999px;
+  background-color: var(--accent-bright);
 }
 
 .footer-heading {

@@ -178,14 +178,17 @@ import { initRecordedReplay } from './recorded-replay.js';
       pillar3_title: '3D Panel, Visual & Real-Mesh Collision',
       pillar3_body: 'Inspect live transfers and replay logs in the browser 3D panel, or enable PF400 fine_ops multi-view observation (software, wgpu, mujoco) and opt-in headless MuJoCo real-GLB collision checks.',
       pillar3_link: 'Transport, Visual & Collision Guide',
-      footer_desc: 'Deterministic wet-lab workcell simulation, unified LabWorld runtime, registered official_ops and fine_ops CLI modes, and strict replay verification.',
-      footer_install_title: 'Local setup (restricted access)',
+      footer_desc: 'Foundry-scale wet labs for AI agent training and evaluation.',
+      footer_feat_kernel: 'Unified LabWorld kernel and shared simulation clock',
+      footer_feat_lineage: 'End-to-end sample tracking, composition dynamics, and provenance lineage',
+      footer_feat_instruments: 'Physics-grounded instrument modeling with fault injection and 3D workcells',
+      footer_feat_replay: 'Official CLI control modes, blind evaluation, and deterministic replay',
+      footer_install_title: 'Local setup',
       copy_install: 'Copy commands',
       footer_wiki_title: 'Documentation',
       footer_install_link: 'Access Scope & Setup',
       footer_arch_link: 'System Architecture',
       footer_gates_link: 'Testing & Validation Gates',
-      footer_release: 'Academic / non-commercial research preview (simulator source and task packs are restricted-access). Third-party instrument 3D models follow their upstream licenses (including CC BY-NC 4.0 for ChemLab-Assets and CC BY 4.0 for antoniocao/bio-lab-simready-101).',
       back_to_top: 'Back to top',
       close_btn: 'Close',
       detail_loading: 'Loading preview',
@@ -391,14 +394,17 @@ import { initRecordedReplay } from './recorded-replay.js';
       pillar3_title: '3D 面板、真机视觉与网格碰撞',
       pillar3_body: '在浏览器 3D 面板中实时查看搬板转运与历史回放，也可按需开启 PF400 fine_ops 多视角渲染（software、wgpu、mujoco）与无头纯 CPU MuJoCo 真机 GLB 碰撞检测。',
       pillar3_link: '查看转运、视觉与碰撞指南',
-      footer_desc: '确定性湿实验产线仿真、统一 LabWorld 内核、official_ops 与 fine_ops CLI 模式及严格回放验证平台。',
-      footer_install_title: '本地配置（受限访问）',
+      footer_desc: '面向 AI 智能体训练与评测的工厂级湿实验仿真平台',
+      footer_feat_kernel: '统一 LabWorld 内核与共享仿真时钟',
+      footer_feat_lineage: '全流程样品追踪、多组分演化与谱系溯源',
+      footer_feat_instruments: '物理机理仪器建模、故障注入与 3D 联机工作站',
+      footer_feat_replay: '标准 CLI 操控接口、盲测评分与严格确定性回放',
+      footer_install_title: '本地安装',
       copy_install: '复制命令',
       footer_wiki_title: '开发者文档',
       footer_install_link: '访问范围与环境配置',
       footer_arch_link: '系统架构概览',
       footer_gates_link: '测试与校验门禁',
-      footer_release: '学术与非商业研究预览（仿真源码与题包受限访问）。第三方仪器 3D 模型遵循各自上游许可（含 ChemLab-Assets 的 CC BY-NC 4.0 许可及 antoniocao/bio-lab-simready-101 的 CC BY 4.0 许可）。',
       back_to_top: '返回顶部',
       close_btn: '关闭',
       detail_loading: '正在加载预览',
@@ -585,14 +591,6 @@ import { initRecordedReplay } from './recorded-replay.js';
         ? `共 ${state.items.length} 项，含 ${m.instruments_total} 项目录资产、${extra} 套组合布局和 ${labware} 项耗材与载具。`
         : `${state.items.length} items including ${m.instruments_total} catalog assets, ${extra} additional layouts and ${labware} labware and carrier items.`;
       breakdown.hidden = false;
-    }
-
-    const footerRelease = document.getElementById('footer-release');
-    if (footerRelease) {
-      const counts = zh
-        ? `${m.instruments_total} 项目录资产 · ${m.official_ops_registered_total} 项已登记 CLI 模式 · ${m.official_ops_actions_total} 个已注册动作`
-        : `${m.instruments_total} catalog entries · ${m.official_ops_registered_total} registered CLI modes · ${m.official_ops_actions_total} registered actions`;
-      footerRelease.textContent = `${counts} · ${t('footer_release')}`;
     }
   }
 

@@ -604,14 +604,20 @@
         <div class="footer-brand">
           <p class="footer-wordmark" data-reveal><img src="assets/labdojo-lockup-light.png" width="1376" height="372" alt="LabDojo"></p>
           <p class="footer-desc" data-i18n="footer_desc">
-            Deterministic wet-lab workcell simulation, registered official_ops CLI modes, and strict replay verification for autonomous science agents.
+            Foundry-scale wet labs for AI agent training and evaluation.
           </p>
+          <ul class="footer-features">
+            <li data-i18n="footer_feat_kernel">Unified LabWorld kernel and shared simulation clock</li>
+            <li data-i18n="footer_feat_lineage">End-to-end sample tracking, composition dynamics, and provenance lineage</li>
+            <li data-i18n="footer_feat_instruments">Physics-grounded instrument modeling with fault injection and 3D workcells</li>
+            <li data-i18n="footer_feat_replay">Official CLI control modes, blind evaluation, and deterministic replay</li>
+          </ul>
         </div>
 
         <div class="footer-install" data-reveal style="--delay:80ms">
-          <p class="footer-heading" data-i18n="footer_install_title">Local setup (restricted access)</p>
+          <p class="footer-heading" data-i18n="footer_install_title">Local setup</p>
           <pre class="install-code"><code id="footer-install-cmd">pip install -e .
-# Optional real-GLB 3D visual / collision backends:
+# Optional 3D visual backend:
 pip install -e '.[visual-mujoco]'
 labdojo --help</code></pre>
           <button type="button" class="btn-ghost-dark" id="copy-install-btn" data-i18n="copy_install">Copy commands</button>
@@ -627,15 +633,6 @@ labdojo --help</code></pre>
             <li><a href="docs/quality-and-contributing/testing-and-gates/" data-wiki-link="docs/quality-and-contributing/testing-and-gates/" data-i18n="footer_gates_link">Testing &amp; Validation Gates</a></li>
           </ul>
         </div>
-      </div>
-
-      <div class="footer-bottom">
-        <p class="footer-meta" id="footer-release" data-i18n="footer_release">
-          Academic / non-commercial research preview (simulator source and task packs are restricted-access). Third-party instrument 3D models follow their upstream licenses (including CC BY-NC 4.0 for ChemLab-Assets and CC BY 4.0 for antoniocao/bio-lab-simready-101).
-        </p>
-        <p class="footer-meta">
-          <a href="#top" class="footer-top-link" data-i18n="back_to_top">Back to top</a>
-        </p>
       </div>
     </div>
   </footer>
