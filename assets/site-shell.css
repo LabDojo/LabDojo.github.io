@@ -195,3 +195,20 @@
     font-size: var(--sz-small);
   }
 }
+
+/* Use the same two inks and weight contrast as the LabDojo lockup. */
+.brand-name {
+  white-space: nowrap;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  letter-spacing: -.04em;
+  color: var(--ink);
+  text-transform: none;
+}
+.brand-name > span { color: var(--accent); font-weight: 600; }
+:is(.site-footer, .field-tooltip, .workcell-selector [aria-pressed="true"]) .brand-name {
+  color: var(--surface-hi);
+}
+:is(.site-footer, .field-tooltip, .workcell-selector [aria-pressed="true"]) .brand-name > span {
+  color: #b7cffb;
+}

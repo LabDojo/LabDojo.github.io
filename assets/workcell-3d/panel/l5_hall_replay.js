@@ -1237,6 +1237,66 @@ function buildOpticsStationMarkerMesh() {
   return g;
 }
 
+function buildOpticsCalibrationBeaconMesh() {
+  const g = new Group();
+  g.name = "l5_optics_calibration_beacon";
+  g.visible = false;
+  const barGeo = new BoxGeometry(1, 1, 1);
+  const frameMat = new MeshStandardMaterial({
+    color: 0x99f6e4,
+    emissive: 0x0d9488,
+    emissiveIntensity: 0.75,
+    transparent: true,
+    opacity: 0.65,
+    depthWrite: false,
+    roughness: 0.35,
+  });
+  const sweepMat = new MeshStandardMaterial({
+    color: 0xccfbf1,
+    emissive: 0x2dd4bf,
+    emissiveIntensity: 1.05,
+    transparent: true,
+    opacity: 0.8,
+    depthWrite: false,
+    roughness: 0.25,
+  });
+  // Perimeter soft halo over rgb_imager D1-06 opening (outer ~0.16 x 0.11 m).
+  const frameBars = [
+    { sx: 0.16, sy: 0.0035, sz: 0.005, x: 0, z: -0.0525 },
+    { sx: 0.16, sy: 0.0035, sz: 0.005, x: 0, z: 0.0525 },
+    { sx: 0.005, sy: 0.0035, sz: 0.10, x: -0.0775, z: 0 },
+    { sx: 0.005, sy: 0.0035, sz: 0.10, x: 0.0775, z: 0 },
+  ].map((cfg, idx) => {
+    const m = new Mesh(barGeo, frameMat);
+    m.name = `l5_optics_calib_frame_${idx}`;
+    m.scale.set(cfg.sx, cfg.sy, cfg.sz);
+    m.position.set(cfg.x, 0, cfg.z);
+    m.castShadow = false;
+    m.receiveShadow = false;
+    g.add(m);
+    return m;
+  });
+  const sweepBar = new Mesh(barGeo, sweepMat);
+  sweepBar.name = "l5_optics_calib_sweep";
+  sweepBar.scale.set(0.146, 0.0035, 0.011);
+  sweepBar.position.set(0, 0.001, 0);
+  sweepBar.castShadow = false;
+  sweepBar.receiveShadow = false;
+  g.add(sweepBar);
+  g.userData = {
+    frameBars,
+    sweepBar,
+    frameMat,
+    sweepMat,
+    dispose: () => {
+      barGeo.dispose();
+      frameMat.dispose();
+      sweepMat.dispose();
+    },
+  };
+  return g;
+}
+
 export class L5HallReplayStage {
   constructor(canvas, { overlayRoot = null, lang = "en", onCameraChange = null, showGuide = false } = {}) {
     if (!canvas) throw new Error("L5HallReplayStage requires a canvas element");
@@ -1344,6 +1404,8 @@ export class L5HallReplayStage {
     this.opticsMover = null;
     this.opticsRoutes = null;
     this.opticsMarker = null;
+    this.opticsCalibrationBeacon = null;
+    this._opticsMoverAccentDispose = null;
     this._opticsMarkerSeat = null;
     this._opticsLastActiveStation = null;
     this._opticsParkedStationCount = -1;
@@ -1532,69 +1594,141 @@ export class L5HallReplayStage {
     layer.setAttribute("aria-hidden", "true");
     layer.hidden = true;
     layer.innerHTML =
-      '<svg width="100%" height="100%"><polyline class="route-edge"/><polyline class="route-line"/></svg>' +
+      '<svg width="100%" height="100%"><polyline class="route-edge"/><polyline class="route-line"/>' +
+      '<circle class="route-dot is-start" r="4" hidden/><circle class="route-dot is-end" r="4" hidden/></svg>' +
       '<span class="rs-l5-locator"><span></span></span>';
     wrap.appendChild(layer);
     const pin = layer.querySelector(".rs-l5-locator");
-    this.guide = { layer, pin, label: pin.firstElementChild, lines: layer.querySelectorAll("polyline") };
+    const startDot = layer.querySelector(".route-dot.is-start");
+    const endDot = layer.querySelector(".route-dot.is-end");
+    this.guide = {
+      layer,
+      pin,
+      label: pin.firstElementChild,
+      lines: layer.querySelectorAll("polyline"),
+      startDot,
+      endDot,
+    };
   }
 
   _updateReplayGuide() {
     const guide = this.guide;
     if (!guide) return;
     const step = this._currentStep();
-    const { layer, pin, label, lines } = guide;
-    const visible = step && this.cameraMode !== "device" && !this._camTween && this.loadState.stage1Ready;
-    if (layer.hidden !== !visible) layer.hidden = !visible;
-    if (!visible) return;
-    const ho = step.maglev_handoff;
-    if (guide.step !== step) {
+    const { layer, pin, label, lines, startDot, endDot } = guide;
+    const isOptics = this._isOptics();
+    const ho = step?.maglev_handoff;
+    const isHandling = Boolean(isOptics && !ho && (step?.kind === "handling" || step?.action === "arm_transfer"));
+    const routeKind = ho ? "maglev" : isHandling ? "none" : "station";
+    if (step) layer.dataset.routeKind = routeKind;
+    else delete layer.dataset.routeKind;
+
+    if (step && (guide.step !== step || guide.lang !== this.lang)) {
       guide.step = step;
+      guide.lang = this.lang;
       guide.route = [];
       if (ho) {
         const tiles = this._findHandoffTiles(ho) || [];
         for (const key of tiles) {
           const tile = this.tileMap.get(key);
-          if (!tile) { guide.route = []; break; }
+          if (!tile) {
+            guide.route = [];
+            break;
+          }
           guide.route.push(new Vector3(tile.x, L5_SEAT_H_M, tile.z));
         }
       }
-      const slot =
-        (this._isOptics() ? this._resolveOpticsSlot(step)?.slot : null) ||
-        this.slotByAsset.get(step.asset)?.slot;
-      const title = ho ? `${ho.src_island} → ${ho.dst_island}` : slot?.code || step.seat || step.island || "";
-      label.textContent = guide.parked ? `${step.carrier_id} · ${title}` : title;
+
+      if (isHandling) {
+        label.textContent = "";
+      } else {
+        const slot =
+          (isOptics ? this._resolveOpticsSlot(step)?.slot : null) ||
+          this.slotByAsset.get(step.asset)?.slot;
+        const title = ho
+          ? `${ho.src_island} \u2192 ${ho.dst_island}`
+          : slot?.code || step.seat || step.island || "";
+        label.textContent =
+          guide.parked || (isOptics && ho && step.carrier_id) ? `${step.carrier_id} \u00b7 ${title}` : title;
+      }
+
       if (guide.parked) {
-        guide.otherId = Object.keys(step.before).find(id => id !== step.carrier_id);
-        guide.parked.firstElementChild.textContent = `${guide.otherId} · ${step.before[guide.otherId]}`;
+        guide.otherId = Object.keys(step.before).find((id) => id !== step.carrier_id);
+        guide.parked.firstElementChild.textContent = `${guide.otherId} \u00b7 ${step.before[guide.otherId]}`;
         guide.layer.dataset.plate = step.carrier_id;
       }
+    } else if (!step) {
+      guide.step = null;
+      guide.route = [];
+      label.textContent = "";
     }
+
+    const visible = Boolean(
+      step &&
+        !isHandling &&
+        !this._camTween &&
+        this.loadState.stage1Ready &&
+        (isOptics ? this.cameraMode !== "device" || Boolean(ho) : this.cameraMode !== "device"),
+    );
+    if (layer.hidden !== !visible) layer.hidden = !visible;
+    if (!visible) {
+      for (const line of lines) line.setAttribute("points", "");
+      if (startDot) startDot.hidden = true;
+      if (endDot) endDot.hidden = true;
+      if (pin) pin.hidden = true;
+      guide.drawnRoute = null;
+      return;
+    }
+
     this.camera.updateMatrixWorld();
     const { clientWidth: w, clientHeight: h } = this.canvas;
     const project = (point) => {
       const v = point.clone().project(this.camera);
       if (!Number.isFinite(v.x + v.y + v.z) || Math.abs(v.z) > 1) return null;
-      return [(1 + v.x) * w / 2, (1 - v.y) * h / 2];
+      return [((1 + v.x) * w) / 2, ((1 - v.y) * h) / 2];
     };
+    const drawRoute = Boolean(
+      guide.route.length >= 2 &&
+        (this.cameraMode === "panorama" || guide.parked || (isOptics && Boolean(ho))),
+    );
     // Moving the carrier does not require re-projecting an unchanged track.
-    if (guide.route !== guide.drawnRoute || guide.mode !== this.cameraMode ||
-        guide.width !== w || guide.height !== h ||
-        !guide.view?.equals(this.camera.matrixWorldInverse) ||
-        !guide.projection?.equals(this.camera.projectionMatrix)) {
-      const route =
-        this.cameraMode === "panorama" || guide.parked || (this._isOptics() && this.cameraMode === "island")
-          ? guide.route.map(project)
-          : [];
-      const points = route.every(Boolean) ? route.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(" ") : "";
+    if (
+      guide.route !== guide.drawnRoute ||
+      guide.drawRoute !== drawRoute ||
+      guide.mode !== this.cameraMode ||
+      guide.width !== w ||
+      guide.height !== h ||
+      !guide.view?.equals(this.camera.matrixWorldInverse) ||
+      !guide.projection?.equals(this.camera.projectionMatrix)
+    ) {
+      const projected = drawRoute ? guide.route.map(project) : [];
+      const valid = projected.length >= 2 && projected.every(Boolean);
+      const points = valid ? projected.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(" ") : "";
       for (const line of lines) line.setAttribute("points", points);
+      if (startDot && endDot) {
+        if (valid) {
+          const [sx, sy] = projected[0];
+          const [ex, ey] = projected[projected.length - 1];
+          startDot.setAttribute("cx", sx.toFixed(1));
+          startDot.setAttribute("cy", sy.toFixed(1));
+          endDot.setAttribute("cx", ex.toFixed(1));
+          endDot.setAttribute("cy", ey.toFixed(1));
+          startDot.hidden = false;
+          endDot.hidden = false;
+        } else {
+          startDot.hidden = true;
+          endDot.hidden = true;
+        }
+      }
       guide.drawnRoute = guide.route;
+      guide.drawRoute = drawRoute;
       guide.mode = this.cameraMode;
       guide.width = w;
       guide.height = h;
       (guide.view ??= new Matrix4()).copy(this.camera.matrixWorldInverse);
       (guide.projection ??= new Matrix4()).copy(this.camera.projectionMatrix);
     }
+
     const station = this.midStations.get(step.asset);
     const aim = station?.spec.camera_closeup?.target;
     const carrier = this.carrierPlates.get(step.carrier_id)?.mesh;
@@ -1602,13 +1736,13 @@ export class L5HallReplayStage {
     if (ho) {
       if (carrier?.parent) {
         anchor = carrier.getWorldPosition(new Vector3());
-      } else if (this._isOptics() && this.opticsMover?.group.visible) {
+      } else if (isOptics && this.opticsMover?.group.visible) {
         anchor = this.opticsMover.group.getWorldPosition(new Vector3());
         anchor.y = L5_SEAT_H_M;
       }
     } else if (aim) {
       anchor = new Vector3(...aim);
-    } else if (this._isOptics()) {
+    } else if (isOptics) {
       anchor = this._resolveOpticsStationAnchor(step);
     }
     const pos = anchor && project(anchor);
@@ -3156,6 +3290,35 @@ export class L5HallReplayStage {
     this.mainMover = mover.group;
     this.mainMoverPlateSlot = mover.seatSlot;
 
+    // Add high-contrast industrial cobalt side bands strictly within the 0.156 m chassis & < L5_SEAT_H_M (0.206 m).
+    const accentGeo = new BoxGeometry(1, 1, 1);
+    const accentMat = new MeshStandardMaterial({
+      color: 0x1d4ed8,
+      emissive: 0x0f2e8a,
+      emissiveIntensity: 0.48,
+      roughness: 0.34,
+      metalness: 0.22,
+    });
+    const bandY = L5_STATOR_TOP_Y_M + 0.002 + 0.0075;
+    for (const [sx, sy, sz, x, z] of [
+      [0.16, 0.0044, 0.0032, 0, -0.0785],
+      [0.16, 0.0044, 0.0032, 0, 0.0785],
+      [0.0032, 0.0044, 0.1536, -0.0785, 0],
+      [0.0032, 0.0044, 0.1536, 0.0785, 0],
+    ]) {
+      const strip = new Mesh(accentGeo, accentMat);
+      strip.name = "l5_optics_mover_contrast_band";
+      strip.scale.set(sx, sy, sz);
+      strip.position.set(x, bandY, z);
+      strip.castShadow = false;
+      strip.receiveShadow = false;
+      mover.group.add(strip);
+    }
+    this._opticsMoverAccentDispose = () => {
+      accentGeo.dispose();
+      accentMat.dispose();
+    };
+
     this.opticsRoutes = new Map();
     // Index the last arrival, including instrument-only steps. A cold seek
     // must show the same empty chassis as uninterrupted playback.
@@ -3173,6 +3336,8 @@ export class L5HallReplayStage {
 
     this.opticsMarker = buildOpticsStationMarkerMesh();
     this.hallRoot.add(this.opticsMarker);
+    this.opticsCalibrationBeacon = buildOpticsCalibrationBeaconMesh();
+    this.hallRoot.add(this.opticsCalibrationBeacon);
     this._opticsMarkerSeat = null;
     this._opticsLastActiveStation = null;
     this._opticsParkedStationCount = -1;
@@ -3645,9 +3810,47 @@ export class L5HallReplayStage {
     }
 
     this._updateOpticsStationMarker(opSlot);
+    this._updateOpticsCalibrationBeacon(step);
 
     if (updateShadow) {
       this.lighting?.invalidate?.();
+    }
+  }
+
+  _updateOpticsCalibrationBeacon(step) {
+    const beacon = this.opticsCalibrationBeacon;
+    if (!beacon) return;
+    const isBalance = Boolean(this._isOptics() && step?.action === "balance" && step?.asset === "rgb_imager");
+    beacon.visible = isBalance;
+    if (!isBalance) return;
+
+    const stRec = this.midStations.get("rgb_imager");
+    const doorNode = stRec?.inst?.getObjectByName("TopLoadingDoor");
+    if (stRec?.seatAnchor) {
+      stRec.seatAnchor.getWorldPosition(beacon.position);
+      let topY = beacon.position.y + 0.04;
+      if (doorNode) {
+        stRec.wrapper?.updateMatrixWorld(true);
+        const doorBox = new Box3().setFromObject(doorNode);
+        if (!doorBox.isEmpty()) topY = Math.max(topY, doorBox.max.y + 0.004);
+      }
+      beacon.position.y = topY;
+    } else {
+      const slot = this.slotByAsset.get("rgb_imager")?.slot;
+      const sx = Number(slot?.position?.[0] ?? 1.9225);
+      const sz = Number(slot?.position?.[2] ?? 4.0867);
+      beacon.position.set(sx, BENCH_TOP_Y_M + 0.355, sz);
+    }
+    const p = clamp01(this.stepPhase);
+    const { sweepBar, frameMat, sweepMat } = beacon.userData || {};
+    if (sweepBar) {
+      sweepBar.position.z = Math.sin(p * Math.PI * 4) * 0.04;
+    }
+    if (frameMat) {
+      frameMat.opacity = 0.56 + 0.16 * Math.sin(p * Math.PI * 6);
+    }
+    if (sweepMat) {
+      sweepMat.opacity = 0.72 + 0.2 * Math.abs(Math.cos(p * Math.PI * 4));
     }
   }
 
@@ -4850,6 +5053,7 @@ export class L5HallReplayStage {
 
     let opticsSnap = null;
     if (optics) {
+      if (this.guide && !this.disposed) this._updateReplayGuide();
       const isTransport = this._isOpticsTransportStep(step);
       const seatCode = isTransport ? null : opticsSlot?.slot?.code || step?.seat || null;
       const opIsland = isTransport ? null : opticsSlot?.island?.id || stRec?.island || step?.island || null;
@@ -4950,6 +5154,12 @@ export class L5HallReplayStage {
               }
             : null,
         visiblePlateCount,
+        guide: {
+          visible: Boolean(this.guide && !this.guide.layer.hidden),
+          kind: this.guide?.layer?.dataset?.routeKind || null,
+          pointCount: Array.isArray(this.guide?.route) ? this.guide.route.length : 0,
+          label: this.guide?.label?.textContent || "",
+        },
       };
     }
 
@@ -5087,6 +5297,8 @@ export class L5HallReplayStage {
     this._resolveStreamDone = null;
     this.lighting?.detach?.();
     this.opticsMarker?.userData?.dispose?.();
+    this.opticsCalibrationBeacon?.userData?.dispose?.();
+    this._opticsMoverAccentDispose?.();
     this.controls?.dispose?.();
     this.renderer?.dispose?.();
     this.overlayWrap?.remove?.();

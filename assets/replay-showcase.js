@@ -1,3 +1,4 @@
+import { dispositionAfter, panelCommand } from './replay-commands.js';
 import { initReplayStage } from './replay-stage.js';
 
 function element(tag, className, text) {
@@ -32,25 +33,48 @@ function readings(step, zh) {
   return chart;
 }
 
-function showEvidence(els, step, zh, tab) {
+function showEvidence(els, step, zh, goal) {
   const panel = els.currentCommand;
   panel.replaceChildren();
   const chart = readings(step, zh);
-  if (chart) panel.append(chart);
-  if (step.index === 1 && tab === 'serial_dilution') {
-    els.sideSummary.textContent = zh
-      ? '先比较两个试验孔的读数，再看智能体如何调整移液高度。'
-      : 'Compare the two trial wells, then step forward to see how the agent adjusts the pipette height.';
+  panel.closest('.rs-finding-card').querySelector('.re-goal p').textContent = goal;
+  // A read already names the wells and instrument. Avoid repeating the title.
+  els.sideSummary.hidden = Boolean(chart) || step.status === 'failed';
+  if (els.sideCallout.dataset.kind === 'fault') {
+    els.sideCalloutText.textContent = (zh ? '操作未完成，故障码为 ' : 'Operation stopped with fault code ') + step.reason;
   }
-  const commands = step.cli_commands;
-  if (!commands?.length) return;
-  const label = zh ? 'CLI 示意 · 按归档参数还原' : 'CLI example · Reconstructed from parameters';
+  if (step.cli_commands?.length) panel.append(disclosure(step.cli_commands, zh ? 'CLI 示意' : 'CLI example'));
+  if (chart) panel.append(chart);
+}
+
+// Foundry One records operator calls, with multiple equipment events per call.
+function timedEvidence(els, run, step, zh) {
+  const panel = els.currentCommand;
+  panel.closest('.rs-finding-card').querySelector('.re-goal p').textContent = zh
+    ? '在四个工区完成八块色板的光学质检，逐板判断是否需要复测。'
+    : 'Inspect eight plates across four zones and decide which need another reading.';
+  els.sideSummary.hidden = false;
+  const turn = run.decisions[step.turn];
+  const line = d => panelCommand([d.plate, d.action]);
+  const label = zh ? 'Agent 实际调用' : 'Recorded agent command';
+  const close = dispositionAfter(run, step);
+  let complete;
+  return phase => {
+    if (complete === (phase >= 1)) return;
+    complete = phase >= 1;
+    const commands = [line(turn)];
+    if (complete && close) commands.push(line(close));
+    panel.replaceChildren(disclosure(commands, label));
+  };
+}
+
+function disclosure(commands, label) {
   const details = element('details', 're-commands');
   const summary = element('summary', '');
   summary.append(element('span', '', label), element('code', '', '$ ' + commands[0]));
   if (commands.length > 1) summary.append(element('small', '', '+' + (commands.length - 1)));
   details.append(summary, element('pre', '', commands.map(line => '$ ' + line).join('\n')));
-  panel.append(details);
+  return details;
 }
 
 export async function mountShowcase(section, language, localize) {
@@ -69,9 +93,18 @@ export async function mountShowcase(section, language, localize) {
   root.querySelector('.rs-page-links')?.remove();
   root.id = 'home-replay-stage';
   root.setAttribute('aria-labelledby', 'replay-entries-heading');
-  const title = element('h3', 're-now');
-  const source = element('span', 're-source');
-  root.querySelector('.rs-finding-card').prepend(source, title);
+  const finding = root.querySelector('.rs-finding-card');
+  // The standalone page uses h2 for steps. They sit under the replay heading here.
+  for (const heading of root.querySelectorAll('h2')) {
+    const sub = element('h3', heading.className, heading.textContent);
+    sub.id = heading.id;
+    heading.replaceWith(sub);
+  }
+  const goal = element('div', 're-goal');
+  goal.append(element('strong', ''), element('p', ''));
+  finding.prepend(goal);
+  finding.append(root.querySelector('.rs-side-callout'));
+  root.querySelector('.rs-layout-a').append(root.querySelector('#rs-toolbar'));
   const poster = element('img', 're-poster');
   poster.alt = '';
   root.querySelector('#rs-panel-3d').prepend(poster);
@@ -79,9 +112,13 @@ export async function mountShowcase(section, language, localize) {
 
   let selected = cards[0];
   function describe() {
-    title.textContent = selected.querySelector('strong').textContent;
-    source.textContent = language() === 'zh' ? '仿真记录 · 3D 动作示意' : 'Simulation replay · Illustrative 3D motion';
-    poster.src = selected.querySelector('img').src;
+    const zh = language() === 'zh';
+    goal.firstChild.textContent = zh ? '实验目标' : 'Goal';
+    poster.src = selected.dataset.poster;
+    for (const item of cards) {
+      if (item === selected) item.setAttribute('aria-current', 'true');
+      else item.removeAttribute('aria-current');
+    }
   }
   function setLink(params) {
     const href = 'replays.html#replay=' + params.toString();
@@ -90,22 +127,22 @@ export async function mountShowcase(section, language, localize) {
     link.href = localize(link.dataset.replayLink);
   }
   const player = initReplayStage(language(), {
-    root, setLink, showEvidence, startIndex: () => Number(selected.dataset.start) - 1,
+    root, setLink, showEvidence, timedEvidence, startIndex: () => Number(selected.dataset.start) - 1,
   });
   describe();
+  root.addEventListener('toggle', e => {
+    if (e.target.matches('.re-commands[open]')) player.pause();
+  }, true);
   for (const card of cards) {
-    card.addEventListener('click', event => {
-      if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !player.canSelect()) return;
+    card.addEventListener('click', async event => {
+      if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      selected.hidden = false;
+      if (!player.canSelect()) await player.ready;
+      if (!player.canSelect()) { location.assign(card.href); return; }
+      if (card === selected) return;
       selected = card;
-      card.hidden = true;
       describe();
       player.selectTab(card.dataset.case);
-      slot.focus({ preventScroll: true });
-      if (slot.getBoundingClientRect().top < 65) {
-        section.scrollIntoView({ block: 'start', behavior: 'instant' });
-      }
     });
   }
   // Scrolling to the directory should not leave a simulation running offscreen.

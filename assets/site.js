@@ -1,3 +1,5 @@
+import { initSampleExplorer } from './sample-explorer.js';
+import { setBrandText } from './brand.js';
 import { instrumentMotion } from './instrument-motion.js';
 import { installCatalogScale, readInstrumentScale } from './instrument-catalog.js';
 import { initArchitecturePreview } from './architecture-preview.js';
@@ -8,22 +10,73 @@ import { initRecordedReplay } from './recorded-replay.js';
 
   const STRINGS = {
     en: {
-      dc_title: 'How an agent runs a wet experiment',
-      dc_goal: 'LabDojo schedules virtual instruments on a shared clock and tracks how each operation changes a sample’s composition. It traces each sample back to its source and models the measurement errors and instrument faults an agent may encounter.',
+      model_geometry: "3D geometry",
+      model_geometry_note: "Dimensions, moving parts and sample loading positions.",
+      model_interface: "Control interface",
+      model_interface_note: "Commands, parameter ranges, units and return values.",
+      model_behavior: "Operational behavior",
+      model_behavior_note: "State changes, job timing, resource use, interlocks and fault recovery.",
+      model_sample: "Sample interaction",
+      model_sample_note: "How operations change a sample’s physical, chemical or biological state.",
+      model_measurement: "Measurement response",
+      model_measurement_note: "How sample properties, noise, bias and saturation shape readings.",
+      component_dna: "DNA",
+      component_dna_fields: "Mass · Integrity",
+      component_dna_detail: "Two samples can contain the same mass of double-stranded DNA but differ in integrity.",
+      component_rna: "RNA",
+      component_rna_fields: "Copies · Integrity",
+      component_rna_detail: "The RNA model tracks total RNA mass, transcript copy counts and integrity separately.",
+      component_protein: "Proteins & peptides",
+      component_protein_fields: "Folding · Chain length",
+      component_protein_detail: "Protein models track folding and aggregation. Peptide models distinguish chains by length.",
+      component_cell: "Cells",
+      component_cell_fields: "Count · Viability",
+      component_cell_detail: "The cell model tracks population size and the fraction of living cells separately over time.",
+      component_molecule: "Small molecules",
+      component_molecule_fields: "Amount · Purity",
+      component_molecule_detail: "The simulation tracks a compound, its impurities and its degradation products separately.",
+      component_lipid: "Lipids & nanoparticles",
+      component_lipid_fields: "Size · Dispersity",
+      component_lipid_detail: "Lipid particle models track average size and dispersity, and distinguish free from encapsulated material.",
+      component_solvent: "Solvents & ions",
+      component_solvent_fields: "Volume · Ion content",
+      component_solvent_detail: "Solvent volume and ion amounts are tracked separately. Evaporation can change ion concentrations.",
+      component_solid: "Solids & particles",
+      component_solid_fields: "Size · Settling",
+      component_solid_detail: "Powder models track particle size. In a suspension, particles can settle or return to the liquid.",
+      sample_detail_title: "Sample composition and dynamics",
+      sample_model: "LabDojo tracks what each sample contains, how it changes over time and where each portion goes as instruments process it.",
+      sample_mix: "Sample composition",
+      sample_mix_note: "Select one of eight sample categories to see which properties LabDojo tracks, from DNA integrity to particle size.",
+      sample_change: "Sample dynamics",
+      sample_change_note: "Particles settle and liquids evaporate over time. RNA can degrade, and cell counts and viability can change.",
+      sample_action: "Instrument interaction",
+      sample_action_note: "Shaking can bring settled particles back into suspension. A reader can then detect a change in absorbance.",
+      sample_history: "Sample lineage",
+      sample_history_note: "When a sample splits, each portion keeps a link to its source. Trace a reading back through the wells and instruments involved.",
+      sample_stop: "Pause animation",
+      sample_start: "Play animation",
+      sample_surface: "Initial level",
+      sample_sediment: "Settling",
+      sample_shaking: "Shaking",
+      sample_suspended: "Resuspension",
+      sample_parent: "Source",
+      sample_child: "Aliquot",
+      dc_title: 'How LabDojo simulates a wet lab',
+      dc_goal: 'Agents control virtual instruments and use readings and fault reports to decide what to do next.',
       dc_agent: 'Agent',
       dc_command: 'CLI / MCP commands',
       dc_observe: 'Observations',
-      dc_routing: 'Workcell orchestration',
-      dc_routing_note: 'Schedule jobs and route samples.',
       dc_instrument: 'Instrument modeling',
-      dc_instrument_note: 'Model device behavior, errors and faults.',
+      dc_instrument_note: 'Instruments check their state, return noisy readings and report faults.',
+      dc_routing: 'Workcell orchestration',
+      dc_routing_note: 'A shared clock keeps instrument jobs and plate transfers in sync.',
       dc_dynamics: 'Sample dynamics',
-      dc_dynamics_note: 'Simulate physical, chemical and biological changes.',
+      dc_dynamics_note: 'Particles settle, liquids evaporate and cells grow as time passes.',
       dc_composition: 'Sample composition',
-      dc_composition_note: 'Track liquids, particles, nucleic acids, proteins and cells.',
+      dc_composition_note: 'Track the amounts and origins of liquids, particles, nucleic acids, proteins and cells in each well.',
       skip: 'Skip to main content',
       nav_instruments: 'Instruments',
-      nav_pipelines: 'Pipelines & CLI',
       nav_workcells: 'Workcells',
       nav_replays: 'Replays',
       nav_docs: 'Docs',
@@ -45,28 +98,21 @@ import { initRecordedReplay } from './recorded-replay.js';
       field_code_label: 'Code on GitHub (opens in a new tab)',
       replay_open: 'Watch a recorded run',
       replay_caption: 'Task tools and public observations. The final check is separate from the model’s submission.',
-      wall_title: 'Instrument catalog',
+      wall_title: 'Instrument modeling and catalog',
+      wall_intro: 'LabDojo pairs a 3D model of the instrument with rules for how it responds to commands. The model checks whether the current instrument state allows an action, then simulates its effect on the sample or the reading it produces.',
       cat_all: 'All',
-      cat_workcells: 'Workcell Lines',
       cat_liquid: 'Liquid & Plate',
       cat_nucleic: 'Nucleic Acid & Cell',
       cat_analytical: 'Analytical & Protein',
-      cat_transport: 'Arms & Storage',
+      cat_transport: 'Transport & Storage',
       cat_labware: 'Labware & Carriers',
       search_label: 'Filter instruments',
       search_placeholder: 'Search catalog instruments...',
       empty_results: 'No instruments match the current filter.',
-      band_title: 'Multi-instrument loops, one CLI.',
-      band_sub: 'Port interlocks, shared sample lineage, and a common simulation clock link every step of a multi-instrument run. The CLI reports each action as a JSON receipt.',
-      pipelines_doc_link: 'Read multi-instrument workflow guide',
-      wb_replay_tab: 'Strict Replay',
       copy_btn: 'Copy command',
       copied_btn: 'Copied',
-      wb_cli_doc: 'CLI Reference',
-      wb_log_doc: 'Action Log & Errors',
-      workcell_gallery_link: "Explore 3D layouts",
-      arch_title: "Automation lines and workstations",
-      arch_sub: "Choose a line or workstation to explore its layout in 3D.",
+      arch_title: "Automation lines and workcell orchestration",
+      arch_sub: "LabDojo schedules instrument jobs and plate transfers on a shared clock. Explore each layout in 3D to see how its instruments connect.",
       arch_caption: "View mechanical motion and empty carriers on the selected line.",
       hall_caption: "Follow eight colour plates through imaging, mixing and verification in Foundry One, or compare two rule-based runs.",
       screening_note: "PF400 · 6-plate rail · XPeel ↔ BioShake ↔ CLARIOstar",
@@ -122,12 +168,12 @@ import { initRecordedReplay } from './recorded-replay.js';
       rs_intro: "Scrub through recorded simulation commands, readings and device occupancy. Trace sample inputs by well in the first four scenarios.",
       rs_back_home: "Back to LabDojo home",
       re_title: "Experiments in Action",
-      re_intro: "See how agents use instrument readings to decide what to do next.",
+      re_intro: "Watch agents operate instruments, interpret readings and adjust their next steps in simulated experiments.",
       re_open_all: "Explore full replay",
       re_loading: "Loading recorded simulation…",
       re_error: "Replay unavailable. Try again or open the full replay.",
       re_retry: "Retry",
-      re_more: "More experiments",
+      re_more: "Choose an experiment",
       re_c1_title: "Closed-loop dilution",
       re_c1_body: "Adjust liquid handling from a test read",
       re_c2_title: "Two-plate scheduling",
@@ -207,22 +253,73 @@ import { initRecordedReplay } from './recorded-replay.js';
       impl_catalog_only: 'Catalog entry (catalog_only)',
     },
     zh: {
-      dc_title: '智能体如何做实验？',
-      dc_goal: 'LabDojo 用统一的仿真时钟调度仪器，记录每份样品的来源，追踪每一步操作如何改变样品组成。智能体根据带有测量误差的仪器读数和故障提示，决定下一步操作。',
+      model_geometry: "三维结构",
+      model_geometry_note: "仪器尺寸、可动部件和样品装载位置。",
+      model_interface: "操作接口",
+      model_interface_note: "可用指令、参数范围、单位和返回值。",
+      model_behavior: "运行行为",
+      model_behavior_note: "状态变化、作业耗时、资源占用、互锁与故障恢复。",
+      model_sample: "样品作用",
+      model_sample_note: "仪器操作如何改变样品的物理、化学或生物状态。",
+      model_measurement: "测量响应",
+      model_measurement_note: "样品性质、噪声、偏差和量程饱和如何影响读数。",
+      component_dna: "DNA",
+      component_dna_fields: "质量 · 完整性",
+      component_dna_detail: "双链 DNA 的总量和完整性分别记录。即使总量相同，完整程度也可能不同。",
+      component_rna: "RNA",
+      component_rna_fields: "拷贝数 · 完整性",
+      component_rna_detail: "RNA 模型区分总 RNA 的质量与特定转录本的拷贝数，并追踪完整性。",
+      component_protein: "蛋白质与多肽",
+      component_protein_fields: "折叠 · 链长",
+      component_protein_detail: "蛋白质模型追踪折叠与聚集状态，多肽模型按链长区分不同组分。",
+      component_cell: "细胞",
+      component_cell_fields: "数量 · 活率",
+      component_cell_detail: "细胞模型分别记录细胞总数和存活比例，追踪两者随时间的变化。",
+      component_molecule: "小分子",
+      component_molecule_fields: "含量 · 纯度",
+      component_molecule_detail: "小分子样品中的目标化合物、杂质和降解产物分别记录，可以追踪各自的含量。",
+      component_lipid: "脂质与纳米颗粒",
+      component_lipid_fields: "粒径 · 分散性",
+      component_lipid_detail: "脂质颗粒模型追踪平均粒径与分散性，并区分游离和已包封的物质。",
+      component_solvent: "溶剂与离子",
+      component_solvent_fields: "体积 · 离子含量",
+      component_solvent_detail: "溶剂体积与离子含量分别记录。溶剂蒸发时，离子浓度可能随之改变。",
+      component_solid: "固体与颗粒",
+      component_solid_fields: "粒径 · 沉降",
+      component_solid_detail: "粉末模型记录粒径。对于悬浮液，仿真还区分悬浮颗粒和已经沉底的颗粒。",
+      sample_detail_title: "样品组成与动态演化",
+      sample_model: "LabDojo 记录每份样品的组成，模拟样品随时间和仪器操作发生的变化，并追踪每次分样的来源与去向。",
+      sample_mix: "样品组成",
+      sample_mix_note: "点选八类样品中的任意一类，查看 LabDojo 如何记录 DNA 完整性、细胞活率、颗粒大小等属性。",
+      sample_change: "动态演化",
+      sample_change_note: "即使仪器空闲，颗粒仍会沉降，液体仍会蒸发。RNA 可能降解，细胞数量和活率也会随时间变化。",
+      sample_action: "仪器与样品交互",
+      sample_action_note: "振荡能让沉底的颗粒重新悬浮。颗粒分布改变后，读板仪测得的吸光度也可能随之变化。",
+      sample_history: "样品谱系",
+      sample_history_note: "分样后，每份子样都保留与原样的关联。从一次读数出发，可以回溯沿途的孔位和仪器。",
+      sample_stop: "暂停动画",
+      sample_start: "播放动画",
+      sample_surface: "初始液面",
+      sample_sediment: "颗粒沉降",
+      sample_shaking: "振荡混匀",
+      sample_suspended: "颗粒重悬",
+      sample_parent: "原样",
+      sample_child: "分样",
+      dc_title: 'LabDojo 如何模拟湿实验室？',
+      dc_goal: '智能体操控虚拟仪器，根据读数和故障提示决定下一步操作。',
       dc_agent: '智能体',
       dc_command: '下达 CLI / MCP 指令',
       dc_observe: '返回观测结果',
-      dc_routing: '工作站编排',
-      dc_routing_note: '调度设备、转运样品、管理资源占用',
       dc_instrument: '仪器建模',
-      dc_instrument_note: '模拟仪器操作、测量误差与故障',
+      dc_instrument_note: '仪器根据当前状态响应指令，返回带有测量误差的读数或故障提示。',
+      dc_routing: '工作站编排',
+      dc_routing_note: '统一时钟协调仪器作业和搬板，记录每块板何时到达哪台设备。',
       dc_dynamics: '样品动态演化',
-      dc_dynamics_note: '物理过程、化学反应与生物学变化',
+      dc_dynamics_note: '随时间推进，颗粒会沉降，液体会蒸发，细胞会生长。',
       dc_composition: '多组分样品状态',
-      dc_composition_note: '液体、颗粒、核酸、蛋白质与细胞',
+      dc_composition_note: '逐孔追踪液体、颗粒、核酸、蛋白质和细胞的含量与来源。',
       skip: '跳至正文内容',
       nav_instruments: '仪器目录',
-      nav_pipelines: '产线与 CLI',
       nav_workcells: '3D 工作站',
       nav_replays: '实验回放',
       nav_docs: '开发文档',
@@ -244,30 +341,23 @@ import { initRecordedReplay } from './recorded-replay.js';
       field_code_label: 'Code，在新标签页查看 GitHub 代码',
       replay_open: '观看一次实验',
       replay_caption: '按任务工具整理的公开观测摘要。模型提交后，评测器另行核验。',
-      wall_title: '仪器目录',
+      wall_title: '仪器建模与目录',
+      wall_intro: 'LabDojo 将仪器的三维结构与操作规则结合起来。收到智能体的指令后，模型先根据仪器状态判断能否执行，再模拟操作对样品的影响，或根据样品状态生成测量读数。',
       cat_all: '全部',
-      cat_workcells: '自动化产线',
       cat_liquid: '移液与微孔板',
       cat_nucleic: '核酸与细胞',
       cat_analytical: '分析与蛋白',
-      cat_transport: '机械臂与板库',
+      cat_transport: '转运与存储',
       cat_labware: '耗材与载具',
       search_label: '检索仪器',
       search_placeholder: '搜索目录仪器型号或实例名...',
       empty_results: '没有匹配当前筛选条件的仪器。',
-      band_title: '用一个 CLI 调度多设备产线。',
-      band_sub: '多设备流程共享端口互锁、样品谱系和仿真时钟。CLI 为每次操作返回 JSON 回执。',
-      pipelines_doc_link: '阅读多仪器工作流指南',
-      wb_replay_tab: '严格回放',
       copy_btn: '复制命令',
       copied_btn: '已复制',
-      wb_cli_doc: 'CLI 参考手册',
-      wb_log_doc: '动作日志与错误码',
-      workcell_gallery_link: "查看 3D 布局",
-      arch_title: "自动化产线与工作站",
-      arch_sub: "选择产线或工作站，在 3D 视图中查看设备布局。",
+      arch_title: "自动化产线与工作站编排",
+      arch_sub: "LabDojo 用统一时钟调度仪器作业和样品转运。选择下方的 3D 布局，查看工作站内的仪器如何衔接。",
       arch_caption: "查看所选产线上的机械动作和空载具转运。",
-      hall_caption: "跟随 Gemini 检查 8 块色板，对比混匀前后的图像与读数，或查看四工区策略对照。",
+      hall_caption: "跟随 Agent 检查 8 块色板，对比混匀前后的图像与读数，或查看四工区策略对照。",
       screening_note: "PF400 · 六板导轨 · XPeel ↔ BioShake ↔ CLARIOstar",
       chromatography_note: "PF400 + xArm 6 · 六板导轨 · 1260 ↔ 1290",
       materials_note: "xArm 6 · 六位混装 · 坩埚、样品瓶、毛细管和 XRD 样品架",
@@ -321,12 +411,12 @@ import { initRecordedReplay } from './recorded-replay.js';
       rs_intro: "拖动时间轴，对照仿真记录中的指令、读数和设备占用。前四个场景还可按孔追溯样品来源。",
       rs_back_home: "返回 LabDojo 首页",
       re_title: "实验实况",
-      re_intro: "观察智能体如何根据仪器读数，决定下一步操作。",
+      re_intro: "在仿真回放中，看智能体如何操作仪器、解读读数，再决定下一步。",
       re_open_all: "查看完整回放",
       re_loading: "正在加载仿真记录…",
       re_error: "回放加载失败，可以重试或打开完整回放。",
       re_retry: "重试",
-      re_more: "其他实验",
+      re_more: "选择实验",
       re_c1_title: "闭环梯度稀释纠偏",
       re_c1_body: "依据试读结果调整移液",
       re_c2_title: "双板并发调度",
@@ -415,9 +505,7 @@ import { initRecordedReplay } from './recorded-replay.js';
     scaleEntries: null,
     activeCategory: 'all',
     searchQuery: '',
-    wbDevice: 'reader',
-    wbMode: 'cli',
-    activeDialogAsset: null,
+    activeDialogItem: null,
     activeDialogTrigger: null,
     items: [],
   };
@@ -487,6 +575,8 @@ import { initRecordedReplay } from './recorded-replay.js';
     return `${path}${q ? `?${q}` : ''}${hash ? `#${hash}` : ''}`;
   }
 
+  let updateSamples;
+
   function applyLanguage() {
     document.documentElement.lang = state.lang === 'zh' ? 'zh-Hans' : 'en';
     if (document.body.classList.contains('is-replays-page')) {
@@ -497,7 +587,7 @@ import { initRecordedReplay } from './recorded-replay.js';
     document.querySelectorAll('[data-i18n]').forEach((el) => {
       const key = el.getAttribute('data-i18n');
       if (key && STRINGS[state.lang][key]) {
-        el.textContent = STRINGS[state.lang][key];
+        setBrandText(el, STRINGS[state.lang][key]);
       }
     });
     for (const [selector, attribute, key] of [
@@ -528,36 +618,30 @@ import { initRecordedReplay } from './recorded-replay.js';
     document.querySelectorAll('[data-lang-label]').forEach((el) => {
       el.classList.toggle('is-active', el.getAttribute('data-lang-label') === state.lang);
     });
+    updateSamples?.();
     replayStage?.setLang(state.lang);
 
     if (state.catalog) {
       renderCatalogSummaries();
       renderCategoryCounts();
       renderInstruments();
-      renderPipelines();
-      renderWorkbench();
       const dlg = document.getElementById('instrument-dialog');
-      if (state.activeDialogAsset && dlg?.open) {
-        const inst = state.items.find((i) => i.asset === state.activeDialogAsset);
-        if (inst && !isDirectWorkcell3D(inst)) populateDialog(inst);
+      if (state.activeDialogItem && dlg?.open) {
+        const inst = state.activeDialogItem;
+        if (!isDirectWorkcell3D(inst)) populateDialog(inst);
       }
     }
   }
 
   function renderCatalogSummaries() {
-    const m = state.catalog?.metrics;
-    if (!m) return;
-    const zh = state.lang === 'zh';
-
     const breakdown = document.getElementById('catalog-breakdown');
-    if (breakdown && state.catalogExtras) {
-      const extra = state.catalogExtras.extra_workcell_lines.length;
-      const labware = state.catalogExtras.labware_carriers.length;
-      breakdown.textContent = zh
-        ? `共 ${state.items.length} 项，含 ${m.instruments_total} 项目录资产、${extra} 套组合布局和 ${labware} 项耗材与载具。`
-        : `${state.items.length} items including ${m.instruments_total} catalog assets, ${extra} additional layouts and ${labware} labware and carrier items.`;
-      breakdown.hidden = false;
-    }
+    if (!breakdown || !state.catalogExtras) return;
+    const labware = state.catalogExtras.labware_carriers.length;
+    const equipment = state.items.length - labware;
+    breakdown.textContent = state.lang === 'zh'
+      ? `${equipment} 项仪器与设备 · ${labware} 项耗材与载具`
+      : `${equipment} equipment models · ${labware} labware and carrier items`;
+    breakdown.hidden = false;
   }
 
   function renderFieldMetrics(metrics) {
@@ -588,12 +672,12 @@ import { initRecordedReplay } from './recorded-replay.js';
       inline_assembly_id: inst.inline_assembly_id || INLINE_3D_BY_ASSET[inst.asset],
     }));
     const workcells = extras?.extra_workcell_lines || [];
-    const devices = [...instruments, ...workcells];
-    // Group the same 12 lines on both the All and Workcell Lines tabs.
-    const byId = new Map(devices.map(item => [item.asset, item]));
+    // Keep the complete asset list for the hero and the scale manifest. Only
+    // omit assemblies with their own gallery entry from the searchable catalog.
+    const gallery = new Set(Array.from(document.querySelectorAll('#workcell-gallery [data-open-assembly]'),
+      button => button.dataset.openAssembly));
     state.items = [
-      ...lines.map(id => byId.get(id)).filter(Boolean),
-      ...devices.filter(item => !lines.includes(item.asset)),
+      ...[...instruments, ...workcells].filter(item => !gallery.has(item.inline_assembly_id)),
       ...(extras?.labware_carriers || []),
     ];
     return { instruments, workstations: workcells.filter(isDirectWorkcell3D) };
@@ -614,7 +698,7 @@ import { initRecordedReplay } from './recorded-replay.js';
     const allItems = state.items;
     const query = state.searchQuery.trim().toLowerCase();
     const list = allItems.filter((inst) => {
-      const cat = inst.display_category || inst.category;
+      const cat = inst.category;
       if (state.activeCategory !== 'all' && cat !== state.activeCategory) {
         return false;
       }
@@ -636,7 +720,7 @@ import { initRecordedReplay } from './recorded-replay.js';
     });
 
     if (countEl) {
-      countEl.textContent = `${list.length} / ${allItems.length}`;
+      countEl.textContent = query || state.activeCategory !== 'all' ? `${list.length} / ${allItems.length}` : '';
     }
 
     const focused = grid.contains(document.activeElement) ? document.activeElement.dataset.asset : null;
@@ -655,7 +739,7 @@ import { initRecordedReplay } from './recorded-replay.js';
       btn.type = 'button';
       btn.className = 'inst-tile';
       btn.setAttribute('data-asset', inst.asset);
-      if ((inst.display_category || inst.category) === 'workcell-lines') btn.dataset.workcell = 'true';
+      if (inst.kind === 'workcell_line') btn.dataset.workcell = 'true';
       if (inst.preview_width) btn.dataset.previewWidth = String(inst.preview_width);
       if (inst.preview_height) btn.dataset.previewHeight = String(inst.preview_height);
       if (!state.catalogScale && idx < 21) {
@@ -682,10 +766,10 @@ import { initRecordedReplay } from './recorded-replay.js';
         type.textContent = inst.card_type_zh;
         const model = document.createElement('span');
         model.className = 'inst-model';
-        model.textContent = inst.card_model_zh;
+        setBrandText(model, inst.card_model_zh);
         name.append(type, model);
       } else {
-        name.textContent = state.lang === 'zh' ? inst.name_zh : inst.name_en;
+        setBrandText(name, state.lang === 'zh' ? inst.name_zh : inst.name_en);
       }
 
       if (scaled || inst.is_extra_showcase) {
@@ -725,7 +809,7 @@ import { initRecordedReplay } from './recorded-replay.js';
     document.getElementById('dialog-scenario-model-fact').hidden = !inst.scenario_model;
     document.getElementById('dialog-appearance').textContent = inst.scenario_model ? fullName : '';
     document.getElementById('dialog-scenario-model').textContent = inst.scenario_model || '';
-    if (title) title.textContent = fullName;
+    if (title) setBrandText(title, fullName);
     const cliBlock = document.getElementById('dialog-cli-block');
     const copyCmdBtn = document.getElementById('dialog-copy-cmd');
     const open3dBtn = document.getElementById('dialog-open-3d');
@@ -847,7 +931,7 @@ import { initRecordedReplay } from './recorded-replay.js';
     }
     const dlg = document.getElementById('instrument-dialog');
     if (!dlg) return;
-    state.activeDialogAsset = item.asset;
+    state.activeDialogItem = item;
     state.activeDialogTrigger = trigger;
     populateDialog(item);
     if (typeof dlg.showModal === 'function') {
@@ -859,115 +943,6 @@ import { initRecordedReplay } from './recorded-replay.js';
     dlg.querySelector('.dialog-motion-controls').hidden = Boolean(item.is_extra_showcase);
     if (item.is_extra_showcase) detailMotion?.close();
     else detailMotion?.open(item.asset);
-  }
-
-  function renderPipelines() {
-    const container = document.getElementById('pipeline-list');
-    if (!container || !state.catalog) return;
-    container.textContent = '';
-
-    const frag = document.createDocumentFragment();
-    state.catalog.pipelines.forEach((pipe, pIdx) => {
-      const article = document.createElement('article');
-      article.className = 'pipeline-block';
-      article.setAttribute('data-reveal', '');
-      article.style.setProperty('--delay', `${pIdx * 80}ms`);
-
-      const top = document.createElement('div');
-      top.className = 'pipeline-top';
-      const h3 = document.createElement('h3');
-      h3.className = 'pipeline-title';
-      h3.textContent = state.lang === 'zh' ? pipe.title_zh : pipe.title_en;
-      const pid = document.createElement('code');
-      pid.className = 'pipeline-id';
-      pid.textContent = pipe.id;
-      top.append(h3, pid);
-
-      const summary = document.createElement('p');
-      summary.className = 'pipeline-summary';
-      summary.textContent = state.lang === 'zh' ? pipe.summary_zh : pipe.summary_en;
-
-      const list = document.createElement('ol');
-      list.className = 'pipeline-track';
-
-      pipe.stations.forEach((st, idx) => {
-        const li = document.createElement('li');
-        li.className = 'pipeline-station';
-
-        const link = document.createElement('a');
-        link.className = 'station-link';
-        link.href = state.lang === 'zh' ? st.wiki_zh : st.wiki_en;
-        link.title = `${st.instance}: ${state.lang === 'zh' ? st.role_zh : st.role_en}`;
-
-        const img = document.createElement('img');
-        const scaled = state.scaleEntries?.[st.asset];
-        img.src = scaled?.source ?? st.image;
-        img.alt = state.lang === 'zh' ? st.name_zh : st.name_en;
-        img.width = scaled?.width_px ?? 640;
-        img.height = scaled?.height_px ?? 480;
-        img.loading = 'lazy';
-
-        const instName = document.createElement('span');
-        instName.className = 'station-inst';
-        instName.textContent = st.instance;
-
-        link.append(img, instName);
-        li.appendChild(link);
-
-        if (idx < pipe.stations.length - 1) {
-          const arrow = document.createElement('span');
-          arrow.className = 'station-arrow';
-          arrow.setAttribute('aria-hidden', 'true');
-          arrow.textContent = '→';
-          li.appendChild(arrow);
-        }
-        list.appendChild(li);
-      });
-
-      article.append(top, summary, list);
-      frag.appendChild(article);
-    });
-
-    container.appendChild(frag);
-    observeReveals(container);
-  }
-
-  function workbenchCliCommand(sample) {
-    if (!Array.isArray(sample.cli_argv)) return sample.cli_command + ' --json';
-    const args = sample.cli_argv[0] === 'labdojo' ? sample.cli_argv.slice(1) : sample.cli_argv;
-    const quote = arg => /^[\w@%+=:,./-]+$/.test(arg) ? arg : "'" + arg.replaceAll("'", "'\"'\"'") + "'";
-    return ['labdojo', ...args.map(quote), '--json'].join(' ');
-  }
-
-  function renderWorkbench() {
-    if (!state.catalog) return;
-    const sample =
-      state.catalog.workbench.find((w) => w.id === state.wbDevice) || state.catalog.workbench[0];
-    if (!sample) return;
-
-    document.querySelectorAll('#wb-devices [data-wb-device]').forEach((btn) => {
-      btn.classList.toggle('is-active', btn.getAttribute('data-wb-device') === sample.id);
-    });
-    document.querySelectorAll('#wb-modes [role="tab"]').forEach((tab) => {
-      const active = tab.getAttribute('data-wb-mode') === state.wbMode;
-      tab.classList.toggle('is-active', active);
-      tab.setAttribute('aria-selected', String(active));
-      tab.tabIndex = active ? 0 : -1;
-    });
-
-    const scenLabel = document.getElementById('wb-scenario-label');
-    const cmdEl = document.getElementById('wb-command');
-    const outEl = document.getElementById('wb-output');
-
-    if (scenLabel) scenLabel.textContent = sample.scenario_id;
-
-    if (state.wbMode === 'cli') {
-      if (cmdEl) cmdEl.textContent = `$ ${workbenchCliCommand(sample)}`;
-      if (outEl) outEl.textContent = JSON.stringify(sample.cli_receipt, null, 2);
-    } else {
-      if (cmdEl) cmdEl.textContent = sample.replay_command;
-      if (outEl) outEl.textContent = JSON.stringify(sample.replay_receipt, null, 2);
-    }
   }
 
   function wireTablistKeyboard(containerSelector, onSelect) {
@@ -1044,30 +1019,6 @@ import { initRecordedReplay } from './recorded-replay.js';
       });
     }
 
-    document.querySelectorAll('#wb-devices [data-wb-device]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        state.wbDevice = btn.getAttribute('data-wb-device') || 'reader';
-        renderWorkbench();
-      });
-    });
-
-    const selectWorkbenchMode = (tab) => {
-      state.wbMode = tab.getAttribute('data-wb-mode') || 'cli';
-      renderWorkbench();
-    };
-    document.querySelectorAll('#wb-modes [role="tab"]').forEach((tab) => {
-      tab.addEventListener('click', () => selectWorkbenchMode(tab));
-    });
-    wireTablistKeyboard('#wb-modes', selectWorkbenchMode);
-
-    const wbCopyBtn = document.getElementById('wb-copy-btn');
-    if (wbCopyBtn) {
-      wbCopyBtn.addEventListener('click', () => {
-        const cmdEl = document.getElementById('wb-command');
-        if (cmdEl) copyText(cmdEl.textContent || '', wbCopyBtn);
-      });
-    }
-
     const installCopyBtn = document.getElementById('copy-install-btn');
     if (installCopyBtn) {
       installCopyBtn.addEventListener('click', () => {
@@ -1112,7 +1063,7 @@ import { initRecordedReplay } from './recorded-replay.js';
       });
       dialog.addEventListener('close', () => {
         if (dialog.open) return;
-        state.activeDialogAsset = null;
+        state.activeDialogItem = null;
         state.activeDialogTrigger = null;
         detailMotion?.close();
       });
@@ -1132,6 +1083,9 @@ import { initRecordedReplay } from './recorded-replay.js';
     initRevealObserver();
     wireEvents();
     applyLanguage();
+
+    const samples = document.getElementById('samples');
+    if (samples) updateSamples = initSampleExplorer(samples, t);
 
     const showcase = document.getElementById('replay-entries');
     if (showcase) {
@@ -1159,7 +1113,7 @@ import { initRecordedReplay } from './recorded-replay.js';
         observer.disconnect();
         load();
       }, { rootMargin: '180px' });
-      observer.observe(slot);
+      observer.observe(showcase);
     } else if (document.getElementById('replay-stage')) {
       try {
         const { initReplayStage } = await import('./replay-stage.js');
@@ -1197,9 +1151,9 @@ import { initRecordedReplay } from './recorded-replay.js';
       state.catalogScale = installCatalogScale(grid, studio, instruments, state.catalogExtras?.workcell_footprints_m);
       state.scaleEntries = scale?.entries ?? null;
       applyLanguage();
-      // The async catalog above the replay moves the initial fragment target.
-      if (showcase && location.hash === '#replay-entries') {
-        showcase.scrollIntoView({ behavior: 'instant', block: 'start' });
+      // Loading the catalog shifts sections below it.
+      if (['#samples', '#architecture', '#replay-entries'].includes(location.hash)) {
+        document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant', block: 'start' });
       }
       await initRecordedReplay(instruments, openInstrumentDialog, state.scaleEntries, workstations);
     } catch (err) {

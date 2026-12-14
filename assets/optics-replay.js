@@ -105,6 +105,61 @@ function choose(zh, step) {
   return zh ? `拍摄 ${step.well} 色块` : `Image field ${step.well}`;
 }
 
+function mountLabel(zh, mount) {
+  if (!mount) return zh ? '未知位置' : 'Unknown';
+  if (mount.startsWith('rack:')) {
+    const slot = mount.split('.').at(-1);
+    return zh ? `D1 板架 · ${slot}` : `D1 rack · ${slot}`;
+  }
+  if (mount.startsWith('dock:')) {
+    const island = mount.slice(5).split('.')[0];
+    return zh ? `${island} 磁浮泊位` : `${island} maglev dock`;
+  }
+  const station = mount.startsWith('station:') ? mount.slice(8) : mount;
+  const names = {
+    rgb_imager: zh ? 'D1-06 成像仪' : 'D1-06 RGB imager',
+    absorbance_reader: zh ? 'D1-01 读板仪' : 'D1-01 Reader',
+    plate_shaker: zh ? 'B1-07 振荡器' : 'B1-07 Shaker',
+  };
+  return names[station] || station;
+}
+
+function quickJumpTargets(run) {
+  const specs = [
+    { key: 'arm', idx: run.steps.findIndex(s => s.kind === 'handling'), zh: 'PF400 搬板', en: 'PF400 arm' },
+    { key: 'maglev', idx: run.steps.findIndex(s => s.kind === 'transport'), zh: '磁浮跨区', en: 'Maglev D1→B1' },
+    { key: 'mix', idx: run.steps.findIndex(s => s.action === 'mix'), zh: 'B1 混匀', en: 'B1 mix' },
+    { key: 'read', idx: run.steps.findIndex(s => s.lot === 'P1' && s.action === 'read'), zh: '读板核对', en: 'Reader' },
+  ];
+  return specs.filter(item => item.idx >= 0);
+}
+
+function renderQuickJumps(els, run, step, zh, seek) {
+  const bar = els.opticsJumps;
+  if (!bar) return;
+  bar.setAttribute('aria-label', zh ? '快捷轨迹跳转' : 'Quick trajectory jumps');
+  const items = quickJumpTargets(run);
+  if (bar.dataset.run !== run.id || bar.childElementCount !== items.length) {
+    bar.dataset.run = run.id;
+    bar.replaceChildren(...items.map(item => {
+      const btn = el('button', 'rs-optics-jump-btn');
+      btn.type = 'button';
+      btn.dataset.rsJump = item.key;
+      btn.dataset.rsStep = String(item.idx);
+      btn.addEventListener('click', () => seek(item.idx, 0.5));
+      return btn;
+    }));
+  }
+  items.forEach((item, i) => {
+    const btn = bar.children[i];
+    if (!btn) return;
+    btn.textContent = `${zh ? item.zh : item.en} (${item.idx + 1})`;
+    const active = step.index === item.idx;
+    btn.classList.toggle('is-active', active);
+    btn.setAttribute('aria-pressed', String(active));
+  });
+}
+
 function nav(els, run, step, zh, seek) {
   const strip = els.colourCards;
   strip.setAttribute('aria-label', zh ? '选择色板' : 'Choose colour plate');
@@ -120,6 +175,7 @@ function nav(els, run, step, zh, seek) {
     b.classList.toggle('is-active', b.textContent === step.lot);
     b.setAttribute('aria-pressed', String(b.textContent === step.lot));
   }
+  renderQuickJumps(els, run, step, zh, seek);
   const full = els.scope.getAttribute('aria-pressed') === 'true';
   els.scope.textContent = full ? (zh ? '仅看本板' : 'This plate') : (zh ? '查看全程' : 'All plates');
   const grouped = els.byCommand.getAttribute('aria-pressed') === 'true';
@@ -127,7 +183,7 @@ function nav(els, run, step, zh, seek) {
   els.byCommand.title = grouped ? (zh ? '返回逐步轨迹' : 'Show each step') : (zh ? '按 Agent 调用汇总' : 'Group steps by agent call');
   els.byCommand.classList.toggle('is-active', grouped);
   if (grouped) return;
-  els.traceHeading.textContent = full ? (zh ? '完整轨迹' : 'Run history') : (zh ? '本板轨迹' : 'Plate history');
+  els.traceHeading.textContent = full ? (zh ? '完整轨迹' : 'Full Trace') : (zh ? '本板轨迹' : 'Plate Trace');
   const series = full ? run.steps : run.steps.filter(s => s.lot === step.lot);
   const list = els.traceList;
   const scope = full ? 'all' : step.lot;
@@ -136,6 +192,7 @@ function nav(els, run, step, zh, seek) {
     list.dataset.plate = scope;
     list.replaceChildren(...series.map(s => {
       const li = el('li', 'qc-line');
+      li.dataset.kind = s.kind;
       const button = el('button', 'qc-jump');
       button.type = 'button';
       button.dataset.rsTraceIdx = s.index;
@@ -149,9 +206,16 @@ function nav(els, run, step, zh, seek) {
   list.querySelectorAll('.qc-jump').forEach((button, i) => {
     const s = series[i], future = s.index > step.index;
     const isNow = s === step;
+    const li = button.parentElement;
+    if (li) {
+      li.dataset.kind = s.kind;
+      li.classList.toggle('is-current', isNow);
+      li.classList.toggle('is-later', future);
+    }
     if (isNow) button.setAttribute('aria-current', 'step');
     else button.removeAttribute('aria-current');
     button.classList.toggle('is-transfer', s.kind === 'transport');
+    button.classList.toggle('is-arm', s.kind === 'handling');
     button.classList.toggle('is-later', future);
     const isRepeat = run.decisions[s.turn].action === 'RECHECK';
     const title = isRepeat ? (zh ? '复测吸光度' : 'Recheck absorbance') : choose(zh, s);
@@ -278,6 +342,8 @@ function commandHistory(els, run, step, done, zh, seek) {
       ? (run.steps[d.before_step]?.turn === turn ? d.before_step : d.before_step - 1)
       : Math.max(d.before_step, until - 1);
     const li = el('li', 'qc-line');
+    li.dataset.kind = 'operation';
+    li.classList.toggle('is-current', turn === lastTurn);
     const button = el('button', 'qc-call');
     button.type = 'button';
     button.dataset.turn = turn;
@@ -292,7 +358,7 @@ function commandHistory(els, run, step, done, zh, seek) {
     li.append(button);
     rows.push(li);
   }
-  els.traceHeading.textContent = zh ? '指令记录' : 'Agent calls';
+  els.traceHeading.textContent = zh ? '指令记录' : 'Agent Calls';
   els.traceCount.textContent = full ? `${rows.length} / ${run.decisions.length}` : `${step.lot} · ${rows.length}`;
   els.traceList.replaceChildren(...rows);
   if (focused != null) els.traceList.querySelector(`[data-turn="${focused}"]`)?.focus({ preventScroll: true });
@@ -337,10 +403,10 @@ function describe(zh, run, step, history, finished) {
     summary = finished ? reading(step) : (zh ? '同时采集 8 个孔的读数，等待读板仪回执。' : 'Waiting for the reader to return all eight values.');
     cue = cmd.action === 'RECHECK' ? (zh ? '首次读数超出容差，原板留在此工区独立复核。' : 'The first reading was out of range. Recheck this plate in the same zone.')
       : (zh ? '比较每个孔的读数与这块板的目标值。' : 'Compare each reading with its per-plate target.');
-    if (chartDone && next.action === 'RECHECK') cue = zh ? '偏差超过容差，Gemini 要求再次读板。' : 'Outside tolerance. Gemini requested a repeat reading.';
+    if (chartDone && next.action === 'RECHECK') cue = zh ? '偏差超过容差，Agent 要求再次读板。' : 'Outside tolerance. Agent requested a repeat reading.';
     if (chartDone && closed(next)) cue = next.action === 'HOLD'
-      ? (zh ? '复测仍超出容差。Gemini 将这块板留检。' : 'The repeat was also outside tolerance. Gemini held this plate for review.')
-      : (zh ? '色差和吸光度偏差均在容差内。Gemini 接受这块板。' : 'Both checks are within tolerance. Gemini accepted this plate.');
+      ? (zh ? '复测仍超出容差。Agent 将这块板留检。' : 'The repeat was also outside tolerance. Agent held this plate for review.')
+      : (zh ? '色差和吸光度偏差均在容差内。Agent 接受这块板。' : 'Both checks are within tolerance. Agent accepted this plate.');
   } else if (step.kind === 'handling' || step.action === 'arm_transfer') {
     const src = endpointLabel(zh, step.source);
     const dst = endpointLabel(zh, step.target);
@@ -358,13 +424,348 @@ function describe(zh, run, step, history, finished) {
       : (zh ? (finished ? '已收到到站回执。' : '跨区转运中，尚未确认到站。') :
         (finished ? 'Arrival confirmed.' : 'In transit. Arrival is not yet confirmed.'));
     cue = returning ? (zh ? '回到成像工区，用同一台相机核对变化。' : 'Return to the same camera to check the effect.')
-      : (zh ? `${worst.well} 左右相差 ${worst.gap_dn} DN，超过 ${run.limits.max_blue_gap_dn} DN。Gemini 选择混匀。`
-        : `${worst.well} gap of ${worst.gap_dn} DN exceeds ${run.limits.max_blue_gap_dn} DN. Gemini chose to mix.`);
+      : (zh ? `${worst.well} 左右相差 ${worst.gap_dn} DN，超过 ${run.limits.max_blue_gap_dn} DN。Agent 选择混匀。`
+        : `${worst.well} gap of ${worst.gap_dn} DN exceeds ${run.limits.max_blue_gap_dn} DN. Agent chose to mix.`);
   }
   return {summary, cue};
 }
 
-export function renderOptics(els, run, step, zh, seek) {
+function liveCarrierMounts(run, step, phase, zh) {
+  const done = phase >= 1;
+  const base = done
+    ? (step.carrier_mounts_end || run.initial_carrier_mounts || {})
+    : (step.index > 0 ? (run.steps[step.index - 1]?.carrier_mounts_end || run.initial_carrier_mounts || {}) : (run.initial_carrier_mounts || {}));
+  const result = {};
+  for (const lot of lots) {
+    let text = mountLabel(zh, base[lot]);
+    let mode = 'idle';
+    if (!done && step.carrier_id === lot) {
+      if (step.kind === 'transport' && step.maglev_handoff) {
+        const { src_island, dst_island } = step.maglev_handoff;
+        text = zh ? `磁浮转运 ${src_island}→${dst_island}` : `Maglev ${src_island}→${dst_island}`;
+        mode = 'maglev';
+      } else if (step.kind === 'handling') {
+        const src = endpointLabel(zh, step.source);
+        const dst = endpointLabel(zh, step.target);
+        text = `${step.island || 'D1'} PF400 (${src}→${dst})`;
+        mode = 'transit';
+      }
+    }
+    result[lot] = { text, mode };
+  }
+  return result;
+}
+
+function buildPlateItinerary(run, lot, zh) {
+  const lotSteps = run.steps.filter(s => s.lot === lot);
+  if (!lotSteps.length) return [];
+  const nodes = [];
+  const firstIdx = lotSteps[0].index;
+  nodes.push({
+    kind: 'origin',
+    startIdx: firstIdx,
+    endIdx: firstIdx,
+    phase: 0,
+    title: zh ? `D1 板架 (${lot})` : `D1 Rack (${lot})`,
+    meta: `${lotSteps[0].t_start_s.toFixed(1)} s`,
+  });
+  let i = 0;
+  while (i < lotSteps.length) {
+    const s = lotSteps[i];
+    if (s.action === 'image') {
+      let j = i;
+      while (j + 1 < lotSteps.length && lotSteps[j + 1].action === 'image' && lotSteps[j + 1].turn === s.turn) j++;
+      const last = lotSteps[j];
+      const count = j - i + 1;
+      nodes.push({
+        kind: 'operation',
+        startIdx: s.index,
+        endIdx: last.index,
+        phase: 1,
+        title: zh ? `D1-06 成像仪 (${count} 孔)` : `RGB imager (${count} fields)`,
+        meta: `#${s.index + 1}..${last.index + 1} · ${s.t_start_s.toFixed(1)}..${last.t_end_s.toFixed(1)} s`,
+      });
+      i = j + 1;
+      continue;
+    }
+    if (s.action === 'balance') {
+      nodes.push({
+        kind: 'operation',
+        startIdx: s.index,
+        endIdx: s.index,
+        phase: 1,
+        title: zh ? 'D1-06 白平衡校准' : 'D1-06 White balance',
+        meta: `#${s.index + 1} · ${s.t_start_s.toFixed(1)}..${s.t_end_s.toFixed(1)} s`,
+      });
+    } else if (s.kind === 'handling') {
+      const src = endpointLabel(zh, s.source);
+      const dst = endpointLabel(zh, s.target);
+      nodes.push({
+        kind: 'handling',
+        startIdx: s.index,
+        endIdx: s.index,
+        phase: 0.5,
+        title: `${s.island || 'D1'} PF400 · ${src} → ${dst}`,
+        meta: `#${s.index + 1} · ${s.t_start_s.toFixed(1)}..${s.t_end_s.toFixed(1)} s`,
+      });
+    } else if (s.kind === 'transport' && s.maglev_handoff) {
+      const h = s.maglev_handoff;
+      nodes.push({
+        kind: 'transport',
+        startIdx: s.index,
+        endIdx: s.index,
+        phase: 0.5,
+        title: zh ? `磁浮 ${h.src_island} → ${h.dst_island}` : `Maglev ${h.src_island} → ${h.dst_island}`,
+        meta: `#${s.index + 1} · ${h.duration_s.toFixed(1)} s`,
+      });
+    } else if (s.action === 'mix') {
+      nodes.push({
+        kind: 'operation',
+        startIdx: s.index,
+        endIdx: s.index,
+        phase: 0.5,
+        title: zh ? 'B1-07 振荡器混匀' : 'B1-07 Plate shaker',
+        meta: `#${s.index + 1} · ${s.t_start_s.toFixed(1)}..${s.t_end_s.toFixed(1)} s`,
+      });
+    } else if (s.action === 'read') {
+      nodes.push({
+        kind: 'operation',
+        startIdx: s.index,
+        endIdx: s.index,
+        phase: 0.5,
+        title: zh ? 'D1-01 吸光度读板仪' : 'D1-01 Absorbance reader',
+        meta: `#${s.index + 1} · ${s.t_start_s.toFixed(1)}..${s.t_end_s.toFixed(1)} s`,
+      });
+    }
+    i++;
+  }
+  const finalStep = lotSteps.at(-1);
+  if (finalStep?.carrier_mounts_end?.[lot]?.startsWith('rack:')) {
+    nodes.push({
+      kind: 'return',
+      startIdx: finalStep.index,
+      endIdx: finalStep.index,
+      phase: 1,
+      title: zh ? `回 D1 板架 (${lot})` : `Return D1 Rack (${lot})`,
+      meta: `${finalStep.t_end_s.toFixed(1)} s`,
+    });
+  }
+  return nodes;
+}
+
+export function renderOpticsPlateRoute(container, run, step, phase, zh, seek) {
+  if (!container || !run || !step) return;
+  const done = phase >= 1;
+  const tNow = done ? step.t_end_s : Math.floor((step.t_start_s + (step.t_end_s - step.t_start_s) * phase) * 10 + 1e-7) / 10;
+  const mounts = liveCarrierMounts(run, step, phase, zh);
+
+  const root = el('div', 'qc-route-panel');
+
+  const mountSec = el('div', 'qc-route-section');
+  const mountHead = el('div', 'qc-route-heading');
+  mountHead.append(
+    el('strong', '', zh ? '8 块色板当前物理挂位' : 'Live physical mounts (P1..P8)'),
+    el('span', 'qc-route-clock', `t = ${tNow.toFixed(1)} s`),
+  );
+  const mountGrid = el('div', 'qc-route-mounts');
+  for (const lot of lots) {
+    const info = mounts[lot];
+    const card = el('button', 'qc-route-mount');
+    card.type = 'button';
+    card.dataset.plate = lot;
+    if (lot === step.lot) {
+      card.classList.add('is-active');
+      card.setAttribute('aria-current', 'true');
+    }
+    if (info.mode === 'transit') card.classList.add('is-transit');
+    if (info.mode === 'maglev') card.classList.add('is-maglev');
+    card.append(el('strong', '', lot), el('span', '', info.text));
+    const lotStart = run.steps.findIndex(s => s.lot === lot);
+    card.addEventListener('click', () => {
+      if (lotStart >= 0) seek(lotStart, 0);
+    });
+    mountGrid.append(card);
+  }
+  mountSec.append(mountHead, mountGrid);
+
+  const chainSec = el('div', 'qc-route-section');
+  const chainHead = el('div', 'qc-route-heading');
+  chainHead.append(
+    el('strong', '', zh ? `${step.lot} 物理流转路径` : `${step.lot} physical route chain`),
+    el('span', '', zh ? '点击节点直达对应步骤，不含未来观测结果' : 'Select any node to jump; future assay outcomes stay hidden'),
+  );
+  const chain = el('div', 'qc-route-chain');
+  const nodes = buildPlateItinerary(run, step.lot, zh);
+  nodes.forEach((node, idx) => {
+    if (idx > 0) {
+      const arrow = el('span', 'qc-route-arrow', '→');
+      arrow.setAttribute('aria-hidden', 'true');
+      chain.append(arrow);
+    }
+    const btn = el('button', 'qc-route-node');
+    btn.type = 'button';
+    btn.dataset.rsStep = String(node.startIdx);
+    btn.dataset.nodeKind = node.kind;
+    const isCurrent = node.kind === 'origin'
+      ? (step.index === node.startIdx && phase < 1)
+      : node.kind === 'return'
+        ? (step.index === node.endIdx && done)
+        : (step.index >= node.startIdx && step.index <= node.endIdx);
+    const isFuture = node.kind === 'origin'
+      ? (step.index < node.startIdx)
+      : node.kind === 'return'
+        ? (step.index < node.endIdx || !done)
+        : (node.startIdx > step.index);
+    if (node.kind === 'handling') btn.classList.add('is-arm');
+    if (node.kind === 'transport') btn.classList.add('is-maglev');
+    if (isCurrent) {
+      btn.classList.add('is-current');
+      btn.setAttribute('aria-current', 'step');
+    } else if (isFuture) {
+      btn.classList.add('is-future');
+    } else {
+      btn.classList.add('is-done');
+    }
+    btn.append(el('span', 'qc-route-node-head', node.title), el('span', 'qc-route-node-meta', node.meta));
+    btn.addEventListener('click', () => seek(node.startIdx, node.phase));
+    chain.append(btn);
+  });
+  chainSec.append(chainHead, chain);
+
+  root.append(mountSec, chainSec);
+  container.replaceChildren(root);
+}
+
+function opticsResourceKey(s) {
+  if (s.asset === 'rgb_imager') return 'D1_rgb';
+  if (s.asset === 'absorbance_reader') return 'D1_reader';
+  if (s.kind === 'handling' && s.island === 'D1') return 'D1_arm';
+  if (s.kind === 'transport') return 'spine_maglev';
+  if (s.kind === 'handling' && s.island === 'B1') return 'B1_arm';
+  if (s.asset === 'plate_shaker') return 'B1_shaker';
+  return 'D1_arm';
+}
+
+export function renderOpticsOccupancy(container, run, step, phase, zh, seek, packTargets) {
+  if (!container || !run || !step) return;
+  const totalT = Math.max(1, Number(run.duration_s || run.steps.at(-1)?.t_end_s || 1));
+  const tNow = phase >= 1 ? step.t_end_s : step.t_start_s + (step.t_end_s - step.t_start_s) * phase;
+  const playheadPct = Math.max(0, Math.min(100, (tNow / totalT) * 100));
+
+  const resources = [
+    { key: 'D1_rgb', label: zh ? '[D1] RGB 成像仪' : '[D1] RGB imager' },
+    { key: 'D1_reader', label: zh ? '[D1] 吸光度读板仪' : '[D1] Absorbance reader' },
+    { key: 'D1_arm', label: zh ? '[D1] PF400 导轨臂' : '[D1] PF400 rail arm' },
+    { key: 'spine_maglev', label: zh ? '[主干] 磁浮 D1↔B1' : '[Spine] Maglev D1↔B1' },
+    { key: 'B1_arm', label: zh ? '[B1] PF400 导轨臂' : '[B1] PF400 rail arm' },
+    { key: 'B1_shaker', label: zh ? '[B1] 微孔板振荡器' : '[B1] Plate shaker' },
+  ];
+  const byRes = new Map(resources.map(r => [r.key, []]));
+  for (const s of run.steps) byRes.get(opticsResourceKey(s))?.push(s);
+
+  const hint = el('p', 'rs-occ-hint', zh
+    ? '179 步 6 资源时间轴（点击任意色条直达对应步骤，未来区间不泄露读数结论）。'
+    : '179 steps across 6 resources. Select any bar to jump; future intervals hide assay results.');
+
+  const gantt = el('div', 'rs-gantt');
+  for (const res of resources) {
+    const row = el('div', 'rs-gantt-row');
+    row.dataset.resource = res.key;
+    row.append(el('span', 'rs-gantt-label', res.label));
+    const track = el('div', 'rs-gantt-track rs-event-track');
+    for (const s of byRes.get(res.key) || []) {
+      const isFuture = s.index > step.index;
+      const isCurrent = s.index === step.index;
+      const kindCls = s.kind === 'handling' ? 'is-arm' : s.kind === 'transport' ? 'is-maglev' : 'is-op';
+      const cls = ['rs-gantt-bar', isFuture ? 'is-future' : kindCls, isCurrent ? 'is-current' : ''].filter(Boolean).join(' ');
+      const tip = `#${s.index + 1} · ${res.label} (${s.lot}) · ${s.t_start_s.toFixed(1)} to ${s.t_end_s.toFixed(1)} s`;
+      const btn = el('button', cls);
+      btn.type = 'button';
+      btn.dataset.from = String(s.t_start_s / totalT);
+      btn.dataset.until = String(s.t_end_s / totalT);
+      btn.dataset.rsStep = String(s.index);
+      btn.setAttribute('aria-current', isCurrent ? 'step' : 'false');
+      btn.title = tip;
+      btn.setAttribute('aria-label', tip);
+      btn.append(el('span', ''));
+      btn.addEventListener('click', () => seek(s.index, s.kind === 'operation' ? 1 : 0.5));
+      track.append(btn);
+    }
+    const playhead = el('span', 'rs-gantt-playhead');
+    playhead.style.left = `${playheadPct.toFixed(2)}%`;
+    playhead.setAttribute('aria-hidden', 'true');
+    track.append(playhead);
+    row.append(track);
+    gantt.append(row);
+  }
+
+  const axis = el('div', 'rs-gantt-axis');
+  const spacer = el('span', 'rs-gantt-label');
+  spacer.setAttribute('aria-hidden', 'true');
+  const ticks = el('div', 'rs-gantt-ticks');
+  for (const frac of [0, 0.25, 0.5, 0.75, 1]) {
+    ticks.append(el('span', '', `${(totalT * frac).toFixed(0)} s`));
+  }
+  axis.append(spacer, ticks);
+  gantt.append(axis);
+
+  const maglevSteps = run.steps.filter(s => s.kind === 'transport' && s.maglev_handoff);
+  const tableWrap = el('div', 'rs-l5-handoff-wrap');
+  const table = el('table', 'rs-l5-table');
+  const thead = document.createElement('thead');
+  const headTr = document.createElement('tr');
+  for (const col of [
+    zh ? '步骤' : 'Step',
+    zh ? '色板' : 'Plate',
+    zh ? '跨区路径' : 'Route',
+    zh ? '时间窗' : 'Window',
+    zh ? '磁浮行程' : 'Maglev leg',
+  ]) {
+    const th = document.createElement('th');
+    th.textContent = col;
+    headTr.append(th);
+  }
+  thead.append(headTr);
+  const tbody = document.createElement('tbody');
+  for (const s of maglevSteps) {
+    const h = s.maglev_handoff;
+    const tr = document.createElement('tr');
+    if (s.index === step.index) tr.className = 'is-current-row';
+    else if (s.index > step.index) tr.className = 'is-future';
+
+    const tdStep = document.createElement('td');
+    const jumpBtn = el('button', 'rs-chip-btn', `#${s.index + 1}`);
+    jumpBtn.type = 'button';
+    jumpBtn.dataset.rsMaglevStep = String(s.index);
+    jumpBtn.addEventListener('click', () => seek(s.index, 0.5));
+    tdStep.append(jumpBtn);
+
+    const tdPlate = document.createElement('td');
+    tdPlate.append(el('code', '', s.lot));
+
+    const tdRoute = document.createElement('td');
+    tdRoute.textContent = `${h.src_island} -> ${h.dst_island}`;
+
+    const tdWin = document.createElement('td');
+    tdWin.textContent = `${s.t_start_s.toFixed(1)} to ${s.t_end_s.toFixed(1)} s`;
+
+    const tdLeg = document.createElement('td');
+    const nTiles = Array.isArray(h.tiles) ? h.tiles.length : 14;
+    tdLeg.textContent = zh ? `${h.duration_s.toFixed(1)} s · ${nTiles} 格` : `${h.duration_s.toFixed(1)} s · ${nTiles} tiles`;
+
+    tr.append(tdStep, tdPlate, tdRoute, tdWin, tdLeg);
+    tbody.append(tr);
+  }
+  table.append(thead, tbody);
+  tableWrap.append(table);
+
+  container.replaceChildren(hint, gantt, tableWrap);
+  packTargets?.(container);
+}
+
+export function renderOptics(els, run, step, zh, seek, options = {}) {
+  const activeDataView = options.activeDataView || 'readings';
+  const packTargets = options.packOccupancyTargets;
   const start = step.t_start_s, end = step.t_end_s;
   const { operation, handling = 0, transport } = run.counts;
   const dev = {
@@ -377,7 +778,7 @@ export function renderOptics(els, run, step, zh, seek) {
   els.budgetSummary.textContent = zh
     ? `${operation} 个仪器作业 · ${handling} 次机内转运 · ${transport} 次跨区转运 · ${run.decisions.length} 条模型指令`
     : `${operation} instrument jobs · ${handling} local handoffs · ${transport} transfers · ${run.decisions.length} model commands`;
-  els.sourceBadge.textContent = zh ? 'Gemini 4 Neon xhigh · 仿真质检' : 'Gemini 4 Neon xhigh · Simulated QC';
+  els.sourceBadge.textContent = zh ? 'Agent 仿真质检实录' : 'Recorded Agent QC';
   els.sideStep.textContent = els.stepCounter.textContent;
   els.sideRole.dataset.role = step.kind === 'transport' ? 'transport' : step.kind === 'handling' ? 'arm' : 'instrument';
   els.sideRole.textContent = step.kind === 'transport'
@@ -395,8 +796,12 @@ export function renderOptics(els, run, step, zh, seek) {
   els.sideTitle.textContent = run.decisions[step.turn].action === 'RECHECK' ? (zh ? '复测吸光度' : 'Recheck absorbance') : choose(zh,step);
   els.sideCallout.hidden = false;
   els.sideCallout.dataset.kind = 'decision';
-  els.sideCalloutLabel.textContent = zh ? 'Gemini 决策' : 'Gemini decision';
-  els.dataHeading.textContent = zh ? `${step.lot} 色板 · 仪器读数` : `${step.lot} · Instrument readings`;
+  els.sideCalloutLabel.textContent = zh ? '决策点' : 'Decision';
+  els.dataHeading.textContent = activeDataView === 'plate'
+    ? (zh ? `${step.lot} 色板 · 色板轨迹` : `${step.lot} · Plate route`)
+    : activeDataView === 'occupancy'
+      ? (zh ? 'Foundry One · 设备占用与磁浮路由' : 'Foundry One · Device occupancy & maglev routes')
+      : (zh ? `${step.lot} 色板 · 仪器读数` : `${step.lot} · Instrument readings`);
   nav(els,run,step,zh,seek);
   const panel = els.dispatchPanel;
   const meter = el('progress','qc-progress');
@@ -410,6 +815,8 @@ export function renderOptics(els, run, step, zh, seek) {
   details.append(header,raw);
   const strip = el('div', 'qc-outcomes');
   panel.replaceChildren(chart, meter, strip, details);
+  const totalT = Math.max(1, Number(run.duration_s || run.steps.at(-1)?.t_end_s || 1));
+  let occupancyBuilt = false;
   let previous;
   return phase => {
     const done = phase >= 1;
@@ -424,8 +831,26 @@ export function renderOptics(els, run, step, zh, seek) {
     els.btnStart.disabled = els.btnPrev.disabled = t === 0;
     els.btnNext.disabled = last;
     meter.value = phase;
+    if (activeDataView === 'occupancy' && els.panelOccupancy) {
+      if (!occupancyBuilt) {
+        renderOpticsOccupancy(els.panelOccupancy, run, step, phase, zh, seek, packTargets);
+        occupancyBuilt = true;
+      } else {
+        const pct = Math.max(0, Math.min(100, (t / totalT) * 100));
+        els.panelOccupancy.querySelectorAll('.rs-gantt-playhead').forEach(node => {
+          node.style.left = `${pct.toFixed(2)}%`;
+        });
+      }
+    }
+    if (activeDataView === 'plate' && els.panelPlate) {
+      const routeClock = els.panelPlate.querySelector('.qc-route-clock');
+      if (routeClock) routeClock.textContent = `t = ${t.toFixed(1)} s`;
+    }
     if (done === previous) return;
     previous = done;
+    if (activeDataView === 'plate' && els.panelPlate) {
+      renderOpticsPlateRoute(els.panelPlate, run, step, phase, zh, seek);
+    }
     els.verdictPill.hidden = !last;
     if (last) {
       delete els.verdictPill.dataset.verdict;

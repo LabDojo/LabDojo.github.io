@@ -1,3 +1,4 @@
+import { setBrandText } from './brand.js';
 import { assemblyView, frameWorkcell, lightWorkcell, loadWorkcellAssembly } from './architecture-preview.js';
 import { renderSampleLineagePanel } from './sample-lineage.js';
 import { commandBox, mountTimedCommand } from './replay-commands.js';
@@ -1751,7 +1752,7 @@ export function initReplayStage(initialLang = 'en', preview = null) {
   function renderScalePoolView(tab) {
     const t = ui();
     if (els.sourceBadge) {
-      els.sourceBadge.textContent = t.sourceBadgeScale;
+      setBrandText(els.sourceBadge, t.sourceBadgeScale);
     }
     const zones = Array.isArray(tab?.zones) ? tab.zones : [];
     if (!els.panelScale || !zones.length) return;
@@ -1789,7 +1790,7 @@ export function initReplayStage(initialLang = 'en', preview = null) {
     els.panelScale.innerHTML = `
       <div class="rs-scale-top">
         <div class="rs-scale-banner">
-          <p class="rs-scale-kicker">${escapeHtml(t.scaleBannerTitle)}</p>
+          <p class="rs-scale-kicker"></p>
           <p class="rs-scale-desc">${escapeHtml(t.scaleBannerBody(zoneCount, shownCount, catalogTotal))}</p>
         </div>
         <div class="rs-scale-boundary">
@@ -1805,6 +1806,7 @@ export function initReplayStage(initialLang = 'en', preview = null) {
       <div class="rs-zones-grid">${zonesHtml}</div>
       <p class="rs-l5-note-bar">${escapeHtml(t.l5EngNote)}</p>
     `;
+    setBrandText(els.panelScale.querySelector('.rs-scale-kicker'), t.scaleBannerTitle);
     els.panelScale.querySelectorAll('.rs-pool-card img').forEach((img) => {
       if (typeof img.decode === 'function') {
         img.decode().catch(() => {});
@@ -2775,13 +2777,14 @@ export function initReplayStage(initialLang = 'en', preview = null) {
       }
       els.mapNote.textContent = canSwitch && state.preferOriginal ? '' : screening ? ui().screeningNote : ui().mapNote;
     }
-    els.pauseArrival.parentElement.hidden = !isTimed();
+    els.pauseArrival.parentElement.hidden = !isTimed() || (isOptics() && state.activeDataView !== 'readings');
     els.pauseArrival.nextElementSibling.textContent =
       state.lang === 'zh' ? '每条指令后暂停' : 'Pause after each command';
-    els.dispatchPanel.hidden = !isTimed();
-    els.viewBar.hidden = isTimed();
+    els.dispatchPanel.hidden = !isTimed() || (isOptics() && state.activeDataView !== 'readings');
+    els.viewBar.hidden = isTimed() && !isOptics();
     els.traceFilter.hidden = isTimed();
     els.opticsFilters.hidden = !isOptics();
+    if (els.opticsJumps) els.opticsJumps.hidden = !isOptics();
     root.classList.toggle('is-optics', isOptics());
     const isScaleTab = state.activeTabId === 'scale_pool';
     const isFallback2d = isScaleTab && !hall;
@@ -2802,8 +2805,8 @@ export function initReplayStage(initialLang = 'en', preview = null) {
       if (hall) {
         noteBar.textContent = isOptics()
           ? (state.lang === 'zh'
-            ? 'Gemini 依据公开读数检查仿真色板。全部 111 次仪器作业、60 次 PF400 局部抓取转运与 8 次 D1 至 B1 磁浮跨区均按记录运动学驱动。'
-            : 'Gemini inspected simulated colour plates using public readings. All 111 instrument jobs, 60 PF400 transfers, and 8 maglev legs replay recorded kinematics.')
+            ? 'Agent 依据公开读数检查仿真色板。全部 111 次仪器作业、60 次 PF400 局部抓取转运与 8 次 D1 至 B1 磁浮跨区均按记录运动学驱动。'
+            : 'The agent inspected simulated colour plates using public readings. All 111 instrument jobs, 60 PF400 transfers, and 8 maglev legs replay recorded kinematics.')
           : ui().l5EngNote;
         if (isTimed()) {
           noteBar.textContent += state.lang === 'zh'
@@ -2822,8 +2825,8 @@ export function initReplayStage(initialLang = 'en', preview = null) {
     }
 
     if (els.panelReadings) els.panelReadings.hidden = isTimed() || isFallback2d || state.activeDataView !== 'readings';
-    if (els.panelPlate) els.panelPlate.hidden = isTimed() || isFallback2d || state.activeDataView !== 'plate';
-    if (els.panelOccupancy) els.panelOccupancy.hidden = isTimed() || isFallback2d || state.activeDataView !== 'occupancy';
+    if (els.panelPlate) els.panelPlate.hidden = (isTimed() && !isOptics()) || isFallback2d || state.activeDataView !== 'plate';
+    if (els.panelOccupancy) els.panelOccupancy.hidden = (isTimed() && !isOptics()) || isFallback2d || state.activeDataView !== 'occupancy';
     if (els.panelLineage) els.panelLineage.hidden = !lineageAllowed || state.activeDataView !== 'lineage';
 
     els.viewBtns.forEach((btn) => {
@@ -2846,9 +2849,22 @@ export function initReplayStage(initialLang = 'en', preview = null) {
     }
   }
 
+  function ensureOpticsJumps() {
+    if (els.opticsJumps || !els.variantBar || !els.colourCards) return els.opticsJumps;
+    const node = document.createElement('div');
+    node.className = 'rs-optics-jumps';
+    node.id = 'rs-optics-jumps';
+    node.setAttribute('role', 'group');
+    node.hidden = true;
+    els.colourCards.insertAdjacentElement('afterend', node);
+    els.opticsJumps = node;
+    return node;
+  }
+
   function renderTabsTextAndSelection() {
     if (!els.tabs || !state.manifest?.tabs) return;
     els.colourCards.hidden = !isOptics();
+    if (els.opticsJumps) els.opticsJumps.hidden = !isOptics();
     const btns = Array.from(els.tabs.querySelectorAll('[role="tab"]'));
     btns.forEach((btn) => {
       const tid = btn.getAttribute('data-rs-tab');
@@ -2888,8 +2904,8 @@ export function initReplayStage(initialLang = 'en', preview = null) {
       els.speedBtn.textContent = `${state.speed * (isTimed() ? DISPATCH_RATE : 1)}x`;
     }
     const viewLabels = {
-      plate: t.viewPlate,
-      readings: t.viewReadings,
+      plate: isOptics() ? (state.lang === 'zh' ? '色板轨迹' : 'Plate route') : t.viewPlate,
+      readings: isOptics() ? (state.lang === 'zh' ? '仪器读数' : 'Readings') : t.viewReadings,
       occupancy: t.viewOccupancy,
       lineage: t.viewLineage,
     };
@@ -2911,8 +2927,14 @@ export function initReplayStage(initialLang = 'en', preview = null) {
 
   function renderDispatchStep(variant, step) {
     const zh = state.lang === 'zh';
-    const update = renderOptics(els, variant, step, zh, seekDispatch);
-    const call = mountTimedCommand(els, variant, step, zh);
+    ensureOpticsJumps();
+    if (els.opticsJumps) els.opticsJumps.hidden = !isOptics();
+    const update = renderOptics(els, variant, step, zh, seekDispatch, {
+      activeDataView: state.activeDataView,
+      packOccupancyTargets,
+    });
+    const call = preview ? preview.timedEvidence(els, variant, step, zh)
+      : mountTimedCommand(els, variant, step, zh);
     let lastComplete;
     state.dispatchReadout = phase => {
       update(phase);
@@ -3019,7 +3041,7 @@ export function initReplayStage(initialLang = 'en', preview = null) {
 
     renderFindingCard(run, step);
     if (preview) {
-      preview.showEvidence(els, step, state.lang === 'zh', tab.id);
+      preview.showEvidence(els, step, state.lang === 'zh', localized(run.goal, state.lang));
       sync3dWorkcell(run, step);
       return;
     }
@@ -3067,6 +3089,10 @@ export function initReplayStage(initialLang = 'en', preview = null) {
     // Keep the other recording reachable when only one station is offline.
     els.variantBar.hidden = true;
     els.colourCards.hidden = true;
+    if (els.opticsJumps) {
+      els.opticsJumps.hidden = true;
+      els.opticsJumps.replaceChildren();
+    }
     els.opticsFilters.hidden = true;
     for (const key of ['layoutA', 'verdictPill', 'panelScale', 'canvas3d', 'pin']) {
       els[key].hidden = true;
@@ -3158,7 +3184,7 @@ export function initReplayStage(initialLang = 'en', preview = null) {
     if (viewName === 'lineage' && !isLineageTabSupported()) return;
     if (state.activeDataView === viewName) return;
     state.activeDataView = viewName;
-    renderActiveRun();
+    renderActiveRun({ skip3dSync: isOptics() });
     syncUrlState();
   }
 
@@ -3181,6 +3207,7 @@ export function initReplayStage(initialLang = 'en', preview = null) {
   }
 
   function wireControls() {
+    ensureOpticsJumps();
     els.dispatchPanel.addEventListener('click', event => {
       if (isTimed() && event.target.closest('summary')) pausePlayback();
     });
@@ -3399,9 +3426,10 @@ export function initReplayStage(initialLang = 'en', preview = null) {
   }
 
   wireControls();
-  loadManifest();
+  const ready = loadManifest();
 
   return {
+    ready,
     canSelect: () => Boolean(state.manifest),
     selectTab,
     pause: pausePlayback,

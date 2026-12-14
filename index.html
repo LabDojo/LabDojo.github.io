@@ -19,9 +19,9 @@
       <a class="wordmark" href="#top"><img src="assets/labdojo-lockup.png" width="1376" height="372" alt="LabDojo"></a>
       <ul class="nav-links">
         <li><a href="#instruments" data-i18n="nav_instruments">Instruments</a></li>
-        <li><a href="#pipelines" data-i18n="nav_pipelines">Pipelines &amp; CLI</a></li>
         <li><a href="#architecture" data-i18n="nav_workcells">Workcells</a></li>
         <li><a href="replays.html" data-replay-link="replays.html" data-i18n="nav_replays">Replays</a></li>
+        <li><a href="docs/interfaces/cli-reference/" data-wiki-link="docs/interfaces/cli-reference/">CLI</a></li>
         <li><a href="docs/" data-wiki-link="docs/" data-i18n="nav_docs">Docs</a></li>
       </ul>
       <div class="nav-right">
@@ -128,8 +128,8 @@
     <section class="decision" id="decision" aria-labelledby="decision-title">
       <div class="container">
         <div class="how-header">
-          <h2 id="decision-title" data-i18n="dc_title">How an agent runs a wet experiment</h2>
-          <p class="section-note" data-i18n="dc_goal">LabDojo schedules virtual instruments on a shared clock and tracks how each operation changes a sample’s composition. It traces each sample back to its source and models the measurement errors and instrument faults an agent may encounter.</p>
+          <h2 class="section-title" id="decision-title" data-i18n="dc_title">How LabDojo simulates a wet lab</h2>
+          <p class="section-note" data-i18n="dc_goal">Agents control virtual instruments and use readings and fault reports to decide what to do next.</p>
         </div>
         <div class="how-map">
           <div class="how-exchange">
@@ -154,31 +154,31 @@
           </svg>
           <ul class="how-layers">
             <li>
-              <img src="assets/how-it-works/routing.svg" width="80" height="80" alt="">
+              <img src="assets/how-it-works/instrument.svg" width="80" height="80" alt="">
               <div>
-                <h3 data-i18n="dc_routing">Workcell orchestration</h3>
-                <p data-i18n="dc_routing_note">Schedule jobs and route samples.</p>
+                <h3><a href="#instruments" data-i18n="dc_instrument">Instrument modeling</a></h3>
+                <p data-i18n="dc_instrument_note">Instruments check their state, return noisy readings and report faults.</p>
               </div>
             </li>
             <li>
-              <img src="assets/how-it-works/instrument.svg" width="80" height="80" alt="">
+              <img src="assets/how-it-works/routing.svg" width="80" height="80" alt="">
               <div>
-                <h3 data-i18n="dc_instrument">Instrument modeling</h3>
-                <p data-i18n="dc_instrument_note">Model device behavior, errors and faults.</p>
+                <h3><a href="#architecture" data-i18n="dc_routing">Workcell orchestration</a></h3>
+                <p data-i18n="dc_routing_note">A shared clock keeps instrument jobs and plate transfers in sync.</p>
               </div>
             </li>
             <li>
               <img src="assets/how-it-works/dynamics.svg" width="80" height="80" alt="">
               <div>
-                <h3 data-i18n="dc_dynamics">Sample dynamics</h3>
-                <p data-i18n="dc_dynamics_note">Simulate physical, chemical and biological changes.</p>
+                <h3><a href="#samples" data-i18n="dc_dynamics">Sample dynamics</a></h3>
+                <p data-i18n="dc_dynamics_note">Particles settle, liquids evaporate and cells grow as time passes.</p>
               </div>
             </li>
             <li>
               <img src="assets/how-it-works/composition.svg" width="80" height="80" alt="">
               <div>
-                <h3 data-i18n="dc_composition">Sample composition</h3>
-                <p data-i18n="dc_composition_note">Track liquids, particles, nucleic acids, proteins and cells.</p>
+                <h3><a href="#samples" data-i18n="dc_composition">Sample composition</a></h3>
+                <p data-i18n="dc_composition_note">Track the amounts and origins of liquids, particles, nucleic acids, proteins and cells in each well.</p>
               </div>
             </li>
           </ul>
@@ -188,20 +188,53 @@
 
     <section id="instruments" class="section section-wall" aria-labelledby="instruments-heading">
       <div class="container">
-        <div class="wall-head">
-          <h2 id="instruments-heading" class="section-title" data-reveal>
-            <span data-i18n="wall_title">Instrument catalog</span>
-          </h2>
+        <div class="catalog-heading">
+          <h2 id="instruments-heading" class="section-title" data-i18n="wall_title">Instrument modeling and catalog</h2>
           <p id="catalog-breakdown" hidden></p>
         </div>
+        <p class="section-note catalog-intro" data-i18n="wall_intro">LabDojo pairs a 3D model of the instrument with rules for how it responds to commands. The model checks whether the current instrument state allows an action, then simulates its effect on the sample or the reading it produces.</p>
+        <dl class="instrument-model">
+          <div>
+            <dt>
+              <svg aria-hidden="true" viewBox="0 0 32 32" width="32" height="32"><path d="M16 2 29 9v14l-13 7L3 23V9Zm0 14L3 9m13 7 13-7M16 16v14M9.5 5.5l13 7"/></svg>
+              <span data-i18n="model_geometry">3D geometry</span>
+            </dt>
+            <dd data-i18n="model_geometry_note">Dimensions, moving parts and sample loading positions.</dd>
+          </div>
+          <div>
+            <dt>
+              <svg aria-hidden="true" viewBox="0 0 32 32" width="32" height="32"><path d="M3 5h26v22H3ZM3 11h26M8 16l4 3-4 3m8 0h7"/></svg>
+              <span data-i18n="model_interface">Control interface</span>
+            </dt>
+            <dd data-i18n="model_interface_note">Commands, parameter ranges, units and return values.</dd>
+          </div>
+          <div>
+            <dt>
+              <svg aria-hidden="true" viewBox="0 0 32 32" width="32" height="32"><path d="M2 17h6l4-11 7 21 5-15 2 5h4"/></svg>
+              <span data-i18n="model_behavior">Operational behavior</span>
+            </dt>
+            <dd data-i18n="model_behavior_note">State changes, job timing, resource use, interlocks and fault recovery.</dd>
+          </div>
+          <div>
+            <dt>
+              <svg aria-hidden="true" viewBox="0 0 32 32" width="32" height="32"><path d="M10 3h12M13 3v9L4 26q-1 3 2 3h20q3 0 2-3l-9-14V3M9 19q4-3 8 0t6 0"/></svg>
+              <span data-i18n="model_sample">Sample interaction</span>
+            </dt>
+            <dd data-i18n="model_sample_note">How operations change a sample’s physical, chemical or biological state.</dd>
+          </div>
+          <div>
+            <dt>
+              <svg aria-hidden="true" viewBox="0 0 32 32" width="32" height="32"><path d="M4 4v24h25M8 22h3c4 0 3-13 8-13h9M8 5h2m4 0h2m4 0h2m4 0h2"/></svg>
+              <span data-i18n="model_measurement">Measurement response</span>
+            </dt>
+            <dd data-i18n="model_measurement_note">How sample properties, noise, bias and saturation shape readings.</dd>
+          </div>
+        </dl>
 
         <div class="wall-controls" data-reveal style="--delay:120ms">
           <div class="cat-tabs" id="category-tabs" role="tablist" aria-label="Instrument categories">
             <button type="button" role="tab" class="cat-tab is-active" aria-selected="true" data-category="all" tabindex="0">
               <span data-i18n="cat_all">All</span> <span class="cat-count" id="count-all"></span>
-            </button>
-            <button type="button" role="tab" class="cat-tab" aria-selected="false" data-category="workcell-lines" tabindex="-1">
-              <span data-i18n="cat_workcells">Workcell Lines</span>
             </button>
             <button type="button" role="tab" class="cat-tab" aria-selected="false" data-category="liquid-and-plate" tabindex="-1">
               <span data-i18n="cat_liquid">Liquid &amp; Plate</span>
@@ -213,7 +246,7 @@
               <span data-i18n="cat_analytical">Analytical &amp; Protein</span>
             </button>
             <button type="button" role="tab" class="cat-tab" aria-selected="false" data-category="transport-and-arms" tabindex="-1">
-              <span data-i18n="cat_transport">Arms &amp; Storage</span>
+              <span data-i18n="cat_transport">Transport &amp; Storage</span>
             </button>
             <button type="button" role="tab" class="cat-tab" aria-selected="false" data-category="labware-and-carriers" tabindex="-1">
               <span data-i18n="cat_labware">Labware &amp; Carriers</span>
@@ -242,62 +275,142 @@
       </div>
     </section>
 
-    <section id="pipelines" class="section section-band" aria-labelledby="band-heading">
+    <section id="samples" class="section section-samples" aria-labelledby="samples-heading">
       <div class="container">
-        <div class="band-head">
-          <h2 id="band-heading" class="section-title" data-reveal>
-            <span data-i18n="band_title">Multi-instrument loops, one CLI.</span>
-          </h2>
-          <p class="section-note" data-reveal style="--delay:70ms" data-i18n="band_sub">
-            Port interlocks, shared sample lineage, and a common simulation clock link every step of a multi-instrument run. The CLI reports each action as a JSON receipt.
-          </p>
-        </div>
-
-        <div class="band-grid">
-          <div class="pipelines-col">
-            <div id="pipeline-list" class="pipeline-list"></div>
-            <div class="pipeline-footer" data-reveal>
-              <a class="link-inline" href="#architecture" data-i18n="workcell_gallery_link">Explore 3D layouts</a>
-              <a class="link-inline" href="docs/developer-guides/multi-instrument-workflows/" data-wiki-link="docs/developer-guides/multi-instrument-workflows/" data-i18n="pipelines_doc_link">
-                Read multi-instrument workflow guide
-              </a>
+        <h2 id="samples-heading" class="section-title" data-i18n="sample_detail_title">Sample composition and dynamics</h2>
+        <p class="section-note" data-i18n="sample_model">LabDojo tracks what each sample contains, how it changes over time and where each portion goes as instruments process it.</p>
+        <div class="sample-explorer">
+          <div class="sample-scene">
+            <canvas id="sample-view" role="img" aria-labelledby="sample-mix" aria-describedby="sample-mix-note"></canvas>
+            <div class="sample-components" role="group" aria-labelledby="sample-mix">
+              <button type="button" class="component-option" data-component="dna" aria-pressed="true">
+                <svg viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(35 50 50)" fill="none" stroke-linecap="round">
+  <path stroke="#70b0e9" stroke-width="3.8" d="M38 13h24M35 20h30M39 27h22M42 39h16M35 46h30M35 54h30M42 61h16M39 73h22M35 80h30M38 87h24"/>
+  <path stroke="#2459ad" stroke-width="7" d="M36 10C16 40 84 35 63 64C56 73 30 77 37 90"/>
+  <path stroke="#4ca9df" stroke-width="7" d="M64 10C84 40 16 35 37 64C44 73 70 77 63 90"/>
+  <path stroke="#2459ad" stroke-width="7" d="M63 64C60 68 53 71 47 74"/>
+</g></svg>
+                <strong data-i18n="component_dna">DNA</strong>
+                <span data-i18n="component_dna_fields">Mass · Integrity</span>
+              </button>
+              <button type="button" class="component-option" data-component="rna" aria-pressed="false">
+                <svg viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(31 50 50)" fill="none" stroke-linecap="round">
+  <path stroke="#77c8bc" stroke-width="4.7" d="M35 31h26M35 39h26M35 47h26M35 55h26M36 65l11-1M34 74l10 5M60 64l-9 5M66 72l-7 8M75 74l1 9"/>
+  <path stroke="#12887f" stroke-width="6.6" d="M24 85Q35 79 35 64V27C34 4 61 4 61 27V62Q62 79 83 72"/>
+  <path stroke="#47b9a9" stroke-width="5" d="M35 35V27C34 11 47 6 55 14"/>
+</g></svg>
+                <strong data-i18n="component_rna">RNA</strong>
+                <span data-i18n="component_rna_fields">Copies · Integrity</span>
+              </button>
+              <button type="button" class="component-option" data-component="protein" aria-pressed="false">
+                <svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M18 60Q6 38 34 44C63 48 29 21 44 17S49 53 67 43S94 46 77 60S70 85 51 83S37 58 18 60" stroke="#beaaf1" stroke-width="5"/>
+  <path d="M22 34C43 6 45 78 60 50S34 38 45 70Q53 89 69 72" stroke="#6845af" stroke-width="9"/>
+  <path d="M28 69C-5 72 30 40 43 56S47 81 28 71C12 60 86 65 80 35Q71 14 56 24" stroke="#9474d9" stroke-width="8"/>
+  <path d="M62 15L51 26L66 33M34 43Q37 58 50 57" stroke="#7150b9" stroke-width="6"/>
+  <path d="M29 68Q43 65 56 60" stroke="#b49be7" stroke-width="6"/>
+</g></svg>
+                <strong data-i18n="component_protein">Proteins &amp; peptides</strong>
+                <span data-i18n="component_protein_fields">Folding · Chain length</span>
+              </button>
+              <button type="button" class="component-option" data-component="cell" aria-pressed="false">
+                <svg viewBox="0 0 100 100" aria-hidden="true"><defs>
+  <radialGradient id="cell-membrane" cx=".4" cy=".38" r=".63"><stop stop-color="#fff7e9"/><stop offset=".78" stop-color="#ffcf99"/><stop offset="1" stop-color="#e88d65"/></radialGradient>
+  <radialGradient id="cell-nucleus" cx=".36" cy=".36" r=".7"><stop stop-color="#ffb79c"/><stop offset="1" stop-color="#c8584c"/></radialGradient>
+</defs>
+<path d="M12 48C14 27 28 13 47 13S88 26 87 52S65 90 42 86S10 69 12 48" fill="url(#cell-membrane)" stroke="#c16d50" stroke-width="2.4"/>
+<ellipse cx="46" cy="51" rx="17" ry="16" fill="url(#cell-nucleus)" stroke="#c75f59" stroke-width="1.7"/>
+<circle cx="49" cy="54" r="6" fill="#ae4254"/>
+<path d="M39 27q9-7 18 0M27 55q-6-4-3-12M65 68q9-4 7-11M36 69q4 7 13 5" stroke="#d8874d" fill="none" stroke-width="5" stroke-linecap="round"/>
+<g fill="#df855e"><circle cx="67" cy="37" r="4"/><circle cx="58" cy="71" r="2.6"/><circle cx="71" cy="47" r="2"/><circle cx="28" cy="35" r="2.4"/></g></svg>
+                <strong data-i18n="component_cell">Cells</strong>
+                <span data-i18n="component_cell_fields">Count · Viability</span>
+              </button>
+              <button type="button" class="component-option" data-component="molecule" aria-pressed="false">
+                <svg viewBox="0 0 100 100" aria-hidden="true">
+                  <path d="M16 30L43 15L70 30V62L43 78L16 62ZM70 30L90 17M43 78V94" fill="none" stroke="#516393" stroke-width="6"/>
+                  <circle cx="16" cy="30" r="10" fill="#338cc1"/><circle cx="43" cy="15" r="9" fill="#476095"/>
+                  <circle cx="70" cy="30" r="10" fill="#476095"/><circle cx="70" cy="62" r="10" fill="#338cc1"/>
+                  <circle cx="43" cy="78" r="9" fill="#476095"/><circle cx="16" cy="62" r="10" fill="#476095"/>
+                  <circle cx="88" cy="18" r="9" fill="#dc655a"/><circle cx="43" cy="93" r="6" fill="#e5a343"/>
+                </svg>
+                <strong data-i18n="component_molecule">Small molecules</strong>
+                <span data-i18n="component_molecule_fields">Amount · Purity</span>
+              </button>
+              <button type="button" class="component-option" data-component="lipid" aria-pressed="false">
+                <svg viewBox="0 0 100 100" aria-hidden="true">
+                  <circle cx="50" cy="50" r="36" fill="#ffedbe" stroke="#de8a27" stroke-width="4"/>
+                  <circle cx="50" cy="50" r="25" fill="#fff9e9" stroke="#edb740" stroke-width="4"/>
+                  <path d="M34 56Q37 30 49 49T67 42" fill="none" stroke="#357f85" stroke-width="6"/>
+                  <circle cx="88" cy="50" r="5.6" fill="#f5b43c" stroke="#d47a1e" stroke-width="1.4"/>
+                  <circle cx="85" cy="65" r="5.6" fill="#f5b43c" stroke="#d47a1e" stroke-width="1.4"/>
+                  <circle cx="77" cy="77" r="5.6" fill="#f5b43c" stroke="#d47a1e" stroke-width="1.4"/>
+                  <circle cx="65" cy="85" r="5.6" fill="#f5b43c" stroke="#d47a1e" stroke-width="1.4"/>
+                  <circle cx="50" cy="88" r="5.6" fill="#f5b43c" stroke="#d47a1e" stroke-width="1.4"/>
+                  <circle cx="35" cy="85" r="5.6" fill="#f5b43c" stroke="#d47a1e" stroke-width="1.4"/>
+                  <circle cx="23" cy="77" r="5.6" fill="#f5b43c" stroke="#d47a1e" stroke-width="1.4"/>
+                  <circle cx="15" cy="65" r="5.6" fill="#f5b43c" stroke="#d47a1e" stroke-width="1.4"/>
+                  <circle cx="12" cy="50" r="5.6" fill="#f5b43c" stroke="#d47a1e" stroke-width="1.4"/>
+                  <circle cx="15" cy="35" r="5.6" fill="#f5b43c" stroke="#d47a1e" stroke-width="1.4"/>
+                  <circle cx="23" cy="23" r="5.6" fill="#f5b43c" stroke="#d47a1e" stroke-width="1.4"/>
+                  <circle cx="35" cy="15" r="5.6" fill="#f5b43c" stroke="#d47a1e" stroke-width="1.4"/>
+                  <circle cx="50" cy="12" r="5.6" fill="#f5b43c" stroke="#d47a1e" stroke-width="1.4"/>
+                  <circle cx="65" cy="15" r="5.6" fill="#f5b43c" stroke="#d47a1e" stroke-width="1.4"/>
+                  <circle cx="77" cy="23" r="5.6" fill="#f5b43c" stroke="#d47a1e" stroke-width="1.4"/>
+                  <circle cx="85" cy="35" r="5.6" fill="#f5b43c" stroke="#d47a1e" stroke-width="1.4"/>
+                </svg>
+                <strong data-i18n="component_lipid">Lipids &amp; nanoparticles</strong>
+                <span data-i18n="component_lipid_fields">Size · Dispersity</span>
+              </button>
+              <button type="button" class="component-option" data-component="solvent" aria-pressed="false">
+                <svg viewBox="0 0 100 100" aria-hidden="true">
+                  <path d="M50 6 Q23 40 19 56 A32 32 0 1 0 81 56 Q77 40 50 6Z" fill="#b0e4fc" stroke="#3389ba" stroke-width="4"/>
+                  <circle cx="39" cy="53" r="14" fill="#246eae"/><circle cx="62" cy="70" r="12" fill="#048f95"/>
+                  <path d="M31 53H47M39 45V61M55 70H69" stroke="#fff" stroke-width="4" fill="none"/>
+                </svg>
+                <strong data-i18n="component_solvent">Solvents &amp; ions</strong>
+                <span data-i18n="component_solvent_fields">Volume · Ion content</span>
+              </button>
+              <button type="button" class="component-option" data-component="solid" aria-pressed="false">
+                <svg viewBox="0 0 100 100" aria-hidden="true">
+                  <path d="M12 31L41 13L66 27L41 47Z" fill="#96acdb" stroke="#52699d" stroke-width="3"/>
+                  <path d="M12 31L41 47V79L12 62Z" fill="#6b83b9" stroke="#52699d" stroke-width="3"/>
+                  <path d="M41 47L66 27V56L41 79Z" fill="#455d99" stroke="#455d99" stroke-width="3"/>
+                  <circle cx="76" cy="57" r="13" fill="#c48552"/><circle cx="60" cy="78" r="10" fill="#e3a46b"/>
+                  <circle cx="83" cy="80" r="7" fill="#af7344"/><circle cx="83" cy="27" r="7" fill="#e3a46b"/>
+                </svg>
+                <strong data-i18n="component_solid">Solids &amp; particles</strong>
+                <span data-i18n="component_solid_fields">Size · Settling</span>
+              </button>
+              <p class="component-detail" aria-live="polite"></p>
             </div>
+            <button class="link-inline" id="inert-open" type="button" aria-haspopup="dialog" aria-controls="recorded-run" hidden disabled data-i18n="inert_open">Inert beads · Compare two runs</button>
+            <button class="sample-play" type="button" aria-label="Pause animation">
+              <svg aria-hidden="true" viewBox="0 0 20 20"><path class="pause" d="M5 4h3v12H5zm7 0h3v12h-3z"/><path class="play" d="M5 3l12 7-12 7z"/></svg>
+            </button>
           </div>
-
-          <div id="cli" class="workbench-col" data-reveal style="--delay:90ms">
-            <div class="workbench" data-ui>
-              <div class="wb-bar">
-                <div class="wb-devices" id="wb-devices" role="group" aria-label="Representative instruments">
-                  <button type="button" class="wb-dev is-active" data-wb-device="reader">reader</button>
-                  <button type="button" class="wb-dev" data-wb-device="shaker">shaker</button>
-                  <button type="button" class="wb-dev" data-wb-device="gridion">gridion</button>
-                </div>
-                <div class="wb-modes" id="wb-modes" role="tablist" aria-label="CLI examples">
-                  <button type="button" role="tab" class="wb-mode is-active" aria-selected="true" data-wb-mode="cli" tabindex="0">CLI</button>
-                  <button type="button" role="tab" class="wb-mode" aria-selected="false" data-wb-mode="replay" tabindex="-1" data-i18n="wb_replay_tab">Strict Replay</button>
-                </div>
-              </div>
-
-              <div class="wb-meta">
-                <span id="wb-scenario-label" class="wb-scenario">official_ops_absorbance_reader_qc_v1</span>
-                <button type="button" class="wb-copy" id="wb-copy-btn" data-i18n="copy_btn">Copy command</button>
-              </div>
-
-              <div class="wb-body">
-                <pre class="wb-cmd"><code id="wb-command">$ labdojo call reader self_test_optics --duration_s 45 --request-id req-reader-801 --json</code></pre>
-                <pre class="wb-out"><code id="wb-output">{
-  "ok": true,
-  "device": "reader",
-  "action": "self_test_optics",
-  "request_id": "req-reader-801"
-}</code></pre>
-              </div>
-            </div>
-
-            <div class="wb-links">
-              <a class="link-inline" href="docs/interfaces/cli-reference/" data-wiki-link="docs/interfaces/cli-reference/" data-i18n="wb_cli_doc">CLI Reference</a>
-              <a class="link-inline" href="docs/interfaces/action-log-and-errors/" data-wiki-link="docs/interfaces/action-log-and-errors/" data-i18n="wb_log_doc">Action Log &amp; Errors</a>
-            </div>
+          <div class="sample-views" role="group" aria-labelledby="samples-heading">
+            <button type="button" data-view="mix" aria-pressed="true" aria-controls="sample-view" aria-labelledby="sample-mix" aria-describedby="sample-mix-note">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18M5 4v14l2 3h10l2-3V4M5 11q4-3 7 0t7 0"/><circle cx="10" cy="15" r="1"/><circle cx="15" cy="17" r="1"/></svg>
+              <strong id="sample-mix" data-i18n="sample_mix">Sample composition</strong>
+              <span id="sample-mix-note" data-i18n="sample_mix_note">Select one of eight sample categories to see which properties LabDojo tracks, from DNA integrity to particle size.</span>
+            </button>
+            <button type="button" data-view="change" aria-pressed="false" aria-controls="sample-view" aria-labelledby="sample-change" aria-describedby="sample-change-note">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 7q5-4 10 0t10 0M2 12q5-4 10 0t10 0M2 17q5-4 10 0t10 0"/></svg>
+              <strong id="sample-change" data-i18n="sample_change">Sample dynamics</strong>
+              <span id="sample-change-note" data-i18n="sample_change_note">Particles settle and liquids evaporate over time. RNA can degrade, and cell counts and viability can change.</span>
+            </button>
+            <button type="button" data-view="action" aria-pressed="false" aria-controls="sample-view" aria-labelledby="sample-action" aria-describedby="sample-action-note">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 3h6m-5 0v6l-6 9q-1 3 2 3h12q3 0 2-3l-6-9V3M7 14h10m-14-7h3M2 10h3m13-3h3m-2 3h3"/></svg>
+              <strong id="sample-action" data-i18n="sample_action">Instrument interaction</strong>
+              <span id="sample-action-note" data-i18n="sample_action_note">Shaking can bring settled particles back into suspension. A reader can then detect a change in absorbance.</span>
+            </button>
+            <button type="button" data-view="history" aria-pressed="false" aria-controls="sample-view" aria-labelledby="sample-history" aria-describedby="sample-history-note">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="6" rx="1.5"/><rect x="2" y="16" width="6" height="6" rx="1.5"/><rect x="16" y="16" width="6" height="6" rx="1.5"/><path d="M12 8v4m-7 4v-4h14v4"/></svg>
+              <strong id="sample-history" data-i18n="sample_history">Sample lineage</strong>
+              <span id="sample-history-note" data-i18n="sample_history_note">When a sample splits, each portion keeps a link to its source. Trace a reading back through the wells and instruments involved.</span>
+            </button>
+            <p class="sample-mobile-note" aria-hidden="true"></p>
           </div>
         </div>
       </div>
@@ -307,10 +420,10 @@
       <div class="container arch-grid">
         <div class="arch-visual">
           <h2 id="arch-heading" class="section-title" data-reveal>
-            <span data-i18n="arch_title">Automation lines and workstations</span>
+            <span data-i18n="arch_title">Automation lines and workcell orchestration</span>
           </h2>
           <p class="section-note" data-reveal style="--delay:60ms" data-i18n="arch_sub">
-            Choose a line or workstation to explore its layout in 3D.
+            LabDojo schedules instrument jobs and plate transfers on a shared clock. Explore each layout in 3D to see how its instruments connect.
           </p>
           <div id="workcell-gallery" class="workcell-gallery" data-reveal>
             <button type="button" class="workcell-cover" data-open-assembly="maglev_line" aria-controls="workcell-inspection">
@@ -456,48 +569,41 @@
             </figcaption>
           </figure>
         </div>
+      </div>
+    </section>
 
-        <section class="replay-entries" id="replay-entries" aria-labelledby="replay-entries-heading">
-          <div class="re-head">
-            <div>
-              <h2 id="replay-entries-heading" class="section-title" data-i18n="re_title">Experiments in Action</h2>
-              <p class="re-intro" data-i18n="re_intro">See how agents use instrument readings to decide what to do next.</p>
-            </div>
-            <a class="re-all-cta" href="replays.html#replay=tab=serial_dilution&amp;step=2" data-replay-link="replays.html#replay=tab=serial_dilution&amp;step=2"><span data-i18n="re_open_all">Explore full replay</span> ↗</a>
+    <section class="section section-replays" id="replay-entries" aria-labelledby="replay-entries-heading">
+      <div class="container replay-entries">
+        <div class="re-head">
+          <div>
+            <h2 id="replay-entries-heading" class="section-title" data-i18n="re_title">Experiments in Action</h2>
+            <p class="re-intro" data-i18n="re_intro">Watch agents operate instruments, interpret readings and adjust their next steps in simulated experiments.</p>
           </div>
-          <div class="re-player" tabindex="-1">
-            <p class="re-loading" role="status" data-i18n="re_loading">Loading recorded simulation…</p>
-            <button class="rs-chip-btn" type="button" hidden data-i18n="re_retry">Retry</button>
-          </div>
-          <nav class="re-choices" data-i18n-label="re_more" aria-label="More experiments">
-            <a class="re-choice" data-case="serial_dilution" data-start="2" href="replays.html#replay=tab=serial_dilution&amp;step=2" data-replay-link="replays.html#replay=tab=serial_dilution&amp;step=2" hidden>
-              <img loading="lazy" src="assets/instrument-scale/screening_cell.webp" alt="">
-              <span><strong data-i18n="re_c1_title">Closed-loop dilution</strong><span data-i18n="re_c1_body">Adjust liquid handling from a test read</span></span>
-            </a>
-            <a class="re-choice" data-case="schedule_two_plates" data-start="16" href="replays.html#replay=tab=schedule_two_plates&amp;step=16" data-replay-link="replays.html#replay=tab=schedule_two_plates&amp;step=16">
-              <img loading="lazy" src="assets/instrument-scale/plate_analysis_cell.webp" alt="">
-              <span><strong data-i18n="re_c2_title">Two-plate scheduling</strong><span data-i18n="re_c2_body">Share seven devices between two plates</span></span>
-            </a>
-            <a class="re-choice" data-case="device_fault_recovery" data-start="7" href="replays.html#replay=tab=device_fault_recovery&amp;step=7" data-replay-link="replays.html#replay=tab=device_fault_recovery&amp;step=7">
-              <img loading="lazy" src="assets/instrument-scale/centrifuge.webp" alt="">
-              <span><strong data-i18n="re_c3_title">Fault recovery</strong><span data-i18n="re_c3_body">Respond to a centrifuge imbalance</span></span>
-            </a>
-            <a class="re-choice" data-case="unknown_wide_range" data-start="4" href="replays.html#replay=tab=unknown_wide_range&amp;step=4" data-replay-link="replays.html#replay=tab=unknown_wide_range&amp;step=4">
-              <img loading="lazy" src="assets/instrument-scale/absorbance_reader.webp" alt="">
-              <span><strong data-i18n="re_c4_title">Wide-range quantification</strong><span data-i18n="re_c4_body">Switch from absorbance to fluorescence</span></span>
-            </a>
-            <a class="re-choice re-dispatch" data-case="foundry_optics" data-start="1" href="replays.html#replay=tab=foundry_optics&amp;step=1&amp;t=0" data-replay-link="replays.html#replay=tab=foundry_optics&amp;step=1&amp;t=0">
-              <img loading="lazy" src="assets/instrument-scale/l5_biofoundry_hall.webp" alt="">
-              <span><strong data-i18n="re_c5_title">Foundry One</strong><span data-i18n="re_c5_body">Inspect eight plates across four zones</span></span>
-            </a>
-          </nav>
-          <div class="sample-links">
-            <a class="link-inline" href="replays.html#replay=tab=scale_pool" data-replay-link="replays.html#replay=tab=scale_pool" data-i18n="re_arch_title">Two policies across four work zones</a>
-            <button class="link-inline" id="inert-open" type="button" aria-haspopup="dialog" aria-controls="recorded-run" disabled data-i18n="inert_open">Inert beads · Compare two runs</button>
-            <a class="link-inline" href="docs/concepts/samples-and-clock/" data-wiki-link="docs/concepts/samples-and-clock/" data-i18n="sample_link">Samples and simulation clock</a>
-            <a class="link-inline" href="docs/getting-started/installation/" data-wiki-link="docs/getting-started/installation/" data-i18n="sample_setup_link">Access scope &amp; local setup</a>
-          </div>
-        </section>
+        </div>
+        <nav class="re-choices" data-i18n-label="re_more" aria-label="Choose an experiment">
+          <a class="re-choice" data-case="serial_dilution" data-poster="assets/instrument-scale/screening_cell.webp" data-start="2" href="replays.html#replay=tab=serial_dilution&amp;step=2" data-replay-link="replays.html#replay=tab=serial_dilution&amp;step=2" aria-current="true">
+            <strong data-i18n="re_c1_title">Closed-loop dilution</strong>
+          </a>
+          <a class="re-choice" data-case="schedule_two_plates" data-poster="assets/instrument-scale/plate_analysis_cell.webp" data-start="16" href="replays.html#replay=tab=schedule_two_plates&amp;step=16" data-replay-link="replays.html#replay=tab=schedule_two_plates&amp;step=16">
+            <strong data-i18n="re_c2_title">Two-plate scheduling</strong>
+          </a>
+          <a class="re-choice" data-case="device_fault_recovery" data-poster="assets/instrument-scale/centrifuge.webp" data-start="7" href="replays.html#replay=tab=device_fault_recovery&amp;step=7" data-replay-link="replays.html#replay=tab=device_fault_recovery&amp;step=7">
+            <strong data-i18n="re_c3_title">Fault recovery</strong>
+          </a>
+          <a class="re-choice" data-case="unknown_wide_range" data-poster="assets/instrument-scale/absorbance_reader.webp" data-start="4" href="replays.html#replay=tab=unknown_wide_range&amp;step=4" data-replay-link="replays.html#replay=tab=unknown_wide_range&amp;step=4">
+            <strong data-i18n="re_c4_title">Wide-range quantification</strong>
+          </a>
+          <a class="re-choice re-dispatch" data-case="foundry_optics" data-poster="assets/instrument-scale/l5_biofoundry_hall.webp" data-start="1" href="replays.html#replay=tab=foundry_optics&amp;step=1&amp;t=0" data-replay-link="replays.html#replay=tab=foundry_optics&amp;step=1&amp;t=0">
+            <strong data-i18n="re_c5_title">Foundry One</strong>
+          </a>
+        </nav>
+        <div class="re-player" tabindex="-1">
+          <p class="re-loading" role="status" data-i18n="re_loading">Loading recorded simulation…</p>
+          <button class="rs-chip-btn" type="button" hidden data-i18n="re_retry">Retry</button>
+        </div>
+        <div class="re-footer">
+          <a class="re-all-cta" href="replays.html#replay=tab=serial_dilution&amp;step=2" data-replay-link="replays.html#replay=tab=serial_dilution&amp;step=2"><span data-i18n="re_open_all">Explore full replay</span> ↗</a>
+        </div>
       </div>
     </section>
   </main>

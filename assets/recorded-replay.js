@@ -1,3 +1,4 @@
+import { setBrandText } from './brand.js';
 import { instrumentPartition } from './field-partition.js';
 
 const element = id => document.getElementById(id);
@@ -51,7 +52,7 @@ function instrumentField(instruments, openDetails, imageAssets, workstations, la
 
   function label(unit) {
     hover = unit;
-    tooltip.textContent = name(unit.instrument);
+    setBrandText(tooltip, name(unit.instrument));
     tooltip.hidden = false;
     const { width, height, left, top } = field.getBoundingClientRect();
     const target = unit.button.getBoundingClientRect();
