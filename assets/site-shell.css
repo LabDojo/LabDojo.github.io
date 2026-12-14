@@ -196,6 +196,11 @@
   }
 }
 
+@media (max-width: 365px) {
+  .nav-links { column-gap: .375rem; }
+  .nav-links a { font-size: .8125rem; }
+}
+
 /* Use the same two inks and weight contrast as the LabDojo lockup. */
 .brand-name {
   white-space: nowrap;

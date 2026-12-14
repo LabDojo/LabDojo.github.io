@@ -5891,7 +5891,7 @@ body.is-replays-page .footer-bottom {
   .re-player .rs-a-right { border: 0; border-top: 1px solid var(--surface-line); }
   .re-player .replay-stage--page .rs-3d-wrap:not(.is-compact) { height: clamp(15rem, 54vw, 22rem); }
   .re-player .rs-finding-card { gap: .55rem; padding: 1rem; }
-  .section.section-replays { scroll-margin-top: 6rem; }
+  .section:is(.section-wall, .section-samples, .section-arch, .section-replays) { scroll-margin-top: 6rem; }
   .re-choices { display: flex; flex-wrap: wrap; gap: .35rem; border: 0; }
   .re-choice { flex: 1 1 29%; min-width: 0; padding: .5rem .2rem; border: 1px solid var(--surface-line); border-radius: .6rem; background: var(--surface-hi); text-align: center; align-content: center; line-height: 1.12; }
   .re-choice strong { display: block; font-size: .88rem; text-wrap: balance; overflow-wrap: anywhere; }
