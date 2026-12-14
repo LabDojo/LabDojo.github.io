@@ -326,8 +326,8 @@ function formatActiveWells(active) {
   return parts.join(' | ');
 }
 
-export function initReplayStage(initialLang = 'en') {
-  const root = document.getElementById('replay-stage');
+export function initReplayStage(initialLang = 'en', preview = null) {
+  const root = preview?.root ?? document.getElementById('replay-stage');
   if (!root) return { setLang: () => {}, focusActiveTab: () => {} };
 
   const els = {
@@ -407,7 +407,7 @@ export function initReplayStage(initialLang = 'en') {
     l5SelectedAssay: 'auto',
     activeDataView: DEFAULT_DATA_VIEW.serial_dilution,
     explicitViewFromHash: false,
-    stepIndex: 0,
+    stepIndex: preview?.startIndex() ?? 0,
     speed: 1,
     traceFilter: 'all',
     expandedReceiptStep: null,
@@ -580,6 +580,7 @@ export function initReplayStage(initialLang = 'en') {
   function drawDispatchPhase() {
     const phase = state.dispatchPhase;
     state.dispatchReadout?.(phase);
+    if (preview && state.playing) syncUrlState();
     const stage = state.l5Stage;
     if (stage?.ready && isL53DActive() && stage.currentStepIndex === state.stepIndex &&
         stage.stepPhase !== phase) {
@@ -786,10 +787,11 @@ export function initReplayStage(initialLang = 'en') {
           : state.activeDataView;
       if (!isTimed()) params.set('view', safeView);
       params.set('step', String(state.stepIndex + 1));
-      if (isTimed() && !state.playing && state.dispatchPhase < 1) {
+      if (isTimed() && (!state.playing || preview) && state.dispatchPhase < 1) {
         params.set('t', state.loadStatus === 'ready' ? els.scrubber.value : '0');
       }
     }
+    if (preview) return preview.setLink(params);
     const url = new URL(location.href);
     url.hash = `replay=${params.toString()}`;
     if (location.hash !== url.hash) history.replaceState(history.state, '', url);
@@ -797,7 +799,7 @@ export function initReplayStage(initialLang = 'en') {
 
   function readHashState() {
     state.explicitViewFromHash = false;
-    if (!location.hash.startsWith('#replay=')) return false;
+    if (preview || !location.hash.startsWith('#replay=')) return false;
     const params = new URLSearchParams(location.hash.slice('#replay='.length));
     const layout = params.get('layout');
     const tab = params.get('tab');
@@ -1105,7 +1107,11 @@ export function initReplayStage(initialLang = 'en') {
   function resetWorkcellView(scene) {
     const id = scene.assembly?.manifest.id;
     if (id && assemblyView[id]) frameWorkcell(scene, assemblyView[id]);
-    else scene.resetView();
+    else if (preview && state.activeTabId === 'serial_dilution') {
+      // Look past the arm column so the deck and reader stay visible together.
+      scene.fitDirection = [.68, .76, 1.18];
+      frameWorkcell(scene, { pan: [0, -.07], distanceScale: .91 });
+    } else scene.resetView();
   }
 
   function projectStation() {
@@ -3012,6 +3018,11 @@ export function initReplayStage(initialLang = 'en') {
     if (els.btnPlay) els.btnPlay.disabled = false;
 
     renderFindingCard(run, step);
+    if (preview) {
+      preview.showEvidence(els, step, state.lang === 'zh', tab.id);
+      sync3dWorkcell(run, step);
+      return;
+    }
     renderTraceList(run, step);
     sync3dWorkcell(run, step);
 
@@ -3092,7 +3103,7 @@ export function initReplayStage(initialLang = 'en') {
     state.l5Variant = 'adaptive';
     clearWorkcellFailure();
     state.dispatchReadout = null;
-    if (resetStep) state.stepIndex = 0;
+    if (resetStep) state.stepIndex = preview?.startIndex() ?? 0;
     if (!keepExplicitView && tabId in DEFAULT_DATA_VIEW) {
       state.activeDataView = DEFAULT_DATA_VIEW[tabId];
     }
@@ -3391,6 +3402,9 @@ export function initReplayStage(initialLang = 'en') {
   loadManifest();
 
   return {
+    canSelect: () => Boolean(state.manifest),
+    selectTab,
+    pause: pausePlayback,
     setLang(lang) {
       state.lang = lang === 'zh' ? 'zh' : 'en';
       renderActiveRun();

@@ -122,35 +122,27 @@ import { initRecordedReplay } from './recorded-replay.js';
       rs_title: "Interactive simulation replays",
       rs_intro: "Scrub through recorded simulation commands, readings and device occupancy. Trace sample inputs by well in the first four scenarios.",
       rs_back_home: "Back to LabDojo home",
-      re_title: "Curated experiment replays",
-      re_intro: "Step through recorded simulations and compare public receipts, optical readings, plate states and device occupancy.",
-      re_open_all: "Open replay workspace",
-      re_badge_recorded: "Simulation replay",
-      re_fact_devices: "Devices",
-      re_fact_steps: "Steps",
-      re_fact_result: "Public Result",
-      re_inspect_cta: "Inspect replay",
-      re_c1_title: "1. Closed-Loop Serial Dilution",
-      re_c1_body: "Calibrates Flex aspirate and dispense heights from a diagnostic 450 nm read, passing tolerance where the same-seed open-loop blind run fails.",
-      re_c1_steps: "5 (vs 3 blind)",
-      re_c1_result: "0.956 vs 0.000",
-      re_c2_title: "2. Two-Plate Multi-Device Scheduling",
-      re_c2_body: "P1 and P2 share seven devices. In the current simulation replay, P2 misses its read window. Compare the parallel steps on the timeline.",
-      re_c2_result: "Result not reproduced",
-      re_c3_title: "3. Multi-Device Fault Recovery",
-      re_c3_body: "Detects a Step 7 rotor imbalance interlock halt across a 9-device workcell, runs public fault recovery, and finishes within tolerance.",
-      re_c3_result: "0.986 Pass",
-      re_c4_title: "4. Wide-Range Quantification",
-      re_c4_body: "The run switches to fluorescence after the absorbance signal saturates. The archive preserves the readings but lacks the structured submission needed to reproduce the score.",
-      re_c4_result: "Readings only",
+      re_title: "Experiments in Action",
+      re_intro: "See how agents use instrument readings to decide what to do next.",
+      re_open_all: "Explore full replay",
+      re_loading: "Loading recorded simulation…",
+      re_error: "Replay unavailable. Try again or open the full replay.",
+      re_retry: "Retry",
+      re_more: "More experiments",
+      re_c1_title: "Closed-loop dilution",
+      re_c1_body: "Adjust liquid handling from a test read",
+      re_c2_title: "Two-plate scheduling",
+      re_c2_body: "Share seven devices between two plates",
+      re_c3_title: "Fault recovery",
+      re_c3_body: "Respond to a centrifuge imbalance",
+      re_c4_title: "Wide-range quantification",
+      re_c4_body: "Switch from absorbance to fluorescence",
+      re_c5_title: "Foundry One",
+      re_c5_body: "Inspect eight plates across four zones",
       re_arch_badge: "Rule-based simulation · LabDojo Foundry One",
       re_arch_title: "Two policies across four work zones",
       re_arch_body: "Start with the same seed and compare two responses to an unexpected reading. Follow the recorded decisions and handoffs. The 3D motion illustrates those events.",
       re_arch_cta: "Compare both runs",
-      re_dispatch_badge: "Gemini · Foundry One",
-      re_dispatch_title: "Which plates need another check?",
-      re_dispatch_body: "Follow eight plates through imaging and absorbance checks. See which results prompted Gemini to mix or recheck.",
-      re_dispatch_cta: "111 instrument jobs · 60 arm transfers · 8 maglev legs",
       sample_source: "Source well",
       sample_diagnostic: "Diagnostic aliquot",
       sample_decision: "Then shake or continue",
@@ -338,35 +330,27 @@ import { initRecordedReplay } from './recorded-replay.js';
       rs_title: "交互式仿真回放",
       rs_intro: "拖动时间轴，对照仿真记录中的指令、读数和设备占用。前四个场景还可按孔追溯样品来源。",
       rs_back_home: "返回 LabDojo 首页",
-      re_title: "精选公开实验回放",
-      re_intro: "逐步查看多台仪器的仿真回执，对照读数、孔板状态和设备占用。",
-      re_open_all: "进入独立回放工作台",
-      re_badge_recorded: "仿真记录",
-      re_fact_devices: "设备数",
-      re_fact_steps: "执行步数",
-      re_fact_result: "公开结果",
-      re_inspect_cta: "进入回放",
-      re_c1_title: "1. 闭环梯度稀释纠偏",
-      re_c1_body: "依据试做 450 nm 吸光度读数自动校准移液高度并通过容差验收，同随机种子盲跑对照组未达标。",
-      re_c1_steps: "5 步 (对照 3 步)",
-      re_c1_result: "0.956 对 0.000",
-      re_c2_title: "2. 双板多机并发调度",
-      re_c2_body: "两块板共用 7 台设备。本次仿真复验中，P2 未在时窗内完成读板。查看时间轴，比较两块板并行执行的步骤。",
-      re_c2_result: "原结果未复现",
-      re_c3_title: "3. 多机故障检测与恢复",
-      re_c3_body: "在 9 台设备产线中识别第 7 步离心机失衡停机互锁，执行公开故障复位后继续完成全流程并达标。",
-      re_c3_result: "0.986 通过",
-      re_c4_title: "4. 宽量程跨数量级定量",
-      re_c4_body: "吸光度饱和后，系统切换至荧光检测。记录保留了读数，缺少结构化提交值，无法复算得分。",
-      re_c4_result: "仅核对读数",
+      re_title: "实验实况",
+      re_intro: "观察智能体如何根据仪器读数，决定下一步操作。",
+      re_open_all: "查看完整回放",
+      re_loading: "正在加载仿真记录…",
+      re_error: "回放加载失败，可以重试或打开完整回放。",
+      re_retry: "重试",
+      re_more: "其他实验",
+      re_c1_title: "闭环梯度稀释纠偏",
+      re_c1_body: "依据试读结果调整移液",
+      re_c2_title: "双板并发调度",
+      re_c2_body: "协调两块板共用的七台设备",
+      re_c3_title: "故障检测与恢复",
+      re_c3_body: "处理离心机失衡停机",
+      re_c4_title: "宽量程定量",
+      re_c4_body: "从吸光度切换到荧光检测",
+      re_c5_title: "Foundry One",
+      re_c5_body: "跨四个工区调度八块板",
       re_arch_badge: "规则策略仿真记录 · LabDojo Foundry One",
       re_arch_title: "两种策略，同一套四工区",
       re_arch_body: "从同一随机种子出发，对照两种策略如何处理一条异常读数。逐步查看仿真记录里的决策和转运，3D 动作用于示意。",
       re_arch_cta: "对比两条轨迹",
-      re_dispatch_badge: "Gemini · Foundry One",
-      re_dispatch_title: "哪些色板需要复测？",
-      re_dispatch_body: "看 Gemini 如何比较同一块板混匀前后的图像，再用读板结果判断通过或留检。",
-      re_dispatch_cta: "111 个仪器作业 · 60 次机械臂抓取 · 8 次跨区转运",
       sample_source: "源孔",
       sample_diagnostic: "诊断分样",
       sample_decision: "根据读数振荡或继续",
@@ -1160,25 +1144,6 @@ import { initRecordedReplay } from './recorded-replay.js';
         copyText(text, dlgCopyBtn);
       });
     }
-
-    const replayOpenBtn = document.getElementById('replay-open');
-    if (replayOpenBtn) {
-      if ('disabled' in replayOpenBtn) replayOpenBtn.disabled = false;
-      replayOpenBtn.addEventListener(
-        'click',
-        (event) => {
-          const target = document.getElementById('replay-stage');
-          if (target) {
-            event.preventDefault();
-            event.stopImmediatePropagation();
-            const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
-            target.scrollIntoView({ behavior, block: 'start' });
-            replayStage?.focusActiveTab();
-          }
-        },
-        true
-      );
-    }
   }
 
   async function boot() {
@@ -1186,7 +1151,34 @@ import { initRecordedReplay } from './recorded-replay.js';
     wireEvents();
     applyLanguage();
 
-    if (document.getElementById('replay-stage')) {
+    const showcase = document.getElementById('replay-entries');
+    if (showcase) {
+      const slot = showcase.querySelector('.re-player');
+      const retry = slot.querySelector('button');
+      const message = slot.querySelector('p');
+      const load = async () => {
+        retry.hidden = true;
+        message.dataset.i18n = 're_loading';
+        message.textContent = t('re_loading');
+        try {
+          const { mountShowcase } = await import('./replay-showcase.js');
+          replayStage = await mountShowcase(showcase, () => state.lang, localizedPageHref);
+        } catch (err) {
+          console.warn('Replay preview unavailable', err);
+          message.dataset.i18n = 're_error';
+          message.textContent = t('re_error');
+          retry.hidden = false;
+          slot.replaceChildren(message, retry);
+        }
+      };
+      retry.addEventListener('click', load);
+      const observer = new IntersectionObserver(entries => {
+        if (!entries.some(entry => entry.isIntersecting)) return;
+        observer.disconnect();
+        load();
+      }, { rootMargin: '180px' });
+      observer.observe(slot);
+    } else if (document.getElementById('replay-stage')) {
       try {
         const { initReplayStage } = await import('./replay-stage.js');
         replayStage = initReplayStage(state.lang);

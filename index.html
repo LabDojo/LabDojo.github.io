@@ -79,7 +79,7 @@
             </div>
           </dl>
           <div class="field-actions">
-            <a class="field-primary" id="replay-open" href="replays.html#replay=tab=foundry_optics&amp;step=1&amp;t=0" data-replay-link="replays.html#replay=tab=foundry_optics&amp;step=1&amp;t=0" data-i18n="replay_open">Watch a recorded run</a>
+            <a class="field-primary" id="replay-open" href="#replay-entries" data-i18n="replay_open">Watch a recorded run</a>
             <a class="field-code" href="https://github.com/LabDojo/LabDojo" target="_blank" rel="noopener noreferrer" data-i18n-label="field_code_label" aria-label="Code on GitHub (opens in a new tab)">
               <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/>
@@ -124,6 +124,48 @@
         <p class="replay-caption" data-i18n="replay_caption">Task tools and public observations. The final check is separate from the model’s submission.</p>
       </dialog>
     </header>
+
+    <section class="replay-entries container" id="replay-entries" aria-labelledby="replay-entries-heading">
+      <div class="re-head">
+        <div>
+          <h2 id="replay-entries-heading" class="section-title" data-i18n="re_title">Experiments in Action</h2>
+          <p class="re-intro" data-i18n="re_intro">See how agents use instrument readings to decide what to do next.</p>
+        </div>
+        <a class="re-all-cta" href="replays.html#replay=tab=serial_dilution&amp;step=2" data-replay-link="replays.html#replay=tab=serial_dilution&amp;step=2"><span data-i18n="re_open_all">Explore full replay</span> ↗</a>
+      </div>
+      <div class="re-player" tabindex="-1">
+        <p class="re-loading" role="status" data-i18n="re_loading">Loading recorded simulation…</p>
+        <button class="rs-chip-btn" type="button" hidden data-i18n="re_retry">Retry</button>
+      </div>
+      <nav class="re-choices" data-i18n-label="re_more" aria-label="More experiments">
+        <a class="re-choice" data-case="serial_dilution" data-start="2" href="replays.html#replay=tab=serial_dilution&amp;step=2" data-replay-link="replays.html#replay=tab=serial_dilution&amp;step=2" hidden>
+          <img loading="lazy" src="assets/instrument-scale/screening_cell.webp" alt="">
+          <span><strong data-i18n="re_c1_title">Closed-loop dilution</strong><span data-i18n="re_c1_body">Adjust liquid handling from a test read</span></span>
+        </a>
+        <a class="re-choice" data-case="schedule_two_plates" data-start="16" href="replays.html#replay=tab=schedule_two_plates&amp;step=16" data-replay-link="replays.html#replay=tab=schedule_two_plates&amp;step=16">
+          <img loading="lazy" src="assets/instrument-scale/plate_analysis_cell.webp" alt="">
+          <span><strong data-i18n="re_c2_title">Two-plate scheduling</strong><span data-i18n="re_c2_body">Share seven devices between two plates</span></span>
+        </a>
+        <a class="re-choice" data-case="device_fault_recovery" data-start="7" href="replays.html#replay=tab=device_fault_recovery&amp;step=7" data-replay-link="replays.html#replay=tab=device_fault_recovery&amp;step=7">
+          <img loading="lazy" src="assets/instrument-scale/centrifuge.webp" alt="">
+          <span><strong data-i18n="re_c3_title">Fault recovery</strong><span data-i18n="re_c3_body">Respond to a centrifuge imbalance</span></span>
+        </a>
+        <a class="re-choice" data-case="unknown_wide_range" data-start="4" href="replays.html#replay=tab=unknown_wide_range&amp;step=4" data-replay-link="replays.html#replay=tab=unknown_wide_range&amp;step=4">
+          <img loading="lazy" src="assets/instrument-scale/absorbance_reader.webp" alt="">
+          <span><strong data-i18n="re_c4_title">Wide-range quantification</strong><span data-i18n="re_c4_body">Switch from absorbance to fluorescence</span></span>
+        </a>
+        <a class="re-choice re-dispatch" data-case="foundry_optics" data-start="1" href="replays.html#replay=tab=foundry_optics&amp;step=1&amp;t=0" data-replay-link="replays.html#replay=tab=foundry_optics&amp;step=1&amp;t=0">
+          <img loading="lazy" src="assets/instrument-scale/l5_biofoundry_hall.webp" alt="">
+          <span><strong data-i18n="re_c5_title">Foundry One</strong><span data-i18n="re_c5_body">Inspect eight plates across four zones</span></span>
+        </a>
+      </nav>
+      <div class="sample-links">
+        <a class="link-inline" href="replays.html#replay=tab=scale_pool" data-replay-link="replays.html#replay=tab=scale_pool" data-i18n="re_arch_title">Two policies across four work zones</a>
+        <button class="link-inline" id="inert-open" type="button" aria-haspopup="dialog" aria-controls="recorded-run" disabled data-i18n="inert_open">Inert beads · Compare two runs</button>
+        <a class="link-inline" href="docs/concepts/samples-and-clock/" data-wiki-link="docs/concepts/samples-and-clock/" data-i18n="sample_link">Samples and simulation clock</a>
+        <a class="link-inline" href="docs/getting-started/installation/" data-wiki-link="docs/getting-started/installation/" data-i18n="sample_setup_link">Access scope &amp; local setup</a>
+      </div>
+    </section>
 
     <section class="decision" id="decision" aria-labelledby="decision-title">
       <div class="container">
@@ -461,113 +503,6 @@
             </figcaption>
           </figure>
         </div>
-
-        <section class="replay-entries" id="replay-entries" aria-labelledby="replay-entries-heading">
-          <div class="re-head">
-            <div>
-              <h3 id="replay-entries-heading" data-i18n="re_title">Curated experiment replays</h3>
-              <p class="re-intro" data-i18n="re_intro">Step through recorded simulations and compare public receipts, optical readings, plate states and device occupancy.</p>
-            </div>
-            <a class="re-all-cta" href="replays.html" data-replay-link="replays.html" data-i18n="re_open_all">Open replay workspace</a>
-          </div>
-
-          <div class="re-grid">
-            <a class="re-dispatch" href="replays.html#replay=tab=foundry_optics&amp;step=1&amp;t=0" data-replay-link="replays.html#replay=tab=foundry_optics&amp;step=1&amp;t=0">
-              <img src="assets/workcells/l5_biofoundry_hall.webp" alt="" width="1600" height="1120" loading="lazy" decoding="async">
-              <span class="re-dispatch-info">
-                <span class="re-badge" data-i18n="re_dispatch_badge">Gemini · Foundry One</span>
-                <strong data-i18n="re_dispatch_title">Which plates need another check?</strong>
-                <span data-i18n="re_dispatch_body">Follow eight plates through imaging and absorbance checks. See which results prompted Gemini to mix or recheck.</span>
-                <span class="re-dispatch-link"><span aria-hidden="true"></span><span data-i18n="re_dispatch_cta">111 instrument jobs · 60 arm transfers · 8 maglev legs</span></span>
-              </span>
-            </a>
-          </div>
-
-          <div class="re-grid">
-            <article class="re-card">
-              <div class="re-card-top">
-                <span class="re-badge" data-i18n="re_badge_recorded">Simulation replay</span>
-                <span class="re-seed">Seed 101</span>
-              </div>
-              <h4 class="re-card-title" data-i18n="re_c1_title">1. Closed-Loop Serial Dilution</h4>
-              <p class="re-card-body" data-i18n="re_c1_body">Calibrates Flex aspirate and dispense heights from a diagnostic 450 nm read, passing tolerance where the same-seed open-loop blind run fails.</p>
-              <dl class="re-facts">
-                <div><dt data-i18n="re_fact_devices">Devices</dt><dd>3</dd></div>
-                <div><dt data-i18n="re_fact_steps">Steps</dt><dd data-i18n="re_c1_steps">5 (vs 3 blind)</dd></div>
-                <div><dt data-i18n="re_fact_result">Public Result</dt><dd class="is-pass" data-i18n="re_c1_result">0.956 vs 0.000</dd></div>
-              </dl>
-              <div class="re-card-actions">
-                <a class="link-inline" href="replays.html#replay=tab=serial_dilution&amp;variant=adaptive&amp;view=readings&amp;step=3" data-replay-link="replays.html#replay=tab=serial_dilution&amp;variant=adaptive&amp;view=readings&amp;step=3" data-i18n="re_inspect_cta">Inspect replay</a>
-              </div>
-            </article>
-
-            <article class="re-card">
-              <div class="re-card-top">
-                <span class="re-badge" data-i18n="re_badge_recorded">Simulation replay</span>
-                <span class="re-seed">Seed 801</span>
-              </div>
-              <h4 class="re-card-title" data-i18n="re_c2_title">2. Two-Plate Multi-Device Scheduling</h4>
-              <p class="re-card-body" data-i18n="re_c2_body">P1 and P2 share seven devices. In the current simulation replay, P2 misses its read window. Compare the parallel steps on the timeline.</p>
-              <dl class="re-facts">
-                <div><dt data-i18n="re_fact_devices">Devices</dt><dd>7</dd></div>
-                <div><dt data-i18n="re_fact_steps">Steps</dt><dd>33</dd></div>
-                <div><dt data-i18n="re_fact_result">Public Result</dt><dd class="is-limited" data-i18n="re_c2_result">Result not reproduced</dd></div>
-              </dl>
-              <div class="re-card-actions">
-                <a class="link-inline" href="replays.html#replay=tab=schedule_two_plates&amp;view=occupancy&amp;step=16" data-replay-link="replays.html#replay=tab=schedule_two_plates&amp;view=occupancy&amp;step=16" data-i18n="re_inspect_cta">Inspect replay</a>
-              </div>
-            </article>
-
-            <article class="re-card">
-              <div class="re-card-top">
-                <span class="re-badge" data-i18n="re_badge_recorded">Simulation replay</span>
-                <span class="re-seed">Seed 904</span>
-              </div>
-              <h4 class="re-card-title" data-i18n="re_c3_title">3. Multi-Device Fault Recovery</h4>
-              <p class="re-card-body" data-i18n="re_c3_body">Detects a Step 7 rotor imbalance interlock halt across a 9-device workcell, runs public fault recovery, and finishes within tolerance.</p>
-              <dl class="re-facts">
-                <div><dt data-i18n="re_fact_devices">Devices</dt><dd>9</dd></div>
-                <div><dt data-i18n="re_fact_steps">Steps</dt><dd>14</dd></div>
-                <div><dt data-i18n="re_fact_result">Public Result</dt><dd class="is-pass" data-i18n="re_c3_result">0.986 Pass</dd></div>
-              </dl>
-              <div class="re-card-actions">
-                <a class="link-inline" href="replays.html#replay=tab=device_fault_recovery&amp;view=occupancy&amp;step=7" data-replay-link="replays.html#replay=tab=device_fault_recovery&amp;view=occupancy&amp;step=7" data-i18n="re_inspect_cta">Inspect replay</a>
-              </div>
-            </article>
-
-            <article class="re-card">
-              <div class="re-card-top">
-                <span class="re-badge" data-i18n="re_badge_recorded">Simulation replay</span>
-                <span class="re-seed">Seed 904</span>
-              </div>
-              <h4 class="re-card-title" data-i18n="re_c4_title">4. Wide-Range Quantification</h4>
-              <p class="re-card-body" data-i18n="re_c4_body">The run switches to fluorescence after the absorbance signal saturates. The archive preserves the readings but lacks the structured submission needed to reproduce the score.</p>
-              <dl class="re-facts">
-                <div><dt data-i18n="re_fact_devices">Devices</dt><dd>3</dd></div>
-                <div><dt data-i18n="re_fact_steps">Steps</dt><dd>9</dd></div>
-                <div><dt data-i18n="re_fact_result">Public Result</dt><dd class="is-limited" data-i18n="re_c4_result">Readings only</dd></div>
-              </dl>
-              <div class="re-card-actions">
-                <a class="link-inline" href="replays.html#replay=tab=unknown_wide_range&amp;view=readings&amp;step=4" data-replay-link="replays.html#replay=tab=unknown_wide_range&amp;view=readings&amp;step=4" data-i18n="re_inspect_cta">Inspect replay</a>
-              </div>
-            </article>
-          </div>
-
-          <div class="re-arch-banner">
-            <div class="re-arch-copy">
-              <span class="re-badge re-badge--arch" data-i18n="re_arch_badge">Rule-based simulation · LabDojo Foundry One</span>
-              <strong data-i18n="re_arch_title">Two policies across four work zones</strong>
-              <span class="re-arch-note" data-i18n="re_arch_body">Start with the same seed and compare two responses to an unexpected reading. Follow the recorded decisions and handoffs. The 3D motion illustrates those events.</span>
-            </div>
-            <a class="link-inline" href="replays.html#replay=tab=scale_pool" data-replay-link="replays.html#replay=tab=scale_pool" data-i18n="re_arch_cta">Compare both runs</a>
-          </div>
-
-          <div class="sample-links">
-            <button class="link-inline" id="inert-open" type="button" aria-haspopup="dialog" aria-controls="recorded-run" disabled data-i18n="inert_open">Inert beads · Compare two runs</button>
-            <a class="link-inline" href="docs/concepts/samples-and-clock/" data-wiki-link="docs/concepts/samples-and-clock/" data-i18n="sample_link">Samples and simulation clock</a>
-            <a class="link-inline" href="docs/getting-started/installation/" data-wiki-link="docs/getting-started/installation/" data-i18n="sample_setup_link">Access scope &amp; local setup</a>
-          </div>
-        </section>
 
         <div class="arch-pillars">
           <article class="pillar" data-reveal style="--delay:60ms">
