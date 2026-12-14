@@ -2,6 +2,8 @@
   "schema_version": 1,
   "metrics": {
     "instruments_total": 98,
+    "sample_components_total": 326,
+    "workcell_lines_total": 12,
     "catalog_implemented_total": 86,
     "catalog_behavior_model_total": 85,
     "catalog_runnable_example_total": 1,

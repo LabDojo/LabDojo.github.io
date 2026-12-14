@@ -267,12 +267,12 @@ samp {
 }
 .home-title > span { display: block; }
 .field-inventory {
-  width: min(100%, 22rem);
+  width: min(31vw, 30rem);
   margin: 1.2rem 0 0;
 }
 .field-inventory:not([hidden]) {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 .field-inventory > div {
   display: flex;
@@ -287,6 +287,10 @@ samp {
   font-size: clamp(.65rem, 1vw, .85rem);
   font-weight: 500;
   line-height: 1.2;
+}
+.field-inventory dt:lang(en) {
+  align-self: center;
+  width: min-content;
 }
 .field-inventory dd {
   margin: 0;
@@ -319,6 +323,17 @@ samp {
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
+}
+.field-actions .field-code {
+  gap: .4rem;
+  background: var(--surface-hi);
+  color: var(--accent-strong);
+}
+.field-actions .field-code:hover {
+  background: var(--surface-line);
+}
+@media (max-width: 1050px) {
+  .field-actions a { padding-inline: .7rem; }
 }
 .field-actions .field-primary:hover {
   background: var(--accent-strong);
@@ -4880,7 +4895,8 @@ body.replays-page .footer-meta {
   }
   .field-wordmark { width: min(66%, 16rem); }
   .home-title { font-size: clamp(1rem, 4.1vw, 1.35rem); }
-  .field-inventory { width: min(100%, 18rem); }
+  .field-inventory { width: min(100%, 24rem); }
+  .field-inventory dt { font-size: clamp(.65rem, 3vw, .8rem); }
   .field-inventory dd { font-size: 1.45rem; }
   .device-zone, .zone-devices { display: contents; }
   .field-device-showcase {

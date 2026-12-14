@@ -61,21 +61,31 @@
             <span data-i18n="hero_line2">for AI agent training and evaluation</span>
           </h1>
           <dl class="field-inventory" hidden>
-            <div data-i18n-title="field_instruments_help" title="Formal catalog entries across implemented behavior models, base definitions, and preview or catalog-only entries. Not all entries are live-runnable.">
-              <dt data-i18n="field_instruments">Catalog entries</dt>
+            <div>
+              <dt data-i18n="field_instruments">Lab Assets</dt>
               <dd data-field-metric="instruments_total"></dd>
             </div>
-            <div data-i18n-title="field_cli_modes_help" title="Catalog entries with a registered official_ops CLI device mode. Registration reflects declared adapters, not full live verification.">
-              <dt data-i18n="field_cli_modes">CLI modes</dt>
-              <dd data-field-metric="official_ops_registered_total"></dd>
+            <div>
+              <dt data-i18n="field_components">Sample Components</dt>
+              <dd data-field-metric="sample_components_total"></dd>
             </div>
-            <div data-i18n-title="field_actions_help" title="Registered device actions declared under official_ops, such as purge, seal, and dispense.">
-              <dt data-i18n="field_actions">Registered actions</dt>
+            <div>
+              <dt data-i18n="field_actions">Instrument Actions</dt>
               <dd data-field-metric="official_ops_actions_total"></dd>
+            </div>
+            <div>
+              <dt data-i18n="field_workcells">Workcells &amp; Lines</dt>
+              <dd data-field-metric="workcell_lines_total"></dd>
             </div>
           </dl>
           <div class="field-actions">
             <a class="field-primary" id="replay-open" href="replays.html#replay=tab=foundry_optics&amp;step=1&amp;t=0" data-replay-link="replays.html#replay=tab=foundry_optics&amp;step=1&amp;t=0" data-i18n="replay_open">Watch a recorded run</a>
+            <a class="field-code" href="https://github.com/LabDojo/LabDojo" target="_blank" rel="noopener noreferrer" data-i18n-label="field_code_label" aria-label="Code on GitHub (opens in a new tab)">
+              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/>
+              </svg>
+              Code
+            </a>
           </div>
         </div>
         <span id="instrument-tooltip" class="field-tooltip" hidden></span>
