@@ -1,0 +1,2419 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Bilingual LabDojo developer documentation for wet-lab simulation, the CLI, and evaluation.">
+      
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Mermade 192e - LabDojo</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/site-shell.css">
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/wiki_shell.css">
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/wiki_instruments.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#mermade-192e" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+  
+  
+  
+  
+  <header class="md-header site-nav labdojo-doc-header" data-md-component="header">
+    <nav class="nav-inner" aria-label="Site navigation">
+      <label class="md-header__button md-icon" for="__drawer" aria-label="Documentation sidebar">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+      </label>
+      <a class="wordmark" href="../../../../">
+        <img src="../../../assets/labdojo-lockup.png" width="1376" height="372" alt="LabDojo">
+      </a>
+      <ul class="nav-links">
+        <li><a href="../../../../#instruments">Instruments</a></li>
+        <li><a href="../../../../#pipelines">Pipelines &amp; CLI</a></li>
+        <li><a href="../../../../#architecture">Workcells</a></li>
+        <li><a href="../../../../replays.html">Replays</a></li>
+        <li><a href="../../../" >Docs</a></li>
+      </ul>
+      <div class="nav-right">
+        
+          <label class="md-header__button md-icon" for="__search" aria-label="Search">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+          </label>
+          <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+        
+        
+          <a class="lang-toggle" href="../../../zh/instruments/devices/mermade_192e/" hreflang="zh"
+             aria-label="Switch to Chinese">
+            <span class="lang-opt is-active" aria-hidden="true">EN</span>
+            <span class="lang-sep" aria-hidden="true">/</span>
+            <span class="lang-opt" aria-hidden="true">中文</span>
+          </a>
+        
+      </div>
+    </nav>
+  </header>
+
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="LabDojo" class="md-nav__button md-logo" aria-label="LabDojo" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    LabDojo
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting Started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../getting-started/installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../getting-started/quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quickstart
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../getting-started/first-agent-run/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    First Agent Run
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Core Concepts
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Core Concepts
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/samples-and-clock/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Samples and Clock
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/visibility-and-replay/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Visibility and Replay
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/official-ops-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Official Ops Model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interfaces
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Interfaces
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../interfaces/cli-reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../interfaces/action-log-and-errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Action Log and Errors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../interfaces/transport-and-workcell/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Transport and Workcell
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Instruments
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Instruments
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../liquid-and-plate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Liquid Handling and Plate Devices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../nucleic-acid-and-cell/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Nucleic Acid and Cell Systems
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analytical-and-protein/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analytical, Synthesis and Protein Systems
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../transport-and-arms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Transport and Robotic Arms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Developer Guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Developer Guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../developer-guides/add-an-instrument/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Add an Instrument
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../developer-guides/add-cli-and-mcp-adapter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI Adapter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../developer-guides/authoring-scenarios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Authoring Scenarios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../developer-guides/multi-instrument-workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multi-Instrument Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../developer-guides/custom-3d-assets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Custom 3D Assets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Panel and Replay
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Panel and Replay
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../panel-and-replay/web-panel-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web Panel Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../panel-and-replay/replay-studio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Replay Studio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../panel-and-replay/panel-http-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Panel HTTP API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quality and Contributing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Quality and Contributing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../quality-and-contributing/testing-and-gates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Testing and Gates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../quality-and-contributing/versioning-and-compat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Versioning and Compatibility
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../quality-and-contributing/faq-and-troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FAQ and Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#cli-command-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CLI Command Reference
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="CLI Command Reference">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#copyable-cli-examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Copyable CLI Examples
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#official-actions-overview-stationactions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Official Actions Overview (Station.actions)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#action-parameters-and-returns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Action Parameters and Returns
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Action Parameters and Returns">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#open_head_door" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        open_head_door
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#close_head_door" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        close_head_door
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#load_plate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        load_plate
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#start_synthesis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        start_synthesis
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cleave_deprotect_desalt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        cleave_deprotect_desalt
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#standby" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        standby
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#prime_reagent_lines" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        prime_reagent_lines
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#flush_manifolds" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        flush_manifolds
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vacuum_check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        vacuum_check
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fault-codes-and-recovery-stationfaults" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fault Codes and Recovery (Station.faults)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#linked-public-cli-scenarios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Linked Public CLI Scenarios
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<!-- GENERATED BY labdojo.tools.build_wiki_reference: DO NOT EDIT MANUALLY -->
+
+<div class="ld-breadcrumb">
+<p><a href="../../">Instrument Catalog</a> / <a href="../../nucleic-acid-and-cell/">Nucleic Acid, Cell, Flow and Magnetic Bead Systems</a> / <code>mermade_192e</code></p>
+</div>
+<h1 id="mermade-192e">MerMade 192E 寡核苷酸合成仪<a class="headerlink" href="#mermade-192e" title="Permanent link">&para;</a></h1>
+<div class="ld-device-hero">
+<div class="ld-device-hero-media">
+<p><img alt="MerMade 192E 寡核苷酸合成仪" loading="eager" src="../../../assets/instruments/mermade_192e.webp" /></p>
+</div>
+<div class="ld-device-hero-info">
+<ul>
+<li><strong>Asset ID</strong>: <code>mermade_192e</code></li>
+<li><strong>Default Scene Instance</strong>: <code>mermade</code> (from <code>official_ops_mermade_192e_oligo_v1</code>)</li>
+<li><strong>Display Name</strong>: MerMade 192E 寡核苷酸合成仪</li>
+<li><strong>Role Label</strong>: LGC Biosearch MerMade 192E oligonucleotide synthesizer</li>
+<li><strong>Category</strong>: <a href="../../nucleic-acid-and-cell/">Nucleic Acid, Cell, Flow and Magnetic Bead Systems</a></li>
+<li><strong>Catalog File</strong>: <code>dna_chain_assets.toml</code></li>
+<li><strong>Catalog Behavior Tag</strong>: Behavior model (<code>behavior_model</code>)</li>
+<li><strong>CLI Mode Registration</strong>: CLI registered (<code>official_ops</code>) (9 actions); registered modes: <code>default</code>, <code>opt_in</code>, <code>official_ops</code></li>
+<li><strong>Static Catalog Capabilities</strong>: <code>cleave_deprotect_desalt</code>, <code>oligo_synthesis</code></li>
+<li><strong>Verification Boundary</strong>: Catalog behavior model (behavior_model) with registered CLI modes; only static catalog metadata and read-only CLI discovery are established in the current non-biological baseline, and CLI mode registration does not imply full live workflow verification.</li>
+</ul>
+</div>
+</div>
+<h2 id="cli-command-reference">CLI Command Reference<a class="headerlink" href="#cli-command-reference" title="Permanent link">&para;</a></h2>
+<p>Examples below use device instance <code>mermade</code> in the simulated layout for <code>official_ops_mermade_192e_oligo_v1</code> (in other layouts, run <code>labdojo list --kind devices</code> to check the instance name).</p>
+<h3 id="copyable-cli-examples">Copyable CLI Examples<a class="headerlink" href="#copyable-cli-examples" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># Inspect device schema and available actions</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>labdojo<span class="w"> </span>describe<span class="w"> </span>mermade<span class="w"> </span>--available
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="c1"># Read public device state</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>labdojo<span class="w"> </span><span class="nb">read</span><span class="w"> </span>mermade
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="c1"># Invoke a sample action (minimal required arguments + idempotent --request-id)</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>labdojo<span class="w"> </span>call<span class="w"> </span>mermade<span class="w"> </span>load_plate<span class="w"> </span>--labware<span class="w"> </span>plate_1<span class="w"> </span>--position<span class="w"> </span>left<span class="w"> </span>--request-id<span class="w"> </span>req-001
+</code></pre></div>
+<h3 id="official-actions-overview-stationactions">Official Actions Overview (<code>Station.actions</code>)<a class="headerlink" href="#official-actions-overview-stationactions" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Mode</th>
+<th>Needs Plate</th>
+<th>Cancellable</th>
+<th>Category</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>open_head_door</code></td>
+<td>sync</td>
+<td>no</td>
+<td>no</td>
+<td><code>actions</code></td>
+<td>Open the injection head access door; the deck cannot move while it is open</td>
+</tr>
+<tr>
+<td><code>close_head_door</code></td>
+<td>sync</td>
+<td>no</td>
+<td>no</td>
+<td><code>actions</code></td>
+<td>Close the injection head access door before a synthesis</td>
+</tr>
+<tr>
+<td><code>load_plate</code></td>
+<td>sync</td>
+<td>no</td>
+<td>no</td>
+<td><code>actions</code></td>
+<td>Place a column plate from the bench on a plate position of the device</td>
+</tr>
+<tr>
+<td><code>start_synthesis</code></td>
+<td>async (<code>wait</code>)</td>
+<td>no</td>
+<td>yes (<code>cancel</code>)</td>
+<td><code>actions</code></td>
+<td>Run the synthesis method on the given columns of the loaded plate</td>
+</tr>
+<tr>
+<td><code>cleave_deprotect_desalt</code></td>
+<td>async (<code>wait</code>)</td>
+<td>no</td>
+<td>yes (<code>cancel</code>)</td>
+<td><code>actions</code></td>
+<td>Cleave the product off the support, remove the base protecting groups and desalt the pooled columns into a Workcell reagent stock (one duration, hidden recovery)</td>
+</tr>
+<tr>
+<td><code>standby</code></td>
+<td>sync</td>
+<td>no</td>
+<td>no</td>
+<td><code>actions</code></td>
+<td>Place the MerMade 192E into standby (resets lines_primed and manifolds_flushed).</td>
+</tr>
+<tr>
+<td><code>prime_reagent_lines</code></td>
+<td>async (<code>wait</code>)</td>
+<td>no</td>
+<td>yes (<code>cancel</code>)</td>
+<td><code>actions</code></td>
+<td>Prime all seven MerMade reagent delivery lines to expel air (consumes 1.2 mL per bottle booked to waste).</td>
+</tr>
+<tr>
+<td><code>flush_manifolds</code></td>
+<td>async (<code>wait</code>)</td>
+<td>no</td>
+<td>yes (<code>cancel</code>)</td>
+<td><code>actions</code></td>
+<td>Flush synthesis manifolds and vacuum chamber with anhydrous acetonitrile wash solvent (3.0 mL to waste).</td>
+</tr>
+<tr>
+<td><code>vacuum_check</code></td>
+<td>async (<code>wait</code>)</td>
+<td>no</td>
+<td>yes (<code>cancel</code>)</td>
+<td><code>actions</code></td>
+<td>Check column plate vacuum seal integrity (reveals plate_vacuum_ok only upon full completion).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="action-parameters-and-returns">Action Parameters and Returns<a class="headerlink" href="#action-parameters-and-returns" title="Permanent link">&para;</a></h3>
+<h4 id="open_head_door"><code>open_head_door</code><a class="headerlink" href="#open_head_door" title="Permanent link">&para;</a></h4>
+<p>Open the injection head access door; the deck cannot move while it is open</p>
+<ul>
+<li><strong>Preconditions</strong>: device idle; the door interlock stops the deck while the door is open</li>
+<li><strong>Execution</strong>: synchronous; needs plate: no; cancellable: no</li>
+<li><strong>CLI Example</strong>: <code>labdojo call mermade open_head_door --request-id req-001</code></li>
+</ul>
+<p>Arguments: none.</p>
+<table>
+<thead>
+<tr>
+<th>Return Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>head_door_open</code></td>
+<td>injection head access door state</td>
+</tr>
+</tbody>
+</table>
+<h4 id="close_head_door"><code>close_head_door</code><a class="headerlink" href="#close_head_door" title="Permanent link">&para;</a></h4>
+<p>Close the injection head access door before a synthesis</p>
+<ul>
+<li><strong>Preconditions</strong>: none</li>
+<li><strong>Execution</strong>: synchronous; needs plate: no; cancellable: no</li>
+<li><strong>CLI Example</strong>: <code>labdojo call mermade close_head_door --request-id req-001</code></li>
+</ul>
+<p>Arguments: none.</p>
+<table>
+<thead>
+<tr>
+<th>Return Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>head_door_open</code></td>
+<td>injection head access door state</td>
+</tr>
+</tbody>
+</table>
+<h4 id="load_plate"><code>load_plate</code><a class="headerlink" href="#load_plate" title="Permanent link">&para;</a></h4>
+<p>Place a column plate from the bench on a plate position of the device</p>
+<ul>
+<li><strong>Preconditions</strong>: the labware is on the bench, the position is free and the device is not faulted</li>
+<li><strong>Execution</strong>: synchronous; needs plate: no; cancellable: no</li>
+<li><strong>CLI Example</strong>: <code>labdojo call mermade load_plate --labware plate_1 --position left --request-id req-001</code></li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Unit</th>
+<th>Bounds / Enum / Default</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>labware</code></td>
+<td><code>string</code></td>
+<td>-</td>
+<td>none</td>
+<td>yes</td>
+<td>column plate ID from list --kind labware, with device and position unset</td>
+</tr>
+<tr>
+<td><code>position</code></td>
+<td><code>string</code></td>
+<td>-</td>
+<td><code>left</code>, <code>right</code></td>
+<td>yes</td>
+<td>plate position of the column plate</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Return Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>plate</code></td>
+<td>loaded column plate ID</td>
+</tr>
+<tr>
+<td><code>position</code></td>
+<td>plate position of the loaded plate</td>
+</tr>
+</tbody>
+</table>
+<h4 id="start_synthesis"><code>start_synthesis</code><a class="headerlink" href="#start_synthesis" title="Permanent link">&para;</a></h4>
+<p>Run the synthesis method on the given columns of the loaded plate</p>
+<ul>
+<li><strong>Preconditions</strong>: column plate at the chosen position, the head door closed, one length per column and reagent bottles holding the volumes of the run; instrument awake; complete prime_reagent_lines, flush_manifolds, and vacuum_check for full-length oligonucleotide synthesis.</li>
+<li><strong>Execution</strong>: asynchronous (returns <code>job</code>; complete via <code>wait</code>); needs plate: no; cancellable: supported (<code>cancel</code>)</li>
+<li><strong>CLI Example</strong>: <code>labdojo call mermade start_synthesis --plate left --columns example --lengths example --request-id req-001</code></li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Unit</th>
+<th>Bounds / Enum / Default</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>plate</code></td>
+<td><code>string</code></td>
+<td>-</td>
+<td><code>left</code>, <code>right</code></td>
+<td>yes</td>
+<td>plate position of the run</td>
+</tr>
+<tr>
+<td><code>columns</code></td>
+<td><code>string</code></td>
+<td>-</td>
+<td>none</td>
+<td>yes</td>
+<td>comma-separated column names of the plate, for example "A1,B1"</td>
+</tr>
+<tr>
+<td><code>lengths</code></td>
+<td><code>string</code></td>
+<td>-</td>
+<td>none</td>
+<td>yes</td>
+<td>comma-separated lengths of the columns in units, one per column, 1 to 60</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Return Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>columns</code></td>
+<td>one entry per column of a synthesis run</td>
+</tr>
+<tr>
+<td><code>columns[].column</code></td>
+<td>column name</td>
+</tr>
+<tr>
+<td><code>columns[].length</code></td>
+<td>units of the method for that column</td>
+</tr>
+<tr>
+<td><code>columns[].completed_cycles</code></td>
+<td>couplings finished</td>
+</tr>
+<tr>
+<td><code>columns[].finished</code></td>
+<td>the column reached its length and the final step ran</td>
+</tr>
+<tr>
+<td><code>reagents_used_ml</code></td>
+<td>volume drawn per reagent position (mL)</td>
+</tr>
+<tr>
+<td><code>reagents_used_ml.monomer_N</code></td>
+<td>monomer solution</td>
+</tr>
+<tr>
+<td><code>reagents_used_ml.activator</code></td>
+<td>activator solution</td>
+</tr>
+<tr>
+<td><code>reagents_used_ml.oxidation</code></td>
+<td>oxidation solution</td>
+</tr>
+<tr>
+<td><code>reagents_used_ml.cap_a</code></td>
+<td>capping A</td>
+</tr>
+<tr>
+<td><code>reagents_used_ml.cap_b</code></td>
+<td>capping B</td>
+</tr>
+<tr>
+<td><code>reagents_used_ml.detritylation</code></td>
+<td>detritylation solution</td>
+</tr>
+<tr>
+<td><code>reagents_used_ml.wash</code></td>
+<td>wash solvent</td>
+</tr>
+<tr>
+<td><code>duration_s</code></td>
+<td>run time</td>
+</tr>
+</tbody>
+</table>
+<h4 id="cleave_deprotect_desalt"><code>cleave_deprotect_desalt</code><a class="headerlink" href="#cleave_deprotect_desalt" title="Permanent link">&para;</a></h4>
+<p>Cleave the product off the support, remove the base protecting groups and desalt the pooled columns into a Workcell reagent stock (one duration, hidden recovery)</p>
+<ul>
+<li><strong>Preconditions</strong>: a finished synthesis on every selected column that has yet to be harvested, one primer length per stock, and a stock name that does not exist yet</li>
+<li><strong>Execution</strong>: asynchronous (returns <code>job</code>; complete via <code>wait</code>); needs plate: no; cancellable: supported (<code>cancel</code>)</li>
+<li><strong>CLI Example</strong>: <code>labdojo call mermade cleave_deprotect_desalt --plate left --columns example --to-stock example --volume-ul 1.0 --request-id req-001</code></li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Unit</th>
+<th>Bounds / Enum / Default</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>plate</code></td>
+<td><code>string</code></td>
+<td>-</td>
+<td><code>left</code>, <code>right</code></td>
+<td>yes</td>
+<td>plate position of the run</td>
+</tr>
+<tr>
+<td><code>columns</code></td>
+<td><code>string</code></td>
+<td>-</td>
+<td>none</td>
+<td>yes</td>
+<td>comma-separated column names to harvest, one primer length per stock</td>
+</tr>
+<tr>
+<td><code>to_stock</code></td>
+<td><code>string</code></td>
+<td>-</td>
+<td>none</td>
+<td>yes</td>
+<td>name of the workcell reagent stock that receives the primer</td>
+</tr>
+<tr>
+<td><code>volume_ul</code></td>
+<td><code>number</code></td>
+<td>µL</td>
+<td>[1.0, 2000.0]</td>
+<td>yes</td>
+<td>volume of the stock solution</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Return Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>handoff_plate</code></td>
+<td>plate position of the handoff</td>
+</tr>
+<tr>
+<td><code>handoff_columns</code></td>
+<td>harvested columns of the handoff</td>
+</tr>
+<tr>
+<td><code>handoff_stock</code></td>
+<td>stock name that received the primer</td>
+</tr>
+<tr>
+<td><code>handoff_volume_ul</code></td>
+<td>stock volume</td>
+</tr>
+<tr>
+<td><code>handoff_length_nt</code></td>
+<td>primer length of the handoff</td>
+</tr>
+<tr>
+<td><code>nominal_scale_pmol</code></td>
+<td>nominal column scale of the harvested columns</td>
+</tr>
+<tr>
+<td><code>nominal_concentration_uM</code></td>
+<td>nominal primer concentration of the stock</td>
+</tr>
+<tr>
+<td><code>handoff_completed</code></td>
+<td>the handoff job reached its end and the stock was created</td>
+</tr>
+</tbody>
+</table>
+<h4 id="standby"><code>standby</code><a class="headerlink" href="#standby" title="Permanent link">&para;</a></h4>
+<p>Place the MerMade 192E into standby (resets lines_primed and manifolds_flushed).</p>
+<ul>
+<li><strong>Preconditions</strong>: Device idle and recovered.</li>
+<li><strong>Execution</strong>: synchronous; needs plate: no; cancellable: no</li>
+<li><strong>CLI Example</strong>: <code>labdojo call mermade standby --request-id req-001</code></li>
+</ul>
+<p>Arguments: none.</p>
+<table>
+<thead>
+<tr>
+<th>Return Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>standby</code></td>
+<td>Whether the MerMade 192E is in standby</td>
+</tr>
+<tr>
+<td><code>lines_primed</code></td>
+<td>Whether reagent lines remain primed</td>
+</tr>
+<tr>
+<td><code>manifolds_flushed</code></td>
+<td>Whether manifolds remain flushed</td>
+</tr>
+</tbody>
+</table>
+<h4 id="prime_reagent_lines"><code>prime_reagent_lines</code><a class="headerlink" href="#prime_reagent_lines" title="Permanent link">&para;</a></h4>
+<p>Prime all seven MerMade reagent delivery lines to expel air (consumes 1.2 mL per bottle booked to waste).</p>
+<ul>
+<li><strong>Preconditions</strong>: Device idle, recovered, head door closed, and reagent bottles sufficiently filled. Cancellable.</li>
+<li><strong>Execution</strong>: asynchronous (returns <code>job</code>; complete via <code>wait</code>); needs plate: no; cancellable: supported (<code>cancel</code>)</li>
+<li><strong>CLI Example</strong>: <code>labdojo call mermade prime_reagent_lines --request-id req-001</code></li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Unit</th>
+<th>Bounds / Enum / Default</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>duration_s</code></td>
+<td><code>number</code></td>
+<td>s</td>
+<td>[20.0, 300.0]; default <code>120.0</code></td>
+<td>no</td>
+<td>reagent line priming duration (default 120 s)</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Return Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lines_primed</code></td>
+<td>Whether reagent line priming reached &gt;= 90 s threshold</td>
+</tr>
+<tr>
+<td><code>standby</code></td>
+<td>Whether the instrument remains in standby</td>
+</tr>
+<tr>
+<td><code>elapsed_s</code></td>
+<td>Elapsed priming duration</td>
+</tr>
+</tbody>
+</table>
+<h4 id="flush_manifolds"><code>flush_manifolds</code><a class="headerlink" href="#flush_manifolds" title="Permanent link">&para;</a></h4>
+<p>Flush synthesis manifolds and vacuum chamber with anhydrous acetonitrile wash solvent (3.0 mL to waste).</p>
+<ul>
+<li><strong>Preconditions</strong>: Device idle, recovered, head door closed, and wash bottle sufficiently filled. Cancellable.</li>
+<li><strong>Execution</strong>: asynchronous (returns <code>job</code>; complete via <code>wait</code>); needs plate: no; cancellable: supported (<code>cancel</code>)</li>
+<li><strong>CLI Example</strong>: <code>labdojo call mermade flush_manifolds --request-id req-001</code></li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Unit</th>
+<th>Bounds / Enum / Default</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>duration_s</code></td>
+<td><code>number</code></td>
+<td>s</td>
+<td>[15.0, 300.0]; default <code>90.0</code></td>
+<td>no</td>
+<td>manifold flush duration (default 90 s)</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Return Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>manifolds_flushed</code></td>
+<td>Whether anhydrous manifold flush reached &gt;= 60 s threshold</td>
+</tr>
+<tr>
+<td><code>standby</code></td>
+<td>Whether the instrument remains in standby</td>
+</tr>
+<tr>
+<td><code>elapsed_s</code></td>
+<td>Elapsed flush duration</td>
+</tr>
+</tbody>
+</table>
+<h4 id="vacuum_check"><code>vacuum_check</code><a class="headerlink" href="#vacuum_check" title="Permanent link">&para;</a></h4>
+<p>Check column plate vacuum seal integrity (reveals plate_vacuum_ok only upon full completion).</p>
+<ul>
+<li><strong>Preconditions</strong>: Device idle, recovered, awake, head door closed, and at least one column plate loaded. Cancellable.</li>
+<li><strong>Execution</strong>: asynchronous (returns <code>job</code>; complete via <code>wait</code>); needs plate: no; cancellable: supported (<code>cancel</code>)</li>
+<li><strong>CLI Example</strong>: <code>labdojo call mermade vacuum_check --request-id req-001</code></li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Unit</th>
+<th>Bounds / Enum / Default</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>plate</code></td>
+<td><code>string</code></td>
+<td>-</td>
+<td><code>left</code>, <code>right</code></td>
+<td>no</td>
+<td>optional target column plate position (left or right; defaults to all loaded plates)</td>
+</tr>
+<tr>
+<td><code>duration_s</code></td>
+<td><code>number</code></td>
+<td>s</td>
+<td>[10.0, 120.0]; default <code>45.0</code></td>
+<td>no</td>
+<td>vacuum seal check duration (default 45 s)</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Return Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>vacuum_checked</code></td>
+<td>Whether vacuum seal test completed &gt;= 30 s threshold</td>
+</tr>
+<tr>
+<td><code>plate_vacuum_ok</code></td>
+<td>Map of checked plate positions to vacuum seal pass booleans (null on early cancel)</td>
+</tr>
+<tr>
+<td><code>elapsed_s</code></td>
+<td>Elapsed vacuum check duration</td>
+</tr>
+</tbody>
+</table>
+<h2 id="fault-codes-and-recovery-stationfaults">Fault Codes and Recovery (<code>Station.faults</code>)<a class="headerlink" href="#fault-codes-and-recovery-stationfaults" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Fault Code</th>
+<th>Description</th>
+<th>Recommended Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>instrument_fault</code></td>
+<td>The instrument encountered a runtime fault during the job.</td>
+<td>recover the device, inspect loaded labware and rerun</td>
+</tr>
+<tr>
+<td><code>DeviceBusy</code></td>
+<td>This device is running a job.</td>
+<td>wait for the job to end or cancel it first</td>
+</tr>
+<tr>
+<td><code>DeviceFaulted</code></td>
+<td>The device reports a fault and refuses jobs until it is reset.</td>
+<td>recover the device first</td>
+</tr>
+<tr>
+<td><code>CarrierMissing</code></td>
+<td>A required container is not loaded at the named position.</td>
+<td>load the required container at the position</td>
+</tr>
+<tr>
+<td><code>PositionOccupied</code></td>
+<td>The position already holds a container.</td>
+<td>unload the position or choose a free position</td>
+</tr>
+<tr>
+<td><code>IncompatibleLabware</code></td>
+<td>The carrier format does not fit the requested position.</td>
+<td>load labware of a supported format</td>
+</tr>
+<tr>
+<td><code>InsufficientSample</code></td>
+<td>A loaded container holds too little sample or reagent for the method.</td>
+<td>load a container with enough sample or reagent</td>
+</tr>
+<tr>
+<td><code>CommandRejected</code></td>
+<td>The workcell or instrument refused the operation.</td>
+<td>check the device state and preconditions</td>
+</tr>
+<tr>
+<td><code>CancelNotSupported</code></td>
+<td>This job cannot be stopped before its end.</td>
+<td>wait for the job to end</td>
+</tr>
+<tr>
+<td><code>NoActiveJob</code></td>
+<td>The device has no running job.</td>
+<td>start a job first</td>
+</tr>
+<tr>
+<td><code>HeadDoorOpen</code></td>
+<td>The MerMade 192E injection head access door is open.</td>
+<td>call close_head_door before priming, flushing, checking vacuum, or synthesizing</td>
+</tr>
+<tr>
+<td><code>DeviceInStandby</code></td>
+<td>The MerMade 192E is in standby.</td>
+<td>call prime_reagent_lines or flush_manifolds before vacuum_check or synthesis</td>
+</tr>
+<tr>
+<td><code>InsufficientReagent</code></td>
+<td>A reagent or wash bottle holds insufficient liquid for the preparation step.</td>
+<td>refill the depleted bottle before priming or flushing</td>
+</tr>
+</tbody>
+</table>
+<h2 id="linked-public-cli-scenarios">Linked Public CLI Scenarios<a class="headerlink" href="#linked-public-cli-scenarios" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Scenario ID</th>
+<th>Mode</th>
+<th>Scenario File</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>official_ops_mermade_192e_oligo_v1</code></td>
+<td><code>official_ops</code></td>
+<td><code>labdojo/cli/scenarios/official_ops_mermade_192e_oligo_v1.toml</code></td>
+</tr>
+<tr>
+<td><code>official_ops_workcell_dna_qc_pipeline_v1</code></td>
+<td><code>official_ops</code></td>
+<td><code>labdojo/cli/scenarios/official_ops_workcell_dna_qc_pipeline_v1.toml</code></td>
+</tr>
+<tr>
+<td><code>dna_chain_query_dev</code></td>
+<td>standard / dev</td>
+<td><code>labdojo/cli/scenarios/dna_chain_query_dev.toml</code></td>
+</tr>
+<tr>
+<td><code>dna_synthesis_dev</code></td>
+<td>standard / dev</td>
+<td><code>labdojo/cli/scenarios/dna_synthesis_dev.toml</code></td>
+</tr>
+</tbody>
+</table>
+<p>Launch a local session for a linked scenario:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>labdojo<span class="w"> </span>serve<span class="w"> </span>--scenario<span class="w"> </span>labdojo/cli/scenarios/official_ops_mermade_192e_oligo_v1.toml
+</code></pre></div>
+<p>Return to <a href="../../nucleic-acid-and-cell/">Nucleic Acid, Cell, Flow and Magnetic Bead Systems</a> or <a href="../../">Instrument Catalog</a>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.sections", "navigation.indexes", "navigation.top", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../assets/javascripts/wiki_lightbox.js"></script>
+      
+    
+  </body>
+</html>

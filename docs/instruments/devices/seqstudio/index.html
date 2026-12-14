@@ -1,0 +1,2655 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Bilingual LabDojo developer documentation for wet-lab simulation, the CLI, and evaluation.">
+      
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Seqstudio - LabDojo</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/site-shell.css">
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/wiki_shell.css">
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/wiki_instruments.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#seqstudio" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+  
+  
+  
+  
+  <header class="md-header site-nav labdojo-doc-header" data-md-component="header">
+    <nav class="nav-inner" aria-label="Site navigation">
+      <label class="md-header__button md-icon" for="__drawer" aria-label="Documentation sidebar">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+      </label>
+      <a class="wordmark" href="../../../../">
+        <img src="../../../assets/labdojo-lockup.png" width="1376" height="372" alt="LabDojo">
+      </a>
+      <ul class="nav-links">
+        <li><a href="../../../../#instruments">Instruments</a></li>
+        <li><a href="../../../../#pipelines">Pipelines &amp; CLI</a></li>
+        <li><a href="../../../../#architecture">Workcells</a></li>
+        <li><a href="../../../../replays.html">Replays</a></li>
+        <li><a href="../../../" >Docs</a></li>
+      </ul>
+      <div class="nav-right">
+        
+          <label class="md-header__button md-icon" for="__search" aria-label="Search">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+          </label>
+          <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+        
+        
+          <a class="lang-toggle" href="../../../zh/instruments/devices/seqstudio/" hreflang="zh"
+             aria-label="Switch to Chinese">
+            <span class="lang-opt is-active" aria-hidden="true">EN</span>
+            <span class="lang-sep" aria-hidden="true">/</span>
+            <span class="lang-opt" aria-hidden="true">中文</span>
+          </a>
+        
+      </div>
+    </nav>
+  </header>
+
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="LabDojo" class="md-nav__button md-logo" aria-label="LabDojo" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    LabDojo
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting Started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../getting-started/installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../getting-started/quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quickstart
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../getting-started/first-agent-run/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    First Agent Run
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Core Concepts
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Core Concepts
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/samples-and-clock/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Samples and Clock
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/visibility-and-replay/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Visibility and Replay
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/official-ops-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Official Ops Model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interfaces
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Interfaces
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../interfaces/cli-reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../interfaces/action-log-and-errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Action Log and Errors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../interfaces/transport-and-workcell/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Transport and Workcell
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Instruments
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Instruments
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../liquid-and-plate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Liquid Handling and Plate Devices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../nucleic-acid-and-cell/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Nucleic Acid and Cell Systems
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analytical-and-protein/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analytical, Synthesis and Protein Systems
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../transport-and-arms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Transport and Robotic Arms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Developer Guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Developer Guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../developer-guides/add-an-instrument/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Add an Instrument
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../developer-guides/add-cli-and-mcp-adapter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI Adapter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../developer-guides/authoring-scenarios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Authoring Scenarios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../developer-guides/multi-instrument-workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multi-Instrument Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../developer-guides/custom-3d-assets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Custom 3D Assets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Panel and Replay
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Panel and Replay
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../panel-and-replay/web-panel-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web Panel Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../panel-and-replay/replay-studio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Replay Studio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../panel-and-replay/panel-http-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Panel HTTP API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quality and Contributing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Quality and Contributing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../quality-and-contributing/testing-and-gates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Testing and Gates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../quality-and-contributing/versioning-and-compat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Versioning and Compatibility
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../quality-and-contributing/faq-and-troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FAQ and Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#cli-command-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CLI Command Reference
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="CLI Command Reference">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#copyable-cli-examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Copyable CLI Examples
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#official-actions-overview-stationactions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Official Actions Overview (Station.actions)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#action-parameters-and-returns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Action Parameters and Returns
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Action Parameters and Returns">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#open_door" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        open_door
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#close_door" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        close_door
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#apply_septa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        apply_septa
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#remove_septa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        remove_septa
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#install_cartridge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        install_cartridge
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        run
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reinject" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        reinject
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stop
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analyze" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        analyze
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#recover" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        recover
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#prime_polymer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        prime_polymer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spatial_calibration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        spatial_calibration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#preheat_oven" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        preheat_oven
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#standby" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        standby
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fault-codes-and-recovery-stationfaults" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fault Codes and Recovery (Station.faults)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#linked-public-cli-scenarios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Linked Public CLI Scenarios
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<!-- GENERATED BY labdojo.tools.build_wiki_reference: DO NOT EDIT MANUALLY -->
+
+<div class="ld-breadcrumb">
+<p><a href="../../">Instrument Catalog</a> / <a href="../../nucleic-acid-and-cell/">Nucleic Acid, Cell, Flow and Magnetic Bead Systems</a> / <code>seqstudio</code></p>
+</div>
+<h1 id="seqstudio">SeqStudio 遗传分析仪<a class="headerlink" href="#seqstudio" title="Permanent link">&para;</a></h1>
+<div class="ld-device-hero">
+<div class="ld-device-hero-media">
+<p><img alt="SeqStudio 遗传分析仪" loading="eager" src="../../../assets/instruments/seqstudio.webp" /></p>
+</div>
+<div class="ld-device-hero-info">
+<ul>
+<li><strong>Asset ID</strong>: <code>seqstudio</code></li>
+<li><strong>Default Scene Instance</strong>: <code>seqstudio</code> (from <code>official_ops_seqstudio_sanger_v1</code>)</li>
+<li><strong>Display Name</strong>: SeqStudio 遗传分析仪</li>
+<li><strong>Role Label</strong>: Applied Biosystems SeqStudio Genetic Analyzer</li>
+<li><strong>Category</strong>: <a href="../../nucleic-acid-and-cell/">Nucleic Acid, Cell, Flow and Magnetic Bead Systems</a></li>
+<li><strong>Catalog File</strong>: <code>dna_chain_assets.toml</code></li>
+<li><strong>Catalog Behavior Tag</strong>: Behavior model (<code>behavior_model</code>)</li>
+<li><strong>CLI Mode Registration</strong>: CLI registered (<code>official_ops</code>) (14 actions); registered modes: <code>default</code>, <code>opt_in</code>, <code>official_ops</code></li>
+<li><strong>Static Catalog Capabilities</strong>: <code>capillary_electrophoresis</code>, <code>sanger_sequencing</code></li>
+<li><strong>Verification Boundary</strong>: Catalog behavior model (behavior_model) with registered CLI modes; only static catalog metadata and read-only CLI discovery are established in the current non-biological baseline, and CLI mode registration does not imply full live workflow verification.</li>
+</ul>
+</div>
+</div>
+<h2 id="cli-command-reference">CLI Command Reference<a class="headerlink" href="#cli-command-reference" title="Permanent link">&para;</a></h2>
+<p>Examples below use device instance <code>seqstudio</code> in the simulated layout for <code>official_ops_seqstudio_sanger_v1</code> (in other layouts, run <code>labdojo list --kind devices</code> to check the instance name).</p>
+<h3 id="copyable-cli-examples">Copyable CLI Examples<a class="headerlink" href="#copyable-cli-examples" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># Inspect device schema and available actions</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>labdojo<span class="w"> </span>describe<span class="w"> </span>seqstudio<span class="w"> </span>--available
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="c1"># Read public device state</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>labdojo<span class="w"> </span><span class="nb">read</span><span class="w"> </span>seqstudio
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="c1"># Invoke a sample action (minimal required arguments + idempotent --request-id)</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>labdojo<span class="w"> </span>call<span class="w"> </span>seqstudio<span class="w"> </span>apply_septa<span class="w"> </span>--request-id<span class="w"> </span>req-001
+</code></pre></div>
+<h3 id="official-actions-overview-stationactions">Official Actions Overview (<code>Station.actions</code>)<a class="headerlink" href="#official-actions-overview-stationactions" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Mode</th>
+<th>Needs Plate</th>
+<th>Cancellable</th>
+<th>Category</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>open_door</code></td>
+<td>sync</td>
+<td>no</td>
+<td>no</td>
+<td><code>actions</code></td>
+<td>open the door</td>
+</tr>
+<tr>
+<td><code>close_door</code></td>
+<td>sync</td>
+<td>no</td>
+<td>no</td>
+<td><code>actions</code></td>
+<td>close the door</td>
+</tr>
+<tr>
+<td><code>apply_septa</code></td>
+<td>sync</td>
+<td>no</td>
+<td>no</td>
+<td><code>actions</code></td>
+<td>fit pierceable septa on the seated plate</td>
+</tr>
+<tr>
+<td><code>remove_septa</code></td>
+<td>sync</td>
+<td>no</td>
+<td>no</td>
+<td><code>actions</code></td>
+<td>remove pierceable septa on the seated plate</td>
+</tr>
+<tr>
+<td><code>install_cartridge</code></td>
+<td>sync</td>
+<td>no</td>
+<td>no</td>
+<td><code>actions</code></td>
+<td>install a SeqStudio v2 cartridge</td>
+</tr>
+<tr>
+<td><code>run</code></td>
+<td>async (<code>wait</code>)</td>
+<td>no</td>
+<td>yes (<code>stop</code>)</td>
+<td><code>actions</code></td>
+<td>sequence selected wells</td>
+</tr>
+<tr>
+<td><code>reinject</code></td>
+<td>async (<code>wait</code>)</td>
+<td>no</td>
+<td>yes (<code>stop</code>)</td>
+<td><code>actions</code></td>
+<td>repeat selected wells from a settled job on the same plate</td>
+</tr>
+<tr>
+<td><code>stop</code></td>
+<td>sync</td>
+<td>no</td>
+<td>no</td>
+<td><code>actions</code></td>
+<td>stop the active job and retain settled groups</td>
+</tr>
+<tr>
+<td><code>analyze</code></td>
+<td>sync</td>
+<td>no</td>
+<td>no</td>
+<td><code>actions</code></td>
+<td>retrieve quality and base calls from settled groups</td>
+</tr>
+<tr>
+<td><code>recover</code></td>
+<td>sync</td>
+<td>no</td>
+<td>no</td>
+<td><code>actions</code></td>
+<td>reset a faulted sequencer</td>
+</tr>
+<tr>
+<td><code>prime_polymer</code></td>
+<td>async (<code>wait</code>)</td>
+<td>no</td>
+<td>yes (<code>cancel</code>)</td>
+<td><code>actions</code></td>
+<td>Fill the 4-capillary SeqStudio array with bubble-free POP-1 polymer (wakes from standby).</td>
+</tr>
+<tr>
+<td><code>spatial_calibration</code></td>
+<td>async (<code>wait</code>)</td>
+<td>no</td>
+<td>yes (<code>cancel</code>)</td>
+<td><code>actions</code></td>
+<td>Align the 4-capillary optical array and dye matrix to prevent spectral pull-up.</td>
+</tr>
+<tr>
+<td><code>preheat_oven</code></td>
+<td>async (<code>wait</code>)</td>
+<td>no</td>
+<td>yes (<code>cancel</code>)</td>
+<td><code>actions</code></td>
+<td>Preheat and stabilize the capillary electrophoresis oven to nominal 60 C (wakes from standby).</td>
+</tr>
+<tr>
+<td><code>standby</code></td>
+<td>sync</td>
+<td>no</td>
+<td>no</td>
+<td><code>actions</code></td>
+<td>Place the SeqStudio into standby (resets oven_ready, polymer_primed, and cools oven to ambient).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="action-parameters-and-returns">Action Parameters and Returns<a class="headerlink" href="#action-parameters-and-returns" title="Permanent link">&para;</a></h3>
+<h4 id="open_door"><code>open_door</code><a class="headerlink" href="#open_door" title="Permanent link">&para;</a></h4>
+<p>open the door</p>
+<ul>
+<li><strong>Preconditions</strong>: no running job and the door closed</li>
+<li><strong>Execution</strong>: synchronous; needs plate: no; cancellable: no</li>
+<li><strong>CLI Example</strong>: <code>labdojo call seqstudio open_door --request-id req-001</code></li>
+</ul>
+<p>Arguments: none.</p>
+<table>
+<thead>
+<tr>
+<th>Return Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>door_open</code></td>
+<td>whether the door is open after the action</td>
+</tr>
+</tbody>
+</table>
+<h4 id="close_door"><code>close_door</code><a class="headerlink" href="#close_door" title="Permanent link">&para;</a></h4>
+<p>close the door</p>
+<ul>
+<li><strong>Preconditions</strong>: no running job and the door open</li>
+<li><strong>Execution</strong>: synchronous; needs plate: no; cancellable: no</li>
+<li><strong>CLI Example</strong>: <code>labdojo call seqstudio close_door --request-id req-001</code></li>
+</ul>
+<p>Arguments: none.</p>
+<table>
+<thead>
+<tr>
+<th>Return Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>door_open</code></td>
+<td>whether the door is open after the action</td>
+</tr>
+</tbody>
+</table>
+<h4 id="apply_septa"><code>apply_septa</code><a class="headerlink" href="#apply_septa" title="Permanent link">&para;</a></h4>
+<p>fit pierceable septa on the seated plate</p>
+<ul>
+<li><strong>Preconditions</strong>: Idle, door open, and seated plate unsealed.</li>
+<li><strong>Execution</strong>: synchronous; needs plate: no; cancellable: no</li>
+<li><strong>CLI Example</strong>: <code>labdojo call seqstudio apply_septa --request-id req-001</code></li>
+</ul>
+<p>Arguments: none.</p>
+<table>
+<thead>
+<tr>
+<th>Return Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>plate_seal</code></td>
+<td>seal state after fitting or removing septa</td>
+</tr>
+</tbody>
+</table>
+<h4 id="remove_septa"><code>remove_septa</code><a class="headerlink" href="#remove_septa" title="Permanent link">&para;</a></h4>
+<p>remove pierceable septa on the seated plate</p>
+<ul>
+<li><strong>Preconditions</strong>: Idle, door open, and seated plate fitted with septa.</li>
+<li><strong>Execution</strong>: synchronous; needs plate: no; cancellable: no</li>
+<li><strong>CLI Example</strong>: <code>labdojo call seqstudio remove_septa --request-id req-001</code></li>
+</ul>
+<p>Arguments: none.</p>
+<table>
+<thead>
+<tr>
+<th>Return Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>plate_seal</code></td>
+<td>seal state after fitting or removing septa</td>
+</tr>
+</tbody>
+</table>
+<h4 id="install_cartridge"><code>install_cartridge</code><a class="headerlink" href="#install_cartridge" title="Permanent link">&para;</a></h4>
+<p>install a SeqStudio v2 cartridge</p>
+<ul>
+<li><strong>Preconditions</strong>: Idle and door open.</li>
+<li><strong>Execution</strong>: synchronous; needs plate: no; cancellable: no</li>
+<li><strong>CLI Example</strong>: <code>labdojo call seqstudio install_cartridge --request-id req-001</code></li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Unit</th>
+<th>Bounds / Enum / Default</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>remaining</code></td>
+<td><code>integer</code></td>
+<td>-</td>
+<td>[0, 250]</td>
+<td>no</td>
+<td>remaining v2 injections at installation, expressed as a whole number</td>
+</tr>
+<tr>
+<td><code>expires_s</code></td>
+<td><code>number</code></td>
+<td>s</td>
+<td>[0, ]</td>
+<td>no</td>
+<td>package expiration as a numeric simulation timestamp in seconds. A duration literal such as 3600s is also accepted.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Return Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cartridge</code></td>
+<td>installation time, expiration time and remaining injections, or null</td>
+</tr>
+</tbody>
+</table>
+<h4 id="run"><code>run</code><a class="headerlink" href="#run" title="Permanent link">&para;</a></h4>
+<p>sequence selected wells</p>
+<ul>
+<li><strong>Preconditions</strong>: Idle, door closed, seated plate with septa, sufficient nominal liquid and cartridge capacity. Instrument awake; complete prime_polymer, spatial_calibration, and preheat_oven (60 C) for full read length and QV.</li>
+<li><strong>Execution</strong>: asynchronous (returns <code>job</code>; complete via <code>wait</code>); needs plate: no; cancellable: supported (<code>stop</code>)</li>
+<li><strong>CLI Example</strong>: <code>labdojo call seqstudio run --wells A1 --request-id req-001</code></li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Unit</th>
+<th>Bounds / Enum / Default</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>wells</code></td>
+<td><code>wells</code></td>
+<td>-</td>
+<td>none</td>
+<td>yes</td>
+<td>distinct 96-well positions. Use --wells A1,B1 or a JSON array under --args. The CLI also normalizes comma-separated string values inside --args.</td>
+</tr>
+<tr>
+<td><code>module</code></td>
+<td><code>string</code></td>
+<td>-</td>
+<td><code>ShortSeq</code>, <code>MediumSeq</code>, <code>LongSeq</code></td>
+<td>no</td>
+<td>ShortSeq (1800 s per group), MediumSeq (2700 s per group), LongSeq (7200 s per group). Omit to use ShortSeq.</td>
+</tr>
+<tr>
+<td><code>preparation</code></td>
+<td><code>string</code></td>
+<td>-</td>
+<td><code>hidi</code>, <code>xterminator</code></td>
+<td>no</td>
+<td>sample preparation: hidi or xterminator. Omit to use hidi.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Return Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>groups_completed</code></td>
+<td>number of settled injection groups</td>
+</tr>
+<tr>
+<td><code>wells</code></td>
+<td>settled wells with status, quality, signal and base calls</td>
+</tr>
+<tr>
+<td><code>wells.status</code></td>
+<td>per-well read status</td>
+</tr>
+<tr>
+<td><code>wells.crl_qv20_bp</code></td>
+<td>contiguous read length at QV20 in bp</td>
+</tr>
+<tr>
+<td><code>wells.mean_qv</code></td>
+<td>mean quality value</td>
+</tr>
+<tr>
+<td><code>wells.early_mean_qv</code></td>
+<td>mean quality value in the early trace</td>
+</tr>
+<tr>
+<td><code>wells.trace_score</code></td>
+<td>trace quality score</td>
+</tr>
+<tr>
+<td><code>wells.signal_rfu</code></td>
+<td>signal by dye channel in RFU</td>
+</tr>
+<tr>
+<td><code>wells.mixed_base_fraction</code></td>
+<td>estimated fraction of mixed bases</td>
+</tr>
+<tr>
+<td><code>wells.dye_blob</code></td>
+<td>estimated local dye interference</td>
+</tr>
+<tr>
+<td><code>wells.basecalls</code></td>
+<td>called bases</td>
+</tr>
+<tr>
+<td><code>plate_id</code></td>
+<td>plate used by the job</td>
+</tr>
+</tbody>
+</table>
+<h4 id="reinject"><code>reinject</code><a class="headerlink" href="#reinject" title="Permanent link">&para;</a></h4>
+<p>repeat selected wells from a settled job on the same plate</p>
+<ul>
+<li><strong>Preconditions</strong>: Idle, door closed, seated plate with septa, sufficient nominal liquid and cartridge capacity. Instrument awake; complete prime_polymer, spatial_calibration, and preheat_oven (60 C) for full read length and QV.</li>
+<li><strong>Execution</strong>: asynchronous (returns <code>job</code>; complete via <code>wait</code>); needs plate: no; cancellable: supported (<code>stop</code>)</li>
+<li><strong>CLI Example</strong>: <code>labdojo call seqstudio reinject --wells A1 --job example --request-id req-001</code></li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Unit</th>
+<th>Bounds / Enum / Default</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>wells</code></td>
+<td><code>wells</code></td>
+<td>-</td>
+<td>none</td>
+<td>yes</td>
+<td>distinct 96-well positions. Use --wells A1,B1 or a JSON array under --args. The CLI also normalizes comma-separated string values inside --args.</td>
+</tr>
+<tr>
+<td><code>module</code></td>
+<td><code>string</code></td>
+<td>-</td>
+<td><code>ShortSeq</code>, <code>MediumSeq</code>, <code>LongSeq</code></td>
+<td>no</td>
+<td>ShortSeq (1800 s per group), MediumSeq (2700 s per group), LongSeq (7200 s per group). Omit to use the source module.</td>
+</tr>
+<tr>
+<td><code>job</code></td>
+<td><code>string</code></td>
+<td>-</td>
+<td>none</td>
+<td>yes</td>
+<td>CLI handle of a settled sequencing job, such as job-1</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Return Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>groups_completed</code></td>
+<td>number of settled injection groups</td>
+</tr>
+<tr>
+<td><code>wells</code></td>
+<td>settled wells with status, quality, signal and base calls</td>
+</tr>
+<tr>
+<td><code>wells.status</code></td>
+<td>per-well read status</td>
+</tr>
+<tr>
+<td><code>wells.crl_qv20_bp</code></td>
+<td>contiguous read length at QV20 in bp</td>
+</tr>
+<tr>
+<td><code>wells.mean_qv</code></td>
+<td>mean quality value</td>
+</tr>
+<tr>
+<td><code>wells.early_mean_qv</code></td>
+<td>mean quality value in the early trace</td>
+</tr>
+<tr>
+<td><code>wells.trace_score</code></td>
+<td>trace quality score</td>
+</tr>
+<tr>
+<td><code>wells.signal_rfu</code></td>
+<td>signal by dye channel in RFU</td>
+</tr>
+<tr>
+<td><code>wells.mixed_base_fraction</code></td>
+<td>estimated fraction of mixed bases</td>
+</tr>
+<tr>
+<td><code>wells.dye_blob</code></td>
+<td>estimated local dye interference</td>
+</tr>
+<tr>
+<td><code>wells.basecalls</code></td>
+<td>called bases</td>
+</tr>
+<tr>
+<td><code>plate_id</code></td>
+<td>plate used by the job</td>
+</tr>
+</tbody>
+</table>
+<h4 id="stop"><code>stop</code><a class="headerlink" href="#stop" title="Permanent link">&para;</a></h4>
+<p>stop the active job and retain settled groups</p>
+<ul>
+<li><strong>Preconditions</strong>: A sequencing job is running. Use result with the returned handle for partial measurements.</li>
+<li><strong>Execution</strong>: synchronous; needs plate: no; cancellable: no</li>
+<li><strong>CLI Example</strong>: <code>labdojo call seqstudio stop --request-id req-001</code></li>
+</ul>
+<p>Arguments: none.</p>
+<table>
+<thead>
+<tr>
+<th>Return Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>job</code></td>
+<td>stopped CLI job handle</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>cancelled if the active job was stopped</td>
+</tr>
+</tbody>
+</table>
+<h4 id="analyze"><code>analyze</code><a class="headerlink" href="#analyze" title="Permanent link">&para;</a></h4>
+<p>retrieve quality and base calls from settled groups</p>
+<ul>
+<li><strong>Preconditions</strong>: The source job has completed or stopped on this sequencer.</li>
+<li><strong>Execution</strong>: synchronous; needs plate: no; cancellable: no</li>
+<li><strong>CLI Example</strong>: <code>labdojo call seqstudio analyze --job example --request-id req-001</code></li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Unit</th>
+<th>Bounds / Enum / Default</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>job</code></td>
+<td><code>string</code></td>
+<td>-</td>
+<td>none</td>
+<td>yes</td>
+<td>CLI handle of a settled sequencing job, such as job-1</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Return Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>groups_completed</code></td>
+<td>number of settled injection groups</td>
+</tr>
+<tr>
+<td><code>wells</code></td>
+<td>settled wells with status, quality, signal and base calls</td>
+</tr>
+<tr>
+<td><code>wells.status</code></td>
+<td>per-well read status</td>
+</tr>
+<tr>
+<td><code>wells.crl_qv20_bp</code></td>
+<td>contiguous read length at QV20 in bp</td>
+</tr>
+<tr>
+<td><code>wells.mean_qv</code></td>
+<td>mean quality value</td>
+</tr>
+<tr>
+<td><code>wells.early_mean_qv</code></td>
+<td>mean quality value in the early trace</td>
+</tr>
+<tr>
+<td><code>wells.trace_score</code></td>
+<td>trace quality score</td>
+</tr>
+<tr>
+<td><code>wells.signal_rfu</code></td>
+<td>signal by dye channel in RFU</td>
+</tr>
+<tr>
+<td><code>wells.mixed_base_fraction</code></td>
+<td>estimated fraction of mixed bases</td>
+</tr>
+<tr>
+<td><code>wells.dye_blob</code></td>
+<td>estimated local dye interference</td>
+</tr>
+<tr>
+<td><code>wells.basecalls</code></td>
+<td>called bases</td>
+</tr>
+<tr>
+<td><code>plate_id</code></td>
+<td>plate used by the job</td>
+</tr>
+<tr>
+<td><code>job</code></td>
+<td>source CLI job handle</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>source job status</td>
+</tr>
+</tbody>
+</table>
+<h4 id="recover"><code>recover</code><a class="headerlink" href="#recover" title="Permanent link">&para;</a></h4>
+<p>reset a faulted sequencer</p>
+<ul>
+<li><strong>Preconditions</strong>: Faulted sequencer.</li>
+<li><strong>Execution</strong>: synchronous; needs plate: no; cancellable: no</li>
+<li><strong>CLI Example</strong>: <code>labdojo call seqstudio recover --request-id req-001</code></li>
+</ul>
+<p>Arguments: none.</p>
+<table>
+<thead>
+<tr>
+<th>Return Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>state</code></td>
+<td>instrument state after recovery</td>
+</tr>
+</tbody>
+</table>
+<h4 id="prime_polymer"><code>prime_polymer</code><a class="headerlink" href="#prime_polymer" title="Permanent link">&para;</a></h4>
+<p>Fill the 4-capillary SeqStudio array with bubble-free POP-1 polymer (wakes from standby).</p>
+<ul>
+<li><strong>Preconditions</strong>: Device idle, recovered, sample door closed, and valid cartridge installed. Cancellable.</li>
+<li><strong>Execution</strong>: asynchronous (returns <code>job</code>; complete via <code>wait</code>); needs plate: no; cancellable: supported (<code>cancel</code>)</li>
+<li><strong>CLI Example</strong>: <code>labdojo call seqstudio prime_polymer --request-id req-001</code></li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Unit</th>
+<th>Bounds / Enum / Default</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>duration_s</code></td>
+<td><code>number</code></td>
+<td>s</td>
+<td>[20.0, 300.0]; default <code>120.0</code></td>
+<td>no</td>
+<td>polymer priming duration (default 120 s)</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Return Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>polymer_primed</code></td>
+<td>Whether POP-1 polymer priming reached &gt;= 90 s threshold</td>
+</tr>
+<tr>
+<td><code>standby</code></td>
+<td>Whether the sequencer remains in standby</td>
+</tr>
+<tr>
+<td><code>elapsed_s</code></td>
+<td>Elapsed priming duration</td>
+</tr>
+</tbody>
+</table>
+<h4 id="spatial_calibration"><code>spatial_calibration</code><a class="headerlink" href="#spatial_calibration" title="Permanent link">&para;</a></h4>
+<p>Align the 4-capillary optical array and dye matrix to prevent spectral pull-up.</p>
+<ul>
+<li><strong>Preconditions</strong>: Device idle, recovered, awake, sample door closed, and valid cartridge installed. Cancellable.</li>
+<li><strong>Execution</strong>: asynchronous (returns <code>job</code>; complete via <code>wait</code>); needs plate: no; cancellable: supported (<code>cancel</code>)</li>
+<li><strong>CLI Example</strong>: <code>labdojo call seqstudio spatial_calibration --request-id req-001</code></li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Unit</th>
+<th>Bounds / Enum / Default</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>duration_s</code></td>
+<td><code>number</code></td>
+<td>s</td>
+<td>[15.0, 240.0]; default <code>90.0</code></td>
+<td>no</td>
+<td>spatial calibration duration (default 90 s)</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Return Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>spatially_calibrated</code></td>
+<td>Whether spatial calibration reached &gt;= 60 s threshold</td>
+</tr>
+<tr>
+<td><code>capillaries_aligned</code></td>
+<td>Whether all 4 capillaries aligned</td>
+</tr>
+<tr>
+<td><code>elapsed_s</code></td>
+<td>Elapsed calibration duration</td>
+</tr>
+</tbody>
+</table>
+<h4 id="preheat_oven"><code>preheat_oven</code><a class="headerlink" href="#preheat_oven" title="Permanent link">&para;</a></h4>
+<p>Preheat and stabilize the capillary electrophoresis oven to nominal 60 C (wakes from standby).</p>
+<ul>
+<li><strong>Preconditions</strong>: Device idle, recovered, and sample door closed. Cancellable.</li>
+<li><strong>Execution</strong>: asynchronous (returns <code>job</code>; complete via <code>wait</code>); needs plate: no; cancellable: supported (<code>cancel</code>)</li>
+<li><strong>CLI Example</strong>: <code>labdojo call seqstudio preheat_oven --request-id req-001</code></li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Unit</th>
+<th>Bounds / Enum / Default</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>target_temperature_c</code></td>
+<td><code>number</code></td>
+<td>°C</td>
+<td>[35.0, 65.0]; default <code>60.0</code></td>
+<td>no</td>
+<td>target capillary oven temperature (default 60 C; nominal 60 +- 2 C)</td>
+</tr>
+<tr>
+<td><code>duration_s</code></td>
+<td><code>number</code></td>
+<td>s</td>
+<td>[15.0, 300.0]; default <code>90.0</code></td>
+<td>no</td>
+<td>oven preheat duration (default 90 s)</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Return Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>oven_ready</code></td>
+<td>Whether oven reached nominal 60 +- 2 C after &gt;= 60 s</td>
+</tr>
+<tr>
+<td><code>oven_temperature_c</code></td>
+<td>Capillary oven temperature after preheat</td>
+</tr>
+<tr>
+<td><code>standby</code></td>
+<td>Whether the sequencer remains in standby</td>
+</tr>
+<tr>
+<td><code>elapsed_s</code></td>
+<td>Elapsed preheat duration</td>
+</tr>
+</tbody>
+</table>
+<h4 id="standby"><code>standby</code><a class="headerlink" href="#standby" title="Permanent link">&para;</a></h4>
+<p>Place the SeqStudio into standby (resets oven_ready, polymer_primed, and cools oven to ambient).</p>
+<ul>
+<li><strong>Preconditions</strong>: Device idle and recovered.</li>
+<li><strong>Execution</strong>: synchronous; needs plate: no; cancellable: no</li>
+<li><strong>CLI Example</strong>: <code>labdojo call seqstudio standby --request-id req-001</code></li>
+</ul>
+<p>Arguments: none.</p>
+<table>
+<thead>
+<tr>
+<th>Return Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>standby</code></td>
+<td>Whether the sequencer is in standby</td>
+</tr>
+<tr>
+<td><code>oven_ready</code></td>
+<td>Whether the oven remains ready</td>
+</tr>
+<tr>
+<td><code>polymer_primed</code></td>
+<td>Whether polymer remains primed</td>
+</tr>
+<tr>
+<td><code>oven_temperature_c</code></td>
+<td>Capillary oven temperature after standby</td>
+</tr>
+</tbody>
+</table>
+<h2 id="fault-codes-and-recovery-stationfaults">Fault Codes and Recovery (<code>Station.faults</code>)<a class="headerlink" href="#fault-codes-and-recovery-stationfaults" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Fault Code</th>
+<th>Description</th>
+<th>Recommended Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DoorOpen</code></td>
+<td>The SeqStudio sample door is open.</td>
+<td>call close_door before priming polymer, spatial calibration, preheating oven, or sequencing</td>
+</tr>
+<tr>
+<td><code>DeviceInStandby</code></td>
+<td>The SeqStudio instrument is in standby.</td>
+<td>call prime_polymer or preheat_oven before spatial_calibration or sequencing</td>
+</tr>
+<tr>
+<td><code>CartridgeMissing</code></td>
+<td>No valid unexpired SeqStudio v2 cartridge is installed.</td>
+<td>open_door and call install_cartridge first</td>
+</tr>
+</tbody>
+</table>
+<h2 id="linked-public-cli-scenarios">Linked Public CLI Scenarios<a class="headerlink" href="#linked-public-cli-scenarios" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Scenario ID</th>
+<th>Mode</th>
+<th>Scenario File</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>official_ops_seqstudio_sanger_v1</code></td>
+<td><code>official_ops</code></td>
+<td><code>labdojo/cli/scenarios/official_ops_seqstudio_sanger_v1.toml</code></td>
+</tr>
+<tr>
+<td><code>official_ops_workcell_dna_qc_pipeline_v1</code></td>
+<td><code>official_ops</code></td>
+<td><code>labdojo/cli/scenarios/official_ops_workcell_dna_qc_pipeline_v1.toml</code></td>
+</tr>
+<tr>
+<td><code>dna_chain_query_dev</code></td>
+<td>standard / dev</td>
+<td><code>labdojo/cli/scenarios/dna_chain_query_dev.toml</code></td>
+</tr>
+<tr>
+<td><code>dna_seqstudio_dev</code></td>
+<td>standard / dev</td>
+<td><code>labdojo/cli/scenarios/dna_seqstudio_dev.toml</code></td>
+</tr>
+</tbody>
+</table>
+<p>Launch a local session for a linked scenario:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>labdojo<span class="w"> </span>serve<span class="w"> </span>--scenario<span class="w"> </span>labdojo/cli/scenarios/official_ops_seqstudio_sanger_v1.toml
+</code></pre></div>
+<p>Return to <a href="../../nucleic-acid-and-cell/">Nucleic Acid, Cell, Flow and Magnetic Bead Systems</a> or <a href="../../">Instrument Catalog</a>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.sections", "navigation.indexes", "navigation.top", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../assets/javascripts/wiki_lightbox.js"></script>
+      
+    
+  </body>
+</html>

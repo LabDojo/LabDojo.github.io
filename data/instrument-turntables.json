@@ -1,0 +1,173 @@
+[
+  {
+    "asset": "arx_x5",
+    "source": "assets/instrument-turntables/arx_x5.webp",
+    "width": 384,
+    "height": 288,
+    "frames": 16,
+    "columns": 4,
+    "duration_ms": 3000
+  },
+  {
+    "asset": "gridion_mk1",
+    "source": "assets/instrument-turntables/gridion_mk1.webp",
+    "width": 384,
+    "height": 288,
+    "frames": 16,
+    "columns": 4,
+    "duration_ms": 3000
+  },
+  {
+    "asset": "incubated_shaker",
+    "source": "assets/instrument-turntables/incubated_shaker.webp",
+    "width": 384,
+    "height": 288,
+    "frames": 16,
+    "columns": 4,
+    "duration_ms": 3000
+  },
+  {
+    "asset": "liquid_handler",
+    "source": "assets/instrument-turntables/liquid_handler.webp",
+    "width": 384,
+    "height": 288,
+    "frames": 16,
+    "columns": 4,
+    "duration_ms": 3000
+  },
+  {
+    "asset": "liquid_handler_8ch",
+    "source": "assets/instrument-turntables/liquid_handler_8ch.webp",
+    "width": 384,
+    "height": 288,
+    "frames": 16,
+    "columns": 4,
+    "duration_ms": 3000
+  },
+  {
+    "asset": "liquid_handler_96",
+    "source": "assets/instrument-turntables/liquid_handler_96.webp",
+    "width": 384,
+    "height": 288,
+    "frames": 16,
+    "columns": 4,
+    "duration_ms": 3000
+  },
+  {
+    "asset": "metrohm_omnis",
+    "source": "assets/instrument-turntables/metrohm_omnis.webp",
+    "width": 384,
+    "height": 288,
+    "frames": 16,
+    "columns": 4,
+    "duration_ms": 3000
+  },
+  {
+    "asset": "microvolume_uv",
+    "source": "assets/instrument-turntables/microvolume_uv.webp",
+    "width": 384,
+    "height": 288,
+    "frames": 16,
+    "columns": 4,
+    "duration_ms": 3000
+  },
+  {
+    "asset": "mt_mp70",
+    "source": "assets/instrument-turntables/mt_mp70.webp",
+    "width": 384,
+    "height": 288,
+    "frames": 16,
+    "columns": 4,
+    "duration_ms": 3000
+  },
+  {
+    "asset": "plate_hotel",
+    "source": "assets/instrument-turntables/plate_hotel.webp",
+    "width": 384,
+    "height": 288,
+    "frames": 16,
+    "columns": 4,
+    "duration_ms": 3000
+  },
+  {
+    "asset": "plate_mover",
+    "source": "assets/instrument-turntables/plate_mover.webp",
+    "width": 384,
+    "height": 288,
+    "frames": 16,
+    "columns": 4,
+    "duration_ms": 3000
+  },
+  {
+    "asset": "plate_sealer",
+    "source": "assets/instrument-turntables/plate_sealer.webp",
+    "width": 384,
+    "height": 288,
+    "frames": 16,
+    "columns": 4,
+    "duration_ms": 3000
+  },
+  {
+    "asset": "protein_bli",
+    "source": "assets/instrument-turntables/protein_bli.webp",
+    "width": 384,
+    "height": 288,
+    "frames": 16,
+    "columns": 4,
+    "duration_ms": 3000
+  },
+  {
+    "asset": "protein_nanodsf",
+    "source": "assets/instrument-turntables/protein_nanodsf.webp",
+    "width": 384,
+    "height": 288,
+    "frames": 16,
+    "columns": 4,
+    "duration_ms": 3000
+  },
+  {
+    "asset": "protein_sec",
+    "source": "assets/instrument-turntables/protein_sec.webp",
+    "width": 384,
+    "height": 288,
+    "frames": 16,
+    "columns": 4,
+    "duration_ms": 3000
+  },
+  {
+    "asset": "qpcr_cycler",
+    "source": "assets/instrument-turntables/qpcr_cycler.webp",
+    "width": 384,
+    "height": 288,
+    "frames": 16,
+    "columns": 4,
+    "duration_ms": 3000
+  },
+  {
+    "asset": "radleys_mya4",
+    "source": "assets/instrument-turntables/radleys_mya4.webp",
+    "width": 384,
+    "height": 288,
+    "frames": 16,
+    "columns": 4,
+    "duration_ms": 3000
+  },
+  {
+    "asset": "rigaku_xrd",
+    "source": "assets/instrument-turntables/rigaku_xrd.webp",
+    "width": 384,
+    "height": 288,
+    "frames": 16,
+    "columns": 4,
+    "duration_ms": 3000
+  },
+  {
+    "asset": "shimadzu_tocl",
+    "source": "assets/instrument-turntables/shimadzu_tocl.webp",
+    "width": 384,
+    "height": 288,
+    "frames": 16,
+    "columns": 4,
+    "duration_ms": 3000
+  }
+]

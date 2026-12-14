@@ -1,0 +1,2304 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Bilingual LabDojo developer documentation for wet-lab simulation, the CLI, and evaluation.">
+      
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Telesis bioxp 9600 - LabDojo</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/site-shell.css">
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/wiki_shell.css">
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/wiki_instruments.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#telesis-bio-bioxp-9600" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+  
+  
+  
+  
+  <header class="md-header site-nav labdojo-doc-header" data-md-component="header">
+    <nav class="nav-inner" aria-label="Site navigation">
+      <label class="md-header__button md-icon" for="__drawer" aria-label="Documentation sidebar">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+      </label>
+      <a class="wordmark" href="../../../../">
+        <img src="../../../assets/labdojo-lockup.png" width="1376" height="372" alt="LabDojo">
+      </a>
+      <ul class="nav-links">
+        <li><a href="../../../../#instruments">Instruments</a></li>
+        <li><a href="../../../../#pipelines">Pipelines &amp; CLI</a></li>
+        <li><a href="../../../../#architecture">Workcells</a></li>
+        <li><a href="../../../../replays.html">Replays</a></li>
+        <li><a href="../../../" >Docs</a></li>
+      </ul>
+      <div class="nav-right">
+        
+          <label class="md-header__button md-icon" for="__search" aria-label="Search">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+          </label>
+          <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+        
+        
+          <a class="lang-toggle" href="../../../zh/instruments/devices/telesis_bioxp_9600/" hreflang="zh"
+             aria-label="Switch to Chinese">
+            <span class="lang-opt is-active" aria-hidden="true">EN</span>
+            <span class="lang-sep" aria-hidden="true">/</span>
+            <span class="lang-opt" aria-hidden="true">中文</span>
+          </a>
+        
+      </div>
+    </nav>
+  </header>
+
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="LabDojo" class="md-nav__button md-logo" aria-label="LabDojo" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    LabDojo
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting Started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../getting-started/installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../getting-started/quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quickstart
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../getting-started/first-agent-run/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    First Agent Run
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Core Concepts
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Core Concepts
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/samples-and-clock/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Samples and Clock
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/visibility-and-replay/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Visibility and Replay
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/official-ops-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Official Ops Model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interfaces
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Interfaces
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../interfaces/cli-reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../interfaces/action-log-and-errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Action Log and Errors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../interfaces/transport-and-workcell/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Transport and Workcell
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Instruments
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Instruments
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../liquid-and-plate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Liquid Handling and Plate Devices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../nucleic-acid-and-cell/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Nucleic Acid and Cell Systems
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analytical-and-protein/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analytical, Synthesis and Protein Systems
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../transport-and-arms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Transport and Robotic Arms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Developer Guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Developer Guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../developer-guides/add-an-instrument/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Add an Instrument
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../developer-guides/add-cli-and-mcp-adapter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI Adapter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../developer-guides/authoring-scenarios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Authoring Scenarios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../developer-guides/multi-instrument-workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multi-Instrument Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../developer-guides/custom-3d-assets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Custom 3D Assets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Panel and Replay
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Panel and Replay
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../panel-and-replay/web-panel-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web Panel Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../panel-and-replay/replay-studio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Replay Studio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../panel-and-replay/panel-http-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Panel HTTP API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quality and Contributing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Quality and Contributing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../quality-and-contributing/testing-and-gates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Testing and Gates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../quality-and-contributing/versioning-and-compat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Versioning and Compatibility
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../quality-and-contributing/faq-and-troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FAQ and Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#cli-command-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CLI Command Reference
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="CLI Command Reference">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#copyable-cli-examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Copyable CLI Examples
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#official-actions-overview-stationactions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Official Actions Overview (Station.actions)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#action-parameters-and-returns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Action Parameters and Returns
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Action Parameters and Returns">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#open_access" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        open_access
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#close_access" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        close_access
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#get_status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        get_status
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#recover" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        recover
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lock_cycler_lid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        lock_cycler_lid
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#unlock_cycler_lid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        unlock_cycler_lid
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#configure_cartridge_lot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        configure_cartridge_lot
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#synthesize_dna" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        synthesize_dna
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#synthesize_mrna" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        synthesize_mrna
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#catalog-states-ports-and-base-commands-station_catalog" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Catalog States, Ports and Base Commands (station_catalog)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fault-codes-and-recovery-stationfaults" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fault Codes and Recovery (Station.faults)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#linked-public-cli-scenarios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Linked Public CLI Scenarios
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<!-- GENERATED BY labdojo.tools.build_wiki_reference: DO NOT EDIT MANUALLY -->
+
+<div class="ld-breadcrumb">
+<p><a href="../../">Instrument Catalog</a> / <a href="../../nucleic-acid-and-cell/">Nucleic Acid, Cell, Flow and Magnetic Bead Systems</a> / <code>telesis_bioxp_9600</code></p>
+</div>
+<h1 id="telesis-bio-bioxp-9600">Telesis Bio BioXp 9600<a class="headerlink" href="#telesis-bio-bioxp-9600" title="Permanent link">&para;</a></h1>
+<div class="ld-device-hero">
+<div class="ld-device-hero-media">
+<p><img alt="Telesis Bio BioXp 9600" loading="eager" src="../../../assets/instruments/telesis_bioxp_9600.webp" /></p>
+</div>
+<div class="ld-device-hero-info">
+<ul>
+<li><strong>Asset ID</strong>: <code>telesis_bioxp_9600</code></li>
+<li><strong>Default Scene Instance</strong>: <code>&lt;device_id&gt;</code> (replace with layout instance)</li>
+<li><strong>Display Name</strong>: Telesis Bio BioXp 9600</li>
+<li><strong>Role Label</strong>: Benchtop automated DNA and mRNA synthesis workstation</li>
+<li><strong>Category</strong>: <a href="../../nucleic-acid-and-cell/">Nucleic Acid, Cell, Flow and Magnetic Bead Systems</a></li>
+<li><strong>Catalog File</strong>: <code>simready_sbs_assets.toml</code></li>
+<li><strong>Catalog Behavior Tag</strong>: Behavior model (<code>behavior_model</code>)</li>
+<li><strong>CLI Mode Registration</strong>: CLI registered (<code>official_ops</code>) (9 actions); registered modes: <code>opt_in</code>, <code>official_ops</code></li>
+<li><strong>Static Catalog Capabilities</strong>: <code>dna_assembly</code>, <code>mrna_ivt_synthesis</code></li>
+<li><strong>Verification Boundary</strong>: CLI mode registration lists declared protocol actions and does not by itself establish full live scenario verification; Phase 0 strict replay verifies 3 of 122 inert scenarios (119 pending verification).</li>
+</ul>
+</div>
+</div>
+<h2 id="cli-command-reference">CLI Command Reference<a class="headerlink" href="#cli-command-reference" title="Permanent link">&para;</a></h2>
+<p>No public scenario currently mounts this asset directly. Replace <code>&lt;device_id&gt;</code> below with the instance name declared under <code>[devices.&lt;instance_id&gt;]</code> in your layout TOML.</p>
+<h3 id="copyable-cli-examples">Copyable CLI Examples<a class="headerlink" href="#copyable-cli-examples" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># Inspect device schema and available actions</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>labdojo<span class="w"> </span>describe<span class="w"> </span>&lt;device_id&gt;<span class="w"> </span>--available
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="c1"># Read public device state</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>labdojo<span class="w"> </span><span class="nb">read</span><span class="w"> </span>&lt;device_id&gt;
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="c1"># Invoke a sample action (minimal required arguments + idempotent --request-id)</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>labdojo<span class="w"> </span>call<span class="w"> </span>&lt;device_id&gt;<span class="w"> </span>get_status<span class="w"> </span>--request-id<span class="w"> </span>req-001
+</code></pre></div>
+<h3 id="official-actions-overview-stationactions">Official Actions Overview (<code>Station.actions</code>)<a class="headerlink" href="#official-actions-overview-stationactions" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Mode</th>
+<th>Needs Plate</th>
+<th>Cancellable</th>
+<th>Category</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>open_access</code></td>
+<td>sync</td>
+<td>no</td>
+<td>no</td>
+<td><code>actions</code></td>
+<td>Open the front safety shield, enclosure door, or transfer gate for SBS carrier handoff.</td>
+</tr>
+<tr>
+<td><code>close_access</code></td>
+<td>sync</td>
+<td>no</td>
+<td>no</td>
+<td><code>actions</code></td>
+<td>Close the safety shield, enclosure door, or transfer gate to engage the run interlock.</td>
+</tr>
+<tr>
+<td><code>get_status</code></td>
+<td>sync</td>
+<td>no</td>
+<td>no</td>
+<td><code>actions</code></td>
+<td>Query the sanitized public state and confirmed SBS slot occupancy of this instrument.</td>
+</tr>
+<tr>
+<td><code>recover</code></td>
+<td>sync</td>
+<td>no</td>
+<td>no</td>
+<td><code>actions</code></td>
+<td>Reset a faulted instrument back to idle after resolving the cause.</td>
+</tr>
+<tr>
+<td><code>lock_cycler_lid</code></td>
+<td>sync</td>
+<td>no</td>
+<td>no</td>
+<td><code>actions</code></td>
+<td>Lock the onboard thermal cycler heated lid to prevent evaporation.</td>
+</tr>
+<tr>
+<td><code>unlock_cycler_lid</code></td>
+<td>sync</td>
+<td>no</td>
+<td>no</td>
+<td><code>actions</code></td>
+<td>Unlock the onboard thermal cycler heated lid.</td>
+</tr>
+<tr>
+<td><code>configure_cartridge_lot</code></td>
+<td>sync</td>
+<td>no</td>
+<td>no</td>
+<td><code>actions</code></td>
+<td>Register reagent cartridge lot ID, expiry timestamp, and reaction quota.</td>
+</tr>
+<tr>
+<td><code>synthesize_dna</code></td>
+<td>sync</td>
+<td>no</td>
+<td>no</td>
+<td><code>actions</code></td>
+<td>Run automated 96-well DNA fragment assembly.</td>
+</tr>
+<tr>
+<td><code>synthesize_mrna</code></td>
+<td>sync</td>
+<td>no</td>
+<td>no</td>
+<td><code>actions</code></td>
+<td>Run automated 96-well mRNA in vitro transcription.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="action-parameters-and-returns">Action Parameters and Returns<a class="headerlink" href="#action-parameters-and-returns" title="Permanent link">&para;</a></h3>
+<h4 id="open_access"><code>open_access</code><a class="headerlink" href="#open_access" title="Permanent link">&para;</a></h4>
+<p>Open the front safety shield, enclosure door, or transfer gate for SBS carrier handoff.</p>
+<ul>
+<li><strong>Preconditions</strong>: Instrument is idle or faulted (not running).</li>
+<li><strong>Execution</strong>: synchronous; needs plate: no; cancellable: no</li>
+<li><strong>CLI Example</strong>: <code>labdojo call &lt;device_id&gt; open_access --request-id req-001</code></li>
+</ul>
+<p>Arguments: none.</p>
+<table>
+<thead>
+<tr>
+<th>Return Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>device_id</code></td>
+<td>instrument instance ID</td>
+</tr>
+<tr>
+<td><code>state</code></td>
+<td>instrument state</td>
+</tr>
+</tbody>
+</table>
+<h4 id="close_access"><code>close_access</code><a class="headerlink" href="#close_access" title="Permanent link">&para;</a></h4>
+<p>Close the safety shield, enclosure door, or transfer gate to engage the run interlock.</p>
+<ul>
+<li><strong>Preconditions</strong>: Instrument is idle or faulted (not running).</li>
+<li><strong>Execution</strong>: synchronous; needs plate: no; cancellable: no</li>
+<li><strong>CLI Example</strong>: <code>labdojo call &lt;device_id&gt; close_access --request-id req-001</code></li>
+</ul>
+<p>Arguments: none.</p>
+<table>
+<thead>
+<tr>
+<th>Return Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>device_id</code></td>
+<td>instrument instance ID</td>
+</tr>
+<tr>
+<td><code>state</code></td>
+<td>instrument state</td>
+</tr>
+</tbody>
+</table>
+<h4 id="get_status"><code>get_status</code><a class="headerlink" href="#get_status" title="Permanent link">&para;</a></h4>
+<p>Query the sanitized public state and confirmed SBS slot occupancy of this instrument.</p>
+<ul>
+<li><strong>Preconditions</strong>: Always available.</li>
+<li><strong>Execution</strong>: synchronous; needs plate: no; cancellable: no</li>
+<li><strong>CLI Example</strong>: <code>labdojo call &lt;device_id&gt; get_status --request-id req-001</code></li>
+</ul>
+<p>Arguments: none.</p>
+<table>
+<thead>
+<tr>
+<th>Return Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>device_id</code></td>
+<td>instrument instance ID</td>
+</tr>
+<tr>
+<td><code>state</code></td>
+<td>idle, running, or faulted</td>
+</tr>
+</tbody>
+</table>
+<h4 id="recover"><code>recover</code><a class="headerlink" href="#recover" title="Permanent link">&para;</a></h4>
+<p>Reset a faulted instrument back to idle after resolving the cause.</p>
+<ul>
+<li><strong>Preconditions</strong>: Instrument is currently in faulted state.</li>
+<li><strong>Execution</strong>: synchronous; needs plate: no; cancellable: no</li>
+<li><strong>CLI Example</strong>: <code>labdojo call &lt;device_id&gt; recover --request-id req-001</code></li>
+</ul>
+<p>Arguments: none.</p>
+<table>
+<thead>
+<tr>
+<th>Return Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>device_id</code></td>
+<td>instrument instance ID</td>
+</tr>
+<tr>
+<td><code>state</code></td>
+<td>reset instrument state</td>
+</tr>
+</tbody>
+</table>
+<h4 id="lock_cycler_lid"><code>lock_cycler_lid</code><a class="headerlink" href="#lock_cycler_lid" title="Permanent link">&para;</a></h4>
+<p>Lock the onboard thermal cycler heated lid to prevent evaporation.</p>
+<ul>
+<li><strong>Preconditions</strong>: Instrument is idle.</li>
+<li><strong>Execution</strong>: synchronous; needs plate: no; cancellable: no</li>
+<li><strong>CLI Example</strong>: <code>labdojo call &lt;device_id&gt; lock_cycler_lid --request-id req-001</code></li>
+</ul>
+<p>Arguments: none.</p>
+<table>
+<thead>
+<tr>
+<th>Return Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cycler_lid_locked</code></td>
+<td>heated lid lock state</td>
+</tr>
+</tbody>
+</table>
+<h4 id="unlock_cycler_lid"><code>unlock_cycler_lid</code><a class="headerlink" href="#unlock_cycler_lid" title="Permanent link">&para;</a></h4>
+<p>Unlock the onboard thermal cycler heated lid.</p>
+<ul>
+<li><strong>Preconditions</strong>: Instrument is idle.</li>
+<li><strong>Execution</strong>: synchronous; needs plate: no; cancellable: no</li>
+<li><strong>CLI Example</strong>: <code>labdojo call &lt;device_id&gt; unlock_cycler_lid --request-id req-001</code></li>
+</ul>
+<p>Arguments: none.</p>
+<table>
+<thead>
+<tr>
+<th>Return Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cycler_lid_locked</code></td>
+<td>heated lid lock state</td>
+</tr>
+</tbody>
+</table>
+<h4 id="configure_cartridge_lot"><code>configure_cartridge_lot</code><a class="headerlink" href="#configure_cartridge_lot" title="Permanent link">&para;</a></h4>
+<p>Register reagent cartridge lot ID, expiry timestamp, and reaction quota.</p>
+<ul>
+<li><strong>Preconditions</strong>: Instrument is idle.</li>
+<li><strong>Execution</strong>: synchronous; needs plate: no; cancellable: no</li>
+<li><strong>CLI Example</strong>: <code>labdojo call &lt;device_id&gt; configure_cartridge_lot --lot-id example --expiry-s 0.0 --request-id req-001</code></li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Unit</th>
+<th>Bounds / Enum / Default</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lot_id</code></td>
+<td><code>string</code></td>
+<td>-</td>
+<td>none</td>
+<td>yes</td>
+<td>Reagent cartridge lot identifier.</td>
+</tr>
+<tr>
+<td><code>expiry_s</code></td>
+<td><code>number</code></td>
+<td>s</td>
+<td>[0.0, ]</td>
+<td>yes</td>
+<td>Cartridge expiry timestamp in world seconds.</td>
+</tr>
+<tr>
+<td><code>remaining_reactions</code></td>
+<td><code>integer</code></td>
+<td>-</td>
+<td>[0, ]</td>
+<td>no</td>
+<td>Remaining reaction quota on cartridge.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Return Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cartridge_lot_id</code></td>
+<td>registered lot ID</td>
+</tr>
+<tr>
+<td><code>cartridge_reactions_remaining</code></td>
+<td>remaining reaction quota</td>
+</tr>
+</tbody>
+</table>
+<h4 id="synthesize_dna"><code>synthesize_dna</code><a class="headerlink" href="#synthesize_dna" title="Permanent link">&para;</a></h4>
+<p>Run automated 96-well DNA fragment assembly.</p>
+<ul>
+<li><strong>Preconditions</strong>: Front hood closed, reagent_cartridge and output_plate seated; lock cycler lid before run.</li>
+<li><strong>Execution</strong>: synchronous; needs plate: no; cancellable: no</li>
+<li><strong>CLI Example</strong>: <code>labdojo call &lt;device_id&gt; synthesize_dna --args '{"wells": ["A1"]}' --request-id req-001</code></li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Unit</th>
+<th>Bounds / Enum / Default</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>wells</code></td>
+<td><code>array</code></td>
+<td>-</td>
+<td>none</td>
+<td>yes</td>
+<td>Target 96-well coordinates on output_plate.</td>
+</tr>
+<tr>
+<td><code>target_length_bp</code></td>
+<td><code>integer</code></td>
+<td>bp</td>
+<td>[200, 7000]</td>
+<td>no</td>
+<td>Target DNA construct length (200 to 7000 bp).</td>
+</tr>
+<tr>
+<td><code>reaction_volume_ul</code></td>
+<td><code>number</code></td>
+<td>uL</td>
+<td>[20.0, 100.0]</td>
+<td>no</td>
+<td>Reaction volume per well (20 to 100 uL).</td>
+</tr>
+<tr>
+<td><code>anneal_temp_c</code></td>
+<td><code>number</code></td>
+<td>C</td>
+<td>[45.0, 75.0]</td>
+<td>no</td>
+<td>PCR/assembly annealing temperature (45 to 75 C).</td>
+</tr>
+<tr>
+<td><code>cycles</code></td>
+<td><code>integer</code></td>
+<td>-</td>
+<td>[5, 45]</td>
+<td>no</td>
+<td>Assembly thermal cycles (5 to 45).</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Return Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>job_id</code></td>
+<td>DNA assembly job ID</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>running or failed</td>
+</tr>
+</tbody>
+</table>
+<h4 id="synthesize_mrna"><code>synthesize_mrna</code><a class="headerlink" href="#synthesize_mrna" title="Permanent link">&para;</a></h4>
+<p>Run automated 96-well mRNA in vitro transcription.</p>
+<ul>
+<li><strong>Preconditions</strong>: Front hood closed, reagent_cartridge and output_plate seated; lock cycler lid before run.</li>
+<li><strong>Execution</strong>: synchronous; needs plate: no; cancellable: no</li>
+<li><strong>CLI Example</strong>: <code>labdojo call &lt;device_id&gt; synthesize_mrna --args '{"wells": ["A1"]}' --request-id req-001</code></li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Unit</th>
+<th>Bounds / Enum / Default</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>wells</code></td>
+<td><code>array</code></td>
+<td>-</td>
+<td>none</td>
+<td>yes</td>
+<td>Target 96-well coordinates on output_plate.</td>
+</tr>
+<tr>
+<td><code>transcript_length_nt</code></td>
+<td><code>integer</code></td>
+<td>nt</td>
+<td>[200, 6000]</td>
+<td>no</td>
+<td>Target mRNA transcript length (200 to 6000 nt).</td>
+</tr>
+<tr>
+<td><code>reaction_volume_ul</code></td>
+<td><code>number</code></td>
+<td>uL</td>
+<td>[20.0, 100.0]</td>
+<td>no</td>
+<td>IVT reaction volume per well (20 to 100 uL).</td>
+</tr>
+<tr>
+<td><code>ivt_temp_c</code></td>
+<td><code>number</code></td>
+<td>C</td>
+<td>[25.0, 55.0]</td>
+<td>no</td>
+<td>IVT incubation temperature (25 to 55 C).</td>
+</tr>
+<tr>
+<td><code>incubation_minutes</code></td>
+<td><code>number</code></td>
+<td>min</td>
+<td>[15.0, 360.0]</td>
+<td>no</td>
+<td>IVT incubation time (15 to 360 min).</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Return Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>job_id</code></td>
+<td>mRNA IVT job ID</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>running or failed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="catalog-states-ports-and-base-commands-station_catalog">Catalog States, Ports and Base Commands (<code>station_catalog</code>)<a class="headerlink" href="#catalog-states-ports-and-base-commands-station_catalog" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Public States</strong>: <code>idle</code>, <code>running</code>, <code>faulted</code></li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Port</th>
+<th>Accepts</th>
+<th style="text-align: right;">Capacity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>output_plate</code></td>
+<td><code>microplate_96</code></td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td><code>reagent_cartridge</code></td>
+<td><code>microplate_96</code></td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td><code>template_plate</code></td>
+<td><code>microplate_96</code></td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Catalog Command</th>
+<th>Allowed States</th>
+<th>Parameters</th>
+<th>Returns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cancel</code></td>
+<td><code>running</code></td>
+<td><code>job_id</code>: <code>string</code></td>
+<td><code>job_record</code></td>
+</tr>
+<tr>
+<td><code>get_results</code></td>
+<td><code>idle</code>, <code>running</code>, <code>faulted</code></td>
+<td><code>job_id</code>: <code>string</code></td>
+<td><code>job_record</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="fault-codes-and-recovery-stationfaults">Fault Codes and Recovery (<code>Station.faults</code>)<a class="headerlink" href="#fault-codes-and-recovery-stationfaults" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Fault Code</th>
+<th>Description</th>
+<th>Recommended Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>InterlockOpen</code></td>
+<td>The access interlock is open.</td>
+<td>close the front protective hood before starting DNA or mRNA synthesis</td>
+</tr>
+<tr>
+<td><code>InterlockClosed</code></td>
+<td>The access interlock is closed.</td>
+<td>open the front protective hood before loading or unloading deck plates</td>
+</tr>
+<tr>
+<td><code>NoCarrierSeated</code></td>
+<td>The required carrier is not seated.</td>
+<td>load SBS 96-well reagent_cartridge and output_plate before starting synthesis</td>
+</tr>
+<tr>
+<td><code>IncompatibleCarrierFormat</code></td>
+<td>The carrier format is incompatible with this station.</td>
+<td>BioXp 9600 accepts ANSI/SLAS SBS 96-well plates only</td>
+</tr>
+<tr>
+<td><code>WrongFormat</code></td>
+<td>The supplied format is unsupported.</td>
+<td>use an ANSI/SLAS SBS 96-well microplate</td>
+</tr>
+<tr>
+<td><code>DeviceBusy</code></td>
+<td>This device is running a job. Wait for it to end or cancel it first.</td>
+<td>wait for the active synthesis job to finish or cancel it</td>
+</tr>
+<tr>
+<td><code>DeviceFaulted</code></td>
+<td>The device reports a fault and refuses jobs until it is reset.</td>
+<td>call recover to clear the faulted state</td>
+</tr>
+<tr>
+<td><code>NotFaulted</code></td>
+<td>There is no active fault to recover from.</td>
+<td>recover is only accepted while faulted</td>
+</tr>
+<tr>
+<td><code>InvalidParameter</code></td>
+<td>A parameter is outside the accepted range or format.</td>
+<td>check target_length_bp, transcript_length_nt, reaction_volume_ul (20..100), temperature, and well names</td>
+</tr>
+</tbody>
+</table>
+<h2 id="linked-public-cli-scenarios">Linked Public CLI Scenarios<a class="headerlink" href="#linked-public-cli-scenarios" title="Permanent link">&para;</a></h2>
+<p>No public disk scenario currently references this asset directly. Mount it in a custom layout TOML with <code>asset = "telesis_bioxp_9600"</code>.</p>
+<p>Return to <a href="../../nucleic-acid-and-cell/">Nucleic Acid, Cell, Flow and Magnetic Bead Systems</a> or <a href="../../">Instrument Catalog</a>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.sections", "navigation.indexes", "navigation.top", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../assets/javascripts/wiki_lightbox.js"></script>
+      
+    
+  </body>
+</html>

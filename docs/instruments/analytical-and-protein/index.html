@@ -1,0 +1,2567 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Bilingual LabDojo developer documentation for wet-lab simulation, the CLI, and evaluation.">
+      
+      
+      
+      
+        <link rel="prev" href="../nucleic-acid-and-cell/">
+      
+      
+        <link rel="next" href="../transport-and-arms/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Analytical, Synthesis and Protein Systems - LabDojo</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/site-shell.css">
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/wiki_shell.css">
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/wiki_instruments.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#analytical-synthesis-physchem-and-protein-characterization-systems" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+  
+  
+  
+  
+  <header class="md-header site-nav labdojo-doc-header" data-md-component="header">
+    <nav class="nav-inner" aria-label="Site navigation">
+      <label class="md-header__button md-icon" for="__drawer" aria-label="Documentation sidebar">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+      </label>
+      <a class="wordmark" href="../../../">
+        <img src="../../assets/labdojo-lockup.png" width="1376" height="372" alt="LabDojo">
+      </a>
+      <ul class="nav-links">
+        <li><a href="../../../#instruments">Instruments</a></li>
+        <li><a href="../../../#pipelines">Pipelines &amp; CLI</a></li>
+        <li><a href="../../../#architecture">Workcells</a></li>
+        <li><a href="../../../replays.html">Replays</a></li>
+        <li><a href="../../" >Docs</a></li>
+      </ul>
+      <div class="nav-right">
+        
+          <label class="md-header__button md-icon" for="__search" aria-label="Search">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+          </label>
+          <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+        
+        
+          <a class="lang-toggle" href="../../zh/instruments/analytical-and-protein/" hreflang="zh"
+             aria-label="Switch to Chinese">
+            <span class="lang-opt is-active" aria-hidden="true">EN</span>
+            <span class="lang-sep" aria-hidden="true">/</span>
+            <span class="lang-opt" aria-hidden="true">中文</span>
+          </a>
+        
+      </div>
+    </nav>
+  </header>
+
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="LabDojo" class="md-nav__button md-logo" aria-label="LabDojo" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    LabDojo
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting Started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quickstart
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/first-agent-run/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    First Agent Run
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Core Concepts
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Core Concepts
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/samples-and-clock/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Samples and Clock
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/visibility-and-replay/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Visibility and Replay
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/official-ops-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Official Ops Model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interfaces
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Interfaces
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../interfaces/cli-reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../interfaces/action-log-and-errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Action Log and Errors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../interfaces/transport-and-workcell/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Transport and Workcell
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Instruments
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Instruments
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../liquid-and-plate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Liquid Handling and Plate Devices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../nucleic-acid-and-cell/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Nucleic Acid and Cell Systems
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analytical, Synthesis and Protein Systems
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analytical, Synthesis and Protein Systems
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#catalog-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Catalog Reference
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#integration-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Integration Notes
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../transport-and-arms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Transport and Robotic Arms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Developer Guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Developer Guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developer-guides/add-an-instrument/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Add an Instrument
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developer-guides/add-cli-and-mcp-adapter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI Adapter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developer-guides/authoring-scenarios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Authoring Scenarios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developer-guides/multi-instrument-workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multi-Instrument Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developer-guides/custom-3d-assets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Custom 3D Assets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Panel and Replay
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Panel and Replay
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../panel-and-replay/web-panel-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web Panel Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../panel-and-replay/replay-studio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Replay Studio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../panel-and-replay/panel-http-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Panel HTTP API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quality and Contributing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Quality and Contributing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quality-and-contributing/testing-and-gates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Testing and Gates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quality-and-contributing/versioning-and-compat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Versioning and Compatibility
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quality-and-contributing/faq-and-troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FAQ and Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#catalog-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Catalog Reference
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#integration-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Integration Notes
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="analytical-synthesis-physchem-and-protein-characterization-systems">Analytical, Synthesis, Physchem and Protein Characterization Systems<a class="headerlink" href="#analytical-synthesis-physchem-and-protein-characterization-systems" title="Permanent link">&para;</a></h1>
+<p>Chromatography and mass spectrometry (HPLC, UHPLC, SFC, IC, GC, headspace, Orbitrap HRMS, ICP-MS, CE), elemental and TOC analyzers, solid-phase extraction, physicochemical characterization (titration, melting point, TGA, DSC, DVS, XRD, lyophilization, climate chambers, microfluidic LNP formulation), chemical, peptide, and oligo synthesis, and biophysical protein characterization (SPR, ITC, DLS, Tm/Tagg, iCIEF, BLI, nanoDSF, SEC).</p>
+<h2 id="catalog-reference">Catalog Reference<a class="headerlink" href="#catalog-reference" title="Permanent link">&para;</a></h2>
+<!-- BEGIN GENERATED -->
+<p>This category lists <strong>45</strong> formal catalog entries (<strong>45</strong> behavior-implemented, <strong>0</strong> preview/catalog-only): <strong>40</strong> registered in CLI <code>official_ops</code> and <strong>0</strong> transport or arm platforms (CLI registration does not imply full live verification; click any image to zoom).</p>
+<div class="ld-instrument-grid">
+<div class="ld-instrument-card">
+<div class="ld-card-media">
+<p><img alt="agilent_1260sfc" loading="lazy" src="../../assets/instruments/agilent_1260sfc.webp" /></p>
+</div>
+<div class="ld-card-body">
+<div class="ld-card-title">
+<p><a href="../devices/agilent_1260sfc/"><strong>Agilent 1260 Infinity III SFC</strong></a> (<code>agilent_1260sfc</code>)</p>
+</div>
+<div class="ld-card-subtitle">Supercritical fluid chromatograph (SFC)</div>
+<ul class="ld-card-meta">
+<li>Catalog Behavior: Behavior model (<code>behavior_model</code>)</li>
+<li>CLI Registration: CLI registered (<code>official_ops</code>) (6 actions)</li>
+<li>Static Capabilities: <code>sfc_sequence</code></li>
+<li>Scenarios: <code>official_ops_sfc_chiral_v1</code>, <code>official_ops_stage3a2_dev</code></li>
+<li>Catalog: <code>analytical_extra_assets.toml</code></li>
+</ul>
+<div class="ld-card-footer">
+<p><a href="../devices/agilent_1260sfc/">CLI commands &amp; details -&gt;</a></p>
+</div>
+</div>
+</div>
+<div class="ld-instrument-card">
+<div class="ld-card-media">
+<p><img alt="agilent_1290infinity" loading="lazy" src="../../assets/instruments/agilent_1290infinity.webp" /></p>
+</div>
+<div class="ld-card-body">
+<div class="ld-card-title">
+<p><a href="../devices/agilent_1290infinity/"><strong>Agilent 1290 Infinity II GPC/SEC</strong></a> (<code>agilent_1290infinity</code>)</p>
+</div>
+<div class="ld-card-subtitle">GPC/SEC system</div>
+<ul class="ld-card-meta">
+<li>Catalog Behavior: Behavior model (<code>behavior_model</code>)</li>
+<li>CLI Registration: CLI registered (<code>official_ops</code>) (8 actions)</li>
+<li>Static Capabilities: <code>sec_sequence</code></li>
+<li>Scenarios: <code>official_ops_sec_rid_v1</code>, <code>official_ops_stage3a1_dev</code></li>
+<li>Catalog: <code>analytical_assets.toml</code></li>
+</ul>
+<div class="ld-card-footer">
+<p><a href="../devices/agilent_1290infinity/">CLI commands &amp; details -&gt;</a></p>
+</div>
+</div>
+</div>
+<div class="ld-instrument-card">
+<div class="ld-card-media">
+<p><img alt="agilent_gc8890b" loading="lazy" src="../../assets/instruments/agilent_gc8890b.webp" /></p>
+</div>
+<div class="ld-card-body">
+<div class="ld-card-title">
+<p><a href="../devices/agilent_gc8890b/"><strong>Agilent 8890B GC</strong></a> (<code>agilent_gc8890b</code>)</p>
+</div>
+<div class="ld-card-subtitle">Gas chromatograph</div>
+<ul class="ld-card-meta">
+<li>Catalog Behavior: Behavior model (<code>behavior_model</code>)</li>
+<li>CLI Registration: CLI registered (<code>official_ops</code>) (4 actions)</li>
+<li>Static Capabilities: <code>gc_run</code></li>
+<li>Scenarios: <code>official_ops_gc_leak_sep_v1</code>, <code>official_ops_hs8697_headspace_v1</code> (+1)</li>
+<li>Catalog: <code>analytical_assets.toml</code></li>
+</ul>
+<div class="ld-card-footer">
+<p><a href="../devices/agilent_gc8890b/">CLI commands &amp; details -&gt;</a></p>
+</div>
+</div>
+</div>
+<div class="ld-instrument-card">
+<div class="ld-card-media">
+<p><img alt="agilent_hplc1260" loading="lazy" src="../../assets/instruments/agilent_hplc1260.webp" /></p>
+</div>
+<div class="ld-card-body">
+<div class="ld-card-title">
+<p><a href="../devices/agilent_hplc1260/"><strong>Agilent 1260 Infinity III LC</strong></a> (<code>agilent_hplc1260</code>)</p>
+</div>
+<div class="ld-card-subtitle">HPLC system</div>
+<ul class="ld-card-meta">
+<li>Catalog Behavior: Behavior model (<code>behavior_model</code>)</li>
+<li>CLI Registration: CLI registered (<code>official_ops</code>) (7 actions)</li>
+<li>Static Capabilities: <code>lc_sequence</code></li>
+<li>Scenarios: <code>official_ops_hplc_sst_assay_v1</code>, <code>official_ops_stage1_dev</code></li>
+<li>Catalog: <code>analytical_assets.toml</code></li>
+</ul>
+<div class="ld-card-footer">
+<p><a href="../devices/agilent_hplc1260/">CLI commands &amp; details -&gt;</a></p>
+</div>
+</div>
+</div>
+<div class="ld-instrument-card">
+<div class="ld-card-media">
+<p><img alt="agilent_hs8697" loading="lazy" src="../../assets/instruments/agilent_hs8697.webp" /></p>
+</div>
+<div class="ld-card-body">
+<div class="ld-card-title">
+<p><a href="../devices/agilent_hs8697/"><strong>Agilent 8697 Headspace Sampler</strong></a> (<code>agilent_hs8697</code>)</p>
+</div>
+<div class="ld-card-subtitle">Headspace autosampler (48-vial tray)</div>
+<ul class="ld-card-meta">
+<li>Catalog Behavior: Behavior model (<code>behavior_model</code>)</li>
+<li>CLI Registration: CLI registered (<code>official_ops</code>) (7 actions)</li>
+<li>Static Capabilities: <code>headspace_sequence</code></li>
+<li>Scenarios: <code>official_ops_gc_leak_sep_v1</code>, <code>official_ops_hs8697_headspace_v1</code> (+1)</li>
+<li>Catalog: <code>analytical_assets.toml</code></li>
+</ul>
+<div class="ld-card-footer">
+<p><a href="../devices/agilent_hs8697/">CLI commands &amp; details -&gt;</a></p>
+</div>
+</div>
+</div>
+<div class="ld-instrument-card">
+<div class="ld-card-media">
+<p><img alt="antonpaar_monowave400" loading="lazy" src="../../assets/instruments/antonpaar_monowave400.webp" /></p>
+</div>
+<div class="ld-card-body">
+<div class="ld-card-title">
+<p><a href="../devices/antonpaar_monowave400/"><strong>Anton Paar Monowave 400</strong></a> (<code>antonpaar_monowave400</code>)</p>
+</div>
+<div class="ld-card-subtitle">Anton Paar Monowave 400 with MAS 24 autosampler</div>
+<ul class="ld-card-meta">
+<li>Catalog Behavior: Behavior model (<code>behavior_model</code>)</li>
+<li>CLI Registration: CLI registered (<code>official_ops</code>) (6 actions)</li>
+<li>Static Capabilities: <code>run_experiment</code></li>
+<li>Scenarios: <code>official_ops_monowave_synth_v1</code>, <code>official_ops_stage3a1_dev</code></li>
+<li>Catalog: <code>synthesis_assets.toml</code></li>
+</ul>
+<div class="ld-card-footer">
+<p><a href="../devices/antonpaar_monowave400/">CLI commands &amp; details -&gt;</a></p>
+</div>
+</div>
+</div>
+<div class="ld-instrument-card">
+<div class="ld-card-media">
+<p><img alt="binder_kbf" loading="lazy" src="../../assets/instruments/binder_kbf.webp" /></p>
+</div>
+<div class="ld-card-body">
+<div class="ld-card-title">
+<p><a href="../devices/binder_kbf/"><strong>BINDER KBF 115</strong></a> (<code>binder_kbf</code>)</p>
+</div>
+<div class="ld-card-subtitle">BINDER KBF 115 constant climate chamber</div>
+<ul class="ld-card-meta">
+<li>Catalog Behavior: Behavior model (<code>behavior_model</code>)</li>
+<li>CLI Registration: CLI registered (<code>official_ops</code>) (6 actions)</li>
+<li>Static Capabilities: <code>run_program</code></li>
+<li>Scenarios: <code>official_ops_kbf_stability_v1</code>, <code>official_ops_stage2_dev</code></li>
+<li>Catalog: <code>physchem_assets.toml</code></li>
+</ul>
+<div class="ld-card-footer">
+<p><a href="../devices/binder_kbf/">CLI commands &amp; details -&gt;</a></p>
+</div>
+</div>
+</div>
+<div class="ld-instrument-card">
+<div class="ld-card-media">
+<p><img alt="biotage_extrahera" loading="lazy" src="../../assets/instruments/biotage_extrahera.webp" /></p>
+</div>
+<div class="ld-card-body">
+<div class="ld-card-title">
+<p><a href="../devices/biotage_extrahera/"><strong>Biotage Extrahera Classic</strong></a> (<code>biotage_extrahera</code>)</p>
+</div>
+<div class="ld-card-subtitle">Automated solid-phase extraction</div>
+<ul class="ld-card-meta">
+<li>Catalog Behavior: Behavior model (<code>behavior_model</code>)</li>
+<li>CLI Registration: CLI registered (<code>official_ops</code>) (7 actions)</li>
+<li>Static Capabilities: <code>spe_method</code></li>
+<li>Scenarios: <code>official_ops_extrahera_spe_v1</code>, <code>official_ops_stage2_dev</code></li>
+<li>Catalog: <code>analytical_extra_assets.toml</code></li>
+</ul>
+<div class="ld-card-footer">
+<p><a href="../devices/biotage_extrahera/">CLI commands &amp; details -&gt;</a></p>
+</div>
+</div>
+</div>
+<div class="ld-instrument-card">
+<div class="ld-card-media">
+<p><img alt="biotage_selekt" loading="lazy" src="../../assets/instruments/biotage_selekt.webp" /></p>
+</div>
+<div class="ld-card-body">
+<div class="ld-card-title">
+<p><a href="../devices/biotage_selekt/"><strong>Biotage Selekt</strong></a> (<code>biotage_selekt</code>)</p>
+</div>
+<div class="ld-card-subtitle">Biotage Selekt flash chromatography system</div>
+<ul class="ld-card-meta">
+<li>Catalog Behavior: Behavior model (<code>behavior_model</code>)</li>
+<li>CLI Registration: CLI registered (<code>official_ops</code>) (5 actions)</li>
+<li>Static Capabilities: <code>start_run</code></li>
+<li>Scenarios: <code>official_ops_selekt_flash_v1</code></li>
+<li>Catalog: <code>synthesis_assets.toml</code></li>
+</ul>
+<div class="ld-card-footer">
+<p><a href="../devices/biotage_selekt/">CLI commands &amp; details -&gt;</a></p>
+</div>
+</div>
+</div>
+<div class="ld-instrument-card">
+<div class="ld-card-media">
+<p><img alt="buchi_lyo" loading="lazy" src="../../assets/instruments/buchi_lyo.webp" /></p>
+</div>
+<div class="ld-card-body">
+<div class="ld-card-title">
+<p><a href="../devices/buchi_lyo/"><strong>BUCHI Lyovapor L-250 Pro</strong></a> (<code>buchi_lyo</code>)</p>
+</div>
+<div class="ld-card-subtitle">BUCHI Lyovapor L-250 Pro freeze dryer with heatable shelves</div>
+<ul class="ld-card-meta">
+<li>Catalog Behavior: Behavior model (<code>behavior_model</code>)</li>
+<li>CLI Registration: CLI registered (<code>official_ops</code>) (9 actions)</li>
+<li>Static Capabilities: <code>start_method</code></li>
+<li>Scenarios: <code>official_ops_lyo_cycle_v1</code>, <code>official_ops_stage1_dev</code></li>
+<li>Catalog: <code>physchem_assets.toml</code></li>
+</ul>
+<div class="ld-card-footer">
+<p><a href="../devices/buchi_lyo/">CLI commands &amp; details -&gt;</a></p>
+</div>
+</div>
+</div>
+<div class="ld-instrument-card">
+<div class="ld-card-media">
+<p><img alt="carterra_lsa_lsaxt" loading="lazy" src="../../assets/instruments/carterra_lsa_lsaxt.webp" /></p>
+</div>
+<div class="ld-card-body">
+<div class="ld-card-title">
+<p><a href="../devices/carterra_lsa_lsaxt/"><strong>Carterra LSA / LSAXT</strong></a> (<code>carterra_lsa_lsaxt</code>)</p>
+</div>
+<div class="ld-card-subtitle">High-throughput 384-array surface plasmon resonance (HT-SPR) platform</div>
+<ul class="ld-card-meta">
+<li>Catalog Behavior: Behavior model (<code>behavior_model</code>)</li>
+<li>CLI Registration: CLI registered (<code>official_ops</code>) (9 actions)</li>
+<li>Static Capabilities: <code>array_spr_kinetics</code>, <code>array_spr_printing</code></li>
+<li>Scenarios: none</li>
+<li>Catalog: <code>simready_sbs_assets.toml</code></li>
+</ul>
+<div class="ld-card-footer">
+<p><a href="../devices/carterra_lsa_lsaxt/">CLI commands &amp; details -&gt;</a></p>
+</div>
+</div>
+</div>
+<div class="ld-instrument-card">
+<div class="ld-card-media">
+<p><img alt="cem_libertyblue" loading="lazy" src="../../assets/instruments/cem_libertyblue.webp" /></p>
+</div>
+<div class="ld-card-body">
+<div class="ld-card-title">
+<p><a href="../devices/cem_libertyblue/"><strong>CEM Liberty Blue 2.0</strong></a> (<code>cem_libertyblue</code>)</p>
+</div>
+<div class="ld-card-subtitle">CEM Liberty Blue 2.0 automated microwave peptide synthesizer</div>
+<ul class="ld-card-meta">
+<li>Catalog Behavior: Behavior model (<code>behavior_model</code>)</li>
+<li>CLI Registration: CLI registered (<code>official_ops</code>) (9 actions)</li>
+<li>Static Capabilities: <code>start_synthesis</code></li>
+<li>Scenarios: <code>official_ops_libertyblue_spps_v1</code></li>
+<li>Catalog: <code>synthesis_assets.toml</code></li>
+</ul>
+<div class="ld-card-footer">
+<p><a href="../devices/cem_libertyblue/">CLI commands &amp; details -&gt;</a></p>
+</div>
+</div>
+</div>
+<div class="ld-instrument-card">
+<div class="ld-card-media">
+<p><img alt="cytiva_biacoret200" loading="lazy" src="../../assets/instruments/cytiva_biacoret200.webp" /></p>
+</div>
+<div class="ld-card-body">
+<div class="ld-card-title">
+<p><a href="../devices/cytiva_biacoret200/"><strong>Cytiva Biacore T200</strong></a> (<code>cytiva_biacoret200</code>)</p>
+</div>
+<div class="ld-card-subtitle">Surface plasmon resonance system</div>
+<ul class="ld-card-meta">
+<li>Catalog Behavior: Behavior model (<code>behavior_model</code>)</li>
+<li>CLI Registration: CLI registered (<code>official_ops</code>) (10 actions)</li>
+<li>Static Capabilities: <code>spr_kinetics</code></li>
+<li>Scenarios: <code>official_ops_biacore_t200_spr_v1</code></li>
+<li>Catalog: <code>biophysics_assets.toml</code></li>
+</ul>
+<div class="ld-card-footer">
+<p><a href="../devices/cytiva_biacoret200/">CLI commands &amp; details -&gt;</a></p>
+</div>
+</div>
+</div>
+<div class="ld-instrument-card">
+<div class="ld-card-media">
+<p><img alt="cytiva_oligosynt" loading="lazy" src="../../assets/instruments/cytiva_oligosynt.webp" /></p>
+</div>
+<div class="ld-card-body">
+<div class="ld-card-title">
+<p><a href="../devices/cytiva_oligosynt/"><strong>Cytiva ÄKTA oligosynt</strong></a> (<code>cytiva_oligosynt</code>)</p>
+</div>
+<div class="ld-card-subtitle">Cytiva ÄKTA oligosynt oligonucleotide synthesizer</div>
+<ul class="ld-card-meta">
+<li>Catalog Behavior: Behavior model (<code>behavior_model</code>)</li>
+<li>CLI Registration: CLI registered (<code>official_ops</code>) (8 actions)</li>
+<li>Static Capabilities: <code>start_synthesis</code></li>
+<li>Scenarios: <code>official_ops_oligosynt_dmt_v1</code></li>
+<li>Catalog: <code>synthesis_assets.toml</code></li>
+</ul>
+<div class="ld-card-footer">
+<p><a href="../devices/cytiva_oligosynt/">CLI commands &amp; details -&gt;</a></p>
+</div>
+</div>
+</div>
+<div class="ld-instrument-card">
+<div class="ld-card-media">
+<p><img alt="elementar_varioel" loading="lazy" src="../../assets/instruments/elementar_varioel.webp" /></p>
+</div>
+<div class="ld-card-body">
+<div class="ld-card-title">
+<p><a href="../devices/elementar_varioel/"><strong>Elementar vario EL cube</strong></a> (<code>elementar_varioel</code>)</p>
+</div>
+<div class="ld-card-subtitle">CHNS elemental analyzer</div>
+<ul class="ld-card-meta">
+<li>Catalog Behavior: Behavior model (<code>behavior_model</code>)</li>
+<li>CLI Registration: CLI registered (<code>official_ops</code>) (4 actions)</li>
+<li>Static Capabilities: <code>chns_sequence</code></li>
+<li>Scenarios: <code>official_ops_varioel_chns_v1</code></li>
+<li>Catalog: <code>analytical_extra_assets.toml</code></li>
+</ul>
+<div class="ld-card-footer">
+<p><a href="../devices/elementar_varioel/">CLI commands &amp; details -&gt;</a></p>
+</div>
+</div>
+</div>
+<div class="ld-instrument-card">
+<div class="ld-card-media">
+<p><img alt="hte_96well_reactor" loading="lazy" src="../../assets/instruments/hte_96well_reactor.webp" /></p>
+</div>
+<div class="ld-card-body">
+<div class="ld-card-title">
+<p><a href="../devices/hte_96well_reactor/"><strong>Analytical Sales Para-dox 96-Well Reactor (preview model)</strong></a> (<code>hte_96well_reactor</code>)</p>
+</div>
+<div class="ld-card-subtitle">ANSI/SLAS SBS 96-well parallel synthesis and catalysis reactor block</div>
+<ul class="ld-card-meta">
+<li>Catalog Behavior: Behavior model (<code>behavior_model</code>)</li>
+<li>CLI Registration: Kernel ready (CLI pending)</li>
+<li>Static Capabilities: <code>run_parallel_reaction</code></li>
+<li>Scenarios: none</li>
+<li>Catalog: <code>sbs_plate_assets.toml</code></li>
+</ul>
+<div class="ld-card-footer">
+<p><a href="../devices/hte_96well_reactor/">CLI commands &amp; details -&gt;</a></p>
+</div>
+</div>
+</div>
+<div class="ld-instrument-card">
+<div class="ld-card-media">
+<p><img alt="ignite" loading="lazy" src="../../assets/instruments/ignite.webp" /></p>
+</div>
+<div class="ld-card-body">
+<div class="ld-card-title">
+<p><a href="../devices/ignite/"><strong>Cytiva NanoAssemblr Ignite</strong></a> (<code>ignite</code>)</p>
+</div>
+<div class="ld-card-subtitle">Cytiva NanoAssemblr Ignite</div>
+<ul class="ld-card-meta">
+<li>Catalog Behavior: Behavior model (<code>behavior_model</code>)</li>
+<li>CLI Registration: CLI registered (<code>official_ops</code>) (10 actions)</li>
+<li>Static Capabilities: <code>start_run</code></li>
+<li>Scenarios: <code>official_ops_ignite_lnp_v1</code></li>
+<li>Catalog: <code>physchem_assets.toml</code></li>
+</ul>
+<div class="ld-card-footer">
+<p><a href="../devices/ignite/">CLI commands &amp; details -&gt;</a></p>
+</div>
+</div>
+</div>
+<div class="ld-instrument-card">
+<div class="ld-card-media">
+<p><img alt="malvern_peaqdsc_automated" loading="lazy" src="../../assets/instruments/malvern_peaqdsc_automated.webp" /></p>
+</div>
+<div class="ld-card-body">
+<div class="ld-card-title">
+<p><a href="../devices/malvern_peaqdsc_automated/"><strong>Malvern MicroCal PEAQ-DSC Automated (preview model)</strong></a> (<code>malvern_peaqdsc_automated</code>)</p>
+</div>
+<div class="ld-card-subtitle">Automated 6-plate capillary differential scanning calorimeter</div>
+<ul class="ld-card-meta">
+<li>Catalog Behavior: Behavior model (<code>behavior_model</code>)</li>
+<li>CLI Registration: Kernel ready (CLI pending)</li>
+<li>Static Capabilities: <code>run_dsc_plate</code></li>
+<li>Scenarios: none</li>
+<li>Catalog: <code>sbs_plate_assets.toml</code></li>
+</ul>
+<div class="ld-card-footer">
+<p><a href="../devices/malvern_peaqdsc_automated/">CLI commands &amp; details -&gt;</a></p>
+</div>
+</div>
+</div>
+<div class="ld-instrument-card">
+<div class="ld-card-media">
+<p><img alt="malvern_peaqitc_automated" loading="lazy" src="../../assets/instruments/malvern_peaqitc_automated.webp" /></p>
+</div>
+<div class="ld-card-body">
+<div class="ld-card-title">
+<p><a href="../devices/malvern_peaqitc_automated/"><strong>Malvern Panalytical MicroCal PEAQ-ITC Automated (derived preview: ChemLab cell unit, project autosampler)</strong></a> (<code>malvern_peaqitc_automated</code>)</p>
+</div>
+<div class="ld-card-subtitle">Isothermal titration calorimeter (automated)</div>
+<ul class="ld-card-meta">
+<li>Catalog Behavior: Behavior model (<code>behavior_model</code>)</li>
+<li>CLI Registration: CLI registered (<code>official_ops</code>) (8 actions)</li>
+<li>Static Capabilities: <code>itc_titration</code></li>
+<li>Scenarios: <code>official_ops_peaqitc_titration_v1</code></li>
+<li>Catalog: <code>biophysics_assets.toml</code></li>
+</ul>
+<div class="ld-card-footer">
+<p><a href="../devices/malvern_peaqitc_automated/">CLI commands &amp; details -&gt;</a></p>
+</div>
+</div>
+</div>
+<div class="ld-instrument-card">
+<div class="ld-card-media">
+<p><img alt="metrohm_899" loading="lazy" src="../../assets/instruments/metrohm_899.webp" /></p>
+</div>
+<div class="ld-card-body">
+<div class="ld-card-title">
+<p><a href="../devices/metrohm_899/"><strong>Metrohm 899 Coulometer + 885 Compact Oven SC</strong></a> (<code>metrohm_899</code>)</p>
+</div>
+<div class="ld-card-subtitle">Metrohm 899 Coulometer with 885 Compact Oven SC</div>
+<ul class="ld-card-meta">
+<li>Catalog Behavior: Behavior model (<code>behavior_model</code>)</li>
+<li>CLI Registration: CLI registered (<code>official_ops</code>) (4 actions)</li>
+<li>Static Capabilities: <code>determine</code></li>
+<li>Scenarios: <code>official_ops_kf899_coulometry_v1</code></li>
+<li>Catalog: <code>physchem_assets.toml</code></li>
+</ul>
+<div class="ld-card-footer">
+<p><a href="../devices/metrohm_899/">CLI commands &amp; details -&gt;</a></p>
+</div>
+</div>
+</div>
+<div class="ld-instrument-card">
+<div class="ld-card-media">
+<p><img alt="metrohm_omnis" loading="lazy" src="../../assets/instruments/metrohm_omnis.webp" /></p>
+</div>
+<div class="ld-card-body">
+<div class="ld-card-title">
+<p><a href="../devices/metrohm_omnis/"><strong>Metrohm OMNIS Professional Titrator</strong></a> (<code>metrohm_omnis</code>)</p>
+</div>
+<div class="ld-card-subtitle">Metrohm OMNIS Professional Titrator with Sample Robot</div>
+<ul class="ld-card-meta">
+<li>Catalog Behavior: Behavior model (<code>behavior_model</code>)</li>
+<li>CLI Registration: CLI registered (<code>official_ops</code>) (8 actions)</li>
+<li>Static Capabilities: <code>measure</code>, <code>titrate</code></li>
+<li>Scenarios: <code>official_ops_omnis_titration_v1</code>, <code>official_ops_stage2_dev</code></li>
+<li>Catalog: <code>physchem_assets.toml</code></li>
+</ul>
+<div class="ld-card-footer">
+<p><a href="../devices/metrohm_omnis/">CLI commands &amp; details -&gt;</a></p>
+</div>
+</div>
+</div>
+<div class="ld-instrument-card">
+<div class="ld-card-media">
+<p><img alt="mt_mp70" loading="lazy" src="../../assets/instruments/mt_mp70.webp" /></p>
+</div>
+<div class="ld-card-body">
+<div class="ld-card-title">
+<p><a href="../devices/mt_mp70/"><strong>METTLER TOLEDO MP70</strong></a> (<code>mt_mp70</code>)</p>
+</div>
+<div class="ld-card-subtitle">METTLER TOLEDO MP70 automatic melting point system</div>
+<ul class="ld-card-meta">
+<li>Catalog Behavior: Behavior model (<code>behavior_model</code>)</li>
+<li>CLI Registration: CLI registered (<code>official_ops</code>) (4 actions)</li>
+<li>Static Capabilities: <code>start_analysis</code></li>
+<li>Scenarios: <code>official_ops_mp70_melt_v1</code></li>
+<li>Catalog: <code>physchem_assets.toml</code></li>
+</ul>
+<div class="ld-card-footer">
+<p><a href="../devices/mt_mp70/">CLI commands &amp; details -&gt;</a></p>
+</div>
+</div>
+</div>
+<div class="ld-instrument-card">
+<div class="ld-card-media">
+<p><img alt="protein_bli" loading="lazy" src="../../assets/instruments/protein_bli.webp" /></p>
+</div>
+<div class="ld-card-body">
+<div class="ld-card-title">
+<p><a href="../devices/protein_bli/"><strong>Sartorius Octet RH16</strong></a> (<code>protein_bli</code>)</p>
+</div>
+<div class="ld-card-subtitle">Bio-layer interferometry</div>
+<ul class="ld-card-meta">
+<li>Catalog Behavior: Behavior model (<code>behavior_model</code>)</li>
+<li>CLI Registration: CLI registered (<code>official_ops</code>) (6 actions)</li>
+<li>Static Capabilities: <code>run_bli</code></li>
+<li>Scenarios: <code>official_ops_octet_bli_kinetics_v1</code></li>
+<li>Catalog: <code>instrument_assets.toml</code></li>
+</ul>
+<div class="ld-card-footer">
+<p><a href="../devices/protein_bli/">CLI commands &amp; details -&gt;</a></p>
+</div>
+</div>
+</div>
+<div class="ld-instrument-card">
+<div class="ld-card-media">
+<p><img alt="protein_nanodsf" loading="lazy" src="../../assets/instruments/protein_nanodsf.webp" /></p>
+</div>
+<div class="ld-card-body">
+<div class="ld-card-title">
+<p><a href="../devices/protein_nanodsf/"><strong>NanoTemper Prometheus Panta</strong></a> (<code>protein_nanodsf</code>)</p>
+</div>
+<div class="ld-card-subtitle">Nano differential scanning fluorimetry</div>
+<ul class="ld-card-meta">
+<li>Catalog Behavior: Behavior model (<code>behavior_model</code>)</li>
+<li>CLI Registration: CLI registered (<code>official_ops</code>) (8 actions)</li>
+<li>Static Capabilities: <code>run_nanodsf</code></li>
+<li>Scenarios: <code>official_ops_panta_nanodsf_tm_v1</code></li>
+<li>Catalog: <code>instrument_assets.toml</code></li>
+</ul>
+<div class="ld-card-footer">
+<p><a href="../devices/protein_nanodsf/">CLI commands &amp; details -&gt;</a></p>
+</div>
+</div>
+</div>
+<div class="ld-instrument-card">
+<div class="ld-card-media">
+<p><img alt="protein_sec" loading="lazy" src="../../assets/instruments/protein_sec.webp" /></p>
+</div>
+<div class="ld-card-body">
+<div class="ld-card-title">
+<p><a href="../devices/protein_sec/"><strong>Cytiva ÄKTA pure 25 L + F9-C</strong></a> (<code>protein_sec</code>)</p>
+</div>
+<div class="ld-card-subtitle">Size-exclusion chromatography and fraction collection</div>
+<ul class="ld-card-meta">
+<li>Catalog Behavior: Behavior model (<code>behavior_model</code>)</li>
+<li>CLI Registration: CLI registered (<code>official_ops</code>) (11 actions)</li>
+<li>Static Capabilities: <code>run_sec</code></li>
+<li>Scenarios: <code>official_ops_akta_sec_fraction_v1</code></li>
+<li>Catalog: <code>instrument_assets.toml</code></li>
+</ul>
+<div class="ld-card-footer">
+<p><a href="../devices/protein_sec/">CLI commands &amp; details -&gt;</a></p>
+</div>
+</div>
+</div>
+<div class="ld-instrument-card">
+<div class="ld-card-media">
+<p><img alt="proteinsimple_maurice" loading="lazy" src="../../assets/instruments/proteinsimple_maurice.webp" /></p>
+</div>
+<div class="ld-card-body">
+<div class="ld-card-title">
+<p><a href="../devices/proteinsimple_maurice/"><strong>Bio-Techne ProteinSimple Maurice (preview model)</strong></a> (<code>proteinsimple_maurice</code>)</p>
+</div>
+<div class="ld-card-subtitle">Automated capillary electrophoresis (iCIEF and CE-SDS)</div>
+<ul class="ld-card-meta">
+<li>Catalog Behavior: Behavior model (<code>behavior_model</code>)</li>
+<li>CLI Registration: CLI registered (<code>official_ops</code>) (8 actions)</li>
+<li>Static Capabilities: <code>ce_batch</code></li>
+<li>Scenarios: <code>official_ops_maurice_icief_v1</code></li>
+<li>Catalog: <code>biophysics_assets.toml</code></li>
+</ul>
+<div class="ld-card-footer">
+<p><a href="../devices/proteinsimple_maurice/">CLI commands &amp; details -&gt;</a></p>
+</div>
+</div>
+</div>
+<div class="ld-instrument-card">
+<div class="ld-card-media">
+<p><img alt="radleys_mya4" loading="lazy" src="../../assets/instruments/radleys_mya4.webp" /></p>
+</div>
+<div class="ld-card-body">
+<div class="ld-card-title">
+<p><a href="../devices/radleys_mya4/"><strong>Radleys Mya 4</strong></a> (<code>radleys_mya4</code>)</p>
+</div>
+<div class="ld-card-subtitle">Radleys Mya 4 reaction station</div>
+<ul class="ld-card-meta">
+<li>Catalog Behavior: Behavior model (<code>behavior_model</code>)</li>
+<li>CLI Registration: CLI registered (<code>official_ops</code>) (5 actions)</li>
+<li>Static Capabilities: <code>start_experiment</code></li>
+<li>Scenarios: <code>official_ops_mya4_inert_v1</code></li>
+<li>Catalog: <code>synthesis_assets.toml</code></li>
+</ul>
+<div class="ld-card-footer">
+<p><a href="../devices/radleys_mya4/">CLI commands &amp; details -&gt;</a></p>
+</div>
+</div>
+</div>
+<div class="ld-instrument-card">
+<div class="ld-card-media">
+<p><img alt="revvity_labchip_gxii_touch" loading="lazy" src="../../assets/instruments/revvity_labchip_gxii_touch.webp" /></p>
+</div>
+<div class="ld-card-body">
+<div class="ld-card-title">
+<p><a href="../devices/revvity_labchip_gxii_touch/"><strong>Revvity LabChip GXII Touch</strong></a> (<code>revvity_labchip_gxii_touch</code>)</p>
+</div>
+<div class="ld-card-subtitle">Automated microfluidic capillary electrophoresis analyzer for proteins and nucleic acids</div>
+<ul class="ld-card-meta">
+<li>Catalog Behavior: Behavior model (<code>behavior_model</code>)</li>
+<li>CLI Registration: CLI registered (<code>official_ops</code>) (8 actions)</li>
+<li>Static Capabilities: <code>microfluidic_ce_dna</code>, <code>microfluidic_ce_protein</code></li>
+<li>Scenarios: none</li>
+<li>Catalog: <code>simready_sbs_assets.toml</code></li>
+</ul>
+<div class="ld-card-footer">
+<p><a href="../devices/revvity_labchip_gxii_touch/">CLI commands &amp; details -&gt;</a></p>
+</div>
+</div>
+</div>
+<div class="ld-instrument-card">
+<div class="ld-card-media">
+<p><img alt="rigaku_xrd" loading="lazy" src="../../assets/instruments/rigaku_xrd.webp" /></p>
+</div>
+<div class="ld-card-body">
+<div class="ld-card-title">
+<p><a href="../devices/rigaku_xrd/"><strong>Rigaku MiniFlex600</strong></a> (<code>rigaku_xrd</code>)</p>
+</div>
+<div class="ld-card-subtitle">Rigaku MiniFlex600 with 8-position sample changer</div>
+<ul class="ld-card-meta">
+<li>Catalog Behavior: Behavior model (<code>behavior_model</code>)</li>
+<li>CLI Registration: CLI registered (<code>official_ops</code>) (9 actions)</li>
+<li>Static Capabilities: <code>measure</code></li>
+<li>Scenarios: <code>official_ops_stage1_dev</code>, <code>official_ops_xrd_polymorph_v1</code></li>
+<li>Catalog: <code>physchem_assets.toml</code></li>
+</ul>
+<div class="ld-card-footer">
+<p><a href="../devices/rigaku_xrd/">CLI commands &amp; details -&gt;</a></p>
+</div>
+</div>
+</div>
+<div class="ld-instrument-card">
+<div class="ld-card-media">
+<p><img alt="sciex_pa800" loading="lazy" src="../../assets/instruments/sciex_pa800.webp" /></p>
+</div>
+<div class="ld-card-body">
+<div class="ld-card-title">
+<p><a href="../devices/sciex_pa800/"><strong>SCIEX PA 800 Plus</strong></a> (<code>sciex_pa800</code>)</p>
+</div>
+<div class="ld-card-subtitle">Capillary electrophoresis system</div>
+<ul class="ld-card-meta">
+<li>Catalog Behavior: Behavior model (<code>behavior_model</code>)</li>
+<li>CLI Registration: CLI registered (<code>official_ops</code>) (5 actions)</li>
+<li>Static Capabilities: <code>ce_sequence</code></li>
+<li>Scenarios: <code>official_ops_sciex_pa800_v1</code></li>
+<li>Catalog: <code>analytical_assets.toml</code></li>
+</ul>
+<div class="ld-card-footer">
+<p><a href="../devices/sciex_pa800/">CLI commands &amp; details -&gt;</a></p>
+</div>
+</div>
+</div>
+<div class="ld-instrument-card">
+<div class="ld-card-media">
+<p><img alt="shimadzu_icpms2030" loading="lazy" src="../../assets/instruments/shimadzu_icpms2030.webp" /></p>
+</div>
+<div class="ld-card-body">
+<div class="ld-card-title">
+<p><a href="../devices/shimadzu_icpms2030/"><strong>Shimadzu ICPMS-2030</strong></a> (<code>shimadzu_icpms2030</code>)</p>
+</div>
+<div class="ld-card-subtitle">ICP mass spectrometer</div>
+<ul class="ld-card-meta">
+<li>Catalog Behavior: Behavior model (<code>behavior_model</code>)</li>
+<li>CLI Registration: CLI registered (<code>official_ops</code>) (7 actions)</li>
+<li>Static Capabilities: <code>icpms_sequence</code></li>
+<li>Scenarios: <code>official_ops_icpms_trace_v1</code>, <code>official_ops_stage3a2_dev</code></li>
+<li>Catalog: <code>analytical_extra_assets.toml</code></li>
+</ul>
+<div class="ld-card-footer">
+<p><a href="../devices/shimadzu_icpms2030/">CLI commands &amp; details -&gt;</a></p>
+</div>
+</div>
+</div>
+<div class="ld-instrument-card">
+<div class="ld-card-media">
+<p><img alt="shimadzu_tocl" loading="lazy" src="../../assets/instruments/shimadzu_tocl.webp" /></p>
+</div>
+<div class="ld-card-body">
+<div class="ld-card-title">
+<p><a href="../devices/shimadzu_tocl/"><strong>Shimadzu TOC-L CSH</strong></a> (<code>shimadzu_tocl</code>)</p>
+</div>
+<div class="ld-card-subtitle">Total organic carbon analyzer</div>
+<ul class="ld-card-meta">
+<li>Catalog Behavior: Behavior model (<code>behavior_model</code>)</li>
+<li>CLI Registration: CLI registered (<code>official_ops</code>) (4 actions)</li>
+<li>Static Capabilities: <code>toc_sequence</code></li>
+<li>Scenarios: <code>official_ops_tocl_npoc_v1</code></li>
+<li>Catalog: <code>analytical_extra_assets.toml</code></li>
+</ul>
+<div class="ld-card-footer">
+<p><a href="../devices/shimadzu_tocl/">CLI commands &amp; details -&gt;</a></p>
+</div>
+</div>
+</div>
+<div class="ld-instrument-card">
+<div class="ld-card-media">
+<p><img alt="sms_dvs" loading="lazy" src="../../assets/instruments/sms_dvs.webp" /></p>
+</div>
+<div class="ld-card-body">
+<div class="ld-card-title">
+<p><a href="../devices/sms_dvs/"><strong>Surface Measurement Systems DVS Resolution</strong></a> (<code>sms_dvs</code>)</p>
+</div>
+<div class="ld-card-subtitle">Surface Measurement Systems DVS Resolution</div>
+<ul class="ld-card-meta">
+<li>Catalog Behavior: Behavior model (<code>behavior_model</code>)</li>
+<li>CLI Registration: CLI registered (<code>official_ops</code>) (5 actions)</li>
+<li>Static Capabilities: <code>start_method</code></li>
+<li>Scenarios: <code>official_ops_dvs_sorption_v1</code></li>
+<li>Catalog: <code>physchem_assets.toml</code></li>
+</ul>
+<div class="ld-card-footer">
+<p><a href="../devices/sms_dvs/">CLI commands &amp; details -&gt;</a></p>
+</div>
+</div>
+</div>
+<div class="ld-instrument-card">
+<div class="ld-card-media">
+<p><img alt="syrris_asiadiscovery" loading="lazy" src="../../assets/instruments/syrris_asiadiscovery.webp" /></p>
+</div>
+<div class="ld-card-body">
+<div class="ld-card-title">
+<p><a href="../devices/syrris_asiadiscovery/"><strong>Syrris Asia Discovery</strong></a> (<code>syrris_asiadiscovery</code>)</p>
+</div>
+<div class="ld-card-subtitle">Syrris Asia Discovery flow chemistry system (two channels)</div>
+<ul class="ld-card-meta">
+<li>Catalog Behavior: Behavior model (<code>behavior_model</code>)</li>
+<li>CLI Registration: CLI registered (<code>official_ops</code>) (6 actions)</li>
+<li>Static Capabilities: <code>start_run</code></li>
+<li>Scenarios: <code>official_ops_asia_flow_v1</code>, <code>official_ops_stage3a1_dev</code></li>
+<li>Catalog: <code>synthesis_assets.toml</code></li>
+</ul>
+<div class="ld-card-footer">
+<p><a href="../devices/syrris_asiadiscovery/">CLI commands &amp; details -&gt;</a></p>
+</div>
+</div>
+</div>
+<div class="ld-instrument-card">
+<div class="ld-card-media">
+<p><img alt="ta_dsc2500" loading="lazy" src="../../assets/instruments/ta_dsc2500.webp" /></p>
+</div>
+<div class="ld-card-body">
+<div class="ld-card-title">
+<p><a href="../devices/ta_dsc2500/"><strong>TA Instruments Discovery DSC 2500</strong></a> (<code>ta_dsc2500</code>)</p>
+</div>
+<div class="ld-card-subtitle">Differential scanning calorimeter</div>
+<ul class="ld-card-meta">
+<li>Catalog Behavior: Behavior model (<code>behavior_model</code>)</li>
+<li>CLI Registration: CLI registered (<code>official_ops</code>) (7 actions)</li>
+<li>Static Capabilities: <code>dsc_sequence</code></li>
+<li>Scenarios: <code>official_ops_dsc_thermal_v1</code>, <code>official_ops_stage2_dev</code></li>
+<li>Catalog: <code>biophysics_assets.toml</code></li>
+</ul>
+<div class="ld-card-footer">
+<p><a href="../devices/ta_dsc2500/">CLI commands &amp; details -&gt;</a></p>
+</div>
+</div>
+</div>
+<div class="ld-instrument-card">
+<div class="ld-card-media">
+<p><img alt="ta_tga5500" loading="lazy" src="../../assets/instruments/ta_tga5500.webp" /></p>
+</div>
+<div class="ld-card-body">
+<div class="ld-card-title">
+<p><a href="../devices/ta_tga5500/"><strong>TA Instruments TGA 5500</strong></a> (<code>ta_tga5500</code>)</p>
+</div>
+<div class="ld-card-subtitle">TA Instruments TGA 5500 with autosampler</div>
+<ul class="ld-card-meta">
+<li>Catalog Behavior: Behavior model (<code>behavior_model</code>)</li>
+<li>CLI Registration: CLI registered (<code>official_ops</code>) (7 actions)</li>
+<li>Static Capabilities: <code>run_sequence</code></li>
+<li>Scenarios: <code>official_ops_stage3a2_dev</code>, <code>official_ops_tga_purge_v1</code></li>
+<li>Catalog: <code>physchem_assets.toml</code></li>
+</ul>
+<div class="ld-card-footer">
+<p><a href="../devices/ta_tga5500/">CLI commands &amp; details -&gt;</a></p>
+</div>
+</div>
+</div>
+<div class="ld-instrument-card">
+<div class="ld-card-media">
+<p><img alt="thermo_dionexintegrion" loading="lazy" src="../../assets/instruments/thermo_dionexintegrion.webp" /></p>
+</div>
+<div class="ld-card-body">
+<div class="ld-card-title">
+<p><a href="../devices/thermo_dionexintegrion/"><strong>Thermo Scientific Dionex Integrion HPIC</strong></a> (<code>thermo_dionexintegrion</code>)</p>
+</div>
+<div class="ld-card-subtitle">Ion chromatograph (HPIC)</div>
+<ul class="ld-card-meta">
+<li>Catalog Behavior: Behavior model (<code>behavior_model</code>)</li>
+<li>CLI Registration: CLI registered (<code>official_ops</code>) (8 actions)</li>
+<li>Static Capabilities: <code>ic_sequence</code></li>
+<li>Scenarios: <code>official_ops_ic_suppress_v1</code>, <code>official_ops_stage3a2_dev</code></li>
+<li>Catalog: <code>analytical_extra_assets.toml</code></li>
+</ul>
+<div class="ld-card-footer">
+<p><a href="../devices/thermo_dionexintegrion/">CLI commands &amp; details -&gt;</a></p>
+</div>
+</div>
+</div>
+<div class="ld-instrument-card">
+<div class="ld-card-media">
+<p><img alt="thermo_orbitrapexploris" loading="lazy" src="../../assets/instruments/thermo_orbitrapexploris.webp" /></p>
+</div>
+<div class="ld-card-body">
+<div class="ld-card-title">
+<p><a href="../devices/thermo_orbitrapexploris/"><strong>Thermo Scientific Orbitrap Exploris 120 with Vanquish Horizon (front end: project-generated preview)</strong></a> (<code>thermo_orbitrapexploris</code>)</p>
+</div>
+<div class="ld-card-subtitle">High-resolution LC-MS</div>
+<ul class="ld-card-meta">
+<li>Catalog Behavior: Behavior model (<code>behavior_model</code>)</li>
+<li>CLI Registration: CLI registered (<code>official_ops</code>) (5 actions)</li>
+<li>Static Capabilities: <code>lcms_sequence</code></li>
+<li>Scenarios: <code>official_ops_orbitrap_hrms_v1</code>, <code>official_ops_orbitrap_tune_v2</code></li>
+<li>Catalog: <code>analytical_assets.toml</code></li>
+</ul>
+<div class="ld-card-footer">
+<p><a href="../devices/thermo_orbitrapexploris/">CLI commands &amp; details -&gt;</a></p>
+</div>
+</div>
+</div>
+<div class="ld-instrument-card">
+<div class="ld-card-media">
+<p><img alt="unchained_aunty" loading="lazy" src="../../assets/instruments/unchained_aunty.webp" /></p>
+</div>
+<div class="ld-card-body">
+<div class="ld-card-title">
+<p><a href="../devices/unchained_aunty/"><strong>Unchained Labs Aunty (preview model)</strong></a> (<code>unchained_aunty</code>)</p>
+</div>
+<div class="ld-card-subtitle">High-throughput 96-well quartz-plate thermal and colloidal stability platform</div>
+<ul class="ld-card-meta">
+<li>Catalog Behavior: Behavior model (<code>behavior_model</code>)</li>
+<li>CLI Registration: Kernel ready (CLI pending)</li>
+<li>Static Capabilities: <code>run_isothermal_stability</code>, <code>run_thermal_stability</code></li>
+<li>Scenarios: none</li>
+<li>Catalog: <code>sbs_plate_assets.toml</code></li>
+</ul>
+<div class="ld-card-footer">
+<p><a href="../devices/unchained_aunty/">CLI commands &amp; details -&gt;</a></p>
+</div>
+</div>
+</div>
+<div class="ld-instrument-card">
+<div class="ld-card-media">
+<p><img alt="unchained_big_tuna" loading="lazy" src="../../assets/instruments/unchained_big_tuna.webp" /></p>
+</div>
+<div class="ld-card-body">
+<div class="ld-card-title">
+<p><a href="../devices/unchained_big_tuna/"><strong>Unchained Labs Big Tuna</strong></a> (<code>unchained_big_tuna</code>)</p>
+</div>
+<div class="ld-card-subtitle">Automated 96-well SBS buffer exchange and concentration system</div>
+<ul class="ld-card-meta">
+<li>Catalog Behavior: Behavior model (<code>behavior_model</code>)</li>
+<li>CLI Registration: CLI registered (<code>official_ops</code>) (8 actions)</li>
+<li>Static Capabilities: <code>buffer_exchange</code>, <code>mwco_ultrafiltration</code>, <code>sample_concentration</code></li>
+<li>Scenarios: none</li>
+<li>Catalog: <code>simready_sbs_assets.toml</code></li>
+</ul>
+<div class="ld-card-footer">
+<p><a href="../devices/unchained_big_tuna/">CLI commands &amp; details -&gt;</a></p>
+</div>
+</div>
+</div>
+<div class="ld-instrument-card">
+<div class="ld-card-media">
+<p><img alt="unchained_stunner" loading="lazy" src="../../assets/instruments/unchained_stunner.webp" /></p>
+</div>
+<div class="ld-card-body">
+<div class="ld-card-title">
+<p><a href="../devices/unchained_stunner/"><strong>Unchained Labs Stunner (preview model)</strong></a> (<code>unchained_stunner</code>)</p>
+</div>
+<div class="ld-card-subtitle">High-throughput 96-well UV/Vis and DLS/SLS nanoparticle analyzer</div>
+<ul class="ld-card-meta">
+<li>Catalog Behavior: Behavior model (<code>behavior_model</code>)</li>
+<li>CLI Registration: Kernel ready (CLI pending)</li>
+<li>Static Capabilities: <code>read_uv_vis</code>, <code>read_uv_vis_dls</code></li>
+<li>Scenarios: none</li>
+<li>Catalog: <code>sbs_plate_assets.toml</code></li>
+</ul>
+<div class="ld-card-footer">
+<p><a href="../devices/unchained_stunner/">CLI commands &amp; details -&gt;</a></p>
+</div>
+</div>
+</div>
+<div class="ld-instrument-card">
+<div class="ld-card-media">
+<p><img alt="unchained_sunscreen" loading="lazy" src="../../assets/instruments/unchained_sunscreen.webp" /></p>
+</div>
+<div class="ld-card-body">
+<div class="ld-card-title">
+<p><a href="../devices/unchained_sunscreen/"><strong>Unchained Labs Sunscreen (preview model)</strong></a> (<code>unchained_sunscreen</code>)</p>
+</div>
+<div class="ld-card-subtitle">Automated high-throughput LNP microfluidic formulation system</div>
+<ul class="ld-card-meta">
+<li>Catalog Behavior: Behavior model (<code>behavior_model</code>)</li>
+<li>CLI Registration: Kernel ready (CLI pending)</li>
+<li>Static Capabilities: <code>formulate_lnp</code></li>
+<li>Scenarios: none</li>
+<li>Catalog: <code>sbs_plate_assets.toml</code></li>
+</ul>
+<div class="ld-card-footer">
+<p><a href="../devices/unchained_sunscreen/">CLI commands &amp; details -&gt;</a></p>
+</div>
+</div>
+</div>
+<div class="ld-instrument-card">
+<div class="ld-card-media">
+<p><img alt="unchained_uncle" loading="lazy" src="../../assets/instruments/unchained_uncle.webp" /></p>
+</div>
+<div class="ld-card-body">
+<div class="ld-card-title">
+<p><a href="../devices/unchained_uncle/"><strong>Unchained Labs Uncle (preview model)</strong></a> (<code>unchained_uncle</code>)</p>
+</div>
+<div class="ld-card-subtitle">Multi-mode protein stability platform</div>
+<ul class="ld-card-meta">
+<li>Catalog Behavior: Behavior model (<code>behavior_model</code>)</li>
+<li>CLI Registration: CLI registered (<code>official_ops</code>) (8 actions)</li>
+<li>Static Capabilities: <code>stability_ramp</code></li>
+<li>Scenarios: <code>official_ops_uncle_tm_tagg_v1</code></li>
+<li>Catalog: <code>biophysics_assets.toml</code></li>
+</ul>
+<div class="ld-card-footer">
+<p><a href="../devices/unchained_uncle/">CLI commands &amp; details -&gt;</a></p>
+</div>
+</div>
+</div>
+<div class="ld-instrument-card">
+<div class="ld-card-media">
+<p><img alt="waters_halo_aura_plus" loading="lazy" src="../../assets/instruments/waters_halo_aura_plus.webp" /></p>
+</div>
+<div class="ld-card-body">
+<div class="ld-card-title">
+<p><a href="../devices/waters_halo_aura_plus/"><strong>Waters Halo Labs Aura+</strong></a> (<code>waters_halo_aura_plus</code>)</p>
+</div>
+<div class="ld-card-subtitle">Automated 96-well backgrounded membrane imaging subvisible particle analyzer</div>
+<ul class="ld-card-meta">
+<li>Catalog Behavior: Behavior model (<code>behavior_model</code>)</li>
+<li>CLI Registration: CLI registered (<code>official_ops</code>) (6 actions)</li>
+<li>Static Capabilities: <code>subvisible_particle_bmi</code>, <code>subvisible_particle_fmm</code></li>
+<li>Scenarios: none</li>
+<li>Catalog: <code>simready_sbs_assets.toml</code></li>
+</ul>
+<div class="ld-card-footer">
+<p><a href="../devices/waters_halo_aura_plus/">CLI commands &amp; details -&gt;</a></p>
+</div>
+</div>
+</div>
+<div class="ld-instrument-card">
+<div class="ld-card-media">
+<p><img alt="wyatt_dynapro_pr3" loading="lazy" src="../../assets/instruments/wyatt_dynapro_pr3.webp" /></p>
+</div>
+<div class="ld-card-body">
+<div class="ld-card-title">
+<p><a href="../devices/wyatt_dynapro_pr3/"><strong>Wyatt DynaPro Plate Reader III (preview model)</strong></a> (<code>wyatt_dynapro_pr3</code>)</p>
+</div>
+<div class="ld-card-subtitle">Plate dynamic light scattering reader</div>
+<ul class="ld-card-meta">
+<li>Catalog Behavior: Behavior model (<code>behavior_model</code>)</li>
+<li>CLI Registration: CLI registered (<code>official_ops</code>) (8 actions)</li>
+<li>Static Capabilities: <code>dls_plate_read</code></li>
+<li>Scenarios: <code>official_ops_dynapro_pr3_dls_v1</code></li>
+<li>Catalog: <code>biophysics_assets.toml</code></li>
+</ul>
+<div class="ld-card-footer">
+<p><a href="../devices/wyatt_dynapro_pr3/">CLI commands &amp; details -&gt;</a></p>
+</div>
+</div>
+</div>
+</div>
+<!-- END GENERATED -->
+
+<h2 id="integration-notes">Integration Notes<a class="headerlink" href="#integration-notes" title="Permanent link">&para;</a></h2>
+<ul>
+<li><code>protein_nanodsf</code> isolates opt-in <code>official_ops</code> (<code>discovery_scan</code>, <code>equilibrate_thermal_stage</code>) cleanly from legacy <code>signed_ratio_fit_v1</code> benchmarks.</li>
+<li>Chromatography, calorimetry, and spectroscopy instruments model real baseline drift, thermal lag, carry-over, and pressure limits when preparation actions are skipped or cancelled early.</li>
+</ul>
+<p>Return to <a href="../">Catalog Overview</a>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.indexes", "navigation.top", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../assets/javascripts/wiki_lightbox.js"></script>
+      
+    
+  </body>
+</html>

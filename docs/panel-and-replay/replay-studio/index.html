@@ -1,0 +1,1939 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Bilingual LabDojo developer documentation for wet-lab simulation, the CLI, and evaluation.">
+      
+      
+      
+      
+        <link rel="prev" href="../web-panel-guide/">
+      
+      
+        <link rel="next" href="../panel-http-api/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Replay Studio - LabDojo</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/site-shell.css">
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/wiki_shell.css">
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/wiki_instruments.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#replay-studio-guide" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+  
+  
+  
+  
+  <header class="md-header site-nav labdojo-doc-header" data-md-component="header">
+    <nav class="nav-inner" aria-label="Site navigation">
+      <label class="md-header__button md-icon" for="__drawer" aria-label="Documentation sidebar">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+      </label>
+      <a class="wordmark" href="../../../">
+        <img src="../../assets/labdojo-lockup.png" width="1376" height="372" alt="LabDojo">
+      </a>
+      <ul class="nav-links">
+        <li><a href="../../../#instruments">Instruments</a></li>
+        <li><a href="../../../#pipelines">Pipelines &amp; CLI</a></li>
+        <li><a href="../../../#architecture">Workcells</a></li>
+        <li><a href="../../../replays.html">Replays</a></li>
+        <li><a href="../../" >Docs</a></li>
+      </ul>
+      <div class="nav-right">
+        
+          <label class="md-header__button md-icon" for="__search" aria-label="Search">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+          </label>
+          <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+        
+        
+          <a class="lang-toggle" href="../../zh/panel-and-replay/replay-studio/" hreflang="zh"
+             aria-label="Switch to Chinese">
+            <span class="lang-opt is-active" aria-hidden="true">EN</span>
+            <span class="lang-sep" aria-hidden="true">/</span>
+            <span class="lang-opt" aria-hidden="true">中文</span>
+          </a>
+        
+      </div>
+    </nav>
+  </header>
+
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="LabDojo" class="md-nav__button md-logo" aria-label="LabDojo" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    LabDojo
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting Started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quickstart
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/first-agent-run/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    First Agent Run
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Core Concepts
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Core Concepts
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/samples-and-clock/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Samples and Clock
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/visibility-and-replay/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Visibility and Replay
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/official-ops-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Official Ops Model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interfaces
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Interfaces
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../interfaces/cli-reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../interfaces/action-log-and-errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Action Log and Errors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../interfaces/transport-and-workcell/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Transport and Workcell
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../instruments/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Instruments
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Instruments
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../instruments/liquid-and-plate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Liquid Handling and Plate Devices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../instruments/nucleic-acid-and-cell/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Nucleic Acid and Cell Systems
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../instruments/analytical-and-protein/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analytical, Synthesis and Protein Systems
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../instruments/transport-and-arms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Transport and Robotic Arms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Developer Guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Developer Guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developer-guides/add-an-instrument/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Add an Instrument
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developer-guides/add-cli-and-mcp-adapter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI Adapter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developer-guides/authoring-scenarios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Authoring Scenarios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developer-guides/multi-instrument-workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multi-Instrument Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developer-guides/custom-3d-assets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Custom 3D Assets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Panel and Replay
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Panel and Replay
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../web-panel-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web Panel Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Replay Studio
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Replay Studio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#replay-data-pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Replay Data Pipeline
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#key-capabilities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key Capabilities
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Key Capabilities">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-run-switching-with-stale-request-protection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Run Switching with Stale-Request Protection
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-timeline-playback-and-step-by-step-inspection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Timeline Playback and Step-by-Step Inspection
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-robotic-arm-interpolation-and-step-pacing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Robotic Arm Interpolation and Step Pacing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-parallel-lanes-and-step-diagnostics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Parallel Lanes and Step Diagnostics
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mechanical-replay-contract-and-workcell-recordings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mechanical Replay Contract and Workcell Recordings
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Mechanical Replay Contract and Workcell Recordings">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-shared-mechanical-replay-contract-python-and-js-parity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Shared Mechanical Replay Contract (Python and JS Parity)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-plate_analysis_cell-four-arm-twin-lane-kinematics-and-replay" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. plate_analysis_cell Four-Arm Twin-Lane Kinematics and Replay
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-foundry-one-foundry_optics_v2-rail-arm-recording" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Foundry One foundry_optics_v2 Rail-Arm Recording
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quick-verification-locally" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick Verification Locally
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related-pages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Related Pages
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../panel-http-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Panel HTTP API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quality and Contributing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Quality and Contributing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quality-and-contributing/testing-and-gates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Testing and Gates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quality-and-contributing/versioning-and-compat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Versioning and Compatibility
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quality-and-contributing/faq-and-troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FAQ and Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#replay-data-pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Replay Data Pipeline
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#key-capabilities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key Capabilities
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Key Capabilities">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-run-switching-with-stale-request-protection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Run Switching with Stale-Request Protection
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-timeline-playback-and-step-by-step-inspection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Timeline Playback and Step-by-Step Inspection
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-robotic-arm-interpolation-and-step-pacing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Robotic Arm Interpolation and Step Pacing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-parallel-lanes-and-step-diagnostics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Parallel Lanes and Step Diagnostics
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mechanical-replay-contract-and-workcell-recordings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mechanical Replay Contract and Workcell Recordings
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Mechanical Replay Contract and Workcell Recordings">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-shared-mechanical-replay-contract-python-and-js-parity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Shared Mechanical Replay Contract (Python and JS Parity)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-plate_analysis_cell-four-arm-twin-lane-kinematics-and-replay" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. plate_analysis_cell Four-Arm Twin-Lane Kinematics and Replay
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-foundry-one-foundry_optics_v2-rail-arm-recording" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Foundry One foundry_optics_v2 Rail-Arm Recording
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quick-verification-locally" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick Verification Locally
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related-pages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Related Pages
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="replay-studio-guide">Replay Studio Guide<a class="headerlink" href="#replay-studio-guide" title="Permanent link">&para;</a></h1>
+<p>Replay Studio (<code>/replay.html</code>, implemented in <code>labdojo/panel/replay.js</code> and backed by <code>labdojo/evaluation/replay_runs.py</code>) visualizes recorded agent benchmark JSONL runs in 3D. Developers can step through robotic plate handoffs, instrument setpoint changes, well volume updates, and agent decision traces on one synchronized timeline.</p>
+<h2 id="replay-data-pipeline">Replay Data Pipeline<a class="headerlink" href="#replay-data-pipeline" title="Permanent link">&para;</a></h2>
+<pre class="mermaid"><code>sequenceDiagram
+    participant UI as "Replay Studio (replay.js)"
+    participant API as "serve_panel.py (/api/replay/*)"
+    participant RR as "replay_runs.py (Strict Replay Engine)"
+    participant Stage as "Three.js Stage (scene.js)"
+
+    UI-&gt;&gt;API: GET /api/replay/runs
+    API-&gt;&gt;RR: list_runs() (mtime_ns + size cache)
+    RR--&gt;&gt;UI: "result files &amp; indexed run summaries"
+    UI-&gt;&gt;API: GET /api/replay/run?file=&lt;f&gt;&amp;index=&lt;i&gt;
+    API-&gt;&gt;RR: replay(record)
+    RR--&gt;&gt;UI: "step snapshots, lanes, plate states, scores"
+    UI-&gt;&gt;API: GET /api/replay/prompt &amp; /api/replay/trace
+    API--&gt;&gt;UI: "historical prompt &amp; tool-call trace"
+    UI-&gt;&gt;Stage: "drive timeline, arm interpolation, plate highlights"</code></pre>
+<h2 id="key-capabilities">Key Capabilities<a class="headerlink" href="#key-capabilities" title="Permanent link">&para;</a></h2>
+<h3 id="1-run-switching-with-stale-request-protection">1. Run Switching with Stale-Request Protection<a class="headerlink" href="#1-run-switching-with-stale-request-protection" title="Permanent link">&para;</a></h3>
+<ul>
+<li>The run picker lists all indexed benchmark result files and individual records returned by <code>GET /api/replay/runs</code> (showing task name, model label, score, and step count).</li>
+<li>Every sample switch increments a monotonic <code>state.loadId</code> counter in <code>replay.js</code>. Asynchronous <code>run</code>, <code>prompt</code>, and <code>trace</code> responses check <code>state.loadId === loadId &amp;&amp; state.key === key</code> before updating the DOM so stale responses cannot overwrite a newer selection during rapid switching.</li>
+</ul>
+<h3 id="2-timeline-playback-and-step-by-step-inspection">2. Timeline Playback and Step-by-Step Inspection<a class="headerlink" href="#2-timeline-playback-and-step-by-step-inspection" title="Permanent link">&para;</a></h3>
+<p>Replay Studio has these playback and inspection controls:</p>
+<ul>
+<li>Play / Pause advances automatically through recorded steps; pausing or switching records cancels pending timers and resets the button state immediately.</li>
+<li>Step Forward, Step Backward, and timeline scrubbing jump to any step index to inspect plate placements, well contents, parameter deltas (<code>changed_settings</code>), and simulated time spans (<code>sim_span</code>).</li>
+<li>Synchronized tabs switch between <code>stage</code> (3D workcell and timeline), <code>prompt</code> (the exact versioned prompt shown to the agent), and <code>trace</code> (grouped tool calls and reasoning steps) without losing your step position.</li>
+</ul>
+<h3 id="3-robotic-arm-interpolation-and-step-pacing">3. Robotic Arm Interpolation and Step Pacing<a class="headerlink" href="#3-robotic-arm-interpolation-and-step-pacing" title="Permanent link">&para;</a></h3>
+<p>When a recorded action moves a plate across stations, <code>labdojo/panel/scene.js</code> animates the arm along an interpolated trajectory:</p>
+<ul>
+<li>Arm transfer interpolation lasts <code>ARM_PLAYBACK_MS = 1750</code> ms, standard non-arm transitions last <code>800</code> ms, and timeline scrubbing (<code>snap = true</code>) snaps immediately (<code>0</code> ms).</li>
+<li>During auto-play, <code>replay.js</code> paces each step dynamically: steps with a robot arm trajectory wait <code>ARM_PLAYBACK_MS + 150</code> ms (<code>1900</code> ms), while non-arm steps wait <code>1400</code> ms so every pick-and-place animation finishes before the next step starts.</li>
+</ul>
+<h3 id="4-parallel-lanes-and-step-diagnostics">4. Parallel Lanes and Step Diagnostics<a class="headerlink" href="#4-parallel-lanes-and-step-diagnostics" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>replay_runs.lanes_from(events)</code> lays out concurrent station jobs on horizontal time lanes so idle gaps, missed time windows, and retries are easy to spot.</li>
+<li><code>describe_step(step)</code> summarizes well ranges (such as <code>A1:H1</code>), transfer volumes, tip policy, and parameter deltas alongside the raw JSON arguments.</li>
+</ul>
+<h2 id="mechanical-replay-contract-and-workcell-recordings">Mechanical Replay Contract and Workcell Recordings<a class="headerlink" href="#mechanical-replay-contract-and-workcell-recordings" title="Permanent link">&para;</a></h2>
+<p>Beyond step-level benchmark JSONL snapshots, LabDojo now enforces a unified mechanical replay contract (<code>MECHANICAL_SCHEMA_VERSION = 1</code>) for multi-arm workcells and hall-scale replays covering station access actuation, robotic pick-and-place transfers, planar maglev tile traversal, and fault-lock semantics.</p>
+<h3 id="1-shared-mechanical-replay-contract-python-and-js-parity">1. Shared Mechanical Replay Contract (Python and JS Parity)<a class="headerlink" href="#1-shared-mechanical-replay-contract-python-and-js-parity" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Dual-Runtime Implementation</strong>: Backend validation and state evaluation live in <code>labdojo/tools/mechanical_replay_contract.py</code>, mirrored by <code>labdojo/panel/mechanical_replay.js</code> for browser and Node.js verification.</li>
+<li><strong>Three Atomic Event Kinds</strong>:</li>
+<li><code>mechanism_state</code>: Tracks instrument mechanism state and normalized opening across four states (<code>idle</code>, <code>accessing</code>, <code>processing</code>, <code>fault_locked</code>).</li>
+<li><code>arm_pick_place</code>: Captures a timed arm transfer from source to target endpoint, including <code>trajectory_ref</code>, <code>grasp_frac</code>, <code>release_frac</code>, and rail coordinates (<code>rail_u_src</code>, <code>rail_u_dst</code>).</li>
+<li><code>mover_leg</code>: Captures planar maglev mover motion along orthogonal <code>0.24 m</code> stator tiles (<code>tiles</code>) between source and destination docks.</li>
+<li><strong>Enforced Invariants</strong>:</li>
+<li><strong>Tier 1 Gated Access Preconditions</strong>: Gated stations (doors, lids, trays, clamps) must open to <code>open &gt;= 0.99</code> before robotic grasp or release and remain closed (<code>open &lt;= 0.01</code>) during <code>processing</code>.</li>
+<li><strong>Single-Parent Carrier Ownership</strong>: Per-step <code>carrier_mounts_start</code> and <code>carrier_mounts_end</code> ensure every carrier belongs to exactly one physical parent (rack, dock, arm gripper, or moving station seat) at any instant, preventing floating or duplicated plates.</li>
+<li><strong>Tier 3 Fault Lock (<code>fault_locked</code>)</strong>: While <code>fault_locked = true</code>, no door opening or robotic plate extraction is permitted until an explicit recovery transition clears the lock.</li>
+<li><strong>Zero S2 Leakage</strong>: Mechanical events and public replay payloads exclude all S2 hidden ground-truth keys and private simulator state.</li>
+</ul>
+<h3 id="2-plate_analysis_cell-four-arm-twin-lane-kinematics-and-replay">2. <code>plate_analysis_cell</code> Four-Arm Twin-Lane Kinematics and Replay<a class="headerlink" href="#2-plate_analysis_cell-four-arm-twin-lane-kinematics-and-replay" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Kinematics Foundation</strong>: <code>labdojo/tools/build_plate_analysis_kinematics.py</code> writes <code>labdojo/panel/plate_analysis_kinematics.json</code>, covering four PF400 arms (<code>arm_m1</code> through <code>arm_m4</code>), eight process stations (<code>liquid_handler</code>, <code>plate_sealer</code>, <code>incubated_shaker</code>, <code>plate_incubator</code>, <code>centrifuge</code>, <code>plate_shaker</code>, <code>plate_peeler</code>, <code>absorbance_reader</code>), 16 collision-checked trajectories, 24 static pose insert records, and a 66-tile <code>0.24 m</code> twin-lane maglev grid.</li>
+<li><strong>Archive Reconstruction vs. Native Closed-Loop Verification (<code>labdojo/tools/plate_analysis_replay.py</code>)</strong>:</li>
+<li><strong>Archived Handoff Reconstruction (<code>mode = "recorded_handoffs_on_twin_lane"</code>)</strong>: Preserves every original step timestamp, lane, receipt, and outcome verbatim while attaching measured kinematic events to <code>site/data/public-replays/schedule_two_plates.json</code> (33 steps, 90 mechanical events, two-plate <code>P1</code>/<code>P2</code> collision-free twin-lane routing) and <code>site/data/public-replays/device_fault_recovery.json</code> (14 steps, 38 mechanical events, including step 7 centrifuge <code>imbalance</code> <code>fault_locked</code>, recovery unlock, retry, and lid-open unload; zero-duration archive checkpoints use <code>10 ms</code> mechanical micro-windows without altering archived timestamps).</li>
+<li><strong>Native <code>LabWorld</code> Twin-Lane Closed Loop (<code>run_native_plate_analysis_closed_loop</code>)</strong>: Runs independently of historical archives using live <code>LabWorld</code> scheduling, device adapters, twin-lane overtaking, and centrifuge imbalance lock recovery (<code>198.3 s</code>, 49 mechanical events), verified by <code>world.check_invariants()</code> and both Python and Node.js contract checks.</li>
+</ul>
+<h3 id="3-foundry-one-foundry_optics_v2-rail-arm-recording">3. Foundry One <code>foundry_optics_v2</code> Rail-Arm Recording<a class="headerlink" href="#3-foundry-one-foundry_optics_v2-rail-arm-recording" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Station and Mid-LOD Upgrade</strong>: Foundry One slot <code>D1-06</code> (<code>rgb_imager</code>) is upgraded to the 24th movable Mid-LOD station (<code>labdojo/panel/models/l5_lods/mid/rgb_imager.glb</code>, preserving five movable nodes: <code>TopLoadingDoor</code>, <code>SampleStage</code>, <code>PicoSpringClamp</code>, <code>SixPositionObjectiveTurret</code>, and <code>InspectionPlate</code>) and indexed in <code>labdojo/panel/l5_station_kinematics.json</code>.</li>
+<li><strong>Timed Rail-Arm Recording</strong>: <code>labdojo/tools/site_foundry_optics.py</code> upgrades the colour-card QC scenario to <code>foundry_optics_v2</code> (archiving live model turns in <code>labdojo/examples/recordings/foundry_optics_v2.json</code> while preserving <code>labdojo/examples/recordings/foundry_optics_v1.json</code>). The public replay <code>site/data/public-replays/foundry_optics.json</code> contains 34 decisions, 179 steps (<code>operation = 111</code>, <code>handling = 60</code>, <code>transport = 8</code>), and 283 mechanical events over <code>1175.2 s</code>, executing every intra-island plate transfer as a timed <code>LabWorld</code> rail-arm job (<code>local_handling = "recorded_rail_arm"</code>, <code>visual_motion = "recorded_kinematics"</code>).</li>
+</ul>
+<h2 id="quick-verification-locally">Quick Verification Locally<a class="headerlink" href="#quick-verification-locally" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Start the panel server:
+   <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>labdojo<span class="w"> </span>panel<span class="w"> </span>--port<span class="w"> </span><span class="m">8765</span>
+</code></pre></div></li>
+<li>Open <code>http://127.0.0.1:8765/replay.html</code> in your browser.</li>
+<li>Run the automated replay, kinematics, and mechanical-contract checks:
+   <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nv">PYTHONPATH</span><span class="o">=</span>.<span class="w"> </span>python3<span class="w"> </span>-B<span class="w"> </span>-m<span class="w"> </span>labdojo.tests.validate_panel_replay_and_static_contract
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nv">PYTHONPATH</span><span class="o">=</span>.<span class="w"> </span>python3<span class="w"> </span>-B<span class="w"> </span>-m<span class="w"> </span>labdojo.tests<span class="w"> </span>--jobs<span class="w"> </span><span class="m">4</span><span class="w"> </span>mechanical_replay_contract<span class="w"> </span>plate_analysis_kinematics<span class="w"> </span>plate_analysis_mechanical_replay
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="nv">PYTHONPATH</span><span class="o">=</span>.<span class="w"> </span>python3<span class="w"> </span>-B<span class="w"> </span>-m<span class="w"> </span>labdojo.tools.site_foundry_optics
+</code></pre></div></li>
+</ol>
+<h2 id="related-pages">Related Pages<a class="headerlink" href="#related-pages" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../web-panel-guide/">3D Web Panel Guide</a></li>
+<li><a href="../panel-http-api/">Panel HTTP API Reference</a></li>
+<li><a href="../../concepts/visibility-and-replay/">Visibility and Replay</a></li>
+<li><a href="../../quality-and-contributing/versioning-and-compat/">Versioning and Historical Compatibility</a></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.indexes", "navigation.top", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../assets/javascripts/wiki_lightbox.js"></script>
+      
+    
+  </body>
+</html>

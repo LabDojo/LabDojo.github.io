@@ -1,0 +1,3433 @@
+{
+  "schema_version": 1,
+  "metrics": {
+    "instruments_total": 98,
+    "catalog_implemented_total": 86,
+    "catalog_behavior_model_total": 85,
+    "catalog_runnable_example_total": 1,
+    "catalog_definition_total": 2,
+    "catalog_preview_total": 9,
+    "catalog_only_total": 1,
+    "catalog_preview_or_only_total": 10,
+    "official_ops_registered_total": 83,
+    "official_ops_total": 89,
+    "official_ops_active": 83,
+    "official_ops_actions_total": 554,
+    "transport_non_ops": 9,
+    "transport_plate_capable_total": 7,
+    "transport_pose_only_total": 2,
+    "cli_verbs_total": 17,
+    "cli_verbs": [
+      "batch",
+      "call",
+      "cancel",
+      "describe",
+      "help",
+      "list",
+      "log",
+      "note",
+      "read",
+      "recover",
+      "result",
+      "set",
+      "status",
+      "submit",
+      "task",
+      "time",
+      "wait"
+    ],
+    "disk_scenarios_total": 123,
+    "disk_scenarios_official_ops": 73,
+    "phase0_unique_assets_total": 84,
+    "phase0_station_mode_rows_total": 222,
+    "verified_inert_scenarios_total": 3,
+    "pending_verification_scenarios_total": 120
+  },
+  "categories": [
+    {
+      "id": "liquid-and-plate",
+      "name_en": "Liquid & Plate",
+      "name_zh": "移液与微孔板",
+      "count": 26
+    },
+    {
+      "id": "nucleic-acid-and-cell",
+      "name_en": "Nucleic Acid & Cell",
+      "name_zh": "核酸与细胞",
+      "count": 17
+    },
+    {
+      "id": "analytical-and-protein",
+      "name_en": "Analytical & Protein",
+      "name_zh": "分析与蛋白",
+      "count": 45
+    },
+    {
+      "id": "transport-and-arms",
+      "name_en": "Transport & Arms",
+      "name_zh": "转运与机械臂",
+      "count": 10
+    }
+  ],
+  "workcells": [
+    {
+      "id": "maglev_line",
+      "assembly": "maglev_line",
+      "image": "assets/workcells/maglev_line.webp",
+      "tab_en": "Maglev Loop",
+      "tab_zh": "磁悬浮环线",
+      "title_en": "Closed-loop planar maglev workcell",
+      "title_zh": "闭环磁悬浮自动化产线",
+      "summary_en": "Dual-side robotic arms, stator loop transport, liquid handling, centrifugation, sealing, peeling, and plate reading on one integrated clock.",
+      "summary_zh": "双侧机械臂、定子环线转运、移液、离心、封膜、撕膜与读板接入同一积分时钟。",
+      "parts_count": 22,
+      "instances_count": 194,
+      "wiki_en": "docs/instruments/devices/maglev_line/",
+      "wiki_zh": "docs/zh/instruments/devices/maglev_line/"
+    },
+    {
+      "id": "dna_rail_automation",
+      "assembly": "dna_rail_automation",
+      "image": "assets/workcells/dna_rail_automation.webp",
+      "tab_en": "DNA Rail Line",
+      "tab_zh": "DNA 导轨产线",
+      "title_en": "Linear rail DNA synthesis & QC workcell",
+      "title_zh": "直线导轨 DNA 合成与质控产线",
+      "summary_en": "Extended-Z PF400 rail shuttle linking Opentrons Flex, Agilent 5400, CLARIOstar Plus, CFX Opus, XPeel, a4S Sealer, BioTek 405 TS, KingFisher Flex, and LiCONiC STX44.",
+      "summary_zh": "加长 Z 轴 PF400 导轨穿梭系统串联移液、洗板、磁珠纯化、片段分析、读板、qPCR、封撕膜与低温板库。",
+      "parts_count": 19,
+      "instances_count": 38,
+      "wiki_en": "docs/instruments/devices/rail_arm/",
+      "wiki_zh": "docs/zh/instruments/devices/rail_arm/"
+    },
+    {
+      "id": "planar_motor_platform",
+      "assembly": "planar_motor_platform",
+      "image": "assets/workcells/planar_motor_platform.webp",
+      "tab_en": "Planar Motor",
+      "tab_zh": "平面磁浮台",
+      "title_en": "2D planar motor multi-mover deck",
+      "title_zh": "二维平面磁浮多动子平台",
+      "summary_en": "Four independent magnetic movers routing plates between a PF400 arm, CLARIOstar Plus reader, and Lionheart FX imager with explicit port interlocks.",
+      "summary_zh": "四台独立磁浮滑块在 PF400 机械臂、CLARIOstar Plus 读板机与 Lionheart FX 成像仪间完成互锁交接。",
+      "parts_count": 11,
+      "instances_count": 11,
+      "wiki_en": "docs/instruments/devices/planar_motor_platform/",
+      "wiki_zh": "docs/zh/instruments/devices/planar_motor_platform/"
+    }
+  ],
+  "instruments": [
+    {
+      "asset": "agilent_hplc1260",
+      "name_en": "Agilent 1260 HPLC",
+      "name_zh": "Agilent 1260 HPLC",
+      "full_name_en": "Agilent 1260 Infinity III LC",
+      "full_name_zh": "Agilent 1260 Infinity III LC",
+      "card_type_zh": "高效液相色谱仪",
+      "card_model_zh": "Agilent 1260 HPLC",
+      "category": "analytical-and-protein",
+      "image": "assets/instruments/agilent_hplc1260.webp",
+      "default_instance": "hplc",
+      "instance_source_scenario": "official_ops_hplc_sst_assay_v1",
+      "catalog_implementation": "behavior_model",
+      "cli_modes": [
+        "default",
+        "opt_in",
+        "official_ops"
+      ],
+      "official_ops_status": "active",
+      "opt_in_action_count": 7,
+      "scenario_count": 3,
+      "capabilities": [
+        "lc_sequence"
+      ],
+      "verification_boundary_en": "CLI mode registration lists declared protocol actions and does not by itself establish full live scenario verification; Phase 0 strict replay verifies 3 of 123 inert scenarios (120 pending verification).",
+      "verification_boundary_zh": "CLI 模式登记仅表示已声明协议动作，不等同于全量场景实跑验收；Phase 0 严格回放当前已验 3/123 项空载/惰性场景（120 项待验）。",
+      "sample_command": "labdojo describe hplc --available",
+      "wiki_en": "docs/instruments/devices/agilent_hplc1260/",
+      "wiki_zh": "docs/zh/instruments/devices/agilent_hplc1260/"
+    },
+    {
+      "asset": "thermo_orbitrapexploris",
+      "name_en": "Orbitrap Exploris 120",
+      "name_zh": "Orbitrap Exploris 120",
+      "full_name_en": "Thermo Scientific Orbitrap Exploris 120 with Vanquish Horizon",
+      "full_name_zh": "Thermo Scientific Orbitrap Exploris 120 with Vanquish Horizon",
+      "card_type_zh": "高分辨质谱仪",
+      "card_model_zh": "Orbitrap Exploris 120",
+      "category": "analytical-and-protein",
+      "image": "assets/instruments/thermo_orbitrapexploris.webp",
+      "default_instance": "lcms",
+      "instance_source_scenario": "official_ops_orbitrap_hrms_v1",
+      "catalog_implementation": "behavior_model",
+      "cli_modes": [
+        "default",
+        "opt_in",
+        "official_ops",
+        "orbitrap_tune_v2"
+      ],
+      "official_ops_status": "active",
+      "opt_in_action_count": 5,
+      "scenario_count": 3,
+      "capabilities": [
+        "lcms_sequence"
+      ],
+      "verification_boundary_en": "CLI mode registration lists declared protocol actions and does not by itself establish full live scenario verification; Phase 0 strict replay verifies 3 of 123 inert scenarios (120 pending verification).",
+      "verification_boundary_zh": "CLI 模式登记仅表示已声明协议动作，不等同于全量场景实跑验收；Phase 0 严格回放当前已验 3/123 项空载/惰性场景（120 项待验）。",
+      "sample_command": "labdojo describe lcms --available",
+      "wiki_en": "docs/instruments/devices/thermo_orbitrapexploris/",
+      "wiki_zh": "docs/zh/instruments/devices/thermo_orbitrapexploris/",
+      "scenario_model": "Thermo Scientific Orbitrap Exploris 240"
+    },
+    {
+      "asset": "acoustic_dispenser",
+      "name_en": "Echo 650",
+      "name_zh": "Echo 650",
+      "full_name_en": "Beckman Coulter Echo 650",
+      "full_name_zh": "Beckman Coulter Echo 650",
+      "card_type_zh": "声波移液仪",
+      "card_model_zh": "Beckman Coulter Echo 650",
+      "category": "liquid-and-plate",
+      "image": "assets/instruments/acoustic_dispenser.webp",
+      "default_instance": "echo",
+      "instance_source_scenario": "official_ops_echo_dmso_v1",
+      "catalog_implementation": "behavior_model",
+      "cli_modes": [
+        "default",
+        "opt_in",
+        "official_ops"
+      ],
+      "official_ops_status": "active",
+      "opt_in_action_count": 6,
+      "scenario_count": 3,
+      "capabilities": [
+        "acoustic_transfer"
+      ],
+      "verification_boundary_en": "CLI mode registration lists declared protocol actions and does not by itself establish full live scenario verification; Phase 0 strict replay verifies 3 of 123 inert scenarios (120 pending verification).",
+      "verification_boundary_zh": "CLI 模式登记仅表示已声明协议动作，不等同于全量场景实跑验收；Phase 0 严格回放当前已验 3/123 项空载/惰性场景（120 项待验）。",
+      "sample_command": "labdojo describe echo --available",
+      "wiki_en": "docs/instruments/devices/acoustic_dispenser/",
+      "wiki_zh": "docs/zh/instruments/devices/acoustic_dispenser/"
+    },
+    {
+      "asset": "liquid_handler",
+      "name_en": "Opentrons Flex",
+      "name_zh": "Opentrons Flex",
+      "full_name_en": "Opentrons Flex",
+      "full_name_zh": "Opentrons Flex",
+      "card_type_zh": "自动移液工作站",
+      "card_model_zh": "Opentrons Flex",
+      "category": "liquid-and-plate",
+      "image": "assets/instruments/liquid_handler.webp",
+      "default_instance": "flex",
+      "instance_source_scenario": "official_ops_liquid_handler_flex_v1",
+      "catalog_implementation": "definition",
+      "cli_modes": [
+        "pilot",
+        "official_ops"
+      ],
+      "official_ops_status": "active",
+      "opt_in_action_count": 8,
+      "scenario_count": 21,
+      "capabilities": [
+        "mix",
+        "pipette"
+      ],
+      "verification_boundary_en": "CLI mode registration lists declared protocol actions and does not by itself establish full live scenario verification; Phase 0 strict replay verifies 3 of 123 inert scenarios (120 pending verification).",
+      "verification_boundary_zh": "CLI 模式登记仅表示已声明协议动作，不等同于全量场景实跑验收；Phase 0 严格回放当前已验 3/123 项空载/惰性场景（120 项待验）。",
+      "sample_command": "labdojo describe flex --available",
+      "wiki_en": "docs/instruments/devices/liquid_handler/",
+      "wiki_zh": "docs/zh/instruments/devices/liquid_handler/"
+    },
+    {
+      "asset": "reagent_dispenser",
+      "name_en": "Multidrop Combi",
+      "name_zh": "Multidrop Combi",
+      "full_name_en": "Thermo Scientific Multidrop Combi",
+      "full_name_zh": "Thermo Scientific Multidrop Combi",
+      "card_type_zh": "微孔板试剂分液机",
+      "card_model_zh": "Thermo Multidrop Combi",
+      "category": "liquid-and-plate",
+      "image": "assets/instruments/reagent_dispenser.webp",
+      "default_instance": "dispenser",
+      "instance_source_scenario": "official_ops_multidrop_prime_v1",
+      "catalog_implementation": "behavior_model",
+      "cli_modes": [
+        "default",
+        "opt_in",
+        "official_ops"
+      ],
+      "official_ops_status": "active",
+      "opt_in_action_count": 6,
+      "scenario_count": 2,
+      "capabilities": [
+        "reagent_dispense"
+      ],
+      "verification_boundary_en": "CLI mode registration lists declared protocol actions and does not by itself establish full live scenario verification; Phase 0 strict replay verifies 3 of 123 inert scenarios (120 pending verification).",
+      "verification_boundary_zh": "CLI 模式登记仅表示已声明协议动作，不等同于全量场景实跑验收；Phase 0 严格回放当前已验 3/123 项空载/惰性场景（120 项待验）。",
+      "sample_command": "labdojo describe dispenser --available",
+      "wiki_en": "docs/instruments/devices/reagent_dispenser/",
+      "wiki_zh": "docs/zh/instruments/devices/reagent_dispenser/"
+    },
+    {
+      "asset": "plate_washer",
+      "name_en": "BioTek 405 TS",
+      "name_zh": "BioTek 405 TS",
+      "full_name_en": "Agilent BioTek 405 TS",
+      "full_name_zh": "Agilent BioTek 405 TS",
+      "card_type_zh": "微孔板洗板机",
+      "card_model_zh": "BioTek 405 TS",
+      "category": "liquid-and-plate",
+      "image": "assets/instruments/plate_washer.webp",
+      "default_instance": "washer",
+      "instance_source_scenario": "official_ops_plate_washer_v1",
+      "catalog_implementation": "behavior_model",
+      "cli_modes": [
+        "default",
+        "official_ops"
+      ],
+      "official_ops_status": "active",
+      "opt_in_action_count": 5,
+      "scenario_count": 2,
+      "capabilities": [
+        "wash_plate"
+      ],
+      "verification_boundary_en": "CLI mode registration lists declared protocol actions and does not by itself establish full live scenario verification; Phase 0 strict replay verifies 3 of 123 inert scenarios (120 pending verification).",
+      "verification_boundary_zh": "CLI 模式登记仅表示已声明协议动作，不等同于全量场景实跑验收；Phase 0 严格回放当前已验 3/123 项空载/惰性场景（120 项待验）。",
+      "sample_command": "labdojo describe washer --available",
+      "wiki_en": "docs/instruments/devices/plate_washer/",
+      "wiki_zh": "docs/zh/instruments/devices/plate_washer/"
+    },
+    {
+      "asset": "qpcr_cycler",
+      "name_en": "Bio-Rad CFX Opus",
+      "name_zh": "Bio-Rad CFX Opus",
+      "full_name_en": "Bio-Rad CFX Opus 96",
+      "full_name_zh": "Bio-Rad CFX Opus 96",
+      "card_type_zh": "实时荧光定量 PCR 仪",
+      "card_model_zh": "Bio-Rad CFX Opus 96",
+      "category": "nucleic-acid-and-cell",
+      "image": "assets/instruments/qpcr_cycler.webp",
+      "default_instance": "qpcr",
+      "instance_source_scenario": "official_ops_qpcr_cfx_v1",
+      "catalog_implementation": "behavior_model",
+      "cli_modes": [
+        "default",
+        "opt_in",
+        "official_ops"
+      ],
+      "official_ops_status": "active",
+      "opt_in_action_count": 7,
+      "scenario_count": 3,
+      "capabilities": [
+        "run_qpcr",
+        "run_thermal_program"
+      ],
+      "verification_boundary_en": "CLI mode registration lists declared protocol actions and does not by itself establish full live scenario verification; Phase 0 strict replay verifies 3 of 123 inert scenarios (120 pending verification).",
+      "verification_boundary_zh": "CLI 模式登记仅表示已声明协议动作，不等同于全量场景实跑验收；Phase 0 严格回放当前已验 3/123 项空载/惰性场景（120 项待验）。",
+      "sample_command": "labdojo describe qpcr --available",
+      "wiki_en": "docs/instruments/devices/qpcr_cycler/",
+      "wiki_zh": "docs/zh/instruments/devices/qpcr_cycler/"
+    },
+    {
+      "asset": "absorbance_reader",
+      "name_en": "CLARIOstar Plus",
+      "name_zh": "CLARIOstar Plus",
+      "full_name_en": "BMG LABTECH CLARIOstar Plus",
+      "full_name_zh": "BMG LABTECH CLARIOstar Plus",
+      "card_type_zh": "多功能微孔板读板仪",
+      "card_model_zh": "BMG CLARIOstar Plus",
+      "category": "liquid-and-plate",
+      "image": "assets/instruments/absorbance_reader.webp",
+      "default_instance": "reader",
+      "instance_source_scenario": "official_ops_absorbance_reader_qc_v1",
+      "catalog_implementation": "runnable_example",
+      "cli_modes": [
+        "pilot",
+        "default",
+        "official_ops"
+      ],
+      "official_ops_status": "active",
+      "opt_in_action_count": 6,
+      "scenario_count": 22,
+      "capabilities": [
+        "read_absorbance",
+        "read_fluorescence"
+      ],
+      "verification_boundary_en": "CLI mode registration lists declared protocol actions and does not by itself establish full live scenario verification; Phase 0 strict replay verifies 3 of 123 inert scenarios (120 pending verification).",
+      "verification_boundary_zh": "CLI 模式登记仅表示已声明协议动作，不等同于全量场景实跑验收；Phase 0 严格回放当前已验 3/123 项空载/惰性场景（120 项待验）。",
+      "sample_command": "labdojo describe reader --available",
+      "wiki_en": "docs/instruments/devices/absorbance_reader/",
+      "wiki_zh": "docs/zh/instruments/devices/absorbance_reader/"
+    },
+    {
+      "asset": "plate_shaker",
+      "name_en": "BioShake 3000 elm",
+      "name_zh": "BioShake 3000 elm",
+      "full_name_en": "QINSTRUMENTS BioShake 3000 elm",
+      "full_name_zh": "QINSTRUMENTS BioShake 3000 elm",
+      "card_type_zh": "微孔板振荡混匀仪",
+      "card_model_zh": "BioShake 3000 elm",
+      "category": "liquid-and-plate",
+      "image": "assets/instruments/plate_shaker.webp",
+      "default_instance": "shaker",
+      "instance_source_scenario": "official_ops_plate_shaker_v1",
+      "catalog_implementation": "behavior_model",
+      "cli_modes": [
+        "pilot",
+        "official_ops"
+      ],
+      "official_ops_status": "active",
+      "opt_in_action_count": 5,
+      "scenario_count": 10,
+      "capabilities": [
+        "shake_plate"
+      ],
+      "verification_boundary_en": "CLI mode registration lists declared protocol actions and does not by itself establish full live scenario verification; Phase 0 strict replay verifies 3 of 123 inert scenarios (120 pending verification).",
+      "verification_boundary_zh": "CLI 模式登记仅表示已声明协议动作，不等同于全量场景实跑验收；Phase 0 严格回放当前已验 3/123 项空载/惰性场景（120 项待验）。",
+      "sample_command": "labdojo describe shaker --available",
+      "wiki_en": "docs/instruments/devices/plate_shaker/",
+      "wiki_zh": "docs/zh/instruments/devices/plate_shaker/"
+    },
+    {
+      "asset": "plate_sealer",
+      "name_en": "Azenta a4S Sealer",
+      "name_zh": "Azenta a4S Sealer",
+      "full_name_en": "Azenta Automated Roll Heat Sealer (a4S)",
+      "full_name_zh": "Azenta Automated Roll Heat Sealer (a4S)",
+      "card_type_zh": "自动热封膜机",
+      "card_model_zh": "Azenta a4S Sealer",
+      "category": "liquid-and-plate",
+      "image": "assets/instruments/plate_sealer.webp",
+      "default_instance": "sealer",
+      "instance_source_scenario": "official_ops_plate_sealer_foil_v1",
+      "catalog_implementation": "behavior_model",
+      "cli_modes": [
+        "default",
+        "official_ops"
+      ],
+      "official_ops_status": "active",
+      "opt_in_action_count": 3,
+      "scenario_count": 12,
+      "capabilities": [
+        "seal_plate"
+      ],
+      "verification_boundary_en": "CLI mode registration lists declared protocol actions and does not by itself establish full live scenario verification; Phase 0 strict replay verifies 3 of 123 inert scenarios (120 pending verification).",
+      "verification_boundary_zh": "CLI 模式登记仅表示已声明协议动作，不等同于全量场景实跑验收；Phase 0 严格回放当前已验 3/123 项空载/惰性场景（120 项待验）。",
+      "sample_command": "labdojo describe sealer --available",
+      "wiki_en": "docs/instruments/devices/plate_sealer/",
+      "wiki_zh": "docs/zh/instruments/devices/plate_sealer/"
+    },
+    {
+      "asset": "plate_peeler",
+      "name_en": "Azenta XPeel",
+      "name_zh": "Azenta XPeel",
+      "full_name_en": "Azenta XPeel",
+      "full_name_zh": "Azenta XPeel",
+      "card_type_zh": "自动撕膜机",
+      "card_model_zh": "Azenta XPeel",
+      "category": "liquid-and-plate",
+      "image": "assets/instruments/plate_peeler.webp",
+      "default_instance": "peeler",
+      "instance_source_scenario": "official_ops_plate_peeler_tape_v1",
+      "catalog_implementation": "behavior_model",
+      "cli_modes": [
+        "default",
+        "official_ops"
+      ],
+      "official_ops_status": "active",
+      "opt_in_action_count": 3,
+      "scenario_count": 8,
+      "capabilities": [
+        "peel_plate"
+      ],
+      "verification_boundary_en": "CLI mode registration lists declared protocol actions and does not by itself establish full live scenario verification; Phase 0 strict replay verifies 3 of 123 inert scenarios (120 pending verification).",
+      "verification_boundary_zh": "CLI 模式登记仅表示已声明协议动作，不等同于全量场景实跑验收；Phase 0 严格回放当前已验 3/123 项空载/惰性场景（120 项待验）。",
+      "sample_command": "labdojo describe peeler --available",
+      "wiki_en": "docs/instruments/devices/plate_peeler/",
+      "wiki_zh": "docs/zh/instruments/devices/plate_peeler/"
+    },
+    {
+      "asset": "plate_incubator",
+      "name_en": "CellXpert C170i",
+      "name_zh": "CellXpert C170i",
+      "full_name_en": "Eppendorf CellXpert C170i",
+      "full_name_zh": "Eppendorf CellXpert C170i",
+      "card_type_zh": "二氧化碳培养箱",
+      "card_model_zh": "Eppendorf CellXpert C170i",
+      "category": "liquid-and-plate",
+      "image": "assets/instruments/plate_incubator.webp",
+      "default_instance": "inc",
+      "instance_source_scenario": "official_ops_plate_incubator_v1",
+      "catalog_implementation": "behavior_model",
+      "cli_modes": [
+        "default",
+        "official_ops"
+      ],
+      "official_ops_status": "active",
+      "opt_in_action_count": 7,
+      "scenario_count": 4,
+      "capabilities": [
+        "incubate_plate"
+      ],
+      "verification_boundary_en": "CLI mode registration lists declared protocol actions and does not by itself establish full live scenario verification; Phase 0 strict replay verifies 3 of 123 inert scenarios (120 pending verification).",
+      "verification_boundary_zh": "CLI 模式登记仅表示已声明协议动作，不等同于全量场景实跑验收；Phase 0 严格回放当前已验 3/123 项空载/惰性场景（120 项待验）。",
+      "sample_command": "labdojo describe inc --available",
+      "wiki_en": "docs/instruments/devices/plate_incubator/",
+      "wiki_zh": "docs/zh/instruments/devices/plate_incubator/",
+      "scenario_model": "Thermo Scientific Heracell VIOS / Cytomat"
+    },
+    {
+      "asset": "centrifuge",
+      "name_en": "Centrifuge 5910 Ri",
+      "name_zh": "Centrifuge 5910 Ri",
+      "full_name_en": "Eppendorf Centrifuge 5910 Ri",
+      "full_name_zh": "Eppendorf Centrifuge 5910 Ri",
+      "card_type_zh": "微孔板离心机",
+      "card_model_zh": "Eppendorf 5910 Ri",
+      "category": "liquid-and-plate",
+      "image": "assets/instruments/centrifuge.webp",
+      "default_instance": "cent",
+      "instance_source_scenario": "official_ops_centrifuge_spin_v1",
+      "catalog_implementation": "behavior_model",
+      "cli_modes": [
+        "default",
+        "official_ops"
+      ],
+      "official_ops_status": "active",
+      "opt_in_action_count": 8,
+      "scenario_count": 5,
+      "capabilities": [
+        "spin_plate"
+      ],
+      "verification_boundary_en": "CLI mode registration lists declared protocol actions and does not by itself establish full live scenario verification; Phase 0 strict replay verifies 3 of 123 inert scenarios (120 pending verification).",
+      "verification_boundary_zh": "CLI 模式登记仅表示已声明协议动作，不等同于全量场景实跑验收；Phase 0 严格回放当前已验 3/123 项空载/惰性场景（120 项待验）。",
+      "sample_command": "labdojo describe cent --available",
+      "wiki_en": "docs/instruments/devices/centrifuge/",
+      "wiki_zh": "docs/zh/instruments/devices/centrifuge/"
+    },
+    {
+      "asset": "cell_imager",
+      "name_en": "Lionheart FX",
+      "name_zh": "Lionheart FX",
+      "full_name_en": "Agilent BioTek Lionheart FX (LFXW)",
+      "full_name_zh": "Agilent BioTek Lionheart FX (LFXW)",
+      "card_type_zh": "自动细胞成像仪",
+      "card_model_zh": "BioTek Lionheart FX",
+      "category": "nucleic-acid-and-cell",
+      "image": "assets/instruments/cell_imager.webp",
+      "default_instance": "imager",
+      "instance_source_scenario": "official_ops_cell_imager_confluence_v1",
+      "catalog_implementation": "behavior_model",
+      "cli_modes": [
+        "default",
+        "official_ops"
+      ],
+      "official_ops_status": "active",
+      "opt_in_action_count": 6,
+      "scenario_count": 2,
+      "capabilities": [
+        "capture_cells"
+      ],
+      "verification_boundary_en": "CLI mode registration lists declared protocol actions and does not by itself establish full live scenario verification; Phase 0 strict replay verifies 3 of 123 inert scenarios (120 pending verification).",
+      "verification_boundary_zh": "CLI 模式登记仅表示已声明协议动作，不等同于全量场景实跑验收；Phase 0 严格回放当前已验 3/123 项空载/惰性场景（120 项待验）。",
+      "sample_command": "labdojo describe imager --available",
+      "wiki_en": "docs/instruments/devices/cell_imager/",
+      "wiki_zh": "docs/zh/instruments/devices/cell_imager/"
+    },
+    {
+      "asset": "gridion_mk1",
+      "name_en": "GridION Mk1",
+      "name_zh": "GridION Mk1 测序仪",
+      "full_name_en": "Oxford Nanopore GridION Mk1",
+      "full_name_zh": "GridION Mk1 纳米孔测序仪",
+      "card_type_zh": "纳米孔测序仪",
+      "card_model_zh": "ONT GridION Mk1",
+      "category": "nucleic-acid-and-cell",
+      "image": "assets/instruments/gridion_mk1.webp",
+      "default_instance": "gridion",
+      "instance_source_scenario": "official_ops_gridion_seq_v1",
+      "catalog_implementation": "catalog_only",
+      "cli_modes": [
+        "opt_in",
+        "empty_diagnostics",
+        "official_ops"
+      ],
+      "official_ops_status": "active",
+      "opt_in_action_count": 10,
+      "scenario_count": 2,
+      "capabilities": [],
+      "verification_boundary_en": "Static catalog entry (catalog_only) with registered CLI modes; mode registration reflects adapter presence rather than full workflow verification.",
+      "verification_boundary_zh": "静态目录标为仅目录项（catalog_only）并已登记 CLI 模式；模式登记仅表示适配器在位，不等同于全量流程实跑验收。",
+      "sample_command": "labdojo describe gridion --available",
+      "wiki_en": "docs/instruments/devices/gridion_mk1/",
+      "wiki_zh": "docs/zh/instruments/devices/gridion_mk1/"
+    },
+    {
+      "asset": "mermade_192e",
+      "name_en": "MerMade 192E",
+      "name_zh": "MerMade 192E 合成仪",
+      "full_name_en": "LGC Biosearch MerMade 192E oligonucleotide synthesizer",
+      "full_name_zh": "MerMade 192E 寡核苷酸合成仪",
+      "card_type_zh": "寡核苷酸合成仪",
+      "card_model_zh": "LGC MerMade 192E",
+      "category": "nucleic-acid-and-cell",
+      "image": "assets/instruments/mermade_192e.webp",
+      "default_instance": "mermade",
+      "instance_source_scenario": "official_ops_mermade_192e_oligo_v1",
+      "catalog_implementation": "behavior_model",
+      "cli_modes": [
+        "default",
+        "opt_in",
+        "official_ops"
+      ],
+      "official_ops_status": "active",
+      "opt_in_action_count": 9,
+      "scenario_count": 4,
+      "capabilities": [
+        "cleave_deprotect_desalt",
+        "oligo_synthesis"
+      ],
+      "verification_boundary_en": "Catalog behavior model (behavior_model) with registered CLI modes; only static catalog metadata and read-only CLI discovery are established in the current non-biological baseline, and CLI mode registration does not imply full live workflow verification.",
+      "verification_boundary_zh": "目录标为行为模型（behavior_model）并已登记 CLI 模式；当前非生物基线仅核验静态目录规格与只读 CLI 发现，CLI 模式登记不等同于完整实跑验收。",
+      "sample_command": "labdojo describe mermade --available",
+      "wiki_en": "docs/instruments/devices/mermade_192e/",
+      "wiki_zh": "docs/zh/instruments/devices/mermade_192e/"
+    },
+    {
+      "asset": "kingfisher_flex",
+      "name_en": "KingFisher Flex",
+      "name_zh": "KingFisher Flex",
+      "full_name_en": "Thermo Scientific KingFisher Flex, 96 deep-well head",
+      "full_name_zh": "Thermo Scientific KingFisher Flex, 96 deep-well head",
+      "card_type_zh": "磁珠纯化仪",
+      "card_model_zh": "Thermo KingFisher Flex",
+      "category": "nucleic-acid-and-cell",
+      "image": "assets/instruments/kingfisher_flex.webp",
+      "default_instance": "bead",
+      "instance_source_scenario": "official_ops_kingfisher_bead_purify_v1",
+      "catalog_implementation": "behavior_model",
+      "cli_modes": [
+        "default",
+        "opt_in",
+        "official_ops"
+      ],
+      "official_ops_status": "active",
+      "opt_in_action_count": 8,
+      "scenario_count": 4,
+      "capabilities": [
+        "start_run"
+      ],
+      "verification_boundary_en": "CLI mode registration lists declared protocol actions and does not by itself establish full live scenario verification; Phase 0 strict replay verifies 3 of 123 inert scenarios (120 pending verification).",
+      "verification_boundary_zh": "CLI 模式登记仅表示已声明协议动作，不等同于全量场景实跑验收；Phase 0 严格回放当前已验 3/123 项空载/惰性场景（120 项待验）。",
+      "sample_command": "labdojo describe bead --available",
+      "wiki_en": "docs/instruments/devices/kingfisher_flex/",
+      "wiki_zh": "docs/zh/instruments/devices/kingfisher_flex/"
+    },
+    {
+      "asset": "qubit_flex",
+      "name_en": "Qubit Flex",
+      "name_zh": "Qubit Flex 定量仪",
+      "full_name_en": "Thermo Fisher Qubit Flex Fluorometer",
+      "full_name_zh": "Qubit Flex 荧光定量仪",
+      "card_type_zh": "荧光定量仪",
+      "card_model_zh": "Qubit Flex",
+      "category": "nucleic-acid-and-cell",
+      "image": "assets/instruments/qubit_flex.webp",
+      "default_instance": "qubit",
+      "instance_source_scenario": "official_ops_qubit_flex_quant_v1",
+      "catalog_implementation": "behavior_model",
+      "cli_modes": [
+        "default",
+        "opt_in",
+        "official_ops"
+      ],
+      "official_ops_status": "active",
+      "opt_in_action_count": 7,
+      "scenario_count": 4,
+      "capabilities": [
+        "fluorometric_quantification",
+        "standard_calibration"
+      ],
+      "verification_boundary_en": "Catalog behavior model (behavior_model) with registered CLI modes; only static catalog metadata and read-only CLI discovery are established in the current non-biological baseline, and CLI mode registration does not imply full live workflow verification.",
+      "verification_boundary_zh": "目录标为行为模型（behavior_model）并已登记 CLI 模式；当前非生物基线仅核验静态目录规格与只读 CLI 发现，CLI 模式登记不等同于完整实跑验收。",
+      "sample_command": "labdojo describe qubit --available",
+      "wiki_en": "docs/instruments/devices/qubit_flex/",
+      "wiki_zh": "docs/zh/instruments/devices/qubit_flex/"
+    },
+    {
+      "asset": "agilent_5400",
+      "name_en": "Agilent 5400",
+      "name_zh": "Agilent 5400 片段分析仪",
+      "full_name_en": "Agilent 5400 Fragment Analyzer (M5312AA)",
+      "full_name_zh": "Agilent 5400 片段分析仪",
+      "card_type_zh": "毛细管片段分析仪",
+      "card_model_zh": "Agilent 5400",
+      "category": "nucleic-acid-and-cell",
+      "image": "assets/instruments/agilent_5400.webp",
+      "default_instance": "fa",
+      "instance_source_scenario": "official_ops_agilent_5400_fa_v1",
+      "catalog_implementation": "behavior_model",
+      "cli_modes": [
+        "default",
+        "opt_in",
+        "official_ops"
+      ],
+      "official_ops_status": "active",
+      "opt_in_action_count": 9,
+      "scenario_count": 4,
+      "capabilities": [
+        "electropherogram_qc",
+        "fragment_analysis"
+      ],
+      "verification_boundary_en": "Catalog behavior model (behavior_model) with registered CLI modes; only static catalog metadata and read-only CLI discovery are established in the current non-biological baseline, and CLI mode registration does not imply full live workflow verification.",
+      "verification_boundary_zh": "目录标为行为模型（behavior_model）并已登记 CLI 模式；当前非生物基线仅核验静态目录规格与只读 CLI 发现，CLI 模式登记不等同于完整实跑验收。",
+      "sample_command": "labdojo describe fa --available",
+      "wiki_en": "docs/instruments/devices/agilent_5400/",
+      "wiki_zh": "docs/zh/instruments/devices/agilent_5400/"
+    },
+    {
+      "asset": "seqstudio",
+      "name_en": "SeqStudio Genetic",
+      "name_zh": "SeqStudio 测序仪",
+      "full_name_en": "Applied Biosystems SeqStudio Genetic Analyzer",
+      "full_name_zh": "SeqStudio 遗传分析仪",
+      "card_type_zh": "毛细管测序仪",
+      "card_model_zh": "Applied Biosystems SeqStudio",
+      "category": "nucleic-acid-and-cell",
+      "image": "assets/instruments/seqstudio.webp",
+      "default_instance": "seqstudio",
+      "instance_source_scenario": "official_ops_seqstudio_sanger_v1",
+      "catalog_implementation": "behavior_model",
+      "cli_modes": [
+        "default",
+        "opt_in",
+        "official_ops"
+      ],
+      "official_ops_status": "active",
+      "opt_in_action_count": 14,
+      "scenario_count": 4,
+      "capabilities": [
+        "capillary_electrophoresis",
+        "sanger_sequencing"
+      ],
+      "verification_boundary_en": "Catalog behavior model (behavior_model) with registered CLI modes; only static catalog metadata and read-only CLI discovery are established in the current non-biological baseline, and CLI mode registration does not imply full live workflow verification.",
+      "verification_boundary_zh": "目录标为行为模型（behavior_model）并已登记 CLI 模式；当前非生物基线仅核验静态目录规格与只读 CLI 发现，CLI 模式登记不等同于完整实跑验收。",
+      "sample_command": "labdojo describe seqstudio --available",
+      "wiki_en": "docs/instruments/devices/seqstudio/",
+      "wiki_zh": "docs/zh/instruments/devices/seqstudio/"
+    },
+    {
+      "asset": "plate_mover",
+      "name_en": "PreciseFlex 400",
+      "name_zh": "PreciseFlex 400 机械臂",
+      "full_name_en": "Brooks PreciseFlex 400",
+      "full_name_zh": "Brooks PreciseFlex 400",
+      "card_type_zh": "搬板机械臂",
+      "card_model_zh": "PreciseFlex 400 Z400",
+      "category": "transport-and-arms",
+      "image": "assets/instruments/plate_mover.webp",
+      "default_instance": "arm",
+      "instance_source_scenario": "official_ops_absorbance_reader_qc_v1",
+      "catalog_implementation": "definition",
+      "cli_modes": [
+        "pilot"
+      ],
+      "official_ops_status": "transport",
+      "opt_in_action_count": 0,
+      "scenario_count": 47,
+      "capabilities": [
+        "move_plate"
+      ],
+      "verification_boundary_en": "Transport platform mounted in workcell layouts; mechanical transfer behavior is verified only where linked transport scenarios are tested.",
+      "verification_boundary_zh": "转运平台通过工作站布局挂载；机械转运覆盖以对应转运场景验收为准。",
+      "sample_command": "labdojo read arm",
+      "wiki_en": "docs/instruments/devices/plate_mover/",
+      "wiki_zh": "docs/zh/instruments/devices/plate_mover/"
+    },
+    {
+      "asset": "agilent_1260sfc",
+      "name_en": "Agilent 1260 SFC",
+      "name_zh": "Agilent 1260 SFC",
+      "full_name_en": "Agilent 1260 Infinity III SFC",
+      "full_name_zh": "Agilent 1260 Infinity III SFC",
+      "card_type_zh": "超临界流体色谱仪",
+      "card_model_zh": "Agilent 1260 SFC",
+      "category": "analytical-and-protein",
+      "image": "assets/instruments/agilent_1260sfc.webp",
+      "default_instance": "sfc",
+      "instance_source_scenario": "official_ops_sfc_chiral_v1",
+      "catalog_implementation": "behavior_model",
+      "cli_modes": [
+        "default",
+        "opt_in",
+        "official_ops"
+      ],
+      "official_ops_status": "active",
+      "opt_in_action_count": 6,
+      "scenario_count": 3,
+      "capabilities": [
+        "sfc_sequence"
+      ],
+      "verification_boundary_en": "CLI mode registration lists declared protocol actions and does not by itself establish full live scenario verification; Phase 0 strict replay verifies 3 of 123 inert scenarios (120 pending verification).",
+      "verification_boundary_zh": "CLI 模式登记仅表示已声明协议动作，不等同于全量场景实跑验收；Phase 0 严格回放当前已验 3/123 项空载/惰性场景（120 项待验）。",
+      "sample_command": "labdojo describe sfc --available",
+      "wiki_en": "docs/instruments/devices/agilent_1260sfc/",
+      "wiki_zh": "docs/zh/instruments/devices/agilent_1260sfc/"
+    },
+    {
+      "asset": "agilent_1290infinity",
+      "name_en": "Agilent 1290 GPC/SEC",
+      "name_zh": "Agilent 1290 GPC/SEC",
+      "full_name_en": "Agilent 1290 Infinity II GPC/SEC",
+      "full_name_zh": "Agilent 1290 Infinity II GPC/SEC",
+      "card_type_zh": "凝胶渗透色谱系统",
+      "card_model_zh": "Agilent 1290 GPC/SEC",
+      "category": "analytical-and-protein",
+      "image": "assets/instruments/agilent_1290infinity.webp",
+      "default_instance": "sec",
+      "instance_source_scenario": "official_ops_sec_rid_v1",
+      "catalog_implementation": "behavior_model",
+      "cli_modes": [
+        "default",
+        "opt_in",
+        "official_ops"
+      ],
+      "official_ops_status": "active",
+      "opt_in_action_count": 8,
+      "scenario_count": 3,
+      "capabilities": [
+        "sec_sequence"
+      ],
+      "verification_boundary_en": "CLI mode registration lists declared protocol actions and does not by itself establish full live scenario verification; Phase 0 strict replay verifies 3 of 123 inert scenarios (120 pending verification).",
+      "verification_boundary_zh": "CLI 模式登记仅表示已声明协议动作，不等同于全量场景实跑验收；Phase 0 严格回放当前已验 3/123 项空载/惰性场景（120 项待验）。",
+      "sample_command": "labdojo describe sec --available",
+      "wiki_en": "docs/instruments/devices/agilent_1290infinity/",
+      "wiki_zh": "docs/zh/instruments/devices/agilent_1290infinity/"
+    },
+    {
+      "asset": "agilent_gc8890b",
+      "name_en": "Agilent 8890B GC",
+      "name_zh": "Agilent 8890B GC",
+      "full_name_en": "Agilent 8890B GC",
+      "full_name_zh": "Agilent 8890B GC",
+      "card_type_zh": "气相色谱仪",
+      "card_model_zh": "Agilent 8890B GC",
+      "category": "analytical-and-protein",
+      "image": "assets/instruments/agilent_gc8890b.webp",
+      "default_instance": "gc",
+      "instance_source_scenario": "official_ops_gc_leak_sep_v1",
+      "catalog_implementation": "behavior_model",
+      "cli_modes": [
+        "default",
+        "opt_in",
+        "official_ops"
+      ],
+      "official_ops_status": "active",
+      "opt_in_action_count": 4,
+      "scenario_count": 4,
+      "capabilities": [
+        "gc_run"
+      ],
+      "verification_boundary_en": "CLI mode registration lists declared protocol actions and does not by itself establish full live scenario verification; Phase 0 strict replay verifies 3 of 123 inert scenarios (120 pending verification).",
+      "verification_boundary_zh": "CLI 模式登记仅表示已声明协议动作，不等同于全量场景实跑验收；Phase 0 严格回放当前已验 3/123 项空载/惰性场景（120 项待验）。",
+      "sample_command": "labdojo describe gc --available",
+      "wiki_en": "docs/instruments/devices/agilent_gc8890b/",
+      "wiki_zh": "docs/zh/instruments/devices/agilent_gc8890b/"
+    },
+    {
+      "asset": "agilent_hs8697",
+      "name_en": "Agilent 8697 HS",
+      "name_zh": "Agilent 8697 HS",
+      "full_name_en": "Agilent 8697 Headspace Sampler",
+      "full_name_zh": "Agilent 8697 Headspace Sampler",
+      "card_type_zh": "顶空自动进样器",
+      "card_model_zh": "Agilent 8697 HS",
+      "category": "analytical-and-protein",
+      "image": "assets/instruments/agilent_hs8697.webp",
+      "default_instance": "hs8697",
+      "instance_source_scenario": "official_ops_hs8697_headspace_v1",
+      "catalog_implementation": "behavior_model",
+      "cli_modes": [
+        "default",
+        "opt_in",
+        "official_ops"
+      ],
+      "official_ops_status": "active",
+      "opt_in_action_count": 7,
+      "scenario_count": 4,
+      "capabilities": [
+        "headspace_sequence"
+      ],
+      "verification_boundary_en": "CLI mode registration lists declared protocol actions and does not by itself establish full live scenario verification; Phase 0 strict replay verifies 3 of 123 inert scenarios (120 pending verification).",
+      "verification_boundary_zh": "CLI 模式登记仅表示已声明协议动作，不等同于全量场景实跑验收；Phase 0 严格回放当前已验 3/123 项空载/惰性场景（120 项待验）。",
+      "sample_command": "labdojo describe hs8697 --available",
+      "wiki_en": "docs/instruments/devices/agilent_hs8697/",
+      "wiki_zh": "docs/zh/instruments/devices/agilent_hs8697/"
+    },
+    {
+      "asset": "agilent_vspin_centrifuge",
+      "name_en": "Agilent VSpin",
+      "name_zh": "Agilent VSpin 微孔板离心机",
+      "full_name_en": "Agilent VSpin Microplate Centrifuge",
+      "full_name_zh": "Agilent VSpin Microplate Centrifuge",
+      "card_type_zh": "自动化微孔板离心机",
+      "card_model_zh": "Agilent VSpin",
+      "category": "liquid-and-plate",
+      "image": "assets/instruments/agilent_vspin_centrifuge.webp",
+      "default_instance": "<device_id>",
+      "instance_source_scenario": "",
+      "catalog_implementation": "behavior_model",
+      "cli_modes": [
+        "opt_in",
+        "official_ops"
+      ],
+      "official_ops_status": "active",
+      "opt_in_action_count": 5,
+      "scenario_count": 0,
+      "capabilities": [
+        "spin"
+      ],
+      "verification_boundary_en": "CLI mode registration lists declared protocol actions and does not by itself establish full live scenario verification; Phase 0 strict replay verifies 3 of 123 inert scenarios (120 pending verification).",
+      "verification_boundary_zh": "CLI 模式登记仅表示已声明协议动作，不等同于全量场景实跑验收；Phase 0 严格回放当前已验 3/123 项空载/惰性场景（120 项待验）。",
+      "sample_command": "labdojo describe <device_id> --available",
+      "wiki_en": "docs/instruments/devices/agilent_vspin_centrifuge/",
+      "wiki_zh": "docs/zh/instruments/devices/agilent_vspin_centrifuge/"
+    },
+    {
+      "asset": "antonpaar_monowave400",
+      "name_en": "Monowave 400",
+      "name_zh": "Monowave 400",
+      "full_name_en": "Anton Paar Monowave 400",
+      "full_name_zh": "Anton Paar Monowave 400",
+      "card_type_zh": "微波合成反应仪",
+      "card_model_zh": "Anton Paar Monowave 400",
+      "category": "analytical-and-protein",
+      "image": "assets/instruments/antonpaar_monowave400.webp",
+      "default_instance": "monowave",
+      "instance_source_scenario": "official_ops_monowave_synth_v1",
+      "catalog_implementation": "behavior_model",
+      "cli_modes": [
+        "default",
+        "opt_in",
+        "official_ops"
+      ],
+      "official_ops_status": "active",
+      "opt_in_action_count": 6,
+      "scenario_count": 3,
+      "capabilities": [
+        "run_experiment"
+      ],
+      "verification_boundary_en": "CLI mode registration lists declared protocol actions and does not by itself establish full live scenario verification; Phase 0 strict replay verifies 3 of 123 inert scenarios (120 pending verification).",
+      "verification_boundary_zh": "CLI 模式登记仅表示已声明协议动作，不等同于全量场景实跑验收；Phase 0 严格回放当前已验 3/123 项空载/惰性场景（120 项待验）。",
+      "sample_command": "labdojo describe monowave --available",
+      "wiki_en": "docs/instruments/devices/antonpaar_monowave400/",
+      "wiki_zh": "docs/zh/instruments/devices/antonpaar_monowave400/"
+    },
+    {
+      "asset": "arx_x5",
+      "name_en": "ARX X5 Arm",
+      "name_zh": "ARX X5 Arm",
+      "full_name_en": "ARX X5 (RoboDojo)",
+      "full_name_zh": "ARX X5 (RoboDojo)",
+      "card_type_zh": "关节机械臂",
+      "card_model_zh": "ARX X5",
+      "category": "transport-and-arms",
+      "image": "assets/instruments/arx_x5.webp",
+      "default_instance": "arx_x5",
+      "instance_source_scenario": "transport_preview_arms_dev",
+      "catalog_implementation": "catalog_preview",
+      "cli_modes": [
+        "default",
+        "preview_pose"
+      ],
+      "official_ops_status": "transport",
+      "opt_in_action_count": 0,
+      "scenario_count": 2,
+      "capabilities": [
+        "move_preview_pose"
+      ],
+      "verification_boundary_en": "Static catalog preview with display-pose CLI mode (preview_pose); no plate transfer capability is claimed.",
+      "verification_boundary_zh": "静态目录预览并登记展示姿态 CLI 模式（preview_pose）；不声明搬板能力。",
+      "sample_command": "labdojo read arx_x5",
+      "wiki_en": "docs/instruments/devices/arx_x5/",
+      "wiki_zh": "docs/zh/instruments/devices/arx_x5/",
+      "pose_preview_only": true
+    },
+    {
+      "asset": "bd_facsariaiii",
+      "name_en": "BD FACSAria III",
+      "name_zh": "BD FACSAria III",
+      "full_name_en": "BD FACSAria III analysis with simulated plate loader",
+      "full_name_zh": "BD FACSAria III 流式细胞分析仪（模拟进板附件）",
+      "card_type_zh": "流式细胞分析仪",
+      "card_model_zh": "BD FACSAria III",
+      "category": "nucleic-acid-and-cell",
+      "image": "assets/instruments/bd_facsariaiii.webp",
+      "default_instance": "flow",
+      "instance_source_scenario": "official_ops_facsaria_panel_v1",
+      "catalog_implementation": "behavior_model",
+      "cli_modes": [
+        "default",
+        "opt_in",
+        "official_ops"
+      ],
+      "official_ops_status": "active",
+      "opt_in_action_count": 8,
+      "scenario_count": 3,
+      "capabilities": [
+        "record_data"
+      ],
+      "verification_boundary_en": "CLI mode registration lists declared protocol actions and does not by itself establish full live scenario verification; Phase 0 strict replay verifies 3 of 123 inert scenarios (120 pending verification).",
+      "verification_boundary_zh": "CLI 模式登记仅表示已声明协议动作，不等同于全量场景实跑验收；Phase 0 严格回放当前已验 3/123 项空载/惰性场景（120 项待验）。",
+      "sample_command": "labdojo describe flow --available",
+      "wiki_en": "docs/instruments/devices/bd_facsariaiii/",
+      "wiki_zh": "docs/zh/instruments/devices/bd_facsariaiii/"
+    },
+    {
+      "asset": "beckman_biomek_i5_i7",
+      "name_en": "Biomek i5/i7",
+      "name_zh": "Beckman Biomek i5/i7 工作站",
+      "full_name_en": "Beckman Coulter Biomek i5 / i7",
+      "full_name_zh": "Beckman Coulter Biomek i5 / i7",
+      "card_type_zh": "自动移液工作站",
+      "card_model_zh": "Beckman Coulter Biomek i5 / i7",
+      "category": "liquid-and-plate",
+      "image": "assets/instruments/beckman_biomek_i5_i7.webp",
+      "default_instance": "<device_id>",
+      "instance_source_scenario": "",
+      "catalog_implementation": "behavior_model",
+      "cli_modes": [
+        "opt_in",
+        "official_ops"
+      ],
+      "official_ops_status": "active",
+      "opt_in_action_count": 6,
+      "scenario_count": 0,
+      "capabilities": [
+        "air_displacement_pipetting",
+        "transfer_batch"
+      ],
+      "verification_boundary_en": "CLI mode registration lists declared protocol actions and does not by itself establish full live scenario verification; Phase 0 strict replay verifies 3 of 123 inert scenarios (120 pending verification).",
+      "verification_boundary_zh": "CLI 模式登记仅表示已声明协议动作，不等同于全量场景实跑验收；Phase 0 严格回放当前已验 3/123 项空载/惰性场景（120 项待验）。",
+      "sample_command": "labdojo describe <device_id> --available",
+      "wiki_en": "docs/instruments/devices/beckman_biomek_i5_i7/",
+      "wiki_zh": "docs/zh/instruments/devices/beckman_biomek_i5_i7/"
+    },
+    {
+      "asset": "binder_kbf",
+      "name_en": "BINDER KBF 115",
+      "name_zh": "BINDER KBF 115",
+      "full_name_en": "BINDER KBF 115",
+      "full_name_zh": "BINDER KBF 115",
+      "card_type_zh": "恒温恒湿箱",
+      "card_model_zh": "BINDER KBF 115",
+      "category": "analytical-and-protein",
+      "image": "assets/instruments/binder_kbf.webp",
+      "default_instance": "kbf",
+      "instance_source_scenario": "official_ops_kbf_stability_v1",
+      "catalog_implementation": "behavior_model",
+      "cli_modes": [
+        "default",
+        "opt_in",
+        "official_ops"
+      ],
+      "official_ops_status": "active",
+      "opt_in_action_count": 6,
+      "scenario_count": 3,
+      "capabilities": [
+        "run_program"
+      ],
+      "verification_boundary_en": "CLI mode registration lists declared protocol actions and does not by itself establish full live scenario verification; Phase 0 strict replay verifies 3 of 123 inert scenarios (120 pending verification).",
+      "verification_boundary_zh": "CLI 模式登记仅表示已声明协议动作，不等同于全量场景实跑验收；Phase 0 严格回放当前已验 3/123 项空载/惰性场景（120 项待验）。",
+      "sample_command": "labdojo describe kbf --available",
+      "wiki_en": "docs/instruments/devices/binder_kbf/",
+      "wiki_zh": "docs/zh/instruments/devices/binder_kbf/"
+    },
+    {
+      "asset": "bionex_hig_centrifuge",
+      "name_en": "BioNex HiG",
+      "name_zh": "BioNex HiG 高速离心机",
+      "full_name_en": "BioNex HiG Automated Centrifuge",
+      "full_name_zh": "BioNex HiG Automated Centrifuge",
+      "card_type_zh": "自动化高速微孔板离心机",
+      "card_model_zh": "BioNex HiG",
+      "category": "liquid-and-plate",
+      "image": "assets/instruments/bionex_hig_centrifuge.webp",
+      "default_instance": "<device_id>",
+      "instance_source_scenario": "",
+      "catalog_implementation": "behavior_model",
+      "cli_modes": [
+        "opt_in",
+        "official_ops"
+      ],
+      "official_ops_status": "active",
+      "opt_in_action_count": 5,
+      "scenario_count": 0,
+      "capabilities": [
+        "spin"
+      ],
+      "verification_boundary_en": "CLI mode registration lists declared protocol actions and does not by itself establish full live scenario verification; Phase 0 strict replay verifies 3 of 123 inert scenarios (120 pending verification).",
+      "verification_boundary_zh": "CLI 模式登记仅表示已声明协议动作，不等同于全量场景实跑验收；Phase 0 严格回放当前已验 3/123 项空载/惰性场景（120 项待验）。",
+      "sample_command": "labdojo describe <device_id> --available",
+      "wiki_en": "docs/instruments/devices/bionex_hig_centrifuge/",
+      "wiki_zh": "docs/zh/instruments/devices/bionex_hig_centrifuge/"
+    },
+    {
+      "asset": "biotage_extrahera",
+      "name_en": "Biotage Extrahera",
+      "name_zh": "Biotage Extrahera",
+      "full_name_en": "Biotage Extrahera Classic",
+      "full_name_zh": "Biotage Extrahera Classic",
+      "card_type_zh": "自动固相萃取仪",
+      "card_model_zh": "Biotage Extrahera Classic",
+      "category": "analytical-and-protein",
+      "image": "assets/instruments/biotage_extrahera.webp",
+      "default_instance": "spe",
+      "instance_source_scenario": "official_ops_extrahera_spe_v1",
+      "catalog_implementation": "behavior_model",
+      "cli_modes": [
+        "default",
+        "opt_in",
+        "official_ops"
+      ],
+      "official_ops_status": "active",
+      "opt_in_action_count": 7,
+      "scenario_count": 3,
+      "capabilities": [
+        "spe_method"
+      ],
+      "verification_boundary_en": "CLI mode registration lists declared protocol actions and does not by itself establish full live scenario verification; Phase 0 strict replay verifies 3 of 123 inert scenarios (120 pending verification).",
+      "verification_boundary_zh": "CLI 模式登记仅表示已声明协议动作，不等同于全量场景实跑验收；Phase 0 严格回放当前已验 3/123 项空载/惰性场景（120 项待验）。",
+      "sample_command": "labdojo describe spe --available",
+      "wiki_en": "docs/instruments/devices/biotage_extrahera/",
+      "wiki_zh": "docs/zh/instruments/devices/biotage_extrahera/"
+    },
+    {
+      "asset": "biotage_selekt",
+      "name_en": "Biotage Selekt",
+      "name_zh": "Biotage Selekt",
+      "full_name_en": "Biotage Selekt",
+      "full_name_zh": "Biotage Selekt",
+      "card_type_zh": "制备液相色谱仪",
+      "card_model_zh": "Biotage Selekt",
+      "category": "analytical-and-protein",
+      "image": "assets/instruments/biotage_selekt.webp",
+      "default_instance": "selekt",
+      "instance_source_scenario": "official_ops_selekt_flash_v1",
+      "catalog_implementation": "behavior_model",
+      "cli_modes": [
+        "default",
+        "opt_in",
+        "official_ops"
+      ],
+      "official_ops_status": "active",
+      "opt_in_action_count": 5,
+      "scenario_count": 2,
+      "capabilities": [
+        "start_run"
+      ],
+      "verification_boundary_en": "CLI mode registration lists declared protocol actions and does not by itself establish full live scenario verification; Phase 0 strict replay verifies 3 of 123 inert scenarios (120 pending verification).",
+      "verification_boundary_zh": "CLI 模式登记仅表示已声明协议动作，不等同于全量场景实跑验收；Phase 0 严格回放当前已验 3/123 项空载/惰性场景（120 项待验）。",
+      "sample_command": "labdojo describe selekt --available",
+      "wiki_en": "docs/instruments/devices/biotage_selekt/",
+      "wiki_zh": "docs/zh/instruments/devices/biotage_selekt/"
+    },
+    {
+      "asset": "buchi_lyo",
+      "name_en": "Lyovapor L-250 Pro",
+      "name_zh": "Lyovapor L-250 Pro",
+      "full_name_en": "BUCHI Lyovapor L-250 Pro",
+      "full_name_zh": "BUCHI Lyovapor L-250 Pro",
+      "card_type_zh": "冷冻干燥机",
+      "card_model_zh": "BUCHI Lyovapor L-250 Pro",
+      "category": "analytical-and-protein",
+      "image": "assets/instruments/buchi_lyo.webp",
+      "default_instance": "lyo",
+      "instance_source_scenario": "official_ops_lyo_cycle_v1",
+      "catalog_implementation": "behavior_model",
+      "cli_modes": [
+        "default",
+        "opt_in",
+        "official_ops"
+      ],
+      "official_ops_status": "active",
+      "opt_in_action_count": 9,
+      "scenario_count": 3,
+      "capabilities": [
+        "start_method"
+      ],
+      "verification_boundary_en": "CLI mode registration lists declared protocol actions and does not by itself establish full live scenario verification; Phase 0 strict replay verifies 3 of 123 inert scenarios (120 pending verification).",
+      "verification_boundary_zh": "CLI 模式登记仅表示已声明协议动作，不等同于全量场景实跑验收；Phase 0 严格回放当前已验 3/123 项空载/惰性场景（120 项待验）。",
+      "sample_command": "labdojo describe lyo --available",
+      "wiki_en": "docs/instruments/devices/buchi_lyo/",
+      "wiki_zh": "docs/zh/instruments/devices/buchi_lyo/"
+    },
+    {
+      "asset": "carterra_lsa_lsaxt",
+      "name_en": "Carterra LSA/LSAXT",
+      "name_zh": "Carterra LSA/LSAXT SPR 仪",
+      "full_name_en": "Carterra LSA / LSAXT",
+      "full_name_zh": "Carterra LSA / LSAXT",
+      "card_type_zh": "高通量表面等离子体共振仪",
+      "card_model_zh": "Carterra LSA / LSAXT",
+      "category": "analytical-and-protein",
+      "image": "assets/instruments/carterra_lsa_lsaxt.webp",
+      "default_instance": "<device_id>",
+      "instance_source_scenario": "",
+      "catalog_implementation": "behavior_model",
+      "cli_modes": [
+        "opt_in",
+        "official_ops"
+      ],
+      "official_ops_status": "active",
+      "opt_in_action_count": 9,
+      "scenario_count": 0,
+      "capabilities": [
+        "array_spr_kinetics",
+        "array_spr_printing"
+      ],
+      "verification_boundary_en": "CLI mode registration lists declared protocol actions and does not by itself establish full live scenario verification; Phase 0 strict replay verifies 3 of 123 inert scenarios (120 pending verification).",
+      "verification_boundary_zh": "CLI 模式登记仅表示已声明协议动作，不等同于全量场景实跑验收；Phase 0 严格回放当前已验 3/123 项空载/惰性场景（120 项待验）。",
+      "sample_command": "labdojo describe <device_id> --available",
+      "wiki_en": "docs/instruments/devices/carterra_lsa_lsaxt/",
+      "wiki_zh": "docs/zh/instruments/devices/carterra_lsa_lsaxt/"
+    },
+    {
+      "asset": "cedex_hires",
+      "name_en": "Cedex HiRes",
+      "name_zh": "Cedex HiRes",
+      "full_name_en": "Roche Cedex HiRes Analyzer with Multi Sampler",
+      "full_name_zh": "Roche Cedex HiRes Analyzer with Multi Sampler",
+      "card_type_zh": "细胞计数活率分析仪",
+      "card_model_zh": "Roche Cedex HiRes",
+      "category": "nucleic-acid-and-cell",
+      "image": "assets/instruments/cedex_hires.webp",
+      "default_instance": "cedex",
+      "instance_source_scenario": "official_ops_cedex_hires_viability_v1",
+      "catalog_implementation": "behavior_model",
+      "cli_modes": [
+        "default",
+        "opt_in",
+        "official_ops",
+        "poisson_v1"
+      ],
+      "official_ops_status": "active",
+      "opt_in_action_count": 7,
+      "scenario_count": 4,
+      "capabilities": [
+        "start_multi_run"
+      ],
+      "verification_boundary_en": "CLI mode registration lists declared protocol actions and does not by itself establish full live scenario verification; Phase 0 strict replay verifies 3 of 123 inert scenarios (120 pending verification).",
+      "verification_boundary_zh": "CLI 模式登记仅表示已声明协议动作，不等同于全量场景实跑验收；Phase 0 严格回放当前已验 3/123 项空载/惰性场景（120 项待验）。",
+      "sample_command": "labdojo describe cedex --available",
+      "wiki_en": "docs/instruments/devices/cedex_hires/",
+      "wiki_zh": "docs/zh/instruments/devices/cedex_hires/"
+    },
+    {
+      "asset": "cem_libertyblue",
+      "name_en": "Liberty Blue 2.0",
+      "name_zh": "Liberty Blue 2.0",
+      "full_name_en": "CEM Liberty Blue 2.0",
+      "full_name_zh": "CEM Liberty Blue 2.0",
+      "card_type_zh": "微波多肽合成仪",
+      "card_model_zh": "CEM Liberty Blue 2.0",
+      "category": "analytical-and-protein",
+      "image": "assets/instruments/cem_libertyblue.webp",
+      "default_instance": "lb",
+      "instance_source_scenario": "official_ops_libertyblue_spps_v1",
+      "catalog_implementation": "behavior_model",
+      "cli_modes": [
+        "default",
+        "empty_diagnostics",
+        "official_ops"
+      ],
+      "official_ops_status": "active",
+      "opt_in_action_count": 9,
+      "scenario_count": 3,
+      "capabilities": [
+        "start_synthesis"
+      ],
+      "verification_boundary_en": "CLI mode registration lists declared protocol actions and does not by itself establish full live scenario verification; Phase 0 strict replay verifies 3 of 123 inert scenarios (120 pending verification).",
+      "verification_boundary_zh": "CLI 模式登记仅表示已声明协议动作，不等同于全量场景实跑验收；Phase 0 严格回放当前已验 3/123 项空载/惰性场景（120 项待验）。",
+      "sample_command": "labdojo describe lb --available",
+      "wiki_en": "docs/instruments/devices/cem_libertyblue/",
+      "wiki_zh": "docs/zh/instruments/devices/cem_libertyblue/"
+    },
+    {
+      "asset": "cytiva_biacoret200",
+      "name_en": "Biacore T200",
+      "name_zh": "Biacore T200",
+      "full_name_en": "Cytiva Biacore T200",
+      "full_name_zh": "Cytiva Biacore T200",
+      "card_type_zh": "表面等离子体共振仪",
+      "card_model_zh": "Cytiva Biacore T200",
+      "category": "analytical-and-protein",
+      "image": "assets/instruments/cytiva_biacoret200.webp",
+      "default_instance": "spr",
+      "instance_source_scenario": "official_ops_biacore_t200_spr_v1",
+      "catalog_implementation": "behavior_model",
+      "cli_modes": [
+        "default",
+        "opt_in",
+        "official_ops"
+      ],
+      "official_ops_status": "active",
+      "opt_in_action_count": 10,
+      "scenario_count": 2,
+      "capabilities": [
+        "spr_kinetics"
+      ],
+      "verification_boundary_en": "CLI mode registration lists declared protocol actions and does not by itself establish full live scenario verification; Phase 0 strict replay verifies 3 of 123 inert scenarios (120 pending verification).",
+      "verification_boundary_zh": "CLI 模式登记仅表示已声明协议动作，不等同于全量场景实跑验收；Phase 0 严格回放当前已验 3/123 项空载/惰性场景（120 项待验）。",
+      "sample_command": "labdojo describe spr --available",
+      "wiki_en": "docs/instruments/devices/cytiva_biacoret200/",
+      "wiki_zh": "docs/zh/instruments/devices/cytiva_biacoret200/"
+    },
+    {
+      "asset": "cytiva_oligosynt",
+      "name_en": "AKTA oligosynt",
+      "name_zh": "AKTA oligosynt",
+      "full_name_en": "Cytiva ÄKTA oligosynt",
+      "full_name_zh": "Cytiva ÄKTA oligosynt",
+      "card_type_zh": "寡核苷酸合成仪",
+      "card_model_zh": "Cytiva ÄKTA oligosynt",
+      "category": "analytical-and-protein",
+      "image": "assets/instruments/cytiva_oligosynt.webp",
+      "default_instance": "oligo",
+      "instance_source_scenario": "official_ops_oligosynt_dmt_v1",
+      "catalog_implementation": "behavior_model",
+      "cli_modes": [
+        "default",
+        "empty_diagnostics",
+        "official_ops"
+      ],
+      "official_ops_status": "active",
+      "opt_in_action_count": 8,
+      "scenario_count": 3,
+      "capabilities": [
+        "start_synthesis"
+      ],
+      "verification_boundary_en": "CLI mode registration lists declared protocol actions and does not by itself establish full live scenario verification; Phase 0 strict replay verifies 3 of 123 inert scenarios (120 pending verification).",
+      "verification_boundary_zh": "CLI 模式登记仅表示已声明协议动作，不等同于全量场景实跑验收；Phase 0 严格回放当前已验 3/123 项空载/惰性场景（120 项待验）。",
+      "sample_command": "labdojo describe oligo --available",
+      "wiki_en": "docs/instruments/devices/cytiva_oligosynt/",
+      "wiki_zh": "docs/zh/instruments/devices/cytiva_oligosynt/"
+    },
+    {
+      "asset": "elementar_varioel",
+      "name_en": "vario EL cube",
+      "name_zh": "vario EL cube",
+      "full_name_en": "Elementar vario EL cube",
+      "full_name_zh": "Elementar vario EL cube",
+      "card_type_zh": "元素分析仪",
+      "card_model_zh": "Elementar vario EL cube",
+      "category": "analytical-and-protein",
+      "image": "assets/instruments/elementar_varioel.webp",
+      "default_instance": "vario",
+      "instance_source_scenario": "official_ops_varioel_chns_v1",
+      "catalog_implementation": "behavior_model",
+      "cli_modes": [
+        "default",
+        "opt_in",
+        "official_ops"
+      ],
+      "official_ops_status": "active",
+      "opt_in_action_count": 4,
+      "scenario_count": 2,
+      "capabilities": [
+        "chns_sequence"
+      ],
+      "verification_boundary_en": "CLI mode registration lists declared protocol actions and does not by itself establish full live scenario verification; Phase 0 strict replay verifies 3 of 123 inert scenarios (120 pending verification).",
+      "verification_boundary_zh": "CLI 模式登记仅表示已声明协议动作，不等同于全量场景实跑验收；Phase 0 严格回放当前已验 3/123 项空载/惰性场景（120 项待验）。",
+      "sample_command": "labdojo describe vario --available",
+      "wiki_en": "docs/instruments/devices/elementar_varioel/",
+      "wiki_zh": "docs/zh/instruments/devices/elementar_varioel/"
+    },
+    {
+      "asset": "hamilton_microlab_star",
+      "name_en": "Hamilton STAR",
+      "name_zh": "Hamilton STAR 移液工作站",
+      "full_name_en": "Hamilton Microlab STAR",
+      "full_name_zh": "Hamilton Microlab STAR",
+      "card_type_zh": "自动移液工作站",
+      "card_model_zh": "Hamilton Microlab STAR",
+      "category": "liquid-and-plate",
+      "image": "assets/instruments/hamilton_microlab_star.webp",
+      "default_instance": "<device_id>",
+      "instance_source_scenario": "",
+      "catalog_implementation": "behavior_model",
+      "cli_modes": [
+        "opt_in",
+        "official_ops"
+      ],
+      "official_ops_status": "active",
+      "opt_in_action_count": 6,
+      "scenario_count": 0,
+      "capabilities": [
+        "air_displacement_pipetting",
+        "transfer_batch"
+      ],
+      "verification_boundary_en": "CLI mode registration lists declared protocol actions and does not by itself establish full live scenario verification; Phase 0 strict replay verifies 3 of 123 inert scenarios (120 pending verification).",
+      "verification_boundary_zh": "CLI 模式登记仅表示已声明协议动作，不等同于全量场景实跑验收；Phase 0 严格回放当前已验 3/123 项空载/惰性场景（120 项待验）。",
+      "sample_command": "labdojo describe <device_id> --available",
+      "wiki_en": "docs/instruments/devices/hamilton_microlab_star/",
+      "wiki_zh": "docs/zh/instruments/devices/hamilton_microlab_star/"
+    },
+    {
+      "asset": "hte_96well_reactor",
+      "name_en": "Para-dox 96 Reactor",
+      "name_zh": "Para-dox 96 Reactor",
+      "full_name_en": "Analytical Sales Para-dox 96-Well Reactor",
+      "full_name_zh": "Analytical Sales Para-dox 96-Well Reactor",
+      "card_type_zh": "96 孔平行合成反应块",
+      "card_model_zh": "Analytical Sales Para-dox 96",
+      "category": "analytical-and-protein",
+      "image": "assets/instruments/hte_96well_reactor.webp",
+      "default_instance": "hte96",
+      "instance_source_scenario": "sbs_plate_workcell_dev",
+      "catalog_implementation": "behavior_model",
+      "cli_modes": [
+        "opt_in"
+      ],
+      "official_ops_status": "kernel_ready",
+      "opt_in_action_count": 0,
+      "scenario_count": 1,
+      "capabilities": [
+        "run_parallel_reaction"
+      ],
+      "verification_boundary_en": "CLI mode registration lists declared protocol actions and does not by itself establish full live scenario verification; Phase 0 strict replay verifies 3 of 123 inert scenarios (120 pending verification).",
+      "verification_boundary_zh": "CLI 模式登记仅表示已声明协议动作，不等同于全量场景实跑验收；Phase 0 严格回放当前已验 3/123 项空载/惰性场景（120 项待验）。",
+      "sample_command": "labdojo read hte96",
+      "wiki_en": "docs/instruments/devices/hte_96well_reactor/",
+      "wiki_zh": "docs/zh/instruments/devices/hte_96well_reactor/"
+    },
+    {
+      "asset": "ignite",
+      "name_en": "Cytiva NanoAssemblr Ignite",
+      "name_zh": "Cytiva NanoAssemblr Ignite",
+      "full_name_en": "Cytiva NanoAssemblr Ignite",
+      "full_name_zh": "Cytiva NanoAssemblr Ignite",
+      "card_type_zh": "微流控颗粒制备仪",
+      "card_model_zh": "Cytiva NanoAssemblr Ignite",
+      "category": "analytical-and-protein",
+      "image": "assets/instruments/ignite.webp",
+      "default_instance": "ign",
+      "instance_source_scenario": "official_ops_ignite_lnp_v1",
+      "catalog_implementation": "behavior_model",
+      "cli_modes": [
+        "default",
+        "empty_diagnostics",
+        "official_ops"
+      ],
+      "official_ops_status": "active",
+      "opt_in_action_count": 10,
+      "scenario_count": 3,
+      "capabilities": [
+        "start_run"
+      ],
+      "verification_boundary_en": "CLI mode registration lists declared protocol actions and does not by itself establish full live scenario verification; Phase 0 strict replay verifies 3 of 123 inert scenarios (120 pending verification).",
+      "verification_boundary_zh": "CLI 模式登记仅表示已声明协议动作，不等同于全量场景实跑验收；Phase 0 严格回放当前已验 3/123 项空载/惰性场景（120 项待验）。",
+      "sample_command": "labdojo describe ign --available",
+      "wiki_en": "docs/instruments/devices/ignite/",
+      "wiki_zh": "docs/zh/instruments/devices/ignite/"
+    },
+    {
+      "asset": "incubated_shaker",
+      "name_en": "IKA KS 4000 ic",
+      "name_zh": "IKA KS 4000 ic",
+      "full_name_en": "IKA KS 4000 i control",
+      "full_name_zh": "IKA KS 4000 i control",
+      "card_type_zh": "恒温振荡摇床",
+      "card_model_zh": "IKA KS 4000 i control",
+      "category": "liquid-and-plate",
+      "image": "assets/instruments/incubated_shaker.webp",
+      "default_instance": "ishaker",
+      "instance_source_scenario": "official_ops_incubated_shaker_v1",
+      "catalog_implementation": "behavior_model",
+      "cli_modes": [
+        "default",
+        "official_ops"
+      ],
+      "official_ops_status": "active",
+      "opt_in_action_count": 6,
+      "scenario_count": 3,
+      "capabilities": [
+        "heat_plate",
+        "shake_plate"
+      ],
+      "verification_boundary_en": "CLI mode registration lists declared protocol actions and does not by itself establish full live scenario verification; Phase 0 strict replay verifies 3 of 123 inert scenarios (120 pending verification).",
+      "verification_boundary_zh": "CLI 模式登记仅表示已声明协议动作，不等同于全量场景实跑验收；Phase 0 严格回放当前已验 3/123 项空载/惰性场景（120 项待验）。",
+      "sample_command": "labdojo describe ishaker --available",
+      "wiki_en": "docs/instruments/devices/incubated_shaker/",
+      "wiki_zh": "docs/zh/instruments/devices/incubated_shaker/"
+    },
+    {
+      "asset": "inheco_scila_odtc_thermoshake",
+      "name_en": "INHECO SCILA/ODTC",
+      "name_zh": "INHECO 培养/热循环/振荡套件",
+      "full_name_en": "INHECO SCILA / ODTC / Thermoshake Suite",
+      "full_name_zh": "INHECO SCILA / ODTC / Thermoshake Suite",
+      "card_type_zh": "模块化培养热循环与振荡套件",
+      "card_model_zh": "INHECO SCILA / ODTC / Thermoshake",
+      "category": "liquid-and-plate",
+      "image": "assets/instruments/inheco_scila_odtc_thermoshake.webp",
+      "default_instance": "<device_id>",
+      "instance_source_scenario": "",
+      "catalog_implementation": "behavior_model",
+      "cli_modes": [
+        "opt_in",
+        "official_ops"
+      ],
+      "official_ops_status": "active",
+      "opt_in_action_count": 8,
+      "scenario_count": 0,
+      "capabilities": [
+        "incubate",
+        "shake",
+        "thermal_cycle"
+      ],
+      "verification_boundary_en": "CLI mode registration lists declared protocol actions and does not by itself establish full live scenario verification; Phase 0 strict replay verifies 3 of 123 inert scenarios (120 pending verification).",
+      "verification_boundary_zh": "CLI 模式登记仅表示已声明协议动作，不等同于全量场景实跑验收；Phase 0 严格回放当前已验 3/123 项空载/惰性场景（120 项待验）。",
+      "sample_command": "labdojo describe <device_id> --available",
+      "wiki_en": "docs/instruments/devices/inheco_scila_odtc_thermoshake/",
+      "wiki_zh": "docs/zh/instruments/devices/inheco_scila_odtc_thermoshake/"
+    },
+    {
+      "asset": "integra_viaflo_96",
+      "name_en": "INTEGRA VIAFLO 96",
+      "name_zh": "INTEGRA VIAFLO 96 移液仪",
+      "full_name_en": "INTEGRA VIAFLO 96",
+      "full_name_zh": "INTEGRA VIAFLO 96",
+      "card_type_zh": "96 通道电动移液仪",
+      "card_model_zh": "INTEGRA VIAFLO 96",
+      "category": "liquid-and-plate",
+      "image": "assets/instruments/integra_viaflo_96.webp",
+      "default_instance": "<device_id>",
+      "instance_source_scenario": "",
+      "catalog_implementation": "behavior_model",
+      "cli_modes": [
+        "opt_in",
+        "official_ops"
+      ],
+      "official_ops_status": "active",
+      "opt_in_action_count": 6,
+      "scenario_count": 0,
+      "capabilities": [
+        "air_displacement_pipetting",
+        "transfer_batch"
+      ],
+      "verification_boundary_en": "CLI mode registration lists declared protocol actions and does not by itself establish full live scenario verification; Phase 0 strict replay verifies 3 of 123 inert scenarios (120 pending verification).",
+      "verification_boundary_zh": "CLI 模式登记仅表示已声明协议动作，不等同于全量场景实跑验收；Phase 0 严格回放当前已验 3/123 项空载/惰性场景（120 项待验）。",
+      "sample_command": "labdojo describe <device_id> --available",
+      "wiki_en": "docs/instruments/devices/integra_viaflo_96/",
+      "wiki_zh": "docs/zh/instruments/devices/integra_viaflo_96/"
+    },
+    {
+      "asset": "liconic_stx44_dc2sa",
+      "name_en": "LiCONiC STX44 (4C)",
+      "name_zh": "LiCONiC STX44 冷藏柜",
+      "full_name_en": "LiCONiC StoreX STX44-DC2SA (4 °C)",
+      "full_name_zh": "LiCONiC STX44-DC2SA 冷藏柜",
+      "card_type_zh": "微孔板冷藏库",
+      "card_model_zh": "LiCONiC STX44-DC2SA",
+      "category": "nucleic-acid-and-cell",
+      "image": "assets/instruments/liconic_stx44_dc2sa.webp",
+      "default_instance": "dc2sa",
+      "instance_source_scenario": "official_ops_storex_cold_v1",
+      "catalog_implementation": "behavior_model",
+      "cli_modes": [
+        "default",
+        "opt_in",
+        "official_ops",
+        "storage"
+      ],
+      "official_ops_status": "active",
+      "opt_in_action_count": 4,
+      "scenario_count": 3,
+      "capabilities": [
+        "automated_plate_storage",
+        "temperature_controlled_storage"
+      ],
+      "verification_boundary_en": "Catalog behavior model (behavior_model) with registered CLI modes; archived empty-load slot and mechanical gate probes are verified, while broader modes and loaded workflows stay outside that empty-load boundary.",
+      "verification_boundary_zh": "目录标为行为模型（behavior_model）并已登记 CLI 模式；空载槽位与机械门闸探针已有归档空载验证，其余模式与带样作业不在该空载边界内。",
+      "sample_command": "labdojo describe dc2sa --available",
+      "wiki_en": "docs/instruments/devices/liconic_stx44_dc2sa/",
+      "wiki_zh": "docs/zh/instruments/devices/liconic_stx44_dc2sa/"
+    },
+    {
+      "asset": "liconic_stx44_dfsa",
+      "name_en": "LiCONiC STX44 (-20C)",
+      "name_zh": "LiCONiC STX44 冷冻柜",
+      "full_name_en": "LiCONiC StoreX STX44-DFSA (-20 °C)",
+      "full_name_zh": "LiCONiC STX44-DFSA 冷冻柜",
+      "card_type_zh": "微孔板冷冻库",
+      "card_model_zh": "LiCONiC STX44-DFSA",
+      "category": "nucleic-acid-and-cell",
+      "image": "assets/instruments/liconic_stx44_dfsa.webp",
+      "default_instance": "dfsa",
+      "instance_source_scenario": "official_ops_storex_cold_v1",
+      "catalog_implementation": "behavior_model",
+      "cli_modes": [
+        "default",
+        "opt_in",
+        "official_ops",
+        "storage"
+      ],
+      "official_ops_status": "active",
+      "opt_in_action_count": 4,
+      "scenario_count": 3,
+      "capabilities": [
+        "automated_plate_storage",
+        "cold_plate_storage"
+      ],
+      "verification_boundary_en": "Catalog behavior model (behavior_model) with registered CLI modes; archived empty-load slot and mechanical gate probes are verified, while broader modes and loaded workflows stay outside that empty-load boundary.",
+      "verification_boundary_zh": "目录标为行为模型（behavior_model）并已登记 CLI 模式；空载槽位与机械门闸探针已有归档空载验证，其余模式与带样作业不在该空载边界内。",
+      "sample_command": "labdojo describe dfsa --available",
+      "wiki_en": "docs/instruments/devices/liconic_stx44_dfsa/",
+      "wiki_zh": "docs/zh/instruments/devices/liconic_stx44_dfsa/"
+    },
+    {
+      "asset": "liquid_handler_8ch",
+      "name_en": "Opentrons Flex 8ch",
+      "name_zh": "Opentrons Flex 8通道",
+      "full_name_en": "8-channel liquid handling workstation",
+      "full_name_zh": "Opentrons Flex 8 通道",
+      "card_type_zh": "8 通道移液工作站",
+      "card_model_zh": "Opentrons Flex 8ch",
+      "category": "liquid-and-plate",
+      "image": "assets/instruments/liquid_handler_8ch.webp",
+      "default_instance": "flex8",
+      "instance_source_scenario": "official_ops_multichannel_tips_v1",
+      "catalog_implementation": "behavior_model",
+      "cli_modes": [
+        "default",
+        "official_ops"
+      ],
+      "official_ops_status": "active",
+      "opt_in_action_count": 4,
+      "scenario_count": 5,
+      "capabilities": [
+        "pipette"
+      ],
+      "verification_boundary_en": "CLI mode registration lists declared protocol actions and does not by itself establish full live scenario verification; Phase 0 strict replay verifies 3 of 123 inert scenarios (120 pending verification).",
+      "verification_boundary_zh": "CLI 模式登记仅表示已声明协议动作，不等同于全量场景实跑验收；Phase 0 严格回放当前已验 3/123 项空载/惰性场景（120 项待验）。",
+      "sample_command": "labdojo describe flex8 --available",
+      "wiki_en": "docs/instruments/devices/liquid_handler_8ch/",
+      "wiki_zh": "docs/zh/instruments/devices/liquid_handler_8ch/"
+    },
+    {
+      "asset": "liquid_handler_96",
+      "name_en": "Opentrons Flex 96ch",
+      "name_zh": "Opentrons Flex 96头",
+      "full_name_en": "96-channel liquid handling workstation",
+      "full_name_zh": "Opentrons Flex 96 头",
+      "card_type_zh": "96 通道移液工作站",
+      "card_model_zh": "Opentrons Flex 96ch",
+      "category": "liquid-and-plate",
+      "image": "assets/instruments/liquid_handler_96.webp",
+      "default_instance": "flex96",
+      "instance_source_scenario": "official_ops_multichannel_tips_v1",
+      "catalog_implementation": "behavior_model",
+      "cli_modes": [
+        "default",
+        "official_ops"
+      ],
+      "official_ops_status": "active",
+      "opt_in_action_count": 4,
+      "scenario_count": 3,
+      "capabilities": [
+        "pipette"
+      ],
+      "verification_boundary_en": "CLI mode registration lists declared protocol actions and does not by itself establish full live scenario verification; Phase 0 strict replay verifies 3 of 123 inert scenarios (120 pending verification).",
+      "verification_boundary_zh": "CLI 模式登记仅表示已声明协议动作，不等同于全量场景实跑验收；Phase 0 严格回放当前已验 3/123 项空载/惰性场景（120 项待验）。",
+      "sample_command": "labdojo describe flex96 --available",
+      "wiki_en": "docs/instruments/devices/liquid_handler_96/",
+      "wiki_zh": "docs/zh/instruments/devices/liquid_handler_96/"
+    },
+    {
+      "asset": "maglev_line",
+      "name_en": "Maglev Loop Line",
+      "name_zh": "磁悬浮环线",
+      "full_name_en": "Planar motor plate line",
+      "full_name_zh": "磁悬浮环线",
+      "card_type_zh": "磁悬浮环线",
+      "card_model_zh": "Maglev Loop Line",
+      "category": "transport-and-arms",
+      "image": "assets/workcells/maglev_line.webp",
+      "default_instance": "line",
+      "instance_source_scenario": "maglev_line_multi_plate_dev",
+      "catalog_implementation": "catalog_preview",
+      "cli_modes": [
+        "default",
+        "opt_in"
+      ],
+      "official_ops_status": "transport",
+      "opt_in_action_count": 0,
+      "scenario_count": 3,
+      "capabilities": [
+        "plate_transport",
+        "port_interlock"
+      ],
+      "verification_boundary_en": "Transport platform mounted in workcell layouts; mechanical transfer behavior is verified only where linked transport scenarios are tested.",
+      "verification_boundary_zh": "转运平台通过工作站布局挂载；机械转运覆盖以对应转运场景验收为准。",
+      "sample_command": "labdojo read line",
+      "wiki_en": "docs/instruments/devices/maglev_line/",
+      "wiki_zh": "docs/zh/instruments/devices/maglev_line/"
+    },
+    {
+      "asset": "malvern_peaqdsc_automated",
+      "name_en": "MicroCal PEAQ-DSC",
+      "name_zh": "MicroCal PEAQ-DSC",
+      "full_name_en": "Malvern MicroCal PEAQ-DSC Automated",
+      "full_name_zh": "Malvern MicroCal PEAQ-DSC Automated",
+      "card_type_zh": "自动差示扫描量热仪",
+      "card_model_zh": "Malvern MicroCal PEAQ-DSC Automated",
+      "category": "analytical-and-protein",
+      "image": "assets/instruments/malvern_peaqdsc_automated.webp",
+      "default_instance": "peaqdsc",
+      "instance_source_scenario": "sbs_plate_workcell_dev",
+      "catalog_implementation": "behavior_model",
+      "cli_modes": [
+        "opt_in"
+      ],
+      "official_ops_status": "kernel_ready",
+      "opt_in_action_count": 0,
+      "scenario_count": 1,
+      "capabilities": [
+        "run_dsc_plate"
+      ],
+      "verification_boundary_en": "CLI mode registration lists declared protocol actions and does not by itself establish full live scenario verification; Phase 0 strict replay verifies 3 of 123 inert scenarios (120 pending verification).",
+      "verification_boundary_zh": "CLI 模式登记仅表示已声明协议动作，不等同于全量场景实跑验收；Phase 0 严格回放当前已验 3/123 项空载/惰性场景（120 项待验）。",
+      "sample_command": "labdojo read peaqdsc",
+      "wiki_en": "docs/instruments/devices/malvern_peaqdsc_automated/",
+      "wiki_zh": "docs/zh/instruments/devices/malvern_peaqdsc_automated/"
+    },
+    {
+      "asset": "malvern_peaqitc_automated",
+      "name_en": "MicroCal PEAQ-ITC",
+      "name_zh": "MicroCal PEAQ-ITC",
+      "full_name_en": "Malvern Panalytical MicroCal PEAQ-ITC Automated",
+      "full_name_zh": "Malvern Panalytical MicroCal PEAQ-ITC Automated",
+      "card_type_zh": "等温滴定量热仪",
+      "card_model_zh": "MicroCal PEAQ-ITC",
+      "category": "analytical-and-protein",
+      "image": "assets/instruments/malvern_peaqitc_automated.webp",
+      "default_instance": "itc",
+      "instance_source_scenario": "official_ops_peaqitc_titration_v1",
+      "catalog_implementation": "behavior_model",
+      "cli_modes": [
+        "default",
+        "opt_in",
+        "official_ops"
+      ],
+      "official_ops_status": "active",
+      "opt_in_action_count": 8,
+      "scenario_count": 2,
+      "capabilities": [
+        "itc_titration"
+      ],
+      "verification_boundary_en": "CLI mode registration lists declared protocol actions and does not by itself establish full live scenario verification; Phase 0 strict replay verifies 3 of 123 inert scenarios (120 pending verification).",
+      "verification_boundary_zh": "CLI 模式登记仅表示已声明协议动作，不等同于全量场景实跑验收；Phase 0 严格回放当前已验 3/123 项空载/惰性场景（120 项待验）。",
+      "sample_command": "labdojo describe itc --available",
+      "wiki_en": "docs/instruments/devices/malvern_peaqitc_automated/",
+      "wiki_zh": "docs/zh/instruments/devices/malvern_peaqitc_automated/"
+    },
+    {
+      "asset": "metrohm_899",
+      "name_en": "Metrohm 899 KF",
+      "name_zh": "Metrohm 899 KF",
+      "full_name_en": "Metrohm 899 Coulometer + 885 Compact Oven SC",
+      "full_name_zh": "Metrohm 899 Coulometer + 885 Compact Oven SC",
+      "card_type_zh": "卡尔费休水分仪",
+      "card_model_zh": "Metrohm 899 KF",
+      "category": "analytical-and-protein",
+      "image": "assets/instruments/metrohm_899.webp",
+      "default_instance": "kf899",
+      "instance_source_scenario": "official_ops_kf899_coulometry_v1",
+      "catalog_implementation": "behavior_model",
+      "cli_modes": [
+        "default",
+        "opt_in",
+        "official_ops"
+      ],
+      "official_ops_status": "active",
+      "opt_in_action_count": 4,
+      "scenario_count": 2,
+      "capabilities": [
+        "determine"
+      ],
+      "verification_boundary_en": "CLI mode registration lists declared protocol actions and does not by itself establish full live scenario verification; Phase 0 strict replay verifies 3 of 123 inert scenarios (120 pending verification).",
+      "verification_boundary_zh": "CLI 模式登记仅表示已声明协议动作，不等同于全量场景实跑验收；Phase 0 严格回放当前已验 3/123 项空载/惰性场景（120 项待验）。",
+      "sample_command": "labdojo describe kf899 --available",
+      "wiki_en": "docs/instruments/devices/metrohm_899/",
+      "wiki_zh": "docs/zh/instruments/devices/metrohm_899/"
+    },
+    {
+      "asset": "metrohm_omnis",
+      "name_en": "Metrohm OMNIS",
+      "name_zh": "Metrohm OMNIS",
+      "full_name_en": "Metrohm OMNIS Professional Titrator",
+      "full_name_zh": "Metrohm OMNIS Professional Titrator",
+      "card_type_zh": "自动电位滴定仪",
+      "card_model_zh": "Metrohm OMNIS",
+      "category": "analytical-and-protein",
+      "image": "assets/instruments/metrohm_omnis.webp",
+      "default_instance": "omnis",
+      "instance_source_scenario": "official_ops_omnis_titration_v1",
+      "catalog_implementation": "behavior_model",
+      "cli_modes": [
+        "default",
+        "opt_in",
+        "official_ops"
+      ],
+      "official_ops_status": "active",
+      "opt_in_action_count": 8,
+      "scenario_count": 3,
+      "capabilities": [
+        "measure",
+        "titrate"
+      ],
+      "verification_boundary_en": "CLI mode registration lists declared protocol actions and does not by itself establish full live scenario verification; Phase 0 strict replay verifies 3 of 123 inert scenarios (120 pending verification).",
+      "verification_boundary_zh": "CLI 模式登记仅表示已声明协议动作，不等同于全量场景实跑验收；Phase 0 严格回放当前已验 3/123 项空载/惰性场景（120 项待验）。",
+      "sample_command": "labdojo describe omnis --available",
+      "wiki_en": "docs/instruments/devices/metrohm_omnis/",
+      "wiki_zh": "docs/zh/instruments/devices/metrohm_omnis/"
+    },
+    {
+      "asset": "microvolume_uv",
+      "name_en": "NanoDrop One",
+      "name_zh": "NanoDrop One",
+      "full_name_en": "Thermo Scientific NanoDrop One",
+      "full_name_zh": "Thermo Scientific NanoDrop One",
+      "card_type_zh": "微量紫外分光光度计",
+      "card_model_zh": "NanoDrop One（参考）",
+      "category": "nucleic-acid-and-cell",
+      "image": "assets/instruments/microvolume_uv.webp",
+      "default_instance": "uv",
+      "instance_source_scenario": "official_ops_nanodrop_uv_v1",
+      "catalog_implementation": "behavior_model",
+      "cli_modes": [
+        "default",
+        "official_ops"
+      ],
+      "official_ops_status": "active",
+      "opt_in_action_count": 6,
+      "scenario_count": 2,
+      "capabilities": [
+        "blank_uv",
+        "measure_uv"
+      ],
+      "verification_boundary_en": "CLI mode registration lists declared protocol actions and does not by itself establish full live scenario verification; Phase 0 strict replay verifies 3 of 123 inert scenarios (120 pending verification).",
+      "verification_boundary_zh": "CLI 模式登记仅表示已声明协议动作，不等同于全量场景实跑验收；Phase 0 严格回放当前已验 3/123 项空载/惰性场景（120 项待验）。",
+      "sample_command": "labdojo describe uv --available",
+      "wiki_en": "docs/instruments/devices/microvolume_uv/",
+      "wiki_zh": "docs/zh/instruments/devices/microvolume_uv/",
+      "scenario_model": "Thermo Scientific NanoDrop One"
+    },
+    {
+      "asset": "mt_mp70",
+      "name_en": "Mettler MP70",
+      "name_zh": "Mettler MP70",
+      "full_name_en": "METTLER TOLEDO MP70",
+      "full_name_zh": "METTLER TOLEDO MP70",
+      "card_type_zh": "自动熔点仪",
+      "card_model_zh": "Mettler Toledo MP70",
+      "category": "analytical-and-protein",
+      "image": "assets/instruments/mt_mp70.webp",
+      "default_instance": "mp70",
+      "instance_source_scenario": "official_ops_mp70_melt_v1",
+      "catalog_implementation": "behavior_model",
+      "cli_modes": [
+        "default",
+        "opt_in",
+        "official_ops"
+      ],
+      "official_ops_status": "active",
+      "opt_in_action_count": 4,
+      "scenario_count": 2,
+      "capabilities": [
+        "start_analysis"
+      ],
+      "verification_boundary_en": "CLI mode registration lists declared protocol actions and does not by itself establish full live scenario verification; Phase 0 strict replay verifies 3 of 123 inert scenarios (120 pending verification).",
+      "verification_boundary_zh": "CLI 模式登记仅表示已声明协议动作，不等同于全量场景实跑验收；Phase 0 严格回放当前已验 3/123 项空载/惰性场景（120 项待验）。",
+      "sample_command": "labdojo describe mp70 --available",
+      "wiki_en": "docs/instruments/devices/mt_mp70/",
+      "wiki_zh": "docs/zh/instruments/devices/mt_mp70/"
+    },
+    {
+      "asset": "nephelostar_plus",
+      "name_en": "NEPHELOstar Plus",
+      "name_zh": "NEPHELOstar Plus",
+      "full_name_en": "BMG LABTECH NEPHELOstar Plus",
+      "full_name_zh": "BMG LABTECH NEPHELOstar Plus",
+      "card_type_zh": "激光散射比浊仪",
+      "card_model_zh": "BMG NEPHELOstar Plus",
+      "category": "nucleic-acid-and-cell",
+      "image": "assets/instruments/nephelostar_plus.webp",
+      "default_instance": "neph",
+      "instance_source_scenario": "official_ops_nephelostar_solubility_v1",
+      "catalog_implementation": "behavior_model",
+      "cli_modes": [
+        "default",
+        "opt_in",
+        "official_ops"
+      ],
+      "official_ops_status": "active",
+      "opt_in_action_count": 8,
+      "scenario_count": 3,
+      "capabilities": [
+        "start_measurement"
+      ],
+      "verification_boundary_en": "CLI mode registration lists declared protocol actions and does not by itself establish full live scenario verification; Phase 0 strict replay verifies 3 of 123 inert scenarios (120 pending verification).",
+      "verification_boundary_zh": "CLI 模式登记仅表示已声明协议动作，不等同于全量场景实跑验收；Phase 0 严格回放当前已验 3/123 项空载/惰性场景（120 项待验）。",
+      "sample_command": "labdojo describe neph --available",
+      "wiki_en": "docs/instruments/devices/nephelostar_plus/",
+      "wiki_zh": "docs/zh/instruments/devices/nephelostar_plus/"
+    },
+    {
+      "asset": "pf400_ext_z1160",
+      "name_en": "PF400 Ext Z1160",
+      "name_zh": "PF400 加长臂 Z1160",
+      "full_name_en": "Brooks PreciseFlex 400 plate transfer arm (extended arm, 1160 mm Z stroke)",
+      "full_name_zh": "PreciseFlex 400 搬板机械臂（加长臂，1160 mm Z 行程，仅展示）",
+      "card_type_zh": "加长臂搬板机械臂",
+      "card_model_zh": "PreciseFlex 400 Z1160",
+      "category": "transport-and-arms",
+      "image": "assets/instruments/pf400_ext_z1160.webp",
+      "default_instance": "pfext",
+      "instance_source_scenario": "pf400_multi_plate_dev",
+      "catalog_implementation": "catalog_preview",
+      "cli_modes": [
+        "default",
+        "opt_in",
+        "fine_ops"
+      ],
+      "official_ops_status": "transport",
+      "opt_in_action_count": 0,
+      "scenario_count": 3,
+      "capabilities": [
+        "plate_transport",
+        "port_interlock"
+      ],
+      "verification_boundary_en": "Transport platform mounted in workcell layouts; mechanical transfer behavior is verified only where linked transport scenarios are tested.",
+      "verification_boundary_zh": "转运平台通过工作站布局挂载；机械转运覆盖以对应转运场景验收为准。",
+      "sample_command": "labdojo read pfext",
+      "wiki_en": "docs/instruments/devices/pf400_ext_z1160/",
+      "wiki_zh": "docs/zh/instruments/devices/pf400_ext_z1160/"
+    },
+    {
+      "asset": "pf400_z1160",
+      "name_en": "PF400 Z1160",
+      "name_zh": "PF400 标准臂 Z1160",
+      "full_name_en": "Brooks PreciseFlex 400 plate transfer arm (1160 mm Z stroke)",
+      "full_name_zh": "PreciseFlex 400 搬板机械臂（1160 mm Z 行程，标准臂，仅展示）",
+      "card_type_zh": "标准臂搬板机械臂",
+      "card_model_zh": "PreciseFlex 400 Z1160",
+      "category": "transport-and-arms",
+      "image": "assets/instruments/pf400_z1160.webp",
+      "default_instance": "pf1160",
+      "instance_source_scenario": "pf400_multi_plate_dev",
+      "catalog_implementation": "catalog_preview",
+      "cli_modes": [
+        "default",
+        "opt_in",
+        "fine_ops"
+      ],
+      "official_ops_status": "transport",
+      "opt_in_action_count": 0,
+      "scenario_count": 3,
+      "capabilities": [
+        "plate_transport",
+        "port_interlock"
+      ],
+      "verification_boundary_en": "Transport platform mounted in workcell layouts; mechanical transfer behavior is verified only where linked transport scenarios are tested.",
+      "verification_boundary_zh": "转运平台通过工作站布局挂载；机械转运覆盖以对应转运场景验收为准。",
+      "sample_command": "labdojo read pf1160",
+      "wiki_en": "docs/instruments/devices/pf400_z1160/",
+      "wiki_zh": "docs/zh/instruments/devices/pf400_z1160/"
+    },
+    {
+      "asset": "pf400_z750",
+      "name_en": "PF400 Z750",
+      "name_zh": "PF400 标准臂 Z750",
+      "full_name_en": "Brooks PreciseFlex 400 plate transfer arm (750 mm Z stroke)",
+      "full_name_zh": "PreciseFlex 400 搬板机械臂（750 mm Z 行程，标准臂，仅展示）",
+      "card_type_zh": "标准臂搬板机械臂",
+      "card_model_zh": "PreciseFlex 400 Z750",
+      "category": "transport-and-arms",
+      "image": "assets/instruments/pf400_z750.webp",
+      "default_instance": "pf750",
+      "instance_source_scenario": "transport_hotel_dev",
+      "catalog_implementation": "catalog_preview",
+      "cli_modes": [
+        "default",
+        "opt_in",
+        "fine_ops"
+      ],
+      "official_ops_status": "transport",
+      "opt_in_action_count": 0,
+      "scenario_count": 4,
+      "capabilities": [
+        "plate_transport",
+        "port_interlock"
+      ],
+      "verification_boundary_en": "Transport platform mounted in workcell layouts; mechanical transfer behavior is verified only where linked transport scenarios are tested.",
+      "verification_boundary_zh": "转运平台通过工作站布局挂载；机械转运覆盖以对应转运场景验收为准。",
+      "sample_command": "labdojo read pf750",
+      "wiki_en": "docs/instruments/devices/pf400_z750/",
+      "wiki_zh": "docs/zh/instruments/devices/pf400_z750/"
+    },
+    {
+      "asset": "planar_motor_platform",
+      "name_en": "Planar Motor Stage",
+      "name_zh": "平面磁浮台",
+      "full_name_en": "Planar motor transport platform",
+      "full_name_zh": "平面磁浮台",
+      "card_type_zh": "平面磁浮台",
+      "card_model_zh": "Planar Motor Stage",
+      "category": "transport-and-arms",
+      "image": "assets/workcells/planar_motor_platform.webp",
+      "default_instance": "planar",
+      "instance_source_scenario": "planar_motor_multi_plate_dev",
+      "catalog_implementation": "catalog_preview",
+      "cli_modes": [
+        "default",
+        "opt_in"
+      ],
+      "official_ops_status": "transport",
+      "opt_in_action_count": 0,
+      "scenario_count": 3,
+      "capabilities": [
+        "plate_transport",
+        "port_interlock"
+      ],
+      "verification_boundary_en": "Transport platform mounted in workcell layouts; mechanical transfer behavior is verified only where linked transport scenarios are tested.",
+      "verification_boundary_zh": "转运平台通过工作站布局挂载；机械转运覆盖以对应转运场景验收为准。",
+      "sample_command": "labdojo read planar",
+      "wiki_en": "docs/instruments/devices/planar_motor_platform/",
+      "wiki_zh": "docs/zh/instruments/devices/planar_motor_platform/"
+    },
+    {
+      "asset": "plate_hotel",
+      "name_en": "Bench Plate Hotel",
+      "name_zh": "台式板库",
+      "full_name_en": "Generic bench-top plate hotel",
+      "full_name_zh": "通用台式板库（外形参照 StoreX 台式款，仅展示）",
+      "card_type_zh": "台式板库",
+      "card_model_zh": "Bench Plate Hotel",
+      "category": "transport-and-arms",
+      "image": "assets/instruments/plate_hotel.webp",
+      "default_instance": "hotel",
+      "instance_source_scenario": "official_ops_plate_hotel_gate_v1",
+      "catalog_implementation": "catalog_preview",
+      "cli_modes": [
+        "default",
+        "opt_in",
+        "official_ops"
+      ],
+      "official_ops_status": "active",
+      "opt_in_action_count": 8,
+      "scenario_count": 6,
+      "capabilities": [],
+      "verification_boundary_en": "Static catalog preview with registered official_ops CLI mode; static catalog declares no standalone capabilities, and runtime coverage depends on scenario-level verification.",
+      "verification_boundary_zh": "静态目录标为预览且已登记 official_ops CLI 模式；静态目录未声明独立能力，实际运行覆盖以对应场景验收为准。",
+      "sample_command": "labdojo describe hotel --available",
+      "wiki_en": "docs/instruments/devices/plate_hotel/",
+      "wiki_zh": "docs/zh/instruments/devices/plate_hotel/"
+    },
+    {
+      "asset": "powder_dosing_station",
+      "name_en": "Quantos Powder Doser",
+      "name_zh": "Quantos Powder Doser",
+      "full_name_en": "METTLER TOLEDO Quantos Q2 + XPE206DR",
+      "full_name_zh": "METTLER TOLEDO Quantos Q2 + XPE206DR",
+      "card_type_zh": "自动粉末称量工作站",
+      "card_model_zh": "Quantos Q2 + XPE206DR",
+      "category": "liquid-and-plate",
+      "image": "assets/instruments/powder_dosing_station.webp",
+      "default_instance": "quantos",
+      "instance_source_scenario": "official_ops_powder_dose_v1",
+      "catalog_implementation": "behavior_model",
+      "cli_modes": [
+        "default",
+        "opt_in",
+        "official_ops"
+      ],
+      "official_ops_status": "active",
+      "opt_in_action_count": 6,
+      "scenario_count": 2,
+      "capabilities": [
+        "powder_dose"
+      ],
+      "verification_boundary_en": "CLI mode registration lists declared protocol actions and does not by itself establish full live scenario verification; Phase 0 strict replay verifies 3 of 123 inert scenarios (120 pending verification).",
+      "verification_boundary_zh": "CLI 模式登记仅表示已声明协议动作，不等同于全量场景实跑验收；Phase 0 严格回放当前已验 3/123 项空载/惰性场景（120 项待验）。",
+      "sample_command": "labdojo describe quantos --available",
+      "wiki_en": "docs/instruments/devices/powder_dosing_station/",
+      "wiki_zh": "docs/zh/instruments/devices/powder_dosing_station/"
+    },
+    {
+      "asset": "protein_bli",
+      "name_en": "Octet BLI System",
+      "name_zh": "Octet BLI System",
+      "full_name_en": "Sartorius Octet RH16",
+      "full_name_zh": "Sartorius Octet RH16",
+      "card_type_zh": "生物层干涉仪",
+      "card_model_zh": "Sartorius Octet RH16",
+      "category": "analytical-and-protein",
+      "image": "assets/instruments/protein_bli.webp",
+      "default_instance": "bli",
+      "instance_source_scenario": "official_ops_octet_bli_kinetics_v1",
+      "catalog_implementation": "behavior_model",
+      "cli_modes": [
+        "default",
+        "official_ops"
+      ],
+      "official_ops_status": "active",
+      "opt_in_action_count": 6,
+      "scenario_count": 2,
+      "capabilities": [
+        "run_bli"
+      ],
+      "verification_boundary_en": "CLI mode registration lists declared protocol actions and does not by itself establish full live scenario verification; Phase 0 strict replay verifies 3 of 123 inert scenarios (120 pending verification).",
+      "verification_boundary_zh": "CLI 模式登记仅表示已声明协议动作，不等同于全量场景实跑验收；Phase 0 严格回放当前已验 3/123 项空载/惰性场景（120 项待验）。",
+      "sample_command": "labdojo describe bli --available",
+      "wiki_en": "docs/instruments/devices/protein_bli/",
+      "wiki_zh": "docs/zh/instruments/devices/protein_bli/"
+    },
+    {
+      "asset": "protein_nanodsf",
+      "name_en": "Prometheus nanoDSF",
+      "name_zh": "Prometheus nanoDSF",
+      "full_name_en": "NanoTemper Prometheus Panta",
+      "full_name_zh": "NanoTemper Prometheus Panta",
+      "card_type_zh": "纳米差示扫描荧光仪",
+      "card_model_zh": "NanoTemper Prometheus Panta",
+      "category": "analytical-and-protein",
+      "image": "assets/instruments/protein_nanodsf.webp",
+      "default_instance": "panta",
+      "instance_source_scenario": "official_ops_panta_nanodsf_tm_v1",
+      "catalog_implementation": "behavior_model",
+      "cli_modes": [
+        "default",
+        "opt_in",
+        "official_ops",
+        "signed_ratio_fit_v1"
+      ],
+      "official_ops_status": "active",
+      "opt_in_action_count": 8,
+      "scenario_count": 2,
+      "capabilities": [
+        "run_nanodsf"
+      ],
+      "verification_boundary_en": "CLI mode registration lists declared protocol actions and does not by itself establish full live scenario verification; Phase 0 strict replay verifies 3 of 123 inert scenarios (120 pending verification).",
+      "verification_boundary_zh": "CLI 模式登记仅表示已声明协议动作，不等同于全量场景实跑验收；Phase 0 严格回放当前已验 3/123 项空载/惰性场景（120 项待验）。",
+      "sample_command": "labdojo describe panta --available",
+      "wiki_en": "docs/instruments/devices/protein_nanodsf/",
+      "wiki_zh": "docs/zh/instruments/devices/protein_nanodsf/"
+    },
+    {
+      "asset": "protein_sec",
+      "name_en": "AKTA pure SEC",
+      "name_zh": "AKTA pure SEC",
+      "full_name_en": "Cytiva ÄKTA pure 25 L + F9-C",
+      "full_name_zh": "Cytiva ÄKTA pure 25 L + F9-C",
+      "card_type_zh": "体积排阻色谱系统",
+      "card_model_zh": "Cytiva ÄKTA pure 25 L",
+      "category": "analytical-and-protein",
+      "image": "assets/instruments/protein_sec.webp",
+      "default_instance": "sec",
+      "instance_source_scenario": "official_ops_akta_sec_fraction_v1",
+      "catalog_implementation": "behavior_model",
+      "cli_modes": [
+        "default",
+        "opt_in",
+        "official_ops"
+      ],
+      "official_ops_status": "active",
+      "opt_in_action_count": 11,
+      "scenario_count": 2,
+      "capabilities": [
+        "run_sec"
+      ],
+      "verification_boundary_en": "CLI mode registration lists declared protocol actions and does not by itself establish full live scenario verification; Phase 0 strict replay verifies 3 of 123 inert scenarios (120 pending verification).",
+      "verification_boundary_zh": "CLI 模式登记仅表示已声明协议动作，不等同于全量场景实跑验收；Phase 0 严格回放当前已验 3/123 项空载/惰性场景（120 项待验）。",
+      "sample_command": "labdojo describe sec --available",
+      "wiki_en": "docs/instruments/devices/protein_sec/",
+      "wiki_zh": "docs/zh/instruments/devices/protein_sec/"
+    },
+    {
+      "asset": "proteinsimple_maurice",
+      "name_en": "ProteinSimple Maurice",
+      "name_zh": "ProteinSimple Maurice",
+      "full_name_en": "Bio-Techne ProteinSimple Maurice",
+      "full_name_zh": "Bio-Techne ProteinSimple Maurice",
+      "card_type_zh": "蛋白毛细管电泳仪",
+      "card_model_zh": "ProteinSimple Maurice",
+      "category": "analytical-and-protein",
+      "image": "assets/instruments/proteinsimple_maurice.webp",
+      "default_instance": "maurice",
+      "instance_source_scenario": "official_ops_maurice_icief_v1",
+      "catalog_implementation": "behavior_model",
+      "cli_modes": [
+        "default",
+        "opt_in",
+        "official_ops"
+      ],
+      "official_ops_status": "active",
+      "opt_in_action_count": 8,
+      "scenario_count": 2,
+      "capabilities": [
+        "ce_batch"
+      ],
+      "verification_boundary_en": "CLI mode registration lists declared protocol actions and does not by itself establish full live scenario verification; Phase 0 strict replay verifies 3 of 123 inert scenarios (120 pending verification).",
+      "verification_boundary_zh": "CLI 模式登记仅表示已声明协议动作，不等同于全量场景实跑验收；Phase 0 严格回放当前已验 3/123 项空载/惰性场景（120 项待验）。",
+      "sample_command": "labdojo describe maurice --available",
+      "wiki_en": "docs/instruments/devices/proteinsimple_maurice/",
+      "wiki_zh": "docs/zh/instruments/devices/proteinsimple_maurice/"
+    },
+    {
+      "asset": "radleys_mya4",
+      "name_en": "Radleys Mya 4",
+      "name_zh": "Radleys Mya 4",
+      "full_name_en": "Radleys Mya 4",
+      "full_name_zh": "Radleys Mya 4",
+      "card_type_zh": "平行反应工作站",
+      "card_model_zh": "Radleys Mya 4",
+      "category": "analytical-and-protein",
+      "image": "assets/instruments/radleys_mya4.webp",
+      "default_instance": "mya4",
+      "instance_source_scenario": "official_ops_mya4_inert_v1",
+      "catalog_implementation": "behavior_model",
+      "cli_modes": [
+        "default",
+        "opt_in",
+        "official_ops"
+      ],
+      "official_ops_status": "active",
+      "opt_in_action_count": 5,
+      "scenario_count": 2,
+      "capabilities": [
+        "start_experiment"
+      ],
+      "verification_boundary_en": "CLI mode registration lists declared protocol actions and does not by itself establish full live scenario verification; Phase 0 strict replay verifies 3 of 123 inert scenarios (120 pending verification).",
+      "verification_boundary_zh": "CLI 模式登记仅表示已声明协议动作，不等同于全量场景实跑验收；Phase 0 严格回放当前已验 3/123 项空载/惰性场景（120 项待验）。",
+      "sample_command": "labdojo describe mya4 --available",
+      "wiki_en": "docs/instruments/devices/radleys_mya4/",
+      "wiki_zh": "docs/zh/instruments/devices/radleys_mya4/"
+    },
+    {
+      "asset": "rail_arm",
+      "name_en": "DNA Rail Line",
+      "name_zh": "DNA 导轨产线",
+      "full_name_en": "DNA Rail Line",
+      "full_name_zh": "DNA 导轨产线",
+      "card_type_zh": "DNA 导轨产线",
+      "card_model_zh": "DNA Rail Line",
+      "category": "transport-and-arms",
+      "image": "assets/workcells/dna_rail_automation.webp",
+      "default_instance": "rail",
+      "instance_source_scenario": "rail_arm_multi_plate_dev",
+      "catalog_implementation": "catalog_preview",
+      "cli_modes": [
+        "default",
+        "opt_in"
+      ],
+      "official_ops_status": "transport",
+      "opt_in_action_count": 0,
+      "scenario_count": 3,
+      "capabilities": [
+        "plate_transport",
+        "port_interlock"
+      ],
+      "verification_boundary_en": "Transport platform mounted in workcell layouts; mechanical transfer behavior is verified only where linked transport scenarios are tested.",
+      "verification_boundary_zh": "转运平台通过工作站布局挂载；机械转运覆盖以对应转运场景验收为准。",
+      "sample_command": "labdojo read rail",
+      "wiki_en": "docs/instruments/devices/rail_arm/",
+      "wiki_zh": "docs/zh/instruments/devices/rail_arm/",
+      "scenario_model": "Rail-mounted plate transfer arm"
+    },
+    {
+      "asset": "revvity_labchip_gxii_touch",
+      "name_en": "LabChip GXII Touch",
+      "name_zh": "LabChip GXII Touch 电泳仪",
+      "full_name_en": "Revvity LabChip GXII Touch",
+      "full_name_zh": "Revvity LabChip GXII Touch",
+      "card_type_zh": "微流控毛细管电泳分析仪",
+      "card_model_zh": "Revvity LabChip GXII Touch",
+      "category": "analytical-and-protein",
+      "image": "assets/instruments/revvity_labchip_gxii_touch.webp",
+      "default_instance": "<device_id>",
+      "instance_source_scenario": "",
+      "catalog_implementation": "behavior_model",
+      "cli_modes": [
+        "opt_in",
+        "official_ops"
+      ],
+      "official_ops_status": "active",
+      "opt_in_action_count": 8,
+      "scenario_count": 0,
+      "capabilities": [
+        "microfluidic_ce_dna",
+        "microfluidic_ce_protein"
+      ],
+      "verification_boundary_en": "CLI mode registration lists declared protocol actions and does not by itself establish full live scenario verification; Phase 0 strict replay verifies 3 of 123 inert scenarios (120 pending verification).",
+      "verification_boundary_zh": "CLI 模式登记仅表示已声明协议动作，不等同于全量场景实跑验收；Phase 0 严格回放当前已验 3/123 项空载/惰性场景（120 项待验）。",
+      "sample_command": "labdojo describe <device_id> --available",
+      "wiki_en": "docs/instruments/devices/revvity_labchip_gxii_touch/",
+      "wiki_zh": "docs/zh/instruments/devices/revvity_labchip_gxii_touch/"
+    },
+    {
+      "asset": "rgb_imager",
+      "name_en": "ImageXpress Pico",
+      "name_zh": "ImageXpress Pico",
+      "full_name_en": "Molecular Devices ImageXpress Pico",
+      "full_name_zh": "Molecular Devices ImageXpress Pico",
+      "card_type_zh": "自动显微成像仪",
+      "card_model_zh": "Molecular Devices ImageXpress Pico",
+      "category": "liquid-and-plate",
+      "image": "assets/instruments/rgb_imager.webp",
+      "default_instance": "imager",
+      "instance_source_scenario": "official_ops_rgb_dye_qc_v1",
+      "catalog_implementation": "behavior_model",
+      "cli_modes": [
+        "pilot",
+        "opt_in",
+        "official_ops"
+      ],
+      "official_ops_status": "active",
+      "opt_in_action_count": 3,
+      "scenario_count": 6,
+      "capabilities": [
+        "capture_rgb"
+      ],
+      "verification_boundary_en": "CLI mode registration lists declared protocol actions and does not by itself establish full live scenario verification; Phase 0 strict replay verifies 3 of 123 inert scenarios (120 pending verification).",
+      "verification_boundary_zh": "CLI 模式登记仅表示已声明协议动作，不等同于全量场景实跑验收；Phase 0 严格回放当前已验 3/123 项空载/惰性场景（120 项待验）。",
+      "sample_command": "labdojo describe imager --available",
+      "wiki_en": "docs/instruments/devices/rgb_imager/",
+      "wiki_zh": "docs/zh/instruments/devices/rgb_imager/"
+    },
+    {
+      "asset": "rigaku_xrd",
+      "name_en": "Rigaku MiniFlex600",
+      "name_zh": "Rigaku MiniFlex600",
+      "full_name_en": "Rigaku MiniFlex600",
+      "full_name_zh": "Rigaku MiniFlex600",
+      "card_type_zh": "X 射线衍射仪",
+      "card_model_zh": "Rigaku MiniFlex600",
+      "category": "analytical-and-protein",
+      "image": "assets/instruments/rigaku_xrd.webp",
+      "default_instance": "xrd",
+      "instance_source_scenario": "official_ops_xrd_polymorph_v1",
+      "catalog_implementation": "behavior_model",
+      "cli_modes": [
+        "default",
+        "opt_in",
+        "official_ops"
+      ],
+      "official_ops_status": "active",
+      "opt_in_action_count": 9,
+      "scenario_count": 3,
+      "capabilities": [
+        "measure"
+      ],
+      "verification_boundary_en": "CLI mode registration lists declared protocol actions and does not by itself establish full live scenario verification; Phase 0 strict replay verifies 3 of 123 inert scenarios (120 pending verification).",
+      "verification_boundary_zh": "CLI 模式登记仅表示已声明协议动作，不等同于全量场景实跑验收；Phase 0 严格回放当前已验 3/123 项空载/惰性场景（120 项待验）。",
+      "sample_command": "labdojo describe xrd --available",
+      "wiki_en": "docs/instruments/devices/rigaku_xrd/",
+      "wiki_zh": "docs/zh/instruments/devices/rigaku_xrd/"
+    },
+    {
+      "asset": "sciex_pa800",
+      "name_en": "SCIEX PA 800 Plus",
+      "name_zh": "SCIEX PA 800 Plus",
+      "full_name_en": "SCIEX PA 800 Plus",
+      "full_name_zh": "SCIEX PA 800 Plus",
+      "card_type_zh": "毛细管电泳仪",
+      "card_model_zh": "SCIEX PA 800 Plus",
+      "category": "analytical-and-protein",
+      "image": "assets/instruments/sciex_pa800.webp",
+      "default_instance": "pa800",
+      "instance_source_scenario": "official_ops_sciex_pa800_v1",
+      "catalog_implementation": "behavior_model",
+      "cli_modes": [
+        "default",
+        "opt_in",
+        "official_ops"
+      ],
+      "official_ops_status": "active",
+      "opt_in_action_count": 5,
+      "scenario_count": 2,
+      "capabilities": [
+        "ce_sequence"
+      ],
+      "verification_boundary_en": "CLI mode registration lists declared protocol actions and does not by itself establish full live scenario verification; Phase 0 strict replay verifies 3 of 123 inert scenarios (120 pending verification).",
+      "verification_boundary_zh": "CLI 模式登记仅表示已声明协议动作，不等同于全量场景实跑验收；Phase 0 严格回放当前已验 3/123 项空载/惰性场景（120 项待验）。",
+      "sample_command": "labdojo describe pa800 --available",
+      "wiki_en": "docs/instruments/devices/sciex_pa800/",
+      "wiki_zh": "docs/zh/instruments/devices/sciex_pa800/"
+    },
+    {
+      "asset": "shimadzu_icpms2030",
+      "name_en": "Shimadzu ICPMS-2030",
+      "name_zh": "Shimadzu ICPMS-2030",
+      "full_name_en": "Shimadzu ICPMS-2030",
+      "full_name_zh": "Shimadzu ICPMS-2030",
+      "card_type_zh": "电感耦合等离子体质谱仪",
+      "card_model_zh": "Shimadzu ICPMS-2030",
+      "category": "analytical-and-protein",
+      "image": "assets/instruments/shimadzu_icpms2030.webp",
+      "default_instance": "icpms",
+      "instance_source_scenario": "official_ops_icpms_trace_v1",
+      "catalog_implementation": "behavior_model",
+      "cli_modes": [
+        "default",
+        "opt_in",
+        "official_ops"
+      ],
+      "official_ops_status": "active",
+      "opt_in_action_count": 7,
+      "scenario_count": 3,
+      "capabilities": [
+        "icpms_sequence"
+      ],
+      "verification_boundary_en": "CLI mode registration lists declared protocol actions and does not by itself establish full live scenario verification; Phase 0 strict replay verifies 3 of 123 inert scenarios (120 pending verification).",
+      "verification_boundary_zh": "CLI 模式登记仅表示已声明协议动作，不等同于全量场景实跑验收；Phase 0 严格回放当前已验 3/123 项空载/惰性场景（120 项待验）。",
+      "sample_command": "labdojo describe icpms --available",
+      "wiki_en": "docs/instruments/devices/shimadzu_icpms2030/",
+      "wiki_zh": "docs/zh/instruments/devices/shimadzu_icpms2030/"
+    },
+    {
+      "asset": "shimadzu_tocl",
+      "name_en": "Shimadzu TOC-L",
+      "name_zh": "Shimadzu TOC-L",
+      "full_name_en": "Shimadzu TOC-L CSH",
+      "full_name_zh": "Shimadzu TOC-L CSH",
+      "card_type_zh": "总有机碳分析仪",
+      "card_model_zh": "Shimadzu TOC-L CSH",
+      "category": "analytical-and-protein",
+      "image": "assets/instruments/shimadzu_tocl.webp",
+      "default_instance": "toc",
+      "instance_source_scenario": "official_ops_tocl_npoc_v1",
+      "catalog_implementation": "behavior_model",
+      "cli_modes": [
+        "default",
+        "opt_in",
+        "official_ops"
+      ],
+      "official_ops_status": "active",
+      "opt_in_action_count": 4,
+      "scenario_count": 2,
+      "capabilities": [
+        "toc_sequence"
+      ],
+      "verification_boundary_en": "CLI mode registration lists declared protocol actions and does not by itself establish full live scenario verification; Phase 0 strict replay verifies 3 of 123 inert scenarios (120 pending verification).",
+      "verification_boundary_zh": "CLI 模式登记仅表示已声明协议动作，不等同于全量场景实跑验收；Phase 0 严格回放当前已验 3/123 项空载/惰性场景（120 项待验）。",
+      "sample_command": "labdojo describe toc --available",
+      "wiki_en": "docs/instruments/devices/shimadzu_tocl/",
+      "wiki_zh": "docs/zh/instruments/devices/shimadzu_tocl/"
+    },
+    {
+      "asset": "sms_dvs",
+      "name_en": "DVS Resolution",
+      "name_zh": "DVS Resolution",
+      "full_name_en": "Surface Measurement Systems DVS Resolution",
+      "full_name_zh": "Surface Measurement Systems DVS Resolution",
+      "card_type_zh": "动态蒸气吸附仪",
+      "card_model_zh": "SMS DVS Resolution",
+      "category": "analytical-and-protein",
+      "image": "assets/instruments/sms_dvs.webp",
+      "default_instance": "dvs",
+      "instance_source_scenario": "official_ops_dvs_sorption_v1",
+      "catalog_implementation": "behavior_model",
+      "cli_modes": [
+        "default",
+        "opt_in",
+        "official_ops"
+      ],
+      "official_ops_status": "active",
+      "opt_in_action_count": 5,
+      "scenario_count": 2,
+      "capabilities": [
+        "start_method"
+      ],
+      "verification_boundary_en": "CLI mode registration lists declared protocol actions and does not by itself establish full live scenario verification; Phase 0 strict replay verifies 3 of 123 inert scenarios (120 pending verification).",
+      "verification_boundary_zh": "CLI 模式登记仅表示已声明协议动作，不等同于全量场景实跑验收；Phase 0 严格回放当前已验 3/123 项空载/惰性场景（120 项待验）。",
+      "sample_command": "labdojo describe dvs --available",
+      "wiki_en": "docs/instruments/devices/sms_dvs/",
+      "wiki_zh": "docs/zh/instruments/devices/sms_dvs/"
+    },
+    {
+      "asset": "spt_dragonfly_discovery",
+      "name_en": "dragonfly discovery",
+      "name_zh": "dragonfly discovery 分液仪",
+      "full_name_en": "SPT Labtech dragonfly discovery",
+      "full_name_zh": "SPT Labtech dragonfly discovery",
+      "card_type_zh": "正排量非接触微孔板分液仪",
+      "card_model_zh": "SPT Labtech dragonfly discovery",
+      "category": "liquid-and-plate",
+      "image": "assets/instruments/spt_dragonfly_discovery.webp",
+      "default_instance": "<device_id>",
+      "instance_source_scenario": "",
+      "catalog_implementation": "behavior_model",
+      "cli_modes": [
+        "opt_in",
+        "official_ops"
+      ],
+      "official_ops_status": "active",
+      "opt_in_action_count": 6,
+      "scenario_count": 0,
+      "capabilities": [
+        "positive_displacement_dispensing",
+        "transfer_batch"
+      ],
+      "verification_boundary_en": "CLI mode registration lists declared protocol actions and does not by itself establish full live scenario verification; Phase 0 strict replay verifies 3 of 123 inert scenarios (120 pending verification).",
+      "verification_boundary_zh": "CLI 模式登记仅表示已声明协议动作，不等同于全量场景实跑验收；Phase 0 严格回放当前已验 3/123 项空载/惰性场景（120 项待验）。",
+      "sample_command": "labdojo describe <device_id> --available",
+      "wiki_en": "docs/instruments/devices/spt_dragonfly_discovery/",
+      "wiki_zh": "docs/zh/instruments/devices/spt_dragonfly_discovery/"
+    },
+    {
+      "asset": "spt_mosquito_hv",
+      "name_en": "mosquito HV",
+      "name_zh": "mosquito HV 微量移液仪",
+      "full_name_en": "SPT Labtech mosquito HV",
+      "full_name_zh": "SPT Labtech mosquito HV",
+      "card_type_zh": "高精度正排量微量移液仪",
+      "card_model_zh": "SPT Labtech mosquito HV",
+      "category": "liquid-and-plate",
+      "image": "assets/instruments/spt_mosquito_hv.webp",
+      "default_instance": "<device_id>",
+      "instance_source_scenario": "",
+      "catalog_implementation": "behavior_model",
+      "cli_modes": [
+        "opt_in",
+        "official_ops"
+      ],
+      "official_ops_status": "active",
+      "opt_in_action_count": 6,
+      "scenario_count": 0,
+      "capabilities": [
+        "positive_displacement_dispensing",
+        "transfer_batch"
+      ],
+      "verification_boundary_en": "CLI mode registration lists declared protocol actions and does not by itself establish full live scenario verification; Phase 0 strict replay verifies 3 of 123 inert scenarios (120 pending verification).",
+      "verification_boundary_zh": "CLI 模式登记仅表示已声明协议动作，不等同于全量场景实跑验收；Phase 0 严格回放当前已验 3/123 项空载/惰性场景（120 项待验）。",
+      "sample_command": "labdojo describe <device_id> --available",
+      "wiki_en": "docs/instruments/devices/spt_mosquito_hv/",
+      "wiki_zh": "docs/zh/instruments/devices/spt_mosquito_hv/"
+    },
+    {
+      "asset": "syrris_asiadiscovery",
+      "name_en": "Syrris Asia",
+      "name_zh": "Syrris Asia",
+      "full_name_en": "Syrris Asia Discovery",
+      "full_name_zh": "Syrris Asia Discovery",
+      "card_type_zh": "连续流反应系统",
+      "card_model_zh": "Syrris Asia Discovery",
+      "category": "analytical-and-protein",
+      "image": "assets/instruments/syrris_asiadiscovery.webp",
+      "default_instance": "asia",
+      "instance_source_scenario": "official_ops_asia_flow_v1",
+      "catalog_implementation": "behavior_model",
+      "cli_modes": [
+        "default",
+        "opt_in",
+        "official_ops"
+      ],
+      "official_ops_status": "active",
+      "opt_in_action_count": 6,
+      "scenario_count": 3,
+      "capabilities": [
+        "start_run"
+      ],
+      "verification_boundary_en": "CLI mode registration lists declared protocol actions and does not by itself establish full live scenario verification; Phase 0 strict replay verifies 3 of 123 inert scenarios (120 pending verification).",
+      "verification_boundary_zh": "CLI 模式登记仅表示已声明协议动作，不等同于全量场景实跑验收；Phase 0 严格回放当前已验 3/123 项空载/惰性场景（120 项待验）。",
+      "sample_command": "labdojo describe asia --available",
+      "wiki_en": "docs/instruments/devices/syrris_asiadiscovery/",
+      "wiki_zh": "docs/zh/instruments/devices/syrris_asiadiscovery/"
+    },
+    {
+      "asset": "ta_dsc2500",
+      "name_en": "Discovery DSC 2500",
+      "name_zh": "Discovery DSC 2500",
+      "full_name_en": "TA Instruments Discovery DSC 2500",
+      "full_name_zh": "TA Instruments Discovery DSC 2500",
+      "card_type_zh": "差示扫描量热仪",
+      "card_model_zh": "TA Discovery DSC 2500",
+      "category": "analytical-and-protein",
+      "image": "assets/instruments/ta_dsc2500.webp",
+      "default_instance": "dsc",
+      "instance_source_scenario": "official_ops_dsc_thermal_v1",
+      "catalog_implementation": "behavior_model",
+      "cli_modes": [
+        "default",
+        "opt_in",
+        "official_ops",
+        "official_ops_autosampler"
+      ],
+      "official_ops_status": "active",
+      "opt_in_action_count": 7,
+      "scenario_count": 3,
+      "capabilities": [
+        "dsc_sequence"
+      ],
+      "verification_boundary_en": "CLI mode registration lists declared protocol actions and does not by itself establish full live scenario verification; Phase 0 strict replay verifies 3 of 123 inert scenarios (120 pending verification).",
+      "verification_boundary_zh": "CLI 模式登记仅表示已声明协议动作，不等同于全量场景实跑验收；Phase 0 严格回放当前已验 3/123 项空载/惰性场景（120 项待验）。",
+      "sample_command": "labdojo describe dsc --available",
+      "wiki_en": "docs/instruments/devices/ta_dsc2500/",
+      "wiki_zh": "docs/zh/instruments/devices/ta_dsc2500/"
+    },
+    {
+      "asset": "ta_tga5500",
+      "name_en": "Discovery TGA 5500",
+      "name_zh": "Discovery TGA 5500",
+      "full_name_en": "TA Instruments TGA 5500",
+      "full_name_zh": "TA Instruments TGA 5500",
+      "card_type_zh": "热重分析仪",
+      "card_model_zh": "TA Discovery TGA 5500",
+      "category": "analytical-and-protein",
+      "image": "assets/instruments/ta_tga5500.webp",
+      "default_instance": "tga",
+      "instance_source_scenario": "official_ops_tga_purge_v1",
+      "catalog_implementation": "behavior_model",
+      "cli_modes": [
+        "default",
+        "opt_in",
+        "official_ops"
+      ],
+      "official_ops_status": "active",
+      "opt_in_action_count": 7,
+      "scenario_count": 3,
+      "capabilities": [
+        "run_sequence"
+      ],
+      "verification_boundary_en": "CLI mode registration lists declared protocol actions and does not by itself establish full live scenario verification; Phase 0 strict replay verifies 3 of 123 inert scenarios (120 pending verification).",
+      "verification_boundary_zh": "CLI 模式登记仅表示已声明协议动作，不等同于全量场景实跑验收；Phase 0 严格回放当前已验 3/123 项空载/惰性场景（120 项待验）。",
+      "sample_command": "labdojo describe tga --available",
+      "wiki_en": "docs/instruments/devices/ta_tga5500/",
+      "wiki_zh": "docs/zh/instruments/devices/ta_tga5500/"
+    },
+    {
+      "asset": "tecan_fluent_evo",
+      "name_en": "Tecan Fluent/EVO",
+      "name_zh": "Tecan Fluent/EVO 移液工作站",
+      "full_name_en": "Tecan Fluent / Freedom EVO",
+      "full_name_zh": "Tecan Fluent / Freedom EVO",
+      "card_type_zh": "自动移液工作站",
+      "card_model_zh": "Tecan Fluent / Freedom EVO",
+      "category": "liquid-and-plate",
+      "image": "assets/instruments/tecan_fluent_evo.webp",
+      "default_instance": "<device_id>",
+      "instance_source_scenario": "",
+      "catalog_implementation": "behavior_model",
+      "cli_modes": [
+        "opt_in",
+        "official_ops"
+      ],
+      "official_ops_status": "active",
+      "opt_in_action_count": 6,
+      "scenario_count": 0,
+      "capabilities": [
+        "air_displacement_pipetting",
+        "transfer_batch"
+      ],
+      "verification_boundary_en": "CLI mode registration lists declared protocol actions and does not by itself establish full live scenario verification; Phase 0 strict replay verifies 3 of 123 inert scenarios (120 pending verification).",
+      "verification_boundary_zh": "CLI 模式登记仅表示已声明协议动作，不等同于全量场景实跑验收；Phase 0 严格回放当前已验 3/123 项空载/惰性场景（120 项待验）。",
+      "sample_command": "labdojo describe <device_id> --available",
+      "wiki_en": "docs/instruments/devices/tecan_fluent_evo/",
+      "wiki_zh": "docs/zh/instruments/devices/tecan_fluent_evo/"
+    },
+    {
+      "asset": "telesis_bioxp_9600",
+      "name_en": "BioXp 9600",
+      "name_zh": "BioXp 9600 核酸合成仪",
+      "full_name_en": "Telesis Bio BioXp 9600",
+      "full_name_zh": "Telesis Bio BioXp 9600",
+      "card_type_zh": "全自动核酸生物打印合成仪",
+      "card_model_zh": "Telesis Bio BioXp 9600",
+      "category": "nucleic-acid-and-cell",
+      "image": "assets/instruments/telesis_bioxp_9600.webp",
+      "default_instance": "<device_id>",
+      "instance_source_scenario": "",
+      "catalog_implementation": "behavior_model",
+      "cli_modes": [
+        "opt_in",
+        "official_ops"
+      ],
+      "official_ops_status": "active",
+      "opt_in_action_count": 9,
+      "scenario_count": 0,
+      "capabilities": [
+        "dna_assembly",
+        "mrna_ivt_synthesis"
+      ],
+      "verification_boundary_en": "CLI mode registration lists declared protocol actions and does not by itself establish full live scenario verification; Phase 0 strict replay verifies 3 of 123 inert scenarios (120 pending verification).",
+      "verification_boundary_zh": "CLI 模式登记仅表示已声明协议动作，不等同于全量场景实跑验收；Phase 0 严格回放当前已验 3/123 项空载/惰性场景（120 项待验）。",
+      "sample_command": "labdojo describe <device_id> --available",
+      "wiki_en": "docs/instruments/devices/telesis_bioxp_9600/",
+      "wiki_zh": "docs/zh/instruments/devices/telesis_bioxp_9600/"
+    },
+    {
+      "asset": "thermo_cytomat_incubator",
+      "name_en": "Cytomat 2 C-LIN",
+      "name_zh": "Cytomat 2 C-LIN 自动培养箱",
+      "full_name_en": "Thermo Scientific Cytomat 2 C-LIN Automated Incubator",
+      "full_name_zh": "Thermo Scientific Cytomat 2 C-LIN 自动化微孔板培养箱",
+      "card_type_zh": "自动化微孔板培养箱",
+      "card_model_zh": "Thermo Scientific Cytomat 2 C-LIN",
+      "category": "nucleic-acid-and-cell",
+      "image": "assets/instruments/thermo_cytomat_incubator.webp",
+      "default_instance": "<device_id>",
+      "instance_source_scenario": "",
+      "catalog_implementation": "behavior_model",
+      "cli_modes": [
+        "opt_in",
+        "official_ops"
+      ],
+      "official_ops_status": "active",
+      "opt_in_action_count": 6,
+      "scenario_count": 0,
+      "capabilities": [
+        "environment_control",
+        "incubate"
+      ],
+      "verification_boundary_en": "CLI mode registration lists declared protocol actions and does not by itself establish full live scenario verification; Phase 0 strict replay verifies 3 of 123 inert scenarios (120 pending verification).",
+      "verification_boundary_zh": "CLI 模式登记仅表示已声明协议动作，不等同于全量场景实跑验收；Phase 0 严格回放当前已验 3/123 项空载/惰性场景（120 项待验）。",
+      "sample_command": "labdojo describe <device_id> --available",
+      "wiki_en": "docs/instruments/devices/thermo_cytomat_incubator/",
+      "wiki_zh": "docs/zh/instruments/devices/thermo_cytomat_incubator/",
+      "scenario_model": "Thermo Scientific Cytomat"
+    },
+    {
+      "asset": "thermo_dionexintegrion",
+      "name_en": "Dionex Integrion",
+      "name_zh": "Dionex Integrion",
+      "full_name_en": "Thermo Scientific Dionex Integrion HPIC",
+      "full_name_zh": "Thermo Scientific Dionex Integrion HPIC",
+      "card_type_zh": "离子色谱仪",
+      "card_model_zh": "Thermo Dionex Integrion HPIC",
+      "category": "analytical-and-protein",
+      "image": "assets/instruments/thermo_dionexintegrion.webp",
+      "default_instance": "ic",
+      "instance_source_scenario": "official_ops_ic_suppress_v1",
+      "catalog_implementation": "behavior_model",
+      "cli_modes": [
+        "default",
+        "opt_in",
+        "official_ops"
+      ],
+      "official_ops_status": "active",
+      "opt_in_action_count": 8,
+      "scenario_count": 3,
+      "capabilities": [
+        "ic_sequence"
+      ],
+      "verification_boundary_en": "CLI mode registration lists declared protocol actions and does not by itself establish full live scenario verification; Phase 0 strict replay verifies 3 of 123 inert scenarios (120 pending verification).",
+      "verification_boundary_zh": "CLI 模式登记仅表示已声明协议动作，不等同于全量场景实跑验收；Phase 0 严格回放当前已验 3/123 项空载/惰性场景（120 项待验）。",
+      "sample_command": "labdojo describe ic --available",
+      "wiki_en": "docs/instruments/devices/thermo_dionexintegrion/",
+      "wiki_zh": "docs/zh/instruments/devices/thermo_dionexintegrion/"
+    },
+    {
+      "asset": "tube_decapper",
+      "name_en": "IntelliXcap S1",
+      "name_zh": "IntelliXcap S1",
+      "full_name_en": "Azenta IntelliXcap S1 46-0001",
+      "full_name_zh": "Azenta IntelliXcap S1 46-0001",
+      "card_type_zh": "自动试管开关盖机",
+      "card_model_zh": "Azenta IntelliXcap S1",
+      "category": "liquid-and-plate",
+      "image": "assets/instruments/tube_decapper.webp",
+      "default_instance": "decapper",
+      "instance_source_scenario": "official_ops_decapper_rack_v1",
+      "catalog_implementation": "behavior_model",
+      "cli_modes": [
+        "default",
+        "opt_in",
+        "official_ops"
+      ],
+      "official_ops_status": "active",
+      "opt_in_action_count": 5,
+      "scenario_count": 2,
+      "capabilities": [
+        "decap_cycle"
+      ],
+      "verification_boundary_en": "CLI mode registration lists declared protocol actions and does not by itself establish full live scenario verification; Phase 0 strict replay verifies 3 of 123 inert scenarios (120 pending verification).",
+      "verification_boundary_zh": "CLI 模式登记仅表示已声明协议动作，不等同于全量场景实跑验收；Phase 0 严格回放当前已验 3/123 项空载/惰性场景（120 项待验）。",
+      "sample_command": "labdojo describe decapper --available",
+      "wiki_en": "docs/instruments/devices/tube_decapper/",
+      "wiki_zh": "docs/zh/instruments/devices/tube_decapper/"
+    },
+    {
+      "asset": "ufactory_xarm6",
+      "name_en": "UFACTORY xArm 6",
+      "name_zh": "UFACTORY xArm 6",
+      "full_name_en": "UFACTORY xArm 6 collaborative arm",
+      "full_name_zh": "UFACTORY xArm 6 协作机械臂",
+      "card_type_zh": "协作机械臂",
+      "card_model_zh": "UFACTORY xArm 6",
+      "category": "transport-and-arms",
+      "image": "assets/instruments/ufactory_xarm6.webp",
+      "default_instance": "ufactory_xarm6",
+      "instance_source_scenario": "transport_preview_arms_dev",
+      "catalog_implementation": "catalog_preview",
+      "cli_modes": [
+        "default",
+        "preview_pose"
+      ],
+      "official_ops_status": "transport",
+      "opt_in_action_count": 0,
+      "scenario_count": 2,
+      "capabilities": [
+        "move_preview_pose"
+      ],
+      "verification_boundary_en": "Static catalog preview with display-pose CLI mode (preview_pose); no plate transfer capability is claimed.",
+      "verification_boundary_zh": "静态目录预览并登记展示姿态 CLI 模式（preview_pose）；不声明搬板能力。",
+      "sample_command": "labdojo read ufactory_xarm6",
+      "wiki_en": "docs/instruments/devices/ufactory_xarm6/",
+      "wiki_zh": "docs/zh/instruments/devices/ufactory_xarm6/",
+      "pose_preview_only": true
+    },
+    {
+      "asset": "unchained_aunty",
+      "name_en": "Unchained Aunty",
+      "name_zh": "Unchained Aunty",
+      "full_name_en": "Unchained Labs Aunty",
+      "full_name_zh": "Unchained Labs Aunty",
+      "card_type_zh": "高通量蛋白稳定性平台",
+      "card_model_zh": "Unchained Labs Aunty",
+      "category": "analytical-and-protein",
+      "image": "assets/instruments/unchained_aunty.webp",
+      "default_instance": "aunty",
+      "instance_source_scenario": "sbs_plate_workcell_dev",
+      "catalog_implementation": "behavior_model",
+      "cli_modes": [
+        "opt_in"
+      ],
+      "official_ops_status": "kernel_ready",
+      "opt_in_action_count": 0,
+      "scenario_count": 1,
+      "capabilities": [
+        "run_isothermal_stability",
+        "run_thermal_stability"
+      ],
+      "verification_boundary_en": "CLI mode registration lists declared protocol actions and does not by itself establish full live scenario verification; Phase 0 strict replay verifies 3 of 123 inert scenarios (120 pending verification).",
+      "verification_boundary_zh": "CLI 模式登记仅表示已声明协议动作，不等同于全量场景实跑验收；Phase 0 严格回放当前已验 3/123 项空载/惰性场景（120 项待验）。",
+      "sample_command": "labdojo read aunty",
+      "wiki_en": "docs/instruments/devices/unchained_aunty/",
+      "wiki_zh": "docs/zh/instruments/devices/unchained_aunty/"
+    },
+    {
+      "asset": "unchained_big_tuna",
+      "name_en": "Unchained Big Tuna",
+      "name_zh": "Unchained Big Tuna 换液仪",
+      "full_name_en": "Unchained Labs Big Tuna",
+      "full_name_zh": "Unchained Labs Big Tuna",
+      "card_type_zh": "全自动缓冲液置换浓缩仪",
+      "card_model_zh": "Unchained Labs Big Tuna",
+      "category": "analytical-and-protein",
+      "image": "assets/instruments/unchained_big_tuna.webp",
+      "default_instance": "<device_id>",
+      "instance_source_scenario": "",
+      "catalog_implementation": "behavior_model",
+      "cli_modes": [
+        "opt_in",
+        "official_ops"
+      ],
+      "official_ops_status": "active",
+      "opt_in_action_count": 8,
+      "scenario_count": 0,
+      "capabilities": [
+        "buffer_exchange",
+        "mwco_ultrafiltration",
+        "sample_concentration"
+      ],
+      "verification_boundary_en": "CLI mode registration lists declared protocol actions and does not by itself establish full live scenario verification; Phase 0 strict replay verifies 3 of 123 inert scenarios (120 pending verification).",
+      "verification_boundary_zh": "CLI 模式登记仅表示已声明协议动作，不等同于全量场景实跑验收；Phase 0 严格回放当前已验 3/123 项空载/惰性场景（120 项待验）。",
+      "sample_command": "labdojo describe <device_id> --available",
+      "wiki_en": "docs/instruments/devices/unchained_big_tuna/",
+      "wiki_zh": "docs/zh/instruments/devices/unchained_big_tuna/"
+    },
+    {
+      "asset": "unchained_lunatic",
+      "name_en": "Unchained Lunatic",
+      "name_zh": "Unchained Lunatic",
+      "full_name_en": "Unchained Labs Lunatic",
+      "full_name_zh": "Unchained Labs Lunatic",
+      "card_type_zh": "96 孔微量紫外分光光度计",
+      "card_model_zh": "Unchained Labs Lunatic",
+      "category": "nucleic-acid-and-cell",
+      "image": "assets/instruments/unchained_lunatic.webp",
+      "default_instance": "lunatic",
+      "instance_source_scenario": "sbs_plate_workcell_dev",
+      "catalog_implementation": "behavior_model",
+      "cli_modes": [
+        "opt_in"
+      ],
+      "official_ops_status": "kernel_ready",
+      "opt_in_action_count": 0,
+      "scenario_count": 1,
+      "capabilities": [
+        "read_uv_vis"
+      ],
+      "verification_boundary_en": "CLI mode registration lists declared protocol actions and does not by itself establish full live scenario verification; Phase 0 strict replay verifies 3 of 123 inert scenarios (120 pending verification).",
+      "verification_boundary_zh": "CLI 模式登记仅表示已声明协议动作，不等同于全量场景实跑验收；Phase 0 严格回放当前已验 3/123 项空载/惰性场景（120 项待验）。",
+      "sample_command": "labdojo read lunatic",
+      "wiki_en": "docs/instruments/devices/unchained_lunatic/",
+      "wiki_zh": "docs/zh/instruments/devices/unchained_lunatic/"
+    },
+    {
+      "asset": "unchained_stunner",
+      "name_en": "Unchained Stunner",
+      "name_zh": "Unchained Stunner",
+      "full_name_en": "Unchained Labs Stunner",
+      "full_name_zh": "Unchained Labs Stunner",
+      "card_type_zh": "96 孔紫外光散射分析仪",
+      "card_model_zh": "Unchained Labs Stunner",
+      "category": "analytical-and-protein",
+      "image": "assets/instruments/unchained_stunner.webp",
+      "default_instance": "stunner",
+      "instance_source_scenario": "sbs_plate_workcell_dev",
+      "catalog_implementation": "behavior_model",
+      "cli_modes": [
+        "opt_in"
+      ],
+      "official_ops_status": "kernel_ready",
+      "opt_in_action_count": 0,
+      "scenario_count": 1,
+      "capabilities": [
+        "read_uv_vis",
+        "read_uv_vis_dls"
+      ],
+      "verification_boundary_en": "CLI mode registration lists declared protocol actions and does not by itself establish full live scenario verification; Phase 0 strict replay verifies 3 of 123 inert scenarios (120 pending verification).",
+      "verification_boundary_zh": "CLI 模式登记仅表示已声明协议动作，不等同于全量场景实跑验收；Phase 0 严格回放当前已验 3/123 项空载/惰性场景（120 项待验）。",
+      "sample_command": "labdojo read stunner",
+      "wiki_en": "docs/instruments/devices/unchained_stunner/",
+      "wiki_zh": "docs/zh/instruments/devices/unchained_stunner/"
+    },
+    {
+      "asset": "unchained_sunscreen",
+      "name_en": "Unchained Sunscreen",
+      "name_zh": "Unchained Sunscreen",
+      "full_name_en": "Unchained Labs Sunscreen",
+      "full_name_zh": "Unchained Labs Sunscreen",
+      "card_type_zh": "96 孔自动 LNP 配制仪",
+      "card_model_zh": "Unchained Labs Sunscreen",
+      "category": "analytical-and-protein",
+      "image": "assets/instruments/unchained_sunscreen.webp",
+      "default_instance": "sunscreen",
+      "instance_source_scenario": "sbs_plate_workcell_dev",
+      "catalog_implementation": "behavior_model",
+      "cli_modes": [
+        "opt_in"
+      ],
+      "official_ops_status": "kernel_ready",
+      "opt_in_action_count": 0,
+      "scenario_count": 1,
+      "capabilities": [
+        "formulate_lnp"
+      ],
+      "verification_boundary_en": "CLI mode registration lists declared protocol actions and does not by itself establish full live scenario verification; Phase 0 strict replay verifies 3 of 123 inert scenarios (120 pending verification).",
+      "verification_boundary_zh": "CLI 模式登记仅表示已声明协议动作，不等同于全量场景实跑验收；Phase 0 严格回放当前已验 3/123 项空载/惰性场景（120 项待验）。",
+      "sample_command": "labdojo read sunscreen",
+      "wiki_en": "docs/instruments/devices/unchained_sunscreen/",
+      "wiki_zh": "docs/zh/instruments/devices/unchained_sunscreen/"
+    },
+    {
+      "asset": "unchained_uncle",
+      "name_en": "Unchained Uncle",
+      "name_zh": "Unchained Uncle",
+      "full_name_en": "Unchained Labs Uncle",
+      "full_name_zh": "Unchained Labs Uncle",
+      "card_type_zh": "蛋白稳定性分析仪",
+      "card_model_zh": "Unchained Labs Uncle",
+      "category": "analytical-and-protein",
+      "image": "assets/instruments/unchained_uncle.webp",
+      "default_instance": "uncle",
+      "instance_source_scenario": "official_ops_uncle_tm_tagg_v1",
+      "catalog_implementation": "behavior_model",
+      "cli_modes": [
+        "default",
+        "opt_in",
+        "official_ops"
+      ],
+      "official_ops_status": "active",
+      "opt_in_action_count": 8,
+      "scenario_count": 2,
+      "capabilities": [
+        "stability_ramp"
+      ],
+      "verification_boundary_en": "CLI mode registration lists declared protocol actions and does not by itself establish full live scenario verification; Phase 0 strict replay verifies 3 of 123 inert scenarios (120 pending verification).",
+      "verification_boundary_zh": "CLI 模式登记仅表示已声明协议动作，不等同于全量场景实跑验收；Phase 0 严格回放当前已验 3/123 项空载/惰性场景（120 项待验）。",
+      "sample_command": "labdojo describe uncle --available",
+      "wiki_en": "docs/instruments/devices/unchained_uncle/",
+      "wiki_zh": "docs/zh/instruments/devices/unchained_uncle/"
+    },
+    {
+      "asset": "vacuum_concentrator",
+      "name_en": "Genevac miVac 2",
+      "name_zh": "Genevac miVac 2",
+      "full_name_en": "Genevac miVac 2 Duo",
+      "full_name_zh": "Genevac miVac 2 Duo",
+      "card_type_zh": "离心真空浓缩仪",
+      "card_model_zh": "Genevac miVac 2 Duo",
+      "category": "liquid-and-plate",
+      "image": "assets/instruments/vacuum_concentrator.webp",
+      "default_instance": "mivac",
+      "instance_source_scenario": "official_ops_vacconc_evap_v1",
+      "catalog_implementation": "behavior_model",
+      "cli_modes": [
+        "default",
+        "opt_in",
+        "official_ops"
+      ],
+      "official_ops_status": "active",
+      "opt_in_action_count": 7,
+      "scenario_count": 2,
+      "capabilities": [
+        "vacuum_evaporation"
+      ],
+      "verification_boundary_en": "CLI mode registration lists declared protocol actions and does not by itself establish full live scenario verification; Phase 0 strict replay verifies 3 of 123 inert scenarios (120 pending verification).",
+      "verification_boundary_zh": "CLI 模式登记仅表示已声明协议动作，不等同于全量场景实跑验收；Phase 0 严格回放当前已验 3/123 项空载/惰性场景（120 项待验）。",
+      "sample_command": "labdojo describe mivac --available",
+      "wiki_en": "docs/instruments/devices/vacuum_concentrator/",
+      "wiki_zh": "docs/zh/instruments/devices/vacuum_concentrator/"
+    },
+    {
+      "asset": "waters_halo_aura_plus",
+      "name_en": "Halo Aura+",
+      "name_zh": "Waters Halo Aura+ 颗粒分析仪",
+      "full_name_en": "Waters Halo Labs Aura+",
+      "full_name_zh": "Waters Halo Labs Aura+",
+      "card_type_zh": "微孔板亚可见颗粒成像分析仪",
+      "card_model_zh": "Waters Halo Labs Aura+",
+      "category": "analytical-and-protein",
+      "image": "assets/instruments/waters_halo_aura_plus.webp",
+      "default_instance": "<device_id>",
+      "instance_source_scenario": "",
+      "catalog_implementation": "behavior_model",
+      "cli_modes": [
+        "opt_in",
+        "official_ops"
+      ],
+      "official_ops_status": "active",
+      "opt_in_action_count": 6,
+      "scenario_count": 0,
+      "capabilities": [
+        "subvisible_particle_bmi",
+        "subvisible_particle_fmm"
+      ],
+      "verification_boundary_en": "CLI mode registration lists declared protocol actions and does not by itself establish full live scenario verification; Phase 0 strict replay verifies 3 of 123 inert scenarios (120 pending verification).",
+      "verification_boundary_zh": "CLI 模式登记仅表示已声明协议动作，不等同于全量场景实跑验收；Phase 0 严格回放当前已验 3/123 项空载/惰性场景（120 项待验）。",
+      "sample_command": "labdojo describe <device_id> --available",
+      "wiki_en": "docs/instruments/devices/waters_halo_aura_plus/",
+      "wiki_zh": "docs/zh/instruments/devices/waters_halo_aura_plus/"
+    },
+    {
+      "asset": "wyatt_dynapro_pr3",
+      "name_en": "Wyatt DynaPro III",
+      "name_zh": "Wyatt DynaPro III",
+      "full_name_en": "Wyatt DynaPro Plate Reader III",
+      "full_name_zh": "Wyatt DynaPro Plate Reader III",
+      "card_type_zh": "微孔板动态光散射仪",
+      "card_model_zh": "Wyatt DynaPro III",
+      "category": "analytical-and-protein",
+      "image": "assets/instruments/wyatt_dynapro_pr3.webp",
+      "default_instance": "dls",
+      "instance_source_scenario": "official_ops_dynapro_pr3_dls_v1",
+      "catalog_implementation": "behavior_model",
+      "cli_modes": [
+        "default",
+        "opt_in",
+        "official_ops"
+      ],
+      "official_ops_status": "active",
+      "opt_in_action_count": 8,
+      "scenario_count": 2,
+      "capabilities": [
+        "dls_plate_read"
+      ],
+      "verification_boundary_en": "CLI mode registration lists declared protocol actions and does not by itself establish full live scenario verification; Phase 0 strict replay verifies 3 of 123 inert scenarios (120 pending verification).",
+      "verification_boundary_zh": "CLI 模式登记仅表示已声明协议动作，不等同于全量场景实跑验收；Phase 0 严格回放当前已验 3/123 项空载/惰性场景（120 项待验）。",
+      "sample_command": "labdojo describe dls --available",
+      "wiki_en": "docs/instruments/devices/wyatt_dynapro_pr3/",
+      "wiki_zh": "docs/zh/instruments/devices/wyatt_dynapro_pr3/"
+    }
+  ],
+  "pipelines": [
+    {
+      "id": "official_ops_workcell_hts_assay_v1",
+      "title_en": "7-Instrument HTS Screening Loop",
+      "title_zh": "7 仪器高通量筛选闭环",
+      "summary_en": "Acoustic compound dosing, sterile liquid handling, orbital shaking, heat sealing, 37 C CO2 incubation, automated peeling, and dual-mode absorbance/fluorescence readout.",
+      "summary_zh": "声学移液加样、无菌移液、振荡混匀、热封膜、37 C 二氧化碳孵育、自动撕膜及吸光/荧光双模读板。",
+      "instrument_count": 7,
+      "route_count": 14,
+      "wiki_en": "docs/developer-guides/multi-instrument-workflows/",
+      "wiki_zh": "docs/zh/developer-guides/multi-instrument-workflows/",
+      "stations": [
+        {
+          "instance": "echo",
+          "asset": "acoustic_dispenser",
+          "name_en": "Echo 650",
+          "name_zh": "Echo 650",
+          "role_en": "Acoustic dose",
+          "role_zh": "声学移液",
+          "image": "assets/instruments/acoustic_dispenser.webp",
+          "wiki_en": "docs/instruments/devices/acoustic_dispenser/",
+          "wiki_zh": "docs/zh/instruments/devices/acoustic_dispenser/"
+        },
+        {
+          "instance": "flex",
+          "asset": "liquid_handler",
+          "name_en": "Opentrons Flex",
+          "name_zh": "Opentrons Flex",
+          "role_en": "Reagent transfer",
+          "role_zh": "试剂分装",
+          "image": "assets/instruments/liquid_handler.webp",
+          "wiki_en": "docs/instruments/devices/liquid_handler/",
+          "wiki_zh": "docs/zh/instruments/devices/liquid_handler/"
+        },
+        {
+          "instance": "shaker",
+          "asset": "plate_shaker",
+          "name_en": "BioShake 3000 elm",
+          "name_zh": "BioShake 3000 elm",
+          "role_en": "800 rpm mix",
+          "role_zh": "800 rpm 振荡",
+          "image": "assets/instruments/plate_shaker.webp",
+          "wiki_en": "docs/instruments/devices/plate_shaker/",
+          "wiki_zh": "docs/zh/instruments/devices/plate_shaker/"
+        },
+        {
+          "instance": "sealer",
+          "asset": "plate_sealer",
+          "name_en": "Azenta a4S Sealer",
+          "name_zh": "Azenta a4S Sealer",
+          "role_en": "175 C heat seal",
+          "role_zh": "175 C 热封",
+          "image": "assets/instruments/plate_sealer.webp",
+          "wiki_en": "docs/instruments/devices/plate_sealer/",
+          "wiki_zh": "docs/zh/instruments/devices/plate_sealer/"
+        },
+        {
+          "instance": "inc",
+          "asset": "plate_incubator",
+          "name_en": "CellXpert C170i",
+          "name_zh": "CellXpert C170i",
+          "role_en": "37 C / 5% CO2",
+          "role_zh": "37 C 孵育",
+          "image": "assets/instruments/plate_incubator.webp",
+          "wiki_en": "docs/instruments/devices/plate_incubator/",
+          "wiki_zh": "docs/zh/instruments/devices/plate_incubator/"
+        },
+        {
+          "instance": "peeler",
+          "asset": "plate_peeler",
+          "name_en": "Azenta XPeel",
+          "name_zh": "Azenta XPeel",
+          "role_en": "Foil peel",
+          "role_zh": "自动撕膜",
+          "image": "assets/instruments/plate_peeler.webp",
+          "wiki_en": "docs/instruments/devices/plate_peeler/",
+          "wiki_zh": "docs/zh/instruments/devices/plate_peeler/"
+        },
+        {
+          "instance": "reader",
+          "asset": "absorbance_reader",
+          "name_en": "CLARIOstar Plus",
+          "name_zh": "CLARIOstar Plus",
+          "role_en": "Abs & Fluo read",
+          "role_zh": "吸光与荧光读板",
+          "image": "assets/instruments/absorbance_reader.webp",
+          "wiki_en": "docs/instruments/devices/absorbance_reader/",
+          "wiki_zh": "docs/zh/instruments/devices/absorbance_reader/"
+        }
+      ]
+    },
+    {
+      "id": "official_ops_workcell_dna_qc_pipeline_v1",
+      "title_en": "5-Instrument DNA Synthesis to Sequencing QC",
+      "title_zh": "5 仪器 DNA 合成到测序质控",
+      "summary_en": "Oligo synthesis with vacuum leak screening, magnetic-bead cleanup, Qubit HS quantification, fragment-length sizing, and Sanger capillary sequencing on shared plate lineage.",
+      "summary_zh": "寡核苷酸合成检漏、磁珠纯化、Qubit 荧光定量、毛细管片段分析与一代测序全链路质控。",
+      "instrument_count": 5,
+      "route_count": 8,
+      "wiki_en": "docs/developer-guides/multi-instrument-workflows/",
+      "wiki_zh": "docs/zh/developer-guides/multi-instrument-workflows/",
+      "stations": [
+        {
+          "instance": "mermade",
+          "asset": "mermade_192e",
+          "name_en": "MerMade 192E",
+          "name_zh": "MerMade 192E 合成仪",
+          "role_en": "Oligo synth",
+          "role_zh": "寡核苷酸合成",
+          "image": "assets/instruments/mermade_192e.webp",
+          "wiki_en": "docs/instruments/devices/mermade_192e/",
+          "wiki_zh": "docs/zh/instruments/devices/mermade_192e/"
+        },
+        {
+          "instance": "bead",
+          "asset": "kingfisher_flex",
+          "name_en": "KingFisher Flex",
+          "name_zh": "KingFisher Flex",
+          "role_en": "Bead cleanup",
+          "role_zh": "磁珠纯化",
+          "image": "assets/instruments/kingfisher_flex.webp",
+          "wiki_en": "docs/instruments/devices/kingfisher_flex/",
+          "wiki_zh": "docs/zh/instruments/devices/kingfisher_flex/"
+        },
+        {
+          "instance": "qubit",
+          "asset": "qubit_flex",
+          "name_en": "Qubit Flex",
+          "name_zh": "Qubit Flex 定量仪",
+          "role_en": "dsDNA HS QC",
+          "role_zh": "荧光定量",
+          "image": "assets/instruments/qubit_flex.webp",
+          "wiki_en": "docs/instruments/devices/qubit_flex/",
+          "wiki_zh": "docs/zh/instruments/devices/qubit_flex/"
+        },
+        {
+          "instance": "fa",
+          "asset": "agilent_5400",
+          "name_en": "Agilent 5400",
+          "name_zh": "Agilent 5400 片段分析仪",
+          "role_en": "300-600 bp size",
+          "role_zh": "片段大小检测",
+          "image": "assets/instruments/agilent_5400.webp",
+          "wiki_en": "docs/instruments/devices/agilent_5400/",
+          "wiki_zh": "docs/zh/instruments/devices/agilent_5400/"
+        },
+        {
+          "instance": "seqstudio",
+          "asset": "seqstudio",
+          "name_en": "SeqStudio Genetic",
+          "name_zh": "SeqStudio 测序仪",
+          "role_en": "Capillary seq",
+          "role_zh": "毛细管测序",
+          "image": "assets/instruments/seqstudio.webp",
+          "wiki_en": "docs/instruments/devices/seqstudio/",
+          "wiki_zh": "docs/zh/instruments/devices/seqstudio/"
+        }
+      ]
+    }
+  ],
+  "workbench": [
+    {
+      "id": "reader",
+      "asset": "absorbance_reader",
+      "label_en": "reader (CLARIOstar Plus)",
+      "label_zh": "reader (CLARIOstar Plus)",
+      "scenario_id": "official_ops_absorbance_reader_qc_v1",
+      "cli_command": "labdojo call reader self_test_optics --duration_s 45 --request-id req-reader-801",
+      "cli_argv": [
+        "call",
+        "reader",
+        "self_test_optics",
+        "--duration_s",
+        "45",
+        "--request-id",
+        "req-reader-801"
+      ],
+      "cli_receipt": {
+        "ok": true,
+        "request_id": "req-reader-801",
+        "time_s": 0.0,
+        "device": "reader",
+        "action": "self_test_optics",
+        "job": "job-1",
+        "result": {
+          "job": "job-1",
+          "device": "reader",
+          "action": "self_test_optics",
+          "status": "running",
+          "started_s": 0.0,
+          "expected_finish_s": 45.0
+        },
+        "parameters": {
+          "duration_s": {
+            "value": 45.0,
+            "unit": "s"
+          }
+        },
+        "budget_delta": {
+          "actions": 1,
+          "reads": 0,
+          "moves": 0,
+          "recovery_attempts": 0,
+          "time_s": 0.0,
+          "tips": 0,
+          "inventory": 0
+        },
+        "budget_remaining": {
+          "actions": 119,
+          "reads": 40,
+          "moves": 20,
+          "recovery_attempts": 4,
+          "time_s": 30000.0
+        }
+      },
+      "replay_command": "labdojo call reader self_test_optics --duration_s 45 --request-id req-reader-801\n# repeat with identical --request-id\nlabdojo call reader self_test_optics --duration_s 45 --request-id req-reader-801",
+      "replay_receipt": {
+        "request_id": "req-reader-801",
+        "first_call_ok": true,
+        "replayed_call_ok": true,
+        "byte_identical": true,
+        "double_charged": false,
+        "budget_delta": {
+          "actions": 1,
+          "reads": 0,
+          "moves": 0,
+          "recovery_attempts": 0,
+          "time_s": 0.0,
+          "tips": 0,
+          "inventory": 0
+        },
+        "receipt_sha256_prefix": "2920208bd85ca50b"
+      }
+    },
+    {
+      "id": "shaker",
+      "asset": "plate_shaker",
+      "label_en": "shaker (BioShake 3000)",
+      "label_zh": "shaker (BioShake 3000)",
+      "scenario_id": "official_ops_plate_shaker_v1",
+      "cli_command": "labdojo call shaker home_shaker --duration_s 20 --request-id req-shaker-204",
+      "cli_argv": [
+        "call",
+        "shaker",
+        "home_shaker",
+        "--duration_s",
+        "20",
+        "--request-id",
+        "req-shaker-204"
+      ],
+      "cli_receipt": {
+        "ok": true,
+        "request_id": "req-shaker-204",
+        "time_s": 0.0,
+        "device": "shaker",
+        "action": "home_shaker",
+        "job": "job-1",
+        "result": {
+          "job": "job-1",
+          "device": "shaker",
+          "action": "home_shaker",
+          "status": "running",
+          "started_s": 0.0,
+          "expected_finish_s": 20.0
+        },
+        "parameters": {
+          "duration_s": {
+            "value": 20.0,
+            "unit": "s"
+          }
+        },
+        "budget_delta": {
+          "actions": 1,
+          "reads": 0,
+          "moves": 0,
+          "recovery_attempts": 0,
+          "time_s": 0.0,
+          "tips": 0,
+          "inventory": 0
+        },
+        "budget_remaining": {
+          "actions": 119,
+          "reads": 40,
+          "moves": 20,
+          "recovery_attempts": 4,
+          "time_s": 30000.0
+        }
+      },
+      "replay_command": "labdojo call shaker home_shaker --duration_s 20 --request-id req-shaker-204\n# repeat with identical --request-id\nlabdojo call shaker home_shaker --duration_s 20 --request-id req-shaker-204",
+      "replay_receipt": {
+        "request_id": "req-shaker-204",
+        "first_call_ok": true,
+        "replayed_call_ok": true,
+        "byte_identical": true,
+        "double_charged": false,
+        "budget_delta": {
+          "actions": 1,
+          "reads": 0,
+          "moves": 0,
+          "recovery_attempts": 0,
+          "time_s": 0.0,
+          "tips": 0,
+          "inventory": 0
+        },
+        "receipt_sha256_prefix": "e1b77656eac46b4d"
+      }
+    },
+    {
+      "id": "gridion",
+      "asset": "gridion_mk1",
+      "label_en": "gridion (GridION Mk1)",
+      "label_zh": "gridion (GridION Mk1)",
+      "scenario_id": "official_ops_gridion_seq_v1",
+      "cli_command": "labdojo call gridion open_slot_lid --position X1 --request-id req-gridion-305",
+      "cli_argv": [
+        "call",
+        "gridion",
+        "open_slot_lid",
+        "--position",
+        "X1",
+        "--request-id",
+        "req-gridion-305"
+      ],
+      "cli_receipt": {
+        "ok": true,
+        "request_id": "req-gridion-305",
+        "time_s": 0.0,
+        "device": "gridion",
+        "action": "open_slot_lid",
+        "result": {
+          "position": "X1",
+          "lid_open": true
+        },
+        "parameters": {
+          "position": {
+            "value": "X1"
+          }
+        },
+        "budget_delta": {
+          "actions": 1,
+          "reads": 0,
+          "moves": 0,
+          "recovery_attempts": 0,
+          "time_s": 0.0,
+          "tips": 0,
+          "inventory": 0
+        },
+        "budget_remaining": {
+          "actions": 59,
+          "reads": 30,
+          "moves": 10,
+          "recovery_attempts": 3,
+          "time_s": 30000.0
+        }
+      },
+      "replay_command": "labdojo call gridion open_slot_lid --position X1 --request-id req-gridion-305\n# repeat with identical --request-id\nlabdojo call gridion open_slot_lid --position X1 --request-id req-gridion-305",
+      "replay_receipt": {
+        "request_id": "req-gridion-305",
+        "first_call_ok": true,
+        "replayed_call_ok": true,
+        "byte_identical": true,
+        "double_charged": false,
+        "budget_delta": {
+          "actions": 1,
+          "reads": 0,
+          "moves": 0,
+          "recovery_attempts": 0,
+          "time_s": 0.0,
+          "tips": 0,
+          "inventory": 0
+        },
+        "receipt_sha256_prefix": "3dbef5926bb1bad9"
+      }
+    }
+  ]
+}

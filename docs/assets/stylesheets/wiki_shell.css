@@ -1,0 +1,72 @@
+html { font-size: 100%; }
+:root {
+  --md-text-font: var(--font-sans);
+  --md-code-font: ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+[data-md-color-scheme="default"] {
+  --md-default-fg-color: var(--ink);
+  --md-default-fg-color--light: var(--ink-muted);
+  --md-default-fg-color--lighter: #647187;
+  --md-default-fg-color--lightest: var(--surface-line);
+  --md-default-bg-color: var(--surface-hi);
+  --md-primary-fg-color: var(--bg);
+  --md-primary-bg-color: var(--ink);
+  --md-primary-bg-color--light: var(--ink-muted);
+  --md-accent-fg-color: var(--accent-strong);
+  --md-typeset-color: var(--ink);
+  --md-typeset-a-color: var(--accent-strong);
+  --md-code-bg-color: var(--surface);
+  --md-footer-fg-color: var(--bg);
+  --md-footer-bg-color: var(--ink);
+  --md-footer-bg-color--dark: var(--ink);
+}
+
+.labdojo-doc-header.site-nav {
+  z-index: 4;
+  color: var(--ink);
+  border-bottom: 1px solid var(--surface-line);
+}
+.labdojo-doc-header .nav-right { gap: .8rem; }
+.labdojo-doc-header .nav-links [aria-current] { color: var(--accent-strong); text-decoration-color: currentColor; }
+.labdojo-doc-header :is(a, input):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.labdojo-doc-header .md-header__button { color: var(--ink); }
+.labdojo-doc-header .md-search__form { background-color: var(--surface); }
+.labdojo-doc-header .md-search__input::placeholder { color: var(--ink-muted); }
+
+.md-grid { max-width: 92rem; }
+.md-main { background: var(--bg); }
+.md-typeset { font-size: 1rem; line-height: 1.62; }
+.md-content .md-typeset { font-size: 1.125rem; }
+.md-typeset h1 { color: var(--ink); font-weight: 650; letter-spacing: -.025em; }
+.md-typeset table:not([class]),
+.md-typeset :is(.admonition, details, figcaption, .ld-breadcrumb, .ld-card-body, .ld-card-footer,
+  .ld-card-meta, .ld-card-placeholder, .ld-card-subtitle, .ld-device-hero-info),
+.labdojo-doc-header .md-search__input {
+  font-size: .875rem;
+  line-height: 1.55;
+}
+.md-content .md-typeset code { font-size: max(.875rem, .85em); }
+.md-typeset pre { font-size: .875rem; line-height: 1.55; }
+.md-content .md-typeset pre > code { font-size: inherit; white-space: pre; overflow-x: auto; }
+.md-nav, .md-nav__link .md-typeset { font-size: .9375rem; line-height: 1.4; }
+.md-nav__link:is(:focus, :hover) { color: var(--accent-strong); }
+.md-content { background: var(--surface-hi); min-width: 0; }
+.md-content__inner { padding: 1rem clamp(.4rem, 2vw, 1.5rem) 2rem; }
+.md-sidebar { scroll-margin-top: 4rem; }
+
+@media (min-width: 76.25em) {
+  .md-main__inner { padding-inline: var(--margin); }
+  .md-content {
+    /* Match Material's desktop sidebar top padding. */
+    margin-block-start: 1.2rem;
+    border: 1px solid var(--surface-line);
+    border-radius: var(--radius);
+  }
+}
+
+@media (max-width: 720px) {
+  .labdojo-doc-header .nav-inner { column-gap: .35rem; }
+  .labdojo-doc-header .nav-right { gap: .25rem; margin-left: auto; }
+  .labdojo-doc-header label[for="__drawer"] { order: 0; margin-inline: 0; }
+}

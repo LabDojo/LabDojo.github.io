@@ -1,0 +1,1979 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Bilingual LabDojo developer documentation for wet-lab simulation, the CLI, and evaluation.">
+      
+      
+      
+      
+        <link rel="prev" href="../liquid-and-plate/">
+      
+      
+        <link rel="next" href="../analytical-and-protein/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>核酸、细胞与磁珠设备 - LabDojo</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/site-shell.css">
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/wiki_shell.css">
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/wiki_instruments.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#_1" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+  
+  
+  
+  
+  <header class="md-header site-nav labdojo-doc-header" data-md-component="header">
+    <nav class="nav-inner" aria-label="网站导航">
+      <label class="md-header__button md-icon" for="__drawer" aria-label="文档侧栏">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+      </label>
+      <a class="wordmark" href="../../../../?lang=zh">
+        <img src="../../../assets/labdojo-lockup.png" width="1376" height="372" alt="LabDojo">
+      </a>
+      <ul class="nav-links">
+        <li><a href="../../../../?lang=zh#instruments">仪器目录</a></li>
+        <li><a href="../../../../?lang=zh#pipelines">产线与 CLI</a></li>
+        <li><a href="../../../../?lang=zh#architecture">3D 工作站</a></li>
+        <li><a href="../../../../replays.html?lang=zh">实验回放</a></li>
+        <li><a href="../../" >开发文档</a></li>
+      </ul>
+      <div class="nav-right">
+        
+          <label class="md-header__button md-icon" for="__search" aria-label="搜索">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+          </label>
+          <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+        
+        
+          <a class="lang-toggle" href="../../../instruments/nucleic-acid-and-cell/" hreflang="en"
+             aria-label="切换到英文">
+            <span class="lang-opt" aria-hidden="true">EN</span>
+            <span class="lang-sep" aria-hidden="true">/</span>
+            <span class="lang-opt is-active" aria-hidden="true">中文</span>
+          </a>
+        
+      </div>
+    </nav>
+  </header>
+
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../" title="LabDojo" class="md-nav__button md-logo" aria-label="LabDojo" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    LabDojo
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首页
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    快速开始
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    快速开始
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    安装与环境配置
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    快速上手
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/first-agent-run/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首次智能体运行
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    核心概念
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    核心概念
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    架构总览
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/samples-and-clock/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    样品状态与时间积分
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/visibility-and-replay/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    可见性契约与严格回放
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/official-ops-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    官方操作模式模型
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    接口参考
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    接口参考
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../interfaces/cli-reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI 命令参考
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../interfaces/action-log-and-errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    动作日志与错误码
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../interfaces/transport-and-workcell/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    转运系统与工作站编排
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    仪器目录
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    仪器目录
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../liquid-and-plate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    移液、化合物与微孔板设备
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    核酸、细胞与磁珠设备
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    核酸、细胞与磁珠设备
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        设备参考表
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        集成说明
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../analytical-and-protein/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    分析、合成、物化与蛋白表征设备
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../transport-and-arms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    转运平台与机械臂
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    开发指南
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    开发指南
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developer-guides/add-an-instrument/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    新增仪器仿真内核
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developer-guides/add-cli-and-mcp-adapter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI 适配器
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developer-guides/authoring-scenarios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    编写场景与评分器
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developer-guides/multi-instrument-workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    多仪器协同长链工作流
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developer-guides/custom-3d-assets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    自定义 3D 资产与可动部件
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    面板与回放
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    面板与回放
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../panel-and-replay/web-panel-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3D Web 面板使用指南
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../panel-and-replay/replay-studio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    回放工作室使用指南
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../panel-and-replay/panel-http-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    面板 HTTP API 参考
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    质量与贡献
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    质量与贡献
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quality-and-contributing/testing-and-gates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    测试体系与质量门禁
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quality-and-contributing/versioning-and-compat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    任务版本升级与历史兼容
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quality-and-contributing/faq-and-troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    常见问题与排查手册
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        设备参考表
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        集成说明
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="_1">核酸、细胞、流式与磁珠设备<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
+<p>本分组列出寡核苷酸合成仪、片段分析仪、荧光核酸定量仪、Sanger 与纳米孔测序仪、qPCR 仪、微量紫外分光光度计、细胞成像与计数仪、流式分选仪、磁珠提取仪、浊度检测仪以及冷/常温自动化板库。</p>
+<h2 id="_2">设备参考表<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<!-- BEGIN GENERATED -->
+<p>本分组共 <strong>17</strong> 项正式目录资产（目录行为已实现 <strong>16</strong> 项、预览/仅目录项 <strong>1</strong> 项）：CLI <code>official_ops</code> 已登记 <strong>16</strong> 项，转运/机械臂基座 <strong>0</strong> 项（CLI 登记不等同于全量实跑验证；点击图片可放大查看）。</p>
+<div class="ld-instrument-grid">
+<div class="ld-instrument-card">
+<div class="ld-card-media">
+<p><img alt="agilent_5400" loading="lazy" src="../../../assets/instruments/agilent_5400.webp" /></p>
+</div>
+<div class="ld-card-body">
+<div class="ld-card-title">
+<p><a href="../devices/agilent_5400/"><strong>Agilent 5400 片段分析仪</strong></a> (<code>agilent_5400</code>)</p>
+</div>
+<div class="ld-card-subtitle">Agilent 5400 Fragment Analyzer (M5312AA)</div>
+<ul class="ld-card-meta">
+<li>目录行为：行为模型 (<code>behavior_model</code>)</li>
+<li>CLI 登记：CLI 已登记 (<code>official_ops</code>) (9 动作)</li>
+<li>静态能力：<code>electropherogram_qc</code>, <code>fragment_analysis</code></li>
+<li>场景：<code>official_ops_agilent_5400_fa_v1</code>, <code>official_ops_workcell_dna_qc_pipeline_v1</code></li>
+<li>目录：<code>dna_chain_assets.toml</code></li>
+</ul>
+<div class="ld-card-footer">
+<p><a href="../devices/agilent_5400/">CLI 命令与详情 -&gt;</a></p>
+</div>
+</div>
+</div>
+<div class="ld-instrument-card">
+<div class="ld-card-media">
+<p><img alt="bd_facsariaiii" loading="lazy" src="../../../assets/instruments/bd_facsariaiii.webp" /></p>
+</div>
+<div class="ld-card-body">
+<div class="ld-card-title">
+<p><a href="../devices/bd_facsariaiii/"><strong>BD FACSAria III analysis with simulated plate loader</strong></a> (<code>bd_facsariaiii</code>)</p>
+</div>
+<div class="ld-card-subtitle">BD FACSAria III analysis with simulated plate loader</div>
+<ul class="ld-card-meta">
+<li>目录行为：行为模型 (<code>behavior_model</code>)</li>
+<li>CLI 登记：CLI 已登记 (<code>official_ops</code>) (8 动作)</li>
+<li>静态能力：<code>record_data</code></li>
+<li>场景：<code>official_ops_facsaria_panel_v1</code></li>
+<li>目录：<code>cell_bead_assets.toml</code></li>
+</ul>
+<div class="ld-card-footer">
+<p><a href="../devices/bd_facsariaiii/">CLI 命令与详情 -&gt;</a></p>
+</div>
+</div>
+</div>
+<div class="ld-instrument-card">
+<div class="ld-card-media">
+<p><img alt="cedex_hires" loading="lazy" src="../../../assets/instruments/cedex_hires.webp" /></p>
+</div>
+<div class="ld-card-body">
+<div class="ld-card-title">
+<p><a href="../devices/cedex_hires/"><strong>Roche Cedex HiRes Analyzer with Multi Sampler</strong></a> (<code>cedex_hires</code>)</p>
+</div>
+<div class="ld-card-subtitle">Roche Cedex HiRes Analyzer with Multi Sampler</div>
+<ul class="ld-card-meta">
+<li>目录行为：行为模型 (<code>behavior_model</code>)</li>
+<li>CLI 登记：CLI 已登记 (<code>official_ops</code>) (7 动作)</li>
+<li>静态能力：<code>start_multi_run</code></li>
+<li>场景：<code>official_ops_cedex_hires_viability_v1</code></li>
+<li>目录：<code>cell_bead_assets.toml</code></li>
+</ul>
+<div class="ld-card-footer">
+<p><a href="../devices/cedex_hires/">CLI 命令与详情 -&gt;</a></p>
+</div>
+</div>
+</div>
+<div class="ld-instrument-card">
+<div class="ld-card-media">
+<p><img alt="cell_imager" loading="lazy" src="../../../assets/instruments/cell_imager.webp" /></p>
+</div>
+<div class="ld-card-body">
+<div class="ld-card-title">
+<p><a href="../devices/cell_imager/"><strong>Agilent BioTek Lionheart FX (LFXW)</strong></a> (<code>cell_imager</code>)</p>
+</div>
+<div class="ld-card-subtitle">Synthetic cell imager</div>
+<ul class="ld-card-meta">
+<li>目录行为：行为模型 (<code>behavior_model</code>)</li>
+<li>CLI 登记：CLI 已登记 (<code>official_ops</code>) (6 动作)</li>
+<li>静态能力：<code>capture_cells</code></li>
+<li>场景：<code>official_ops_cell_imager_confluence_v1</code></li>
+<li>目录：<code>instrument_assets.toml</code></li>
+</ul>
+<div class="ld-card-footer">
+<p><a href="../devices/cell_imager/">CLI 命令与详情 -&gt;</a></p>
+</div>
+</div>
+</div>
+<div class="ld-instrument-card">
+<div class="ld-card-media">
+<p><img alt="gridion_mk1" loading="lazy" src="../../../assets/instruments/gridion_mk1.webp" /></p>
+</div>
+<div class="ld-card-body">
+<div class="ld-card-title">
+<p><a href="../devices/gridion_mk1/"><strong>GridION Mk1 纳米孔测序仪</strong></a> (<code>gridion_mk1</code>)</p>
+</div>
+<div class="ld-card-subtitle">Oxford Nanopore GridION Mk1</div>
+<ul class="ld-card-meta">
+<li>目录行为：仅目录项 (<code>catalog_only</code>)</li>
+<li>CLI 登记：CLI 已登记 (<code>official_ops</code>) (10 动作)</li>
+<li>静态能力：静态目录未声明</li>
+<li>场景：<code>official_ops_gridion_seq_v1</code></li>
+<li>目录：<code>dna_chain_assets.toml</code></li>
+</ul>
+<div class="ld-card-footer">
+<p><a href="../devices/gridion_mk1/">CLI 命令与详情 -&gt;</a></p>
+</div>
+</div>
+</div>
+<div class="ld-instrument-card">
+<div class="ld-card-media">
+<p><img alt="kingfisher_flex" loading="lazy" src="../../../assets/instruments/kingfisher_flex.webp" /></p>
+</div>
+<div class="ld-card-body">
+<div class="ld-card-title">
+<p><a href="../devices/kingfisher_flex/"><strong>Thermo Scientific KingFisher Flex, 96 deep-well head</strong></a> (<code>kingfisher_flex</code>)</p>
+</div>
+<div class="ld-card-subtitle">Thermo Scientific KingFisher Flex, 96 deep-well head</div>
+<ul class="ld-card-meta">
+<li>目录行为：行为模型 (<code>behavior_model</code>)</li>
+<li>CLI 登记：CLI 已登记 (<code>official_ops</code>) (8 动作)</li>
+<li>静态能力：<code>start_run</code></li>
+<li>场景：<code>official_ops_kingfisher_bead_purify_v1</code>, <code>official_ops_workcell_dna_qc_pipeline_v1</code></li>
+<li>目录：<code>cell_bead_assets.toml</code></li>
+</ul>
+<div class="ld-card-footer">
+<p><a href="../devices/kingfisher_flex/">CLI 命令与详情 -&gt;</a></p>
+</div>
+</div>
+</div>
+<div class="ld-instrument-card">
+<div class="ld-card-media">
+<p><img alt="liconic_stx44_dc2sa" loading="lazy" src="../../../assets/instruments/liconic_stx44_dc2sa.webp" /></p>
+</div>
+<div class="ld-card-body">
+<div class="ld-card-title">
+<p><a href="../devices/liconic_stx44_dc2sa/"><strong>LiCONiC STX44-DC2SA 冷藏柜</strong></a> (<code>liconic_stx44_dc2sa</code>)</p>
+</div>
+<div class="ld-card-subtitle">LiCONiC StoreX STX44-DC2SA (4 °C)</div>
+<ul class="ld-card-meta">
+<li>目录行为：行为模型 (<code>behavior_model</code>)</li>
+<li>CLI 登记：CLI 已登记 (<code>official_ops</code>) (4 动作)</li>
+<li>静态能力：<code>automated_plate_storage</code>, <code>temperature_controlled_storage</code></li>
+<li>场景：<code>official_ops_storex_cold_v1</code></li>
+<li>目录：<code>dna_chain_assets.toml</code></li>
+</ul>
+<div class="ld-card-footer">
+<p><a href="../devices/liconic_stx44_dc2sa/">CLI 命令与详情 -&gt;</a></p>
+</div>
+</div>
+</div>
+<div class="ld-instrument-card">
+<div class="ld-card-media">
+<p><img alt="liconic_stx44_dfsa" loading="lazy" src="../../../assets/instruments/liconic_stx44_dfsa.webp" /></p>
+</div>
+<div class="ld-card-body">
+<div class="ld-card-title">
+<p><a href="../devices/liconic_stx44_dfsa/"><strong>LiCONiC STX44-DFSA 冷冻柜</strong></a> (<code>liconic_stx44_dfsa</code>)</p>
+</div>
+<div class="ld-card-subtitle">LiCONiC StoreX STX44-DFSA (-20 °C)</div>
+<ul class="ld-card-meta">
+<li>目录行为：行为模型 (<code>behavior_model</code>)</li>
+<li>CLI 登记：CLI 已登记 (<code>official_ops</code>) (4 动作)</li>
+<li>静态能力：<code>automated_plate_storage</code>, <code>cold_plate_storage</code></li>
+<li>场景：<code>official_ops_storex_cold_v1</code></li>
+<li>目录：<code>dna_chain_assets.toml</code></li>
+</ul>
+<div class="ld-card-footer">
+<p><a href="../devices/liconic_stx44_dfsa/">CLI 命令与详情 -&gt;</a></p>
+</div>
+</div>
+</div>
+<div class="ld-instrument-card">
+<div class="ld-card-media">
+<p><img alt="mermade_192e" loading="lazy" src="../../../assets/instruments/mermade_192e.webp" /></p>
+</div>
+<div class="ld-card-body">
+<div class="ld-card-title">
+<p><a href="../devices/mermade_192e/"><strong>MerMade 192E 寡核苷酸合成仪</strong></a> (<code>mermade_192e</code>)</p>
+</div>
+<div class="ld-card-subtitle">LGC Biosearch MerMade 192E oligonucleotide synthesizer</div>
+<ul class="ld-card-meta">
+<li>目录行为：行为模型 (<code>behavior_model</code>)</li>
+<li>CLI 登记：CLI 已登记 (<code>official_ops</code>) (9 动作)</li>
+<li>静态能力：<code>cleave_deprotect_desalt</code>, <code>oligo_synthesis</code></li>
+<li>场景：<code>official_ops_mermade_192e_oligo_v1</code>, <code>official_ops_workcell_dna_qc_pipeline_v1</code></li>
+<li>目录：<code>dna_chain_assets.toml</code></li>
+</ul>
+<div class="ld-card-footer">
+<p><a href="../devices/mermade_192e/">CLI 命令与详情 -&gt;</a></p>
+</div>
+</div>
+</div>
+<div class="ld-instrument-card">
+<div class="ld-card-media">
+<p><img alt="microvolume_uv" loading="lazy" src="../../../assets/instruments/microvolume_uv.webp" /></p>
+</div>
+<div class="ld-card-body">
+<div class="ld-card-title">
+<p><a href="../devices/microvolume_uv/"><strong>Microvolume UV spectrophotometer</strong></a> (<code>microvolume_uv</code>)</p>
+</div>
+<div class="ld-card-subtitle">Microvolume UV spectrophotometer</div>
+<ul class="ld-card-meta">
+<li>目录行为：行为模型 (<code>behavior_model</code>)</li>
+<li>CLI 登记：CLI 已登记 (<code>official_ops</code>) (6 动作)</li>
+<li>静态能力：<code>blank_uv</code>, <code>measure_uv</code></li>
+<li>场景：<code>official_ops_nanodrop_uv_v1</code></li>
+<li>目录：<code>instrument_assets.toml</code></li>
+</ul>
+<div class="ld-card-footer">
+<p><a href="../devices/microvolume_uv/">CLI 命令与详情 -&gt;</a></p>
+</div>
+</div>
+</div>
+<div class="ld-instrument-card">
+<div class="ld-card-media">
+<p><img alt="nephelostar_plus" loading="lazy" src="../../../assets/instruments/nephelostar_plus.webp" /></p>
+</div>
+<div class="ld-card-body">
+<div class="ld-card-title">
+<p><a href="../devices/nephelostar_plus/"><strong>BMG LABTECH NEPHELOstar Plus</strong></a> (<code>nephelostar_plus</code>)</p>
+</div>
+<div class="ld-card-subtitle">BMG LABTECH NEPHELOstar Plus</div>
+<ul class="ld-card-meta">
+<li>目录行为：行为模型 (<code>behavior_model</code>)</li>
+<li>CLI 登记：CLI 已登记 (<code>official_ops</code>) (8 动作)</li>
+<li>静态能力：<code>start_measurement</code></li>
+<li>场景：<code>official_ops_nephelostar_solubility_v1</code></li>
+<li>目录：<code>cell_bead_assets.toml</code></li>
+</ul>
+<div class="ld-card-footer">
+<p><a href="../devices/nephelostar_plus/">CLI 命令与详情 -&gt;</a></p>
+</div>
+</div>
+</div>
+<div class="ld-instrument-card">
+<div class="ld-card-media">
+<p><img alt="qpcr_cycler" loading="lazy" src="../../../assets/instruments/qpcr_cycler.webp" /></p>
+</div>
+<div class="ld-card-body">
+<div class="ld-card-title">
+<p><a href="../devices/qpcr_cycler/"><strong>Bio-Rad CFX Opus 96</strong></a> (<code>qpcr_cycler</code>)</p>
+</div>
+<div class="ld-card-subtitle">Real-time qPCR thermocycler</div>
+<ul class="ld-card-meta">
+<li>目录行为：行为模型 (<code>behavior_model</code>)</li>
+<li>CLI 登记：CLI 已登记 (<code>official_ops</code>) (7 动作)</li>
+<li>静态能力：<code>run_qpcr</code>, <code>run_thermal_program</code></li>
+<li>场景：<code>official_ops_qpcr_cfx_v1</code></li>
+<li>目录：<code>instrument_assets.toml</code></li>
+</ul>
+<div class="ld-card-footer">
+<p><a href="../devices/qpcr_cycler/">CLI 命令与详情 -&gt;</a></p>
+</div>
+</div>
+</div>
+<div class="ld-instrument-card">
+<div class="ld-card-media">
+<p><img alt="qubit_flex" loading="lazy" src="../../../assets/instruments/qubit_flex.webp" /></p>
+</div>
+<div class="ld-card-body">
+<div class="ld-card-title">
+<p><a href="../devices/qubit_flex/"><strong>Qubit Flex 荧光定量仪</strong></a> (<code>qubit_flex</code>)</p>
+</div>
+<div class="ld-card-subtitle">Thermo Fisher Qubit Flex Fluorometer</div>
+<ul class="ld-card-meta">
+<li>目录行为：行为模型 (<code>behavior_model</code>)</li>
+<li>CLI 登记：CLI 已登记 (<code>official_ops</code>) (7 动作)</li>
+<li>静态能力：<code>fluorometric_quantification</code>, <code>standard_calibration</code></li>
+<li>场景：<code>official_ops_qubit_flex_quant_v1</code>, <code>official_ops_workcell_dna_qc_pipeline_v1</code></li>
+<li>目录：<code>dna_chain_assets.toml</code></li>
+</ul>
+<div class="ld-card-footer">
+<p><a href="../devices/qubit_flex/">CLI 命令与详情 -&gt;</a></p>
+</div>
+</div>
+</div>
+<div class="ld-instrument-card">
+<div class="ld-card-media">
+<p><img alt="seqstudio" loading="lazy" src="../../../assets/instruments/seqstudio.webp" /></p>
+</div>
+<div class="ld-card-body">
+<div class="ld-card-title">
+<p><a href="../devices/seqstudio/"><strong>SeqStudio 遗传分析仪</strong></a> (<code>seqstudio</code>)</p>
+</div>
+<div class="ld-card-subtitle">Applied Biosystems SeqStudio Genetic Analyzer</div>
+<ul class="ld-card-meta">
+<li>目录行为：行为模型 (<code>behavior_model</code>)</li>
+<li>CLI 登记：CLI 已登记 (<code>official_ops</code>) (14 动作)</li>
+<li>静态能力：<code>capillary_electrophoresis</code>, <code>sanger_sequencing</code></li>
+<li>场景：<code>official_ops_seqstudio_sanger_v1</code>, <code>official_ops_workcell_dna_qc_pipeline_v1</code></li>
+<li>目录：<code>dna_chain_assets.toml</code></li>
+</ul>
+<div class="ld-card-footer">
+<p><a href="../devices/seqstudio/">CLI 命令与详情 -&gt;</a></p>
+</div>
+</div>
+</div>
+<div class="ld-instrument-card">
+<div class="ld-card-media">
+<p><img alt="telesis_bioxp_9600" loading="lazy" src="../../../assets/instruments/telesis_bioxp_9600.webp" /></p>
+</div>
+<div class="ld-card-body">
+<div class="ld-card-title">
+<p><a href="../devices/telesis_bioxp_9600/"><strong>Telesis Bio BioXp 9600</strong></a> (<code>telesis_bioxp_9600</code>)</p>
+</div>
+<div class="ld-card-subtitle">Benchtop automated DNA and mRNA synthesis workstation</div>
+<ul class="ld-card-meta">
+<li>目录行为：行为模型 (<code>behavior_model</code>)</li>
+<li>CLI 登记：CLI 已登记 (<code>official_ops</code>) (9 动作)</li>
+<li>静态能力：<code>dna_assembly</code>, <code>mrna_ivt_synthesis</code></li>
+<li>场景：暂无</li>
+<li>目录：<code>simready_sbs_assets.toml</code></li>
+</ul>
+<div class="ld-card-footer">
+<p><a href="../devices/telesis_bioxp_9600/">CLI 命令与详情 -&gt;</a></p>
+</div>
+</div>
+</div>
+<div class="ld-instrument-card">
+<div class="ld-card-media">
+<p><img alt="thermo_cytomat_incubator" loading="lazy" src="../../../assets/instruments/thermo_cytomat_incubator.webp" /></p>
+</div>
+<div class="ld-card-body">
+<div class="ld-card-title">
+<p><a href="../devices/thermo_cytomat_incubator/"><strong>Thermo Scientific Cytomat Automated Incubator</strong></a> (<code>thermo_cytomat_incubator</code>)</p>
+</div>
+<div class="ld-card-subtitle">Automated SBS microplate hotel and CO2 incubator</div>
+<ul class="ld-card-meta">
+<li>目录行为：行为模型 (<code>behavior_model</code>)</li>
+<li>CLI 登记：CLI 已登记 (<code>official_ops</code>) (6 动作)</li>
+<li>静态能力：<code>environment_control</code>, <code>incubate</code></li>
+<li>场景：暂无</li>
+<li>目录：<code>simready_sbs_assets.toml</code></li>
+</ul>
+<div class="ld-card-footer">
+<p><a href="../devices/thermo_cytomat_incubator/">CLI 命令与详情 -&gt;</a></p>
+</div>
+</div>
+</div>
+<div class="ld-instrument-card">
+<div class="ld-card-media">
+<p><img alt="unchained_lunatic" loading="lazy" src="../../../assets/instruments/unchained_lunatic.webp" /></p>
+</div>
+<div class="ld-card-body">
+<div class="ld-card-title">
+<p><a href="../devices/unchained_lunatic/"><strong>Unchained Labs Lunatic (preview model)</strong></a> (<code>unchained_lunatic</code>)</p>
+</div>
+<div class="ld-card-subtitle">High-throughput 96-well micro-volume UV/Vis spectrophotometer</div>
+<ul class="ld-card-meta">
+<li>目录行为：行为模型 (<code>behavior_model</code>)</li>
+<li>CLI 登记：内核就绪 (待 CLI 登记)</li>
+<li>静态能力：<code>read_uv_vis</code></li>
+<li>场景：暂无</li>
+<li>目录：<code>sbs_plate_assets.toml</code></li>
+</ul>
+<div class="ld-card-footer">
+<p><a href="../devices/unchained_lunatic/">CLI 命令与详情 -&gt;</a></p>
+</div>
+</div>
+</div>
+</div>
+<!-- END GENERATED -->
+
+<h2 id="_3">集成说明<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<ul>
+<li><code>cedex_hires</code> 同时支持既有 <code>poisson_v1</code> 模式与显式开启的 <code>official_ops</code> 模式，两种模式严格隔离、零串扰。</li>
+<li>流式细胞仪、细胞计数仪与磁珠提取仪在正式评测中均强制检验运行前液路/光学/磁头核验及运行后流室清洗门禁。</li>
+</ul>
+<p>返回 <a href="../">仪器目录总览</a>。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.sections", "navigation.indexes", "navigation.top", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../assets/javascripts/wiki_lightbox.js"></script>
+      
+    
+  </body>
+</html>

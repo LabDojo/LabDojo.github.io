@@ -1,0 +1,982 @@
+[
+  {
+    "asset": "absorbance_reader",
+    "width": 768,
+    "height": 576,
+    "frames": 24,
+    "columns": 6,
+    "kind": "mechanism",
+    "source": "assets/instrument-detail-motion/absorbance_reader.webp",
+    "duration_ms": 3400
+  },
+  {
+    "asset": "plate_shaker",
+    "width": 768,
+    "height": 576,
+    "frames": 24,
+    "columns": 6,
+    "kind": "mechanism",
+    "source": "assets/instrument-detail-motion/plate_shaker.webp",
+    "duration_ms": 3400
+  },
+  {
+    "asset": "plate_incubator",
+    "width": 768,
+    "height": 576,
+    "frames": 24,
+    "columns": 6,
+    "kind": "mechanism",
+    "source": "assets/instrument-detail-motion/plate_incubator.webp",
+    "duration_ms": 3400
+  },
+  {
+    "asset": "centrifuge",
+    "width": 768,
+    "height": 576,
+    "frames": 24,
+    "columns": 6,
+    "kind": "mechanism",
+    "source": "assets/instrument-detail-motion/centrifuge.webp",
+    "duration_ms": 3400
+  },
+  {
+    "asset": "plate_peeler",
+    "width": 768,
+    "height": 576,
+    "frames": 24,
+    "columns": 6,
+    "kind": "mechanism",
+    "source": "assets/instrument-detail-motion/plate_peeler.webp",
+    "duration_ms": 3400
+  },
+  {
+    "asset": "rgb_imager",
+    "width": 768,
+    "height": 576,
+    "frames": 24,
+    "columns": 6,
+    "kind": "mechanism",
+    "source": "assets/instrument-detail-motion/rgb_imager.webp",
+    "duration_ms": 3400
+  },
+  {
+    "asset": "cell_imager",
+    "width": 768,
+    "height": 576,
+    "frames": 24,
+    "columns": 6,
+    "kind": "mechanism",
+    "source": "assets/instrument-detail-motion/cell_imager.webp",
+    "duration_ms": 3400
+  },
+  {
+    "asset": "plate_washer",
+    "width": 768,
+    "height": 576,
+    "frames": 24,
+    "columns": 6,
+    "kind": "mechanism",
+    "source": "assets/instrument-detail-motion/plate_washer.webp",
+    "duration_ms": 3400
+  },
+  {
+    "asset": "agilent_hplc1260",
+    "width": 768,
+    "height": 576,
+    "frames": 24,
+    "columns": 6,
+    "kind": "mechanism",
+    "source": "assets/instrument-detail-motion/agilent_hplc1260.webp",
+    "duration_ms": 3400
+  },
+  {
+    "asset": "thermo_orbitrapexploris",
+    "width": 768,
+    "height": 576,
+    "frames": 24,
+    "columns": 6,
+    "kind": "mechanism",
+    "source": "assets/instrument-detail-motion/thermo_orbitrapexploris.webp",
+    "duration_ms": 3400
+  },
+  {
+    "asset": "agilent_1290infinity",
+    "width": 768,
+    "height": 576,
+    "frames": 24,
+    "columns": 6,
+    "kind": "mechanism",
+    "source": "assets/instrument-detail-motion/agilent_1290infinity.webp",
+    "duration_ms": 3400
+  },
+  {
+    "asset": "sciex_pa800",
+    "width": 768,
+    "height": 576,
+    "frames": 24,
+    "columns": 6,
+    "kind": "mechanism",
+    "source": "assets/instrument-detail-motion/sciex_pa800.webp",
+    "duration_ms": 3400
+  },
+  {
+    "asset": "agilent_gc8890b",
+    "width": 768,
+    "height": 576,
+    "frames": 24,
+    "columns": 6,
+    "kind": "mechanism",
+    "source": "assets/instrument-detail-motion/agilent_gc8890b.webp",
+    "duration_ms": 3400
+  },
+  {
+    "asset": "agilent_hs8697",
+    "width": 768,
+    "height": 576,
+    "frames": 24,
+    "columns": 6,
+    "kind": "mechanism",
+    "source": "assets/instrument-detail-motion/agilent_hs8697.webp",
+    "duration_ms": 3400
+  },
+  {
+    "asset": "thermo_dionexintegrion",
+    "width": 768,
+    "height": 576,
+    "frames": 24,
+    "columns": 6,
+    "kind": "mechanism",
+    "source": "assets/instrument-detail-motion/thermo_dionexintegrion.webp",
+    "duration_ms": 3400
+  },
+  {
+    "asset": "agilent_1260sfc",
+    "width": 768,
+    "height": 576,
+    "frames": 24,
+    "columns": 6,
+    "kind": "mechanism",
+    "source": "assets/instrument-detail-motion/agilent_1260sfc.webp",
+    "duration_ms": 3400
+  },
+  {
+    "asset": "shimadzu_icpms2030",
+    "width": 768,
+    "height": 576,
+    "frames": 24,
+    "columns": 6,
+    "kind": "mechanism",
+    "source": "assets/instrument-detail-motion/shimadzu_icpms2030.webp",
+    "duration_ms": 3400
+  },
+  {
+    "asset": "elementar_varioel",
+    "width": 768,
+    "height": 576,
+    "frames": 24,
+    "columns": 6,
+    "kind": "mechanism",
+    "source": "assets/instrument-detail-motion/elementar_varioel.webp",
+    "duration_ms": 3400
+  },
+  {
+    "asset": "biotage_extrahera",
+    "width": 768,
+    "height": 576,
+    "frames": 24,
+    "columns": 6,
+    "kind": "mechanism",
+    "source": "assets/instrument-detail-motion/biotage_extrahera.webp",
+    "duration_ms": 3400
+  },
+  {
+    "asset": "cytiva_biacoret200",
+    "width": 768,
+    "height": 576,
+    "frames": 24,
+    "columns": 6,
+    "kind": "mechanism",
+    "source": "assets/instrument-detail-motion/cytiva_biacoret200.webp",
+    "duration_ms": 3400
+  },
+  {
+    "asset": "ta_dsc2500",
+    "width": 768,
+    "height": 576,
+    "frames": 24,
+    "columns": 6,
+    "kind": "mechanism",
+    "source": "assets/instrument-detail-motion/ta_dsc2500.webp",
+    "duration_ms": 3400
+  },
+  {
+    "asset": "malvern_peaqitc_automated",
+    "width": 768,
+    "height": 576,
+    "frames": 24,
+    "columns": 6,
+    "kind": "mechanism",
+    "source": "assets/instrument-detail-motion/malvern_peaqitc_automated.webp",
+    "duration_ms": 3400
+  },
+  {
+    "asset": "wyatt_dynapro_pr3",
+    "width": 768,
+    "height": 576,
+    "frames": 24,
+    "columns": 6,
+    "kind": "mechanism",
+    "source": "assets/instrument-detail-motion/wyatt_dynapro_pr3.webp",
+    "duration_ms": 3400
+  },
+  {
+    "asset": "unchained_uncle",
+    "width": 768,
+    "height": 576,
+    "frames": 24,
+    "columns": 6,
+    "kind": "mechanism",
+    "source": "assets/instrument-detail-motion/unchained_uncle.webp",
+    "duration_ms": 3400
+  },
+  {
+    "asset": "proteinsimple_maurice",
+    "width": 768,
+    "height": 576,
+    "frames": 24,
+    "columns": 6,
+    "kind": "mechanism",
+    "source": "assets/instrument-detail-motion/proteinsimple_maurice.webp",
+    "duration_ms": 3400
+  },
+  {
+    "asset": "bd_facsariaiii",
+    "width": 768,
+    "height": 576,
+    "frames": 24,
+    "columns": 6,
+    "kind": "mechanism",
+    "source": "assets/instrument-detail-motion/bd_facsariaiii.webp",
+    "duration_ms": 3400
+  },
+  {
+    "asset": "cedex_hires",
+    "width": 768,
+    "height": 576,
+    "frames": 24,
+    "columns": 6,
+    "kind": "mechanism",
+    "source": "assets/instrument-detail-motion/cedex_hires.webp",
+    "duration_ms": 3400
+  },
+  {
+    "asset": "kingfisher_flex",
+    "width": 768,
+    "height": 576,
+    "frames": 24,
+    "columns": 6,
+    "kind": "mechanism",
+    "source": "assets/instrument-detail-motion/kingfisher_flex.webp",
+    "duration_ms": 3400
+  },
+  {
+    "asset": "nephelostar_plus",
+    "width": 768,
+    "height": 576,
+    "frames": 24,
+    "columns": 6,
+    "kind": "mechanism",
+    "source": "assets/instrument-detail-motion/nephelostar_plus.webp",
+    "duration_ms": 3400
+  },
+  {
+    "asset": "powder_dosing_station",
+    "width": 768,
+    "height": 576,
+    "frames": 24,
+    "columns": 6,
+    "kind": "mechanism",
+    "source": "assets/instrument-detail-motion/powder_dosing_station.webp",
+    "duration_ms": 3400
+  },
+  {
+    "asset": "tube_decapper",
+    "width": 768,
+    "height": 576,
+    "frames": 24,
+    "columns": 6,
+    "kind": "mechanism",
+    "source": "assets/instrument-detail-motion/tube_decapper.webp",
+    "duration_ms": 3400
+  },
+  {
+    "asset": "vacuum_concentrator",
+    "width": 768,
+    "height": 576,
+    "frames": 24,
+    "columns": 6,
+    "kind": "mechanism",
+    "source": "assets/instrument-detail-motion/vacuum_concentrator.webp",
+    "duration_ms": 3400
+  },
+  {
+    "asset": "acoustic_dispenser",
+    "width": 768,
+    "height": 576,
+    "frames": 24,
+    "columns": 6,
+    "kind": "mechanism",
+    "source": "assets/instrument-detail-motion/acoustic_dispenser.webp",
+    "duration_ms": 3400
+  },
+  {
+    "asset": "reagent_dispenser",
+    "width": 768,
+    "height": 576,
+    "frames": 24,
+    "columns": 6,
+    "kind": "mechanism",
+    "source": "assets/instrument-detail-motion/reagent_dispenser.webp",
+    "duration_ms": 3400
+  },
+  {
+    "asset": "mermade_192e",
+    "width": 768,
+    "height": 576,
+    "frames": 24,
+    "columns": 6,
+    "kind": "mechanism",
+    "source": "assets/instrument-detail-motion/mermade_192e.webp",
+    "duration_ms": 3400
+  },
+  {
+    "asset": "agilent_5400",
+    "width": 768,
+    "height": 576,
+    "frames": 24,
+    "columns": 6,
+    "kind": "mechanism",
+    "source": "assets/instrument-detail-motion/agilent_5400.webp",
+    "duration_ms": 3400
+  },
+  {
+    "asset": "qubit_flex",
+    "width": 768,
+    "height": 576,
+    "frames": 24,
+    "columns": 6,
+    "kind": "mechanism",
+    "source": "assets/instrument-detail-motion/qubit_flex.webp",
+    "duration_ms": 3400
+  },
+  {
+    "asset": "seqstudio",
+    "width": 768,
+    "height": 576,
+    "frames": 24,
+    "columns": 6,
+    "kind": "mechanism",
+    "source": "assets/instrument-detail-motion/seqstudio.webp",
+    "duration_ms": 3400
+  },
+  {
+    "asset": "liconic_stx44_dc2sa",
+    "width": 768,
+    "height": 576,
+    "frames": 24,
+    "columns": 6,
+    "kind": "mechanism",
+    "source": "assets/instrument-detail-motion/liconic_stx44_dc2sa.webp",
+    "duration_ms": 3400
+  },
+  {
+    "asset": "liconic_stx44_dfsa",
+    "width": 768,
+    "height": 576,
+    "frames": 24,
+    "columns": 6,
+    "kind": "mechanism",
+    "source": "assets/instrument-detail-motion/liconic_stx44_dfsa.webp",
+    "duration_ms": 3400
+  },
+  {
+    "asset": "metrohm_899",
+    "width": 768,
+    "height": 576,
+    "frames": 24,
+    "columns": 6,
+    "kind": "mechanism",
+    "source": "assets/instrument-detail-motion/metrohm_899.webp",
+    "duration_ms": 3400
+  },
+  {
+    "asset": "ta_tga5500",
+    "width": 768,
+    "height": 576,
+    "frames": 24,
+    "columns": 6,
+    "kind": "mechanism",
+    "source": "assets/instrument-detail-motion/ta_tga5500.webp",
+    "duration_ms": 3400
+  },
+  {
+    "asset": "sms_dvs",
+    "width": 768,
+    "height": 576,
+    "frames": 24,
+    "columns": 6,
+    "kind": "mechanism",
+    "source": "assets/instrument-detail-motion/sms_dvs.webp",
+    "duration_ms": 3400
+  },
+  {
+    "asset": "buchi_lyo",
+    "width": 768,
+    "height": 576,
+    "frames": 24,
+    "columns": 6,
+    "kind": "mechanism",
+    "source": "assets/instrument-detail-motion/buchi_lyo.webp",
+    "duration_ms": 3400
+  },
+  {
+    "asset": "binder_kbf",
+    "width": 768,
+    "height": 576,
+    "frames": 24,
+    "columns": 6,
+    "kind": "mechanism",
+    "source": "assets/instrument-detail-motion/binder_kbf.webp",
+    "duration_ms": 3400
+  },
+  {
+    "asset": "ignite",
+    "width": 768,
+    "height": 576,
+    "frames": 24,
+    "columns": 6,
+    "kind": "mechanism",
+    "source": "assets/instrument-detail-motion/ignite.webp",
+    "duration_ms": 3400
+  },
+  {
+    "asset": "antonpaar_monowave400",
+    "width": 768,
+    "height": 576,
+    "frames": 24,
+    "columns": 6,
+    "kind": "mechanism",
+    "source": "assets/instrument-detail-motion/antonpaar_monowave400.webp",
+    "duration_ms": 3400
+  },
+  {
+    "asset": "syrris_asiadiscovery",
+    "width": 768,
+    "height": 576,
+    "frames": 24,
+    "columns": 6,
+    "kind": "mechanism",
+    "source": "assets/instrument-detail-motion/syrris_asiadiscovery.webp",
+    "duration_ms": 3400
+  },
+  {
+    "asset": "biotage_selekt",
+    "width": 768,
+    "height": 576,
+    "frames": 24,
+    "columns": 6,
+    "kind": "mechanism",
+    "source": "assets/instrument-detail-motion/biotage_selekt.webp",
+    "duration_ms": 3400
+  },
+  {
+    "asset": "cem_libertyblue",
+    "width": 768,
+    "height": 576,
+    "frames": 24,
+    "columns": 6,
+    "kind": "mechanism",
+    "source": "assets/instrument-detail-motion/cem_libertyblue.webp",
+    "duration_ms": 3400
+  },
+  {
+    "asset": "cytiva_oligosynt",
+    "width": 768,
+    "height": 576,
+    "frames": 24,
+    "columns": 6,
+    "kind": "mechanism",
+    "source": "assets/instrument-detail-motion/cytiva_oligosynt.webp",
+    "duration_ms": 3400
+  },
+  {
+    "asset": "pf400_z750",
+    "width": 768,
+    "height": 576,
+    "frames": 24,
+    "columns": 6,
+    "kind": "mechanism",
+    "source": "assets/instrument-detail-motion/pf400_z750.webp",
+    "duration_ms": 3400
+  },
+  {
+    "asset": "pf400_z1160",
+    "width": 768,
+    "height": 576,
+    "frames": 24,
+    "columns": 6,
+    "kind": "mechanism",
+    "source": "assets/instrument-detail-motion/pf400_z1160.webp",
+    "duration_ms": 3400
+  },
+  {
+    "asset": "pf400_ext_z1160",
+    "width": 768,
+    "height": 576,
+    "frames": 24,
+    "columns": 6,
+    "kind": "mechanism",
+    "source": "assets/instrument-detail-motion/pf400_ext_z1160.webp",
+    "duration_ms": 3400
+  },
+  {
+    "asset": "ufactory_xarm6",
+    "width": 768,
+    "height": 576,
+    "frames": 24,
+    "columns": 6,
+    "kind": "mechanism",
+    "source": "assets/instrument-detail-motion/ufactory_xarm6.webp",
+    "duration_ms": 3400
+  },
+  {
+    "asset": "arx_x5",
+    "width": 768,
+    "height": 576,
+    "frames": 16,
+    "columns": 4,
+    "kind": "turntable",
+    "source": "assets/instrument-detail-motion/arx_x5.webp",
+    "duration_ms": 3000
+  },
+  {
+    "asset": "gridion_mk1",
+    "width": 768,
+    "height": 576,
+    "frames": 16,
+    "columns": 4,
+    "kind": "turntable",
+    "source": "assets/instrument-detail-motion/gridion_mk1.webp",
+    "duration_ms": 3000
+  },
+  {
+    "asset": "incubated_shaker",
+    "width": 768,
+    "height": 576,
+    "frames": 16,
+    "columns": 4,
+    "kind": "turntable",
+    "source": "assets/instrument-detail-motion/incubated_shaker.webp",
+    "duration_ms": 3000
+  },
+  {
+    "asset": "liquid_handler",
+    "width": 768,
+    "height": 576,
+    "frames": 16,
+    "columns": 4,
+    "kind": "turntable",
+    "source": "assets/instrument-detail-motion/liquid_handler.webp",
+    "duration_ms": 3000
+  },
+  {
+    "asset": "liquid_handler_8ch",
+    "width": 768,
+    "height": 576,
+    "frames": 16,
+    "columns": 4,
+    "kind": "turntable",
+    "source": "assets/instrument-detail-motion/liquid_handler_8ch.webp",
+    "duration_ms": 3000
+  },
+  {
+    "asset": "liquid_handler_96",
+    "width": 768,
+    "height": 576,
+    "frames": 16,
+    "columns": 4,
+    "kind": "turntable",
+    "source": "assets/instrument-detail-motion/liquid_handler_96.webp",
+    "duration_ms": 3000
+  },
+  {
+    "asset": "metrohm_omnis",
+    "width": 768,
+    "height": 576,
+    "frames": 16,
+    "columns": 4,
+    "kind": "turntable",
+    "source": "assets/instrument-detail-motion/metrohm_omnis.webp",
+    "duration_ms": 3000
+  },
+  {
+    "asset": "microvolume_uv",
+    "width": 768,
+    "height": 576,
+    "frames": 16,
+    "columns": 4,
+    "kind": "turntable",
+    "source": "assets/instrument-detail-motion/microvolume_uv.webp",
+    "duration_ms": 3000
+  },
+  {
+    "asset": "mt_mp70",
+    "width": 768,
+    "height": 576,
+    "frames": 16,
+    "columns": 4,
+    "kind": "turntable",
+    "source": "assets/instrument-detail-motion/mt_mp70.webp",
+    "duration_ms": 3000
+  },
+  {
+    "asset": "plate_hotel",
+    "width": 768,
+    "height": 576,
+    "frames": 16,
+    "columns": 4,
+    "kind": "turntable",
+    "source": "assets/instrument-detail-motion/plate_hotel.webp",
+    "duration_ms": 3000
+  },
+  {
+    "asset": "plate_mover",
+    "width": 768,
+    "height": 576,
+    "frames": 16,
+    "columns": 4,
+    "kind": "turntable",
+    "source": "assets/instrument-detail-motion/plate_mover.webp",
+    "duration_ms": 3000
+  },
+  {
+    "asset": "plate_sealer",
+    "width": 768,
+    "height": 576,
+    "frames": 16,
+    "columns": 4,
+    "kind": "turntable",
+    "source": "assets/instrument-detail-motion/plate_sealer.webp",
+    "duration_ms": 3000
+  },
+  {
+    "asset": "protein_bli",
+    "width": 768,
+    "height": 576,
+    "frames": 16,
+    "columns": 4,
+    "kind": "turntable",
+    "source": "assets/instrument-detail-motion/protein_bli.webp",
+    "duration_ms": 3000
+  },
+  {
+    "asset": "protein_nanodsf",
+    "width": 768,
+    "height": 576,
+    "frames": 16,
+    "columns": 4,
+    "kind": "turntable",
+    "source": "assets/instrument-detail-motion/protein_nanodsf.webp",
+    "duration_ms": 3000
+  },
+  {
+    "asset": "protein_sec",
+    "width": 768,
+    "height": 576,
+    "frames": 16,
+    "columns": 4,
+    "kind": "turntable",
+    "source": "assets/instrument-detail-motion/protein_sec.webp",
+    "duration_ms": 3000
+  },
+  {
+    "asset": "qpcr_cycler",
+    "width": 768,
+    "height": 576,
+    "frames": 16,
+    "columns": 4,
+    "kind": "turntable",
+    "source": "assets/instrument-detail-motion/qpcr_cycler.webp",
+    "duration_ms": 3000
+  },
+  {
+    "asset": "radleys_mya4",
+    "width": 768,
+    "height": 576,
+    "frames": 16,
+    "columns": 4,
+    "kind": "turntable",
+    "source": "assets/instrument-detail-motion/radleys_mya4.webp",
+    "duration_ms": 3000
+  },
+  {
+    "asset": "rigaku_xrd",
+    "width": 768,
+    "height": 576,
+    "frames": 16,
+    "columns": 4,
+    "kind": "turntable",
+    "source": "assets/instrument-detail-motion/rigaku_xrd.webp",
+    "duration_ms": 3000
+  },
+  {
+    "asset": "shimadzu_tocl",
+    "width": 768,
+    "height": 576,
+    "frames": 16,
+    "columns": 4,
+    "kind": "turntable",
+    "source": "assets/instrument-detail-motion/shimadzu_tocl.webp",
+    "duration_ms": 3000
+  },
+  {
+    "asset": "maglev_line",
+    "width": 960,
+    "height": 600,
+    "frames": 24,
+    "columns": 4,
+    "kind": "mechanism",
+    "source": "assets/instrument-detail-motion/maglev_line.webp",
+    "duration_ms": 4080
+  },
+  {
+    "asset": "rail_arm",
+    "width": 960,
+    "height": 600,
+    "frames": 24,
+    "columns": 4,
+    "kind": "mechanism",
+    "source": "assets/instrument-detail-motion/rail_arm.webp",
+    "duration_ms": 4080
+  },
+  {
+    "asset": "planar_motor_platform",
+    "width": 960,
+    "height": 600,
+    "frames": 24,
+    "columns": 4,
+    "kind": "mechanism",
+    "source": "assets/instrument-detail-motion/planar_motor_platform.webp",
+    "duration_ms": 4080
+  },
+  {
+    "asset": "unchained_sunscreen",
+    "width": 768,
+    "height": 576,
+    "frames": 24,
+    "columns": 6,
+    "kind": "mechanism",
+    "source": "assets/instrument-detail-motion/unchained_sunscreen.webp",
+    "duration_ms": 3400
+  },
+  {
+    "asset": "unchained_lunatic",
+    "width": 768,
+    "height": 576,
+    "frames": 24,
+    "columns": 6,
+    "kind": "mechanism",
+    "source": "assets/instrument-detail-motion/unchained_lunatic.webp",
+    "duration_ms": 3400
+  },
+  {
+    "asset": "unchained_stunner",
+    "width": 768,
+    "height": 576,
+    "frames": 24,
+    "columns": 6,
+    "kind": "mechanism",
+    "source": "assets/instrument-detail-motion/unchained_stunner.webp",
+    "duration_ms": 3400
+  },
+  {
+    "asset": "unchained_aunty",
+    "width": 768,
+    "height": 576,
+    "frames": 24,
+    "columns": 6,
+    "kind": "mechanism",
+    "source": "assets/instrument-detail-motion/unchained_aunty.webp",
+    "duration_ms": 3400
+  },
+  {
+    "asset": "malvern_peaqdsc_automated",
+    "width": 768,
+    "height": 576,
+    "frames": 24,
+    "columns": 6,
+    "kind": "mechanism",
+    "source": "assets/instrument-detail-motion/malvern_peaqdsc_automated.webp",
+    "duration_ms": 3400
+  },
+  {
+    "asset": "hte_96well_reactor",
+    "width": 768,
+    "height": 576,
+    "frames": 24,
+    "columns": 6,
+    "kind": "mechanism",
+    "source": "assets/instrument-detail-motion/hte_96well_reactor.webp",
+    "duration_ms": 3400
+  },
+  {
+    "asset": "hamilton_microlab_star",
+    "width": 768,
+    "height": 576,
+    "frames": 24,
+    "columns": 6,
+    "kind": "mechanism",
+    "source": "assets/instrument-detail-motion/hamilton_microlab_star.webp",
+    "duration_ms": 3400
+  },
+  {
+    "asset": "unchained_big_tuna",
+    "width": 768,
+    "height": 576,
+    "frames": 24,
+    "columns": 6,
+    "kind": "mechanism",
+    "source": "assets/instrument-detail-motion/unchained_big_tuna.webp",
+    "duration_ms": 3400
+  },
+  {
+    "asset": "spt_dragonfly_discovery",
+    "width": 768,
+    "height": 576,
+    "frames": 24,
+    "columns": 6,
+    "kind": "mechanism",
+    "source": "assets/instrument-detail-motion/spt_dragonfly_discovery.webp",
+    "duration_ms": 3400
+  },
+  {
+    "asset": "spt_mosquito_hv",
+    "width": 768,
+    "height": 576,
+    "frames": 24,
+    "columns": 6,
+    "kind": "mechanism",
+    "source": "assets/instrument-detail-motion/spt_mosquito_hv.webp",
+    "duration_ms": 3400
+  },
+  {
+    "asset": "carterra_lsa_lsaxt",
+    "width": 768,
+    "height": 576,
+    "frames": 24,
+    "columns": 6,
+    "kind": "mechanism",
+    "source": "assets/instrument-detail-motion/carterra_lsa_lsaxt.webp",
+    "duration_ms": 3400
+  },
+  {
+    "asset": "revvity_labchip_gxii_touch",
+    "width": 768,
+    "height": 576,
+    "frames": 24,
+    "columns": 6,
+    "kind": "mechanism",
+    "source": "assets/instrument-detail-motion/revvity_labchip_gxii_touch.webp",
+    "duration_ms": 3400
+  },
+  {
+    "asset": "telesis_bioxp_9600",
+    "width": 768,
+    "height": 576,
+    "frames": 24,
+    "columns": 6,
+    "kind": "mechanism",
+    "source": "assets/instrument-detail-motion/telesis_bioxp_9600.webp",
+    "duration_ms": 3400
+  },
+  {
+    "asset": "thermo_cytomat_incubator",
+    "width": 768,
+    "height": 576,
+    "frames": 24,
+    "columns": 6,
+    "kind": "mechanism",
+    "source": "assets/instrument-detail-motion/thermo_cytomat_incubator.webp",
+    "duration_ms": 3400
+  },
+  {
+    "asset": "agilent_vspin_centrifuge",
+    "width": 768,
+    "height": 576,
+    "frames": 24,
+    "columns": 6,
+    "kind": "mechanism",
+    "source": "assets/instrument-detail-motion/agilent_vspin_centrifuge.webp",
+    "duration_ms": 3400
+  },
+  {
+    "asset": "bionex_hig_centrifuge",
+    "width": 768,
+    "height": 576,
+    "frames": 24,
+    "columns": 6,
+    "kind": "mechanism",
+    "source": "assets/instrument-detail-motion/bionex_hig_centrifuge.webp",
+    "duration_ms": 3400
+  },
+  {
+    "asset": "inheco_scila_odtc_thermoshake",
+    "width": 768,
+    "height": 576,
+    "frames": 24,
+    "columns": 6,
+    "kind": "mechanism",
+    "source": "assets/instrument-detail-motion/inheco_scila_odtc_thermoshake.webp",
+    "duration_ms": 3400
+  },
+  {
+    "asset": "integra_viaflo_96",
+    "width": 768,
+    "height": 576,
+    "frames": 24,
+    "columns": 6,
+    "kind": "mechanism",
+    "source": "assets/instrument-detail-motion/integra_viaflo_96.webp",
+    "duration_ms": 3400
+  },
+  {
+    "asset": "waters_halo_aura_plus",
+    "width": 768,
+    "height": 576,
+    "frames": 24,
+    "columns": 6,
+    "kind": "mechanism",
+    "source": "assets/instrument-detail-motion/waters_halo_aura_plus.webp",
+    "duration_ms": 3400
+  },
+  {
+    "asset": "beckman_biomek_i5_i7",
+    "width": 768,
+    "height": 576,
+    "frames": 24,
+    "columns": 6,
+    "kind": "mechanism",
+    "source": "assets/instrument-detail-motion/beckman_biomek_i5_i7.webp",
+    "duration_ms": 3400
+  },
+  {
+    "asset": "tecan_fluent_evo",
+    "width": 768,
+    "height": 576,
+    "frames": 24,
+    "columns": 6,
+    "kind": "mechanism",
+    "source": "assets/instrument-detail-motion/tecan_fluent_evo.webp",
+    "duration_ms": 3400
+  }
+]

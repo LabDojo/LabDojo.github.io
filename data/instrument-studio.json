@@ -1,0 +1,609 @@
+{
+  "renderer": {
+    "name": "Blender",
+    "version": "5.3.0",
+    "studio_reference": "labdojo/tools/render_wiki_instrument_thumbs.py"
+  },
+  "projection": "orthographic",
+  "view_degrees": {
+    "azimuth": 38,
+    "elevation": 24
+  },
+  "pixels_per_m": 576,
+  "entries": {
+    "agilent_hplc1260": {
+      "source": "assets/instrument-studio/agilent_hplc1260.webp",
+      "width_px": 518,
+      "height_px": 584,
+      "sha256": "880492b77b91be402f76ea904ca7a2b65ac4a4418e5559ef1e5a54013cf92346"
+    },
+    "thermo_orbitrapexploris": {
+      "source": "assets/instrument-studio/thermo_orbitrapexploris.webp",
+      "width_px": 1062,
+      "height_px": 784,
+      "sha256": "26951002e22959eb4eb0de050e7f96ab7276e09296443b57f5b0e561615deb3b"
+    },
+    "acoustic_dispenser": {
+      "source": "assets/instrument-studio/acoustic_dispenser.webp",
+      "width_px": 752,
+      "height_px": 839,
+      "sha256": "8221d6f968239818303058dcbe9363b8ec5043a9edabc6f668d4358178a74b67"
+    },
+    "liquid_handler": {
+      "source": "assets/instrument-studio/liquid_handler.webp",
+      "width_px": 898,
+      "height_px": 768,
+      "sha256": "0bd2d1ea406a0d7ca67141dd756a629f4bd094522a9b1f221cfdf0f3a75aa4f9"
+    },
+    "reagent_dispenser": {
+      "source": "assets/instrument-studio/reagent_dispenser.webp",
+      "width_px": 383,
+      "height_px": 286,
+      "sha256": "42e50025eff8534723a2f6a8f3dc0b5fd7e78eddc9ba12b0d3fd7165eaa5cde1"
+    },
+    "plate_washer": {
+      "source": "assets/instrument-studio/plate_washer.webp",
+      "width_px": 427,
+      "height_px": 339,
+      "sha256": "f7e6cb57619981aca455f58ef7913425f52ff529a5eaef0470e0f55ce5aeaaaf"
+    },
+    "qpcr_cycler": {
+      "source": "assets/instrument-studio/qpcr_cycler.webp",
+      "width_px": 474,
+      "height_px": 394,
+      "sha256": "a4a7e1a0e8d8ce373e87df0db2685349c703430ed8a90a9012584102df863ddc"
+    },
+    "absorbance_reader": {
+      "source": "assets/instrument-studio/absorbance_reader.webp",
+      "width_px": 519,
+      "height_px": 430,
+      "sha256": "0faf103731d77c385a611f224b7e6c82098c404248aafac38ed5dcba49dee26d"
+    },
+    "plate_shaker": {
+      "source": "assets/instrument-studio/plate_shaker.webp",
+      "width_px": 137,
+      "height_px": 91,
+      "sha256": "b74a53896efc693fa003c8e256ebf00a9b1b0adc17b86eb883bfc7b20626f2ea"
+    },
+    "plate_sealer": {
+      "source": "assets/instrument-studio/plate_sealer.webp",
+      "width_px": 394,
+      "height_px": 355,
+      "sha256": "2686c7f3ae74374b50882341ba111df0d87a80aad8902cf7ab5bd4b366e81347"
+    },
+    "plate_peeler": {
+      "source": "assets/instrument-studio/plate_peeler.webp",
+      "width_px": 510,
+      "height_px": 392,
+      "sha256": "43ee75d9e400c808aa06f1f4e8986c1ad5107590ecd510fa80a5fe58aaed7ecf"
+    },
+    "plate_incubator": {
+      "source": "assets/instrument-studio/plate_incubator.webp",
+      "width_px": 818,
+      "height_px": 846,
+      "sha256": "2a6ed967819091fc72393c20a146a3029d27ed0d8bca222f268c6a275a6eac18"
+    },
+    "centrifuge": {
+      "source": "assets/instrument-studio/centrifuge.webp",
+      "width_px": 783,
+      "height_px": 526,
+      "sha256": "13a572f1c056d12d78e9df238493b7eb2112efd749ef484c8bf8442b6f7de6e2"
+    },
+    "cell_imager": {
+      "source": "assets/instrument-studio/cell_imager.webp",
+      "width_px": 500,
+      "height_px": 405,
+      "sha256": "7db8e237f0ddcaa27b19e541be2e61c2010761c4ffeb0dee4902479eecd63e74"
+    },
+    "gridion_mk1": {
+      "source": "assets/instrument-studio/gridion_mk1.webp",
+      "width_px": 401,
+      "height_px": 290,
+      "sha256": "bac2391b5182fea460f7426cf1daa85aa109a401e563331a60fc84961965ad03"
+    },
+    "mermade_192e": {
+      "source": "assets/instrument-studio/mermade_192e.webp",
+      "width_px": 1008,
+      "height_px": 746,
+      "sha256": "d808c845f66444c3317aadbacf58d765d8475052c86b19b2b35b991a00135841"
+    },
+    "kingfisher_flex": {
+      "source": "assets/instrument-studio/kingfisher_flex.webp",
+      "width_px": 515,
+      "height_px": 464,
+      "sha256": "3290ff640289bd2238b706b05fd20280ad0941338aae08356f8a2f843b0d31c2"
+    },
+    "qubit_flex": {
+      "source": "assets/instrument-studio/qubit_flex.webp",
+      "width_px": 238,
+      "height_px": 153,
+      "sha256": "54f05da6df4a8ef21585486b327afed4d375de6690e9a9f81545053115079be6"
+    },
+    "agilent_5400": {
+      "source": "assets/instrument-studio/agilent_5400.webp",
+      "width_px": 502,
+      "height_px": 550,
+      "sha256": "c4624a690eba8945e822bb2b55cef38a7fd2c6368c555a429fb55304b6c81662"
+    },
+    "seqstudio": {
+      "source": "assets/instrument-studio/seqstudio.webp",
+      "width_px": 605,
+      "height_px": 497,
+      "sha256": "5cdabc625c0620bb9c2c8d1c84997b415bbc818d3ac4b9602348d9a4a6a96920"
+    },
+    "plate_mover": {
+      "source": "assets/instrument-studio/plate_mover.webp",
+      "width_px": 610,
+      "height_px": 596,
+      "sha256": "8c1a12e43cbaa65944d7769b31f9bfc81d2db2e2ac694a83ae67f88a6ba8e49d"
+    },
+    "agilent_1260sfc": {
+      "source": "assets/instrument-studio/agilent_1260sfc.webp",
+      "width_px": 723,
+      "height_px": 811,
+      "sha256": "72b9dcf60a1b899a9278bb9ff6bc8114c52b14e528af3cf36506a23642b6225c"
+    },
+    "agilent_1290infinity": {
+      "source": "assets/instrument-studio/agilent_1290infinity.webp",
+      "width_px": 575,
+      "height_px": 743,
+      "sha256": "a35c6542200d998ec64937ed7b732c6cb203d9309d13239ad926819192a624e0"
+    },
+    "agilent_gc8890b": {
+      "source": "assets/instrument-studio/agilent_gc8890b.webp",
+      "width_px": 612,
+      "height_px": 471,
+      "sha256": "0cb986f8ad1a14477040fb3fc0774cd2d11a197a06ca62430de5deeb07cbadbd"
+    },
+    "agilent_hs8697": {
+      "source": "assets/instrument-studio/agilent_hs8697.webp",
+      "width_px": 636,
+      "height_px": 684,
+      "sha256": "0cdc66fc82d94fa96afd68562584081f17954c7567e1e3d7381b137e355258e5"
+    },
+    "antonpaar_monowave400": {
+      "source": "assets/instrument-studio/antonpaar_monowave400.webp",
+      "width_px": 529,
+      "height_px": 402,
+      "sha256": "20422609f619a3b44a93d7b89adb86538206356175c2ec140ad3217cf0668327"
+    },
+    "arx_x5": {
+      "source": "assets/instrument-studio/arx_x5.webp",
+      "width_px": 340,
+      "height_px": 400,
+      "sha256": "60ceebf5f0209170d62203ff901ad24815987f0686e3029e94ef92c30b4eb0c2"
+    },
+    "bd_facsariaiii": {
+      "source": "assets/instrument-studio/bd_facsariaiii.webp",
+      "width_px": 1214,
+      "height_px": 778,
+      "sha256": "ec0711515258649e0630e06d5108c954fc73d70b9c6fecaeb5d47ab9b25361e6"
+    },
+    "binder_kbf": {
+      "source": "assets/instrument-studio/binder_kbf.webp",
+      "width_px": 943,
+      "height_px": 967,
+      "sha256": "2fad43f88e9a2951be352435a2f55caa27f6a87fc53313e2dc3a85c33eb25a25"
+    },
+    "biotage_extrahera": {
+      "source": "assets/instrument-studio/biotage_extrahera.webp",
+      "width_px": 661,
+      "height_px": 664,
+      "sha256": "7d9f95b08182475c5ac5fc059fd1e3c300ec77680d13f7bcbda25e644e08f90d"
+    },
+    "biotage_selekt": {
+      "source": "assets/instrument-studio/biotage_selekt.webp",
+      "width_px": 431,
+      "height_px": 463,
+      "sha256": "75f45c1404d6fcd54befe27383cf694ee33040405df33030b60b25cbdfc2039f"
+    },
+    "buchi_lyo": {
+      "source": "assets/instrument-studio/buchi_lyo.webp",
+      "width_px": 683,
+      "height_px": 734,
+      "sha256": "d80f71a61b1a110eb364424d5abb6471d4e21ba685db49256f6fc0ea36858609"
+    },
+    "cedex_hires": {
+      "source": "assets/instrument-studio/cedex_hires.webp",
+      "width_px": 502,
+      "height_px": 471,
+      "sha256": "0bbbd80e5422d060ea9ed9fbe314b66c7cc8e5526584cf117db62c6c46a8067a"
+    },
+    "cem_libertyblue": {
+      "source": "assets/instrument-studio/cem_libertyblue.webp",
+      "width_px": 875,
+      "height_px": 746,
+      "sha256": "bdad15cb02e92cb10dfc394e4be805357a3e8395015f694aa24bad7e46bf0f1c"
+    },
+    "cytiva_biacoret200": {
+      "source": "assets/instrument-studio/cytiva_biacoret200.webp",
+      "width_px": 692,
+      "height_px": 682,
+      "sha256": "9f7b646d51c5ffe3a7a8c9c109161b940462b657d3658f022538147e52f3fbfc"
+    },
+    "cytiva_oligosynt": {
+      "source": "assets/instrument-studio/cytiva_oligosynt.webp",
+      "width_px": 625,
+      "height_px": 582,
+      "sha256": "320d01d451fade2bcdc3cde15ca2839acbc53178a8e2d59454dc81dbe662ca2b"
+    },
+    "elementar_varioel": {
+      "source": "assets/instrument-studio/elementar_varioel.webp",
+      "width_px": 640,
+      "height_px": 582,
+      "sha256": "382008e5a12a28fe40d74a1d2b8da1395ca2940614643eaacb2a355ec5809b60"
+    },
+    "ignite": {
+      "source": "assets/instrument-studio/ignite.webp",
+      "width_px": 405,
+      "height_px": 375,
+      "sha256": "7e4dd869c83a2a2ac34ad72cdf90251afa19f2d7ac827f5aa636e27eb779cbf2"
+    },
+    "incubated_shaker": {
+      "source": "assets/instrument-studio/incubated_shaker.webp",
+      "width_px": 710,
+      "height_px": 591,
+      "sha256": "d195eefeee315326ce889e4034c92376e5dd97b9924fc19fff1cc6d6c7a3bd11"
+    },
+    "liconic_stx44_dc2sa": {
+      "source": "assets/instrument-studio/liconic_stx44_dc2sa.webp",
+      "width_px": 705,
+      "height_px": 993,
+      "sha256": "88c42c79f3d4740b885e588deef238573b177af4dbdc70571299377773431e34"
+    },
+    "liconic_stx44_dfsa": {
+      "source": "assets/instrument-studio/liconic_stx44_dfsa.webp",
+      "width_px": 705,
+      "height_px": 993,
+      "sha256": "d1b33c56445298a40f96f89c66cf4a0d93d9586e5cf2ddde094e5a6ea9ec9436"
+    },
+    "liquid_handler_8ch": {
+      "source": "assets/instrument-studio/liquid_handler_8ch.webp",
+      "width_px": 898,
+      "height_px": 839,
+      "sha256": "6312f75fb21a78f81c6803b7553b7470459a8ac50950555d098542b58095763a"
+    },
+    "liquid_handler_96": {
+      "source": "assets/instrument-studio/liquid_handler_96.webp",
+      "width_px": 898,
+      "height_px": 839,
+      "sha256": "cd711816735361d6ce40012c02b48014ae1bc8408ed9d0e5d1484a0d9ab97292"
+    },
+    "maglev_line": {
+      "source": "assets/instrument-studio/maglev_line.webp",
+      "width_px": 3000,
+      "height_px": 1906,
+      "sha256": "405d0a4a2257aaaa889e56cb60814af22c100bf424e48aefa61837072ad114af"
+    },
+    "malvern_peaqitc_automated": {
+      "source": "assets/instrument-studio/malvern_peaqitc_automated.webp",
+      "width_px": 697,
+      "height_px": 710,
+      "sha256": "4ef314e98807db82e2e80203416ff0f68fc7075e2f8e3aa997467f2619a3c169"
+    },
+    "metrohm_899": {
+      "source": "assets/instrument-studio/metrohm_899.webp",
+      "width_px": 486,
+      "height_px": 421,
+      "sha256": "365c7deb5e3e3067c3cec8a81e2cc0119409a9ab566e8cebef5745c49b728ef7"
+    },
+    "metrohm_omnis": {
+      "source": "assets/instrument-studio/metrohm_omnis.webp",
+      "width_px": 309,
+      "height_px": 339,
+      "sha256": "b48a0958deac27cc0d3c666c371124a5e5d0d9b36223e8e525d7025ad8b259df"
+    },
+    "microvolume_uv": {
+      "source": "assets/instrument-studio/microvolume_uv.webp",
+      "width_px": 265,
+      "height_px": 281,
+      "sha256": "b58a01ccf6ac84435fafbc81f98acf0d590ea7de071f9905d16acf64e648e9f7"
+    },
+    "mt_mp70": {
+      "source": "assets/instrument-studio/mt_mp70.webp",
+      "width_px": 254,
+      "height_px": 215,
+      "sha256": "a3ad9884cb7b6ee49de24c0e45f79482b212dbfeb143092968b104fc6c5ae8a2"
+    },
+    "nephelostar_plus": {
+      "source": "assets/instrument-studio/nephelostar_plus.webp",
+      "width_px": 504,
+      "height_px": 385,
+      "sha256": "a9a7b30326c61522df577e7e9c52089f13bf914df3692205f2c17c5ac7df2351"
+    },
+    "pf400_ext_z1160": {
+      "source": "assets/instrument-studio/pf400_ext_z1160.webp",
+      "width_px": 841,
+      "height_px": 1114,
+      "sha256": "79fbbbe74e74054d9baf54435019ce6250b85bc487db480bb1e72ecd43014cc3"
+    },
+    "pf400_z1160": {
+      "source": "assets/instrument-studio/pf400_z1160.webp",
+      "width_px": 760,
+      "height_px": 1085,
+      "sha256": "c7c450eecbb3f3c7ca92fc827ae87a065c6aced1f7aedffdc408ee8ec42a4daf"
+    },
+    "pf400_z750": {
+      "source": "assets/instrument-studio/pf400_z750.webp",
+      "width_px": 680,
+      "height_px": 822,
+      "sha256": "abbeead45e843192d3d5050724315625527428cf7f48226c93110611b99e3b2b"
+    },
+    "planar_motor_platform": {
+      "source": "assets/instrument-studio/planar_motor_platform.webp",
+      "width_px": 954,
+      "height_px": 790,
+      "sha256": "8afdfc856d6598d36a8a4f0e5b96a86120dd82b04b1d7df5fb17d24a8cb7fb4a"
+    },
+    "plate_hotel": {
+      "source": "assets/instrument-studio/plate_hotel.webp",
+      "width_px": 657,
+      "height_px": 942,
+      "sha256": "ef2d0b92b76faf235a30ee8626a6ca6b2b658b4765f03d4491a2d1a0fe87f54c"
+    },
+    "powder_dosing_station": {
+      "source": "assets/instrument-studio/powder_dosing_station.webp",
+      "width_px": 406,
+      "height_px": 451,
+      "sha256": "337e6293fbfa0ff2387bf5465a0cc370314e781a57041366aee366f71b3051d6"
+    },
+    "protein_bli": {
+      "source": "assets/instrument-studio/protein_bli.webp",
+      "width_px": 866,
+      "height_px": 789,
+      "sha256": "91d0afa1aabaf2fd27aeb905d2b0a8ad51404ede2a2d51c3bc60a1c14c09060d"
+    },
+    "protein_nanodsf": {
+      "source": "assets/instrument-studio/protein_nanodsf.webp",
+      "width_px": 505,
+      "height_px": 498,
+      "sha256": "5f9108a603a1faa28ac22cc9b7c5ce97f1481dda652268a021e16eed33f2d1b5"
+    },
+    "protein_sec": {
+      "source": "assets/instrument-studio/protein_sec.webp",
+      "width_px": 819,
+      "height_px": 568,
+      "sha256": "d0ab4a2017f8ea2c8cc4fb7bc53507b255beb50644a4badb14096b63a89ab9de"
+    },
+    "proteinsimple_maurice": {
+      "source": "assets/instrument-studio/proteinsimple_maurice.webp",
+      "width_px": 559,
+      "height_px": 490,
+      "sha256": "ed17a8a13fd0e21148e6c9e11ed42acb5bfac9e8c589242e7cbc649364f7d09e"
+    },
+    "radleys_mya4": {
+      "source": "assets/instrument-studio/radleys_mya4.webp",
+      "width_px": 547,
+      "height_px": 469,
+      "sha256": "2dbe31fd986b740c6e448b15111bc86d8f2e1988723523a655b05d3026ccfdb9"
+    },
+    "rail_arm": {
+      "source": "assets/instrument-studio/rail_arm.webp",
+      "width_px": 2214,
+      "height_px": 1437,
+      "sha256": "9798f42a6d4bc95b758095007d626a7294cdb5004ad988285711119fe6608f24"
+    },
+    "rgb_imager": {
+      "source": "assets/instrument-studio/rgb_imager.webp",
+      "width_px": 529,
+      "height_px": 467,
+      "sha256": "faa0330720f5bba4833250fad75f9375b578b832762fbc788a487e235bee4356"
+    },
+    "rigaku_xrd": {
+      "source": "assets/instrument-studio/rigaku_xrd.webp",
+      "width_px": 585,
+      "height_px": 621,
+      "sha256": "96b00afe854665e155b2c394bee3f24169ce47dcf9a60bac177ab537195f87f6"
+    },
+    "sciex_pa800": {
+      "source": "assets/instrument-studio/sciex_pa800.webp",
+      "width_px": 763,
+      "height_px": 740,
+      "sha256": "9088979ef732522620d3e0a7e9645f0619bfb7b6c0a2f497280cec0aff57d7e0"
+    },
+    "shimadzu_icpms2030": {
+      "source": "assets/instrument-studio/shimadzu_icpms2030.webp",
+      "width_px": 861,
+      "height_px": 776,
+      "sha256": "a658abb6a4dfec483984a55f7b9dc2628238cc4fec59072510e0c6ae4cf6d6ed"
+    },
+    "shimadzu_tocl": {
+      "source": "assets/instrument-studio/shimadzu_tocl.webp",
+      "width_px": 539,
+      "height_px": 502,
+      "sha256": "0b1e99d58432d6d465693b0ab99e1e181a5a07414ac41c2892e25c82016a571e"
+    },
+    "sms_dvs": {
+      "source": "assets/instrument-studio/sms_dvs.webp",
+      "width_px": 711,
+      "height_px": 846,
+      "sha256": "4b2e054823572c39e9ed7224da0f15969658b6dd7ce71bc4d64a689f13588b6d"
+    },
+    "syrris_asiadiscovery": {
+      "source": "assets/instrument-studio/syrris_asiadiscovery.webp",
+      "width_px": 904,
+      "height_px": 624,
+      "sha256": "41448a94c1f52d1256497119b8d76b1a3359c8b0908b14f0ea06cce736dafff4"
+    },
+    "ta_dsc2500": {
+      "source": "assets/instrument-studio/ta_dsc2500.webp",
+      "width_px": 599,
+      "height_px": 574,
+      "sha256": "f2a571d33d9539e7dda82b21041960897f9429a566984e194c108c660cc7bf3f"
+    },
+    "ta_tga5500": {
+      "source": "assets/instrument-studio/ta_tga5500.webp",
+      "width_px": 626,
+      "height_px": 562,
+      "sha256": "d2c157646dfde892b7104211d525dbfa03a0dcbf500667cd8aa17f5022635feb"
+    },
+    "thermo_dionexintegrion": {
+      "source": "assets/instrument-studio/thermo_dionexintegrion.webp",
+      "width_px": 511,
+      "height_px": 576,
+      "sha256": "f4b7f8be91e3b34612abcee826415aaeb947e236fe4701b25d052808beef7292"
+    },
+    "tube_decapper": {
+      "source": "assets/instrument-studio/tube_decapper.webp",
+      "width_px": 225,
+      "height_px": 257,
+      "sha256": "f25d718b03af24b06d9caed7e0ea5a920701da580277612fe6e637a3d2b1b3a9"
+    },
+    "ufactory_xarm6": {
+      "source": "assets/instrument-studio/ufactory_xarm6.webp",
+      "width_px": 287,
+      "height_px": 412,
+      "sha256": "1ac36bfc7d3165f5a4c8fd5f36b2d7dcb766c79f2e8a720a3f553d6816db556c"
+    },
+    "unchained_uncle": {
+      "source": "assets/instrument-studio/unchained_uncle.webp",
+      "width_px": 595,
+      "height_px": 563,
+      "sha256": "eecde0d70c5a6a1dc54398654786c615b68847ae6fcde7cd336d21a2e54717e9"
+    },
+    "vacuum_concentrator": {
+      "source": "assets/instrument-studio/vacuum_concentrator.webp",
+      "width_px": 428,
+      "height_px": 347,
+      "sha256": "7dd1d7cfe7fc55ba2ed5b544fa7ad19ab2355ac3eada8791c0de043e2f9aad29"
+    },
+    "wyatt_dynapro_pr3": {
+      "source": "assets/instrument-studio/wyatt_dynapro_pr3.webp",
+      "width_px": 513,
+      "height_px": 375,
+      "sha256": "d78852343e51ab975447dad329dd4f715b031d557f9f479044244597bbf419cd"
+    },
+    "unchained_sunscreen": {
+      "source": "assets/instrument-studio/unchained_sunscreen.webp",
+      "width_px": 553,
+      "height_px": 515,
+      "sha256": "cb724bf34d5b18ca86b3814bf1bcc662d926806ec657ce8d263dee24c568e18f"
+    },
+    "unchained_lunatic": {
+      "source": "assets/instrument-studio/unchained_lunatic.webp",
+      "width_px": 333,
+      "height_px": 308,
+      "sha256": "c6593f3e9af13f32dd979fac234e376883837e586e288c4b197fc1b779785049"
+    },
+    "unchained_stunner": {
+      "source": "assets/instrument-studio/unchained_stunner.webp",
+      "width_px": 363,
+      "height_px": 323,
+      "sha256": "52fc554b4ab8c68214c908014be4a506fe18254b65e0fe2f3a1107f48f053c9f"
+    },
+    "unchained_aunty": {
+      "source": "assets/instrument-studio/unchained_aunty.webp",
+      "width_px": 409,
+      "height_px": 370,
+      "sha256": "51e16b8886e6fb2ee564caf2640a292c55d0d7c4fb6cb54ffb62845ca74979cd"
+    },
+    "malvern_peaqdsc_automated": {
+      "source": "assets/instrument-studio/malvern_peaqdsc_automated.webp",
+      "width_px": 697,
+      "height_px": 601,
+      "sha256": "1de6b1be048844c0b4af27467bb26d9bc632be00fe9b0fcb3757d73a7e53e45e"
+    },
+    "hte_96well_reactor": {
+      "source": "assets/instrument-studio/hte_96well_reactor.webp",
+      "width_px": 92,
+      "height_px": 69,
+      "sha256": "8ad434642e1898564050e1cba40d3a1b756530c881efd38657d259b925c66d19"
+    },
+    "hamilton_microlab_star": {
+      "source": "assets/instrument-studio/hamilton_microlab_star.webp",
+      "width_px": 1107,
+      "height_px": 855,
+      "sha256": "646df241d76a63a91ea970c3e2864f03c01c1001272092bb189f931b64ff1981"
+    },
+    "unchained_big_tuna": {
+      "source": "assets/instrument-studio/unchained_big_tuna.webp",
+      "width_px": 730,
+      "height_px": 967,
+      "sha256": "080477aa3a6178d1f2cf8d9cbf796a8a6e1ce0589fb47d4e8e557862ecdf640f"
+    },
+    "spt_dragonfly_discovery": {
+      "source": "assets/instrument-studio/spt_dragonfly_discovery.webp",
+      "width_px": 368,
+      "height_px": 341,
+      "sha256": "a20a2d6711be730f557ad7d544e5672e36df3a3908cee9f0f6eb20a14af00a11"
+    },
+    "spt_mosquito_hv": {
+      "source": "assets/instrument-studio/spt_mosquito_hv.webp",
+      "width_px": 404,
+      "height_px": 411,
+      "sha256": "32874418ea44446a6b3b15c5d574f1ce2142d9e3c1ae0c27397bbba4b1d53a29"
+    },
+    "carterra_lsa_lsaxt": {
+      "source": "assets/instrument-studio/carterra_lsa_lsaxt.webp",
+      "width_px": 623,
+      "height_px": 555,
+      "sha256": "118bc6d01c468b738a92ff7144ca0f7f3d135e8c39c44bdb369b3556d05959fb"
+    },
+    "revvity_labchip_gxii_touch": {
+      "source": "assets/instrument-studio/revvity_labchip_gxii_touch.webp",
+      "width_px": 397,
+      "height_px": 435,
+      "sha256": "6a192f4de4e03c4a878d46f2daf4312ba6f9daab38ab8ba71b53adcd7f1a532c"
+    },
+    "telesis_bioxp_9600": {
+      "source": "assets/instrument-studio/telesis_bioxp_9600.webp",
+      "width_px": 822,
+      "height_px": 625,
+      "sha256": "29f081f890219e8a210537fc2702e5cb864ff3d93a878f6fe75355c9d40c418c"
+    },
+    "thermo_cytomat_incubator": {
+      "source": "assets/instrument-studio/thermo_cytomat_incubator.webp",
+      "width_px": 380,
+      "height_px": 725,
+      "sha256": "d7747a7c16d58488a66b106e4bb9e7d4435b75db710c01c519fa97d4df1a95d8"
+    },
+    "agilent_vspin_centrifuge": {
+      "source": "assets/instrument-studio/agilent_vspin_centrifuge.webp",
+      "width_px": 381,
+      "height_px": 275,
+      "sha256": "1c00cfbc559da5fe761c74e1183fc73d9c9f3bbb1b918f8058de22bf64e14150"
+    },
+    "bionex_hig_centrifuge": {
+      "source": "assets/instrument-studio/bionex_hig_centrifuge.webp",
+      "width_px": 363,
+      "height_px": 305,
+      "sha256": "8c5daf9ba79f99710194248c798764c4eb8c3ff2969a15dfb4ff9e46e392783f"
+    },
+    "inheco_scila_odtc_thermoshake": {
+      "source": "assets/instrument-studio/inheco_scila_odtc_thermoshake.webp",
+      "width_px": 330,
+      "height_px": 281,
+      "sha256": "b63b2ebaab62d7043de6a4cabe58f5eb018556641b9527d1703fca06a65d4ea9"
+    },
+    "integra_viaflo_96": {
+      "source": "assets/instrument-studio/integra_viaflo_96.webp",
+      "width_px": 302,
+      "height_px": 371,
+      "sha256": "ee27fcb76cf8c01e4879a3d03e2b6faaba768eabf42ff4f40744a5f55a0ebd3c"
+    },
+    "waters_halo_aura_plus": {
+      "source": "assets/instrument-studio/waters_halo_aura_plus.webp",
+      "width_px": 324,
+      "height_px": 295,
+      "sha256": "d4255e600d6349f2596efc54b5ba87df7ca666dd1b0ba9787c0e2a461fe3075e"
+    },
+    "beckman_biomek_i5_i7": {
+      "source": "assets/instrument-studio/beckman_biomek_i5_i7.webp",
+      "width_px": 1065,
+      "height_px": 955,
+      "sha256": "fcf4c55472f3c21862b725b3866cafcb4e80dd40ac84608c88ad384ddd368c8e"
+    },
+    "tecan_fluent_evo": {
+      "source": "assets/instrument-studio/tecan_fluent_evo.webp",
+      "width_px": 953,
+      "height_px": 920,
+      "sha256": "34f524cf401e5c8ecb5dbb466e60629c6f43e2a6a54821973ed04d254d05ba35"
+    }
+  },
+  "background": {
+    "source": "assets/instrument-studio/backdrop.webp",
+    "width_px": 1,
+    "height_px": 900,
+    "sha256": "084fbe45dec9b3f0b12c487f6b09b2a52fc73cfe0060093f857ff9e1ef7200f0"
+  }
+}

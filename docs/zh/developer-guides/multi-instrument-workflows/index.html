@@ -1,0 +1,1878 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Bilingual LabDojo developer documentation for wet-lab simulation, the CLI, and evaluation.">
+      
+      
+      
+      
+        <link rel="prev" href="../authoring-scenarios/">
+      
+      
+        <link rel="next" href="../custom-3d-assets/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>多仪器协同长链工作流 - LabDojo</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/site-shell.css">
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/wiki_shell.css">
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/wiki_instruments.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#_1" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+  
+  
+  
+  
+  <header class="md-header site-nav labdojo-doc-header" data-md-component="header">
+    <nav class="nav-inner" aria-label="网站导航">
+      <label class="md-header__button md-icon" for="__drawer" aria-label="文档侧栏">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+      </label>
+      <a class="wordmark" href="../../../../?lang=zh">
+        <img src="../../../assets/labdojo-lockup.png" width="1376" height="372" alt="LabDojo">
+      </a>
+      <ul class="nav-links">
+        <li><a href="../../../../?lang=zh#instruments">仪器目录</a></li>
+        <li><a href="../../../../?lang=zh#pipelines">产线与 CLI</a></li>
+        <li><a href="../../../../?lang=zh#architecture">3D 工作站</a></li>
+        <li><a href="../../../../replays.html?lang=zh">实验回放</a></li>
+        <li><a href="../../" >开发文档</a></li>
+      </ul>
+      <div class="nav-right">
+        
+          <label class="md-header__button md-icon" for="__search" aria-label="搜索">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+          </label>
+          <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+        
+        
+          <a class="lang-toggle" href="../../../developer-guides/multi-instrument-workflows/" hreflang="en"
+             aria-label="切换到英文">
+            <span class="lang-opt" aria-hidden="true">EN</span>
+            <span class="lang-sep" aria-hidden="true">/</span>
+            <span class="lang-opt is-active" aria-hidden="true">中文</span>
+          </a>
+        
+      </div>
+    </nav>
+  </header>
+
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../" title="LabDojo" class="md-nav__button md-logo" aria-label="LabDojo" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    LabDojo
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首页
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    快速开始
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    快速开始
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    安装与环境配置
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    快速上手
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/first-agent-run/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首次智能体运行
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    核心概念
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    核心概念
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    架构总览
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/samples-and-clock/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    样品状态与时间积分
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/visibility-and-replay/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    可见性契约与严格回放
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/official-ops-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    官方操作模式模型
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    接口参考
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    接口参考
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../interfaces/cli-reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI 命令参考
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../interfaces/action-log-and-errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    动作日志与错误码
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../interfaces/transport-and-workcell/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    转运系统与工作站编排
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../instruments/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    仪器目录
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    仪器目录
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../instruments/liquid-and-plate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    移液、化合物与微孔板设备
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../instruments/nucleic-acid-and-cell/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    核酸、细胞与磁珠设备
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../instruments/analytical-and-protein/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    分析、合成、物化与蛋白表征设备
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../instruments/transport-and-arms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    转运平台与机械臂
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    开发指南
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    开发指南
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../add-an-instrument/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    新增仪器仿真内核
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../add-cli-and-mcp-adapter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI 适配器
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../authoring-scenarios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    编写场景与评分器
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    多仪器协同长链工作流
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    多仪器协同长链工作流
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        跨设备协同核心机制
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#official_ops-v1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        首批旗舰 official_ops 多仪器长链路整线任务（v1）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="首批旗舰 official_ops 多仪器长链路整线任务（v1）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-official_ops_workcell_hts_assay_v1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 高通量微孔板筛选全链路（official_ops_workcell_hts_assay_v1）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-dna-official_ops_workcell_dna_qc_pipeline_v1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. DNA 合成到纯化测序质控整线（official_ops_workcell_dna_qc_pipeline_v1）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        运行与验收命令
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        其他多仪器参考产线
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        长链任务设计清单
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        后续整线扩展方向
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        相关文档
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../custom-3d-assets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    自定义 3D 资产与可动部件
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    面板与回放
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    面板与回放
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../panel-and-replay/web-panel-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3D Web 面板使用指南
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../panel-and-replay/replay-studio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    回放工作室使用指南
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../panel-and-replay/panel-http-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    面板 HTTP API 参考
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    质量与贡献
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    质量与贡献
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quality-and-contributing/testing-and-gates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    测试体系与质量门禁
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quality-and-contributing/versioning-and-compat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    任务版本升级与历史兼容
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quality-and-contributing/faq-and-troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    常见问题与排查手册
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        跨设备协同核心机制
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#official_ops-v1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        首批旗舰 official_ops 多仪器长链路整线任务（v1）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="首批旗舰 official_ops 多仪器长链路整线任务（v1）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-official_ops_workcell_hts_assay_v1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 高通量微孔板筛选全链路（official_ops_workcell_hts_assay_v1）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-dna-official_ops_workcell_dna_qc_pipeline_v1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. DNA 合成到纯化测序质控整线（official_ops_workcell_dna_qc_pipeline_v1）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        运行与验收命令
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        其他多仪器参考产线
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        长链任务设计清单
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        后续整线扩展方向
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        相关文档
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="_1">多仪器协同长链工作流<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
+<p>自动化湿实验通常跨越多台仪器完成移液、混匀、热封、温育、去膜、纯化、定量、片段分析与测序。LabDojo 用统一的样品谱系（Sample Lineage）、全局仿真时钟（<code>clock = "integrated"</code>）、端口互锁和规范 JSONL 回放，将多台 <code>official_ops</code> 仪器组成端到端工作站任务。</p>
+<h2 id="_2">跨设备协同核心机制<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<pre class="mermaid"><code>flowchart LR
+    LH["移液与声学点样&lt;br/&gt;(Opentrons Flex / Echo 650)"] --&gt; |"PF400 机械臂转运"| SEAL["混匀 / 热封 / 撕膜&lt;br/&gt;(BioShake / a4S / XPeel)"]
+    SEAL --&gt; |"端口互锁交接"| PROC["温育 / 合成 / 磁珠纯化&lt;br/&gt;(CellXpert / MerMade / KingFisher)"]
+    PROC --&gt; |"共享微孔板与时钟"| READ["检测与测序质控&lt;br/&gt;(CLARIOstar / Qubit / Agilent 5400 / SeqStudio)"]
+    READ --&gt; |"公开观测闭环"| DECIDE["智能体动态决策&lt;br/&gt;(筛选 / 复核 / 提交)"]</code></pre>
+<p>长链整线任务依赖五项跨设备一致性约束：</p>
+<ol>
+<li><strong>统一样品谱系（Sample Lineage）</strong>：分液、声学点样、混匀、洗脱与转运的来源孔位、体积守恒和组分演化按 <code>16_lineage.toml</code> 持续记录，下游读数直接源自上游物理操作后的样品状态。</li>
+<li><strong>端口互锁串联</strong>：上游完成并满足出板条件（例如夹具解锁、舱门或抽屉开启、热封完成）且下游接收端口开启空闲时，转运臂才允许搬运微孔板或管条。</li>
+<li><strong>全局单时钟与连续演化</strong>：多台仪器共享同一时间轴，在温育、合成、电泳或静置期间，孔内蒸发、混合状态、荧光结合动力学与热历史同步积分。</li>
+<li><strong>公开状态驱动容错与开机准备</strong>：智能体必须依据 <code>describe</code>、<code>read</code> 和作业回执完成各站开机校验、预热、灌注、检漏、补水与故障恢复（<code>recover</code>），不能读取隐藏真值。</li>
+<li><strong>单一 JSONL 日志与严格回放</strong>：整条长链的所有动作均写入同一份规范 JSONL 日志，离线评分启用 <code>strict_replay=True</code>，从初始种子逐条重放核对公开回执与物理终点。</li>
+</ol>
+<h2 id="official_ops-v1">首批旗舰 <code>official_ops</code> 多仪器长链路整线任务（v1）<a class="headerlink" href="#official_ops-v1" title="Permanent link">&para;</a></h2>
+<p>LabDojo 首批提供两套端到端 <code>official_ops</code> 整线工作站场景，均位于 <code>labdojo/cli/scenarios/</code>，由 <code>labdojo/evaluation/official_ops_workcell_longchain_eval.py</code> 与专项门禁 <code>labdojo/tests/validate_official_ops_workcell_longchain_eval.py</code> 保护，并与 已登记 <code>official_ops</code> CLI 适配器一同索引（单机目录标签与验证边界见 <a href="../../instruments/">仪器目录总览</a>）。</p>
+<h3 id="1-official_ops_workcell_hts_assay_v1">1. 高通量微孔板筛选全链路（<code>official_ops_workcell_hts_assay_v1</code>）<a class="headerlink" href="#1-official_ops_workcell_hts_assay_v1" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>场景与布局</strong>：<code>labdojo/cli/scenarios/official_ops_workcell_hts_assay_v1.toml</code>、<code>labdojo/cli/layouts/official_ops_workcell_hts_assay_v1.toml</code></li>
+<li><strong>串联设备（7 台 <code>official_ops</code> 仪器 + 1 台 <code>plate_mover</code>）</strong>：<code>echo</code>（<code>acoustic_dispenser</code>）、<code>flex</code>（<code>liquid_handler</code>）、<code>shaker</code>（<code>plate_shaker</code>）、<code>sealer</code>（<code>plate_sealer</code>）、<code>inc</code>（<code>plate_incubator</code>）、<code>peeler</code>（<code>plate_peeler</code>）、<code>reader</code>（<code>absorbance_reader</code>）与 <code>arm</code>（<code>plate_mover</code>）。</li>
+<li><strong>端到端工艺与物理因果链</strong>：</li>
+<li><code>echo</code> 完成换能器回零、耦合水脱气与 <code>survey</code> 筛查，从 <code>src-384pp</code> 排除吸湿孔和低液面孔，仅从合格源孔 <code>A1</code> 向 <code>dst-384</code>（<code>B1/B2/B3</code>）进行 25/50/100 nL 梯度声学点样，并校验 <code>Sample Lineage</code> 体积守恒。</li>
+<li><code>flex</code> 在闭门、龙门回零和台面校准后，用两支独立新枪头将 <code>plate-1</code> 上 <code>A4</code> 染料移至反应孔 <code>B1</code>、将 <code>C1</code> 空白缓冲液移至对照孔 <code>B2</code>，再进入待机。跳过台面校准会造成真实移液欠量，跨 5 站传导后导致下游 <code>reader</code> 测得的 <code>B1</code> 吸光度偏移；复用脏枪头则会把染料带入 <code>B2</code> 污染空白对照。</li>
+<li><code>arm</code> 将同一块 <code>plate-1</code> 依次送入 <code>shaker</code>（回零、锁夹具、800 rpm 混匀 120 s、松夹具）、<code>sealer</code>（175 C 预热压板后热封防蒸发）、<code>inc</code>（检水盘、补水、37.0 C 与 5.0% CO2 平衡至 &gt;= 90% RH 后温育 1800 s）、<code>peeler</code>（检查并推进胶带去膜）和 <code>reader</code>（光路自检、暗电流校准、Z 轴自动对焦后读取 450 nm 吸光度与 485/520 nm 荧光）。</li>
+<li>跳过 <code>shaker</code> 回零会在孔壁留下偏心挂液，后续经热封和撕膜带走部分液体并压低最终吸光度；冷压板封膜、温育箱缺水盘或读板跳过暗电流校准与对焦同样会在对应物理门禁（<code>H1..H5</code>）触发失败。</li>
+</ul>
+<h3 id="2-dna-official_ops_workcell_dna_qc_pipeline_v1">2. DNA 合成到纯化测序质控整线（<code>official_ops_workcell_dna_qc_pipeline_v1</code>）<a class="headerlink" href="#2-dna-official_ops_workcell_dna_qc_pipeline_v1" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>场景与布局</strong>：<code>labdojo/cli/scenarios/official_ops_workcell_dna_qc_pipeline_v1.toml</code>、<code>labdojo/cli/layouts/official_ops_workcell_dna_qc_pipeline_v1.toml</code></li>
+<li><strong>串联设备（5 台 <code>official_ops</code> 仪器 + 1 台 <code>plate_mover</code>，共享 <code>DnaChainWorkcell</code> 与 <code>time_model = 2</code>）</strong>：<code>mermade</code>（<code>mermade_192e</code>）、<code>bead</code>（<code>kingfisher_flex</code>）、<code>qubit</code>（<code>qubit_flex</code>）、<code>fa</code>（<code>agilent_5400</code>）、<code>seqstudio</code>（<code>seqstudio</code>）与 <code>arm</code>（<code>plate_mover</code>）。</li>
+<li><strong>端到端工艺与三级质控漏斗</strong>：</li>
+<li><code>mermade</code> 装入左右柱板后完成试剂管路灌注、歧管冲洗与双板真空检漏，筛出气密合格柱板合成 20 nt 引物并切割脱盐交付至工作站 <code>primer_f</code> 储液；盲选泄漏柱板会直接拉低 <code>primer_f</code> 全长纯度。</li>
+<li><code>bead</code> 完成 96 深孔磁头与梳套校验、65.0 C 洗脱块预热后执行 <code>bind</code>、<code>wash</code>、<code>elute</code> 纯化至 <code>bead-elution</code>；跳过校验与预热会导致真实洗脱回收率跌破门禁。</li>
+<li><code>arm</code> 将 8 联管 <code>strip-1</code> 搬入 <code>qubit</code>，在 <code>1X dsDNA HS</code> 方法下完成光学校验、&gt;= 120 s 孵育与两点标定后定量 <code>C1..F1</code>（对应克隆 <code>A1..D1</code>），筛出 &gt;= 10.0 ng/uL 样本；孵育不足会导致染料结合不充分，使合格克隆 <code>A1</code> 被误判为低浓度。</li>
+<li><code>arm</code> 将 96 孔板 <code>plate-1</code> 先送入 <code>fa</code>（装 <code>DNF-477</code> 胶、毛细管冲洗、调理、光学校验后分析 <code>A1..D1</code> 与梯标 <code>H12</code>），识别 300 至 600 bp 扩增子（筛除 850 bp 错长克隆 <code>C1</code>），随后把<strong>同一块 <code>plate-1</code></strong>直接从 <code>fa.sample_drawer</code> 转运至 <code>seqstudio.sample_tray</code>，装隔垫与卡盒、完成聚合物灌注、空间校准与 60.0 C 温箱预热后执行 Sanger 测序（筛除低浓度 <code>B1</code> 与引物残余导致混峰的 <code>D1</code>）。</li>
+<li>门禁 <code>D1..D5</code> 联合核验五站时序准备、上游纯度与回收率、三站逐孔测量精度，以及最终跨设备三级交集 <code>final_qualified_clones = ["A1"]</code>。</li>
+</ul>
+<h3 id="_3">运行与验收命令<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># 运行两套长链路整线门禁（含 13 项跨设备负向物理陷阱与 6 项 E10 自变异）</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nv">PYTHONPATH</span><span class="o">=</span>.<span class="w"> </span>.venv/bin/python<span class="w"> </span>-B<span class="w"> </span>-m<span class="w"> </span>labdojo.tests.validate_official_ops_workcell_longchain_eval
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="c1"># 运行 已登记 official_ops 适配器评测矩阵与回放预算门禁</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="nv">PYTHONPATH</span><span class="o">=</span>.<span class="w"> </span>.venv/bin/python<span class="w"> </span>-B<span class="w"> </span>-m<span class="w"> </span>labdojo.tests.validate_official_ops_eval_matrix
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="nv">PYTHONPATH</span><span class="o">=</span>.<span class="w"> </span>.venv/bin/python<span class="w"> </span>-B<span class="w"> </span>-m<span class="w"> </span>labdojo.tests.validate_official_ops_replay_and_budget_gate
+</code></pre></div>
+<h2 id="_4">其他多仪器参考产线<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<p>仓库中还保留以下面向特定工作站机制的跨设备布局与测试模块：</p>
+<table>
+<thead>
+<tr>
+<th>工作站 / 产线</th>
+<th>布局与核心模块</th>
+<th>覆盖能力</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>通用多板自动化工作站</td>
+<td><code>multi_plate_workcell.toml</code>、<code>validate_multi_plate_workcell.py</code></td>
+<td>多微孔板在移液、摇床、离心、酶标仪与储板塔间的并发转运与时间窗口协同</td>
+</tr>
+<tr>
+<td>DNA 自动化基础产线</td>
+<td><code>dna_core_workcell.toml</code>、<code>dna_chain_query_workcell.toml</code>、<code>dna_chain_workcell.py</code></td>
+<td>DNA 合成、定量（Qubit）、片段分析、测序（SeqStudio）与冷库（StoreX）基础联调</td>
+</tr>
+<tr>
+<td>蛋白纯化与表征产线</td>
+<td><code>protein_sec_workcell.toml</code>、<code>protein_bli_workcell.toml</code>、<code>protein_nanodsf_workcell.toml</code></td>
+<td>SEC 纯化收集馏分、BLI 亲和力测定与 nanoDSF 热稳定性表征</td>
+</tr>
+<tr>
+<td>显色与细胞培养时间窗口工作站</td>
+<td><code>tmb_time_window_workcell.toml</code>、<code>culture_time_window_workcell.toml</code></td>
+<td>强时间敏感反应下的并发调度、转运延迟补偿与窗口内读数</td>
+</tr>
+<tr>
+<td>磁悬浮 / 导轨多板转运产线</td>
+<td><code>maglev_line_multi_plate_dev.toml</code>、<code>pf400_multi_plate_dev.toml</code>、<code>planar_motor_multi_plate_dev.toml</code></td>
+<td>高通量机械臂、平面电机与磁悬浮导轨多板并行路由</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_5">长链任务设计清单<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<p>新增跨设备长链场景时，按以下清单逐项核对：</p>
+<ul>
+<li><strong>物理因果闭合</strong>：上游步骤的误差（移液欠量、脏枪头污染、偏心挂液、冷封漏气、孵育不足、毛细管未冲洗）真实传递到下游测量终点，使非盲检门禁可以独立拦截。</li>
+<li><strong>预算与时序合理</strong>：时间、动作和搬运预算留有合理余量，但要求按物理前置顺序完成开机、校准、转运和终态待机。</li>
+<li><strong>支持无副作用预检</strong>：复杂编排可用 <code>batch --dry-run --text ...</code> 校验跨设备命令序列而不修改任何设备状态。</li>
+<li><strong>全套门禁通过</strong>：同时通过 <code>validate_official_ops_workcell_longchain_eval</code>、<code>validate_official_ops_eval_matrix</code>、<code>validate_official_ops_replay_and_budget_gate</code>、<code>validate_cli_visibility</code> 与 <code>validate_panel_official_ops_scenario_layouts</code>。</li>
+</ul>
+<h2 id="_6">后续整线扩展方向<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
+<p>在首批 HTS 微孔板筛选与 DNA 合成到测序质控两套整线落地之后，后续计划继续扩展两类整线评测任务：</p>
+<ol>
+<li><strong>蛋白工程表征一体化工作流</strong>：串联蛋白前处理、SEC 峰切割收集、BLI 动力学拟合与 nanoDSF 熔解温度筛选，在有限耗材与时间预算内完成候选体决策。</li>
+<li><strong>合成化学与分析质控联用工作线</strong>：融合平行反应站、微波/自动合成、HPLC/GC/LC-MS 质控进样与热分析/水分测定，评估安全互锁、在线标定与故障恢复策略。</li>
+</ol>
+<h2 id="_7">相关文档<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../../interfaces/transport-and-workcell/">转运系统与工作站编排</a></li>
+<li><a href="../authoring-scenarios/">编写场景、参考流程与非盲检评分器</a></li>
+<li><a href="../../panel-and-replay/web-panel-guide/">3D Web 面板使用指南</a></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.sections", "navigation.indexes", "navigation.top", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../assets/javascripts/wiki_lightbox.js"></script>
+      
+    
+  </body>
+</html>

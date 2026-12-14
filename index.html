@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LabDojo: Foundry-Scale Wet Labs for AI Agents</title>
+  <meta name="description" content="LabDojo catalog of wet-lab instruments and transport platforms, registered official_ops CLI modes, and deterministic replay workflows for AI agents.">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="assets/site-shell.css">
+  <link rel="stylesheet" href="assets/site.css">
+  <script type="importmap">{"imports":{"three":"./assets/workcell-3d/panel/vendor/three/build/three.module.min.js"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="skip">Skip to main content</a>
+
+  <nav class="site-nav" aria-label="Primary">
+    <div class="nav-inner">
+      <a class="wordmark" href="#top"><img src="assets/labdojo-lockup.png" width="1376" height="372" alt="LabDojo"></a>
+      <ul class="nav-links">
+        <li><a href="#instruments" data-i18n="nav_instruments">Instruments</a></li>
+        <li><a href="#pipelines" data-i18n="nav_pipelines">Pipelines &amp; CLI</a></li>
+        <li><a href="#architecture" data-i18n="nav_workcells">Workcells</a></li>
+        <li><a href="replays.html" data-replay-link="replays.html" data-i18n="nav_replays">Replays</a></li>
+        <li><a href="docs/" data-wiki-link="docs/" data-i18n="nav_docs">Docs</a></li>
+      </ul>
+      <div class="nav-right">
+        <button type="button" class="lang-toggle" id="lang-toggle" aria-label="Switch to Chinese" data-i18n-label="switch_language">
+          <span class="lang-opt is-active" data-lang-label="en" aria-hidden="true">EN</span>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <span class="lang-opt" data-lang-label="zh" aria-hidden="true">中文</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main-content">
+    <header id="top" class="hero">
+      <div id="instrument-field" class="instrument-field">
+        <section class="device-zone zone-north" aria-labelledby="north-heading" data-field-group="analytical-and-protein">
+          <h2 class="sr-only" id="north-heading" data-i18n="cat_analytical">Analytical &amp; Protein</h2>
+          <div class="zone-devices"></div>
+        </section>
+        <section class="device-zone zone-west" aria-labelledby="west-heading" data-field-group="liquid-and-plate">
+          <h2 class="sr-only" id="west-heading" data-i18n="cat_liquid">Liquid &amp; Plate</h2>
+          <div class="zone-devices"></div>
+        </section>
+        <section class="device-zone zone-east" aria-labelledby="east-heading" data-field-group="nucleic-acid-and-cell">
+          <h2 class="sr-only" id="east-heading" data-i18n="cat_nucleic">Nucleic Acid &amp; Cell</h2>
+          <div class="zone-devices"></div>
+        </section>
+        <section class="device-zone zone-south" aria-labelledby="south-heading" data-field-group="transport-and-arms">
+          <h2 class="sr-only" id="south-heading" data-i18n="cat_transport">Transport &amp; Arms</h2>
+          <div class="zone-devices"></div>
+        </section>
+
+        <div class="field-hub">
+          <div class="field-wordmark"><img src="assets/labdojo-lockup.png" width="1376" height="372" alt="LabDojo"></div>
+          <h1 class="home-title">
+            <span data-i18n="hero_line1">Foundry-scale wet labs</span>
+            <span data-i18n="hero_line2">for AI agent training and evaluation</span>
+          </h1>
+          <dl class="field-inventory" hidden>
+            <div data-i18n-title="field_instruments_help" title="Formal catalog entries across implemented behavior models, base definitions, and preview or catalog-only entries. Not all entries are live-runnable.">
+              <dt data-i18n="field_instruments">Catalog entries</dt>
+              <dd data-field-metric="instruments_total"></dd>
+            </div>
+            <div data-i18n-title="field_cli_modes_help" title="Catalog entries with a registered official_ops CLI device mode. Registration reflects declared adapters, not full live verification.">
+              <dt data-i18n="field_cli_modes">CLI modes</dt>
+              <dd data-field-metric="official_ops_registered_total"></dd>
+            </div>
+            <div data-i18n-title="field_actions_help" title="Registered device actions declared under official_ops, such as purge, seal, and dispense.">
+              <dt data-i18n="field_actions">Registered actions</dt>
+              <dd data-field-metric="official_ops_actions_total"></dd>
+            </div>
+          </dl>
+          <div class="field-actions">
+            <a class="field-primary" id="replay-open" href="replays.html#replay=tab=foundry_optics&amp;step=1&amp;t=0" data-replay-link="replays.html#replay=tab=foundry_optics&amp;step=1&amp;t=0" data-i18n="replay_open">Watch a recorded run</a>
+          </div>
+        </div>
+        <span id="instrument-tooltip" class="field-tooltip" hidden></span>
+      </div>
+
+      <dialog id="recorded-run" class="recorded-run" aria-labelledby="replay-heading">
+        <div class="replay-heading">
+          <div>
+            <h2 id="replay-heading" data-i18n="replay_heading">Recorded runs</h2>
+            <p data-i18n="replay_subtitle">Inert beads · Blind simulation · gpt-6.2-sol</p>
+          </div>
+          <button type="button" id="replay-close" class="replay-close">
+            <span aria-hidden="true">×</span><span class="sr-only" data-i18n="close_btn">Close</span>
+          </button>
+        </div>
+        <label for="replay-run" class="sr-only" data-i18n="replay_choose">Choose a recorded run</label>
+        <select id="replay-run" disabled>
+          <option data-i18n="replay_loading">Loading records</option>
+        </select>
+        <p id="replay-summary"></p>
+        <div class="replay-current" aria-live="polite" aria-atomic="true">
+          <div class="replay-meta"><span id="replay-actor"></span><span id="replay-time"></span></div>
+          <h3 id="replay-step"></h3>
+          <p id="replay-detail"></p>
+          <code id="replay-tool"></code>
+          <ul id="replay-locations" class="replay-locations" hidden></ul>
+        </div>
+        <div class="replay-rail">
+          <ol id="replay-timeline" class="replay-timeline"></ol>
+          <div class="replay-controls">
+            <button type="button" id="replay-prev" disabled><span aria-hidden="true">‹</span><span class="sr-only" data-i18n="replay_prev">Previous step</span></button>
+            <button type="button" id="replay-play" class="replay-play" disabled data-i18n="replay_play">Play</button>
+            <button type="button" id="replay-next" disabled><span aria-hidden="true">›</span><span class="sr-only" data-i18n="replay_next">Next step</span></button>
+          </div>
+        </div>
+        <p class="replay-caption" data-i18n="replay_caption">Task tools and public observations. The final check is separate from the model’s submission.</p>
+      </dialog>
+    </header>
+
+    <section class="decision" id="decision" aria-labelledby="decision-title">
+      <div class="container">
+        <div class="how-header">
+          <div>
+            <h2 id="decision-title" data-i18n="dc_title">How an agent runs a wet experiment</h2>
+            <p class="section-note" data-i18n="dc_goal">LabDojo tracks the same sample across instruments. The agent uses each reading to choose its next action.</p>
+          </div>
+          <a href="replays.html" data-replay-link="replays.html">
+            <span data-i18n="dc_replay">Watch a replay</span> <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <div class="how-map">
+          <div class="how-exchange">
+            <div class="how-agent">
+              <img src="assets/how-it-works/agent.svg" width="180" height="180" alt="">
+              <strong data-i18n="dc_agent">Agent</strong>
+            </div>
+            <div class="how-signals">
+              <span data-i18n="dc_command">CLI / MCP commands</span>
+              <span data-i18n="dc_observe">Observations</span>
+            </div>
+            <img src="assets/labdojo-lockup.png" width="1376" height="372" alt="LabDojo">
+          </div>
+          <svg class="how-fan" aria-hidden="true" viewBox="0 0 150 480" preserveAspectRatio="none">
+            <path fill="none" stroke="#91afe3" stroke-width="1.35"
+                  d="M0 240C76 240 62 60 145 60 M0 240C76 240 62 180 145 180
+                     M0 240C76 240 62 300 145 300 M0 240C76 240 62 420 145 420"/>
+            <g fill="#5279bd">
+              <circle cx="145" cy="60" r="3.4"/><circle cx="145" cy="180" r="3.4"/>
+              <circle cx="145" cy="300" r="3.4"/><circle cx="145" cy="420" r="3.4"/>
+            </g>
+          </svg>
+          <ul class="how-layers">
+            <li>
+              <img src="assets/how-it-works/routing.svg" width="80" height="80" alt="">
+              <div>
+                <h3 data-i18n="dc_routing">Workcell orchestration</h3>
+                <p data-i18n="dc_routing_note">Schedule jobs and route samples.</p>
+              </div>
+            </li>
+            <li>
+              <img src="assets/how-it-works/instrument.svg" width="80" height="80" alt="">
+              <div>
+                <h3 data-i18n="dc_instrument">Instrument modeling</h3>
+                <p data-i18n="dc_instrument_note">Model device behavior, errors and faults.</p>
+              </div>
+            </li>
+            <li>
+              <img src="assets/how-it-works/dynamics.svg" width="80" height="80" alt="">
+              <div>
+                <h3 data-i18n="dc_dynamics">Sample dynamics</h3>
+                <p data-i18n="dc_dynamics_note">Simulate physical, chemical and biological changes.</p>
+              </div>
+            </li>
+            <li>
+              <img src="assets/how-it-works/composition.svg" width="80" height="80" alt="">
+              <div>
+                <h3 data-i18n="dc_composition">Sample composition</h3>
+                <p data-i18n="dc_composition_note">Track liquids, particles, nucleic acids, proteins and cells.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="instruments" class="section section-wall" aria-labelledby="instruments-heading">
+      <div class="container">
+        <div class="wall-head">
+          <h2 id="instruments-heading" class="section-title" data-reveal>
+            <span data-i18n="wall_title">Instrument catalog</span>
+          </h2>
+          <p id="catalog-breakdown" hidden></p>
+        </div>
+
+        <div class="wall-controls" data-reveal style="--delay:120ms">
+          <div class="cat-tabs" id="category-tabs" role="tablist" aria-label="Instrument categories">
+            <button type="button" role="tab" class="cat-tab is-active" aria-selected="true" data-category="all" tabindex="0">
+              <span data-i18n="cat_all">All</span> <span class="cat-count" id="count-all"></span>
+            </button>
+            <button type="button" role="tab" class="cat-tab" aria-selected="false" data-category="workcell-lines" tabindex="-1">
+              <span data-i18n="cat_workcells">Workcell Lines</span>
+            </button>
+            <button type="button" role="tab" class="cat-tab" aria-selected="false" data-category="liquid-and-plate" tabindex="-1">
+              <span data-i18n="cat_liquid">Liquid &amp; Plate</span>
+            </button>
+            <button type="button" role="tab" class="cat-tab" aria-selected="false" data-category="nucleic-acid-and-cell" tabindex="-1">
+              <span data-i18n="cat_nucleic">Nucleic Acid &amp; Cell</span>
+            </button>
+            <button type="button" role="tab" class="cat-tab" aria-selected="false" data-category="analytical-and-protein" tabindex="-1">
+              <span data-i18n="cat_analytical">Analytical &amp; Protein</span>
+            </button>
+            <button type="button" role="tab" class="cat-tab" aria-selected="false" data-category="transport-and-arms" tabindex="-1">
+              <span data-i18n="cat_transport">Arms &amp; Storage</span>
+            </button>
+            <button type="button" role="tab" class="cat-tab" aria-selected="false" data-category="labware-and-carriers" tabindex="-1">
+              <span data-i18n="cat_labware">Labware &amp; Carriers</span>
+            </button>
+          </div>
+
+          <div class="search-wrap">
+            <label class="sr-only" for="instrument-search" data-i18n="search_label">Filter instruments</label>
+            <input
+              id="instrument-search"
+              class="search-input"
+              type="search"
+              autocomplete="off"
+              placeholder="Search catalog instruments..."
+              data-i18n-placeholder="search_placeholder"
+            >
+            <span class="search-status" id="instrument-count" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <div id="instrument-grid" class="instrument-grid" aria-live="polite">
+          <noscript>
+            <p class="noscript-note">Enable JavaScript to browse and filter the instrument catalog, or visit the <a href="docs/instruments/">full instrument catalog in the Wiki</a>.</p>
+          </noscript>
+        </div>
+      </div>
+    </section>
+
+    <section id="pipelines" class="section section-band" aria-labelledby="band-heading">
+      <div class="container">
+        <div class="band-head">
+          <h2 id="band-heading" class="section-title" data-reveal>
+            <span data-i18n="band_title">Multi-instrument loops, one CLI.</span>
+          </h2>
+          <p class="section-note" data-reveal style="--delay:70ms" data-i18n="band_sub">
+            Port interlocks, shared sample lineage, and a common simulation clock link every step of a multi-instrument run. The CLI reports each action as a JSON receipt.
+          </p>
+        </div>
+
+        <div class="band-grid">
+          <div class="pipelines-col">
+            <div id="pipeline-list" class="pipeline-list"></div>
+            <div class="pipeline-footer" data-reveal>
+              <a class="link-inline" href="#architecture" data-i18n="workcell_gallery_link">Explore 3D layouts</a>
+              <a class="link-inline" href="docs/developer-guides/multi-instrument-workflows/" data-wiki-link="docs/developer-guides/multi-instrument-workflows/" data-i18n="pipelines_doc_link">
+                Read multi-instrument workflow guide
+              </a>
+            </div>
+          </div>
+
+          <div id="cli" class="workbench-col" data-reveal style="--delay:90ms">
+            <div class="workbench" data-ui>
+              <div class="wb-bar">
+                <div class="wb-devices" id="wb-devices" role="group" aria-label="Representative instruments">
+                  <button type="button" class="wb-dev is-active" data-wb-device="reader">reader</button>
+                  <button type="button" class="wb-dev" data-wb-device="shaker">shaker</button>
+                  <button type="button" class="wb-dev" data-wb-device="gridion">gridion</button>
+                </div>
+                <div class="wb-modes" id="wb-modes" role="tablist" aria-label="CLI examples">
+                  <button type="button" role="tab" class="wb-mode is-active" aria-selected="true" data-wb-mode="cli" tabindex="0">CLI</button>
+                  <button type="button" role="tab" class="wb-mode" aria-selected="false" data-wb-mode="replay" tabindex="-1" data-i18n="wb_replay_tab">Strict Replay</button>
+                </div>
+              </div>
+
+              <div class="wb-meta">
+                <span id="wb-scenario-label" class="wb-scenario">official_ops_absorbance_reader_qc_v1</span>
+                <button type="button" class="wb-copy" id="wb-copy-btn" data-i18n="copy_btn">Copy command</button>
+              </div>
+
+              <div class="wb-body">
+                <pre class="wb-cmd"><code id="wb-command">$ labdojo call reader self_test_optics --duration_s 45 --request-id req-reader-801 --json</code></pre>
+                <pre class="wb-out"><code id="wb-output">{
+  "ok": true,
+  "device": "reader",
+  "action": "self_test_optics",
+  "request_id": "req-reader-801"
+}</code></pre>
+              </div>
+            </div>
+
+            <div class="wb-links">
+              <a class="link-inline" href="docs/interfaces/cli-reference/" data-wiki-link="docs/interfaces/cli-reference/" data-i18n="wb_cli_doc">CLI Reference</a>
+              <a class="link-inline" href="docs/interfaces/action-log-and-errors/" data-wiki-link="docs/interfaces/action-log-and-errors/" data-i18n="wb_log_doc">Action Log &amp; Errors</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="architecture" class="section section-arch" aria-labelledby="arch-heading">
+      <div class="container arch-grid">
+        <div class="arch-visual">
+          <h2 id="arch-heading" class="section-title" data-reveal>
+            <span data-i18n="arch_title">Automation lines and workstations</span>
+          </h2>
+          <p class="section-note" data-reveal style="--delay:60ms" data-i18n="arch_sub">
+            Choose a line or workstation to explore its layout in 3D.
+          </p>
+          <div id="workcell-gallery" class="workcell-gallery" data-reveal>
+            <button type="button" class="workcell-cover" data-open-assembly="maglev_line" aria-controls="workcell-inspection">
+              <img src="assets/workcells/maglev_line.webp" alt="" width="1600" height="900" loading="lazy" decoding="async">
+              <span class="workcell-cover-caption">
+                <strong data-i18n="workcell_maglev">Maglev Loop</strong>
+                <span class="workcell-open-label" data-i18n="workcell_open">Open 3D view</span>
+              </span>
+            </button>
+            <button type="button" class="workcell-cover" data-open-assembly="dna_rail_automation" aria-controls="workcell-inspection">
+              <img src="assets/workcells/dna_rail_automation.webp" alt="" width="1600" height="900" loading="lazy" decoding="async">
+              <span class="workcell-cover-caption">
+                <strong data-i18n="workcell_dna">DNA Rail Line</strong>
+                <span class="workcell-open-label" data-i18n="workcell_open">Open 3D view</span>
+              </span>
+            </button>
+            <button type="button" class="workcell-cover" data-open-assembly="l5_biofoundry_hall" data-workcell-card="l5_biofoundry_hall" aria-controls="workcell-inspection">
+              <img src="assets/workcells/l5_biofoundry_hall.webp" alt="" width="1600" height="1120" loading="lazy" decoding="async">
+              <span class="workcell-cover-caption">
+                <strong data-i18n="workcell_l5_hall">LabDojo Foundry One</strong>
+                <span class="workcell-open-label" data-i18n="workcell_open">Open 3D view</span>
+              </span>
+            </button>
+            <button type="button" class="workcell-cover" data-open-assembly="plate_analysis_cell" aria-controls="workcell-inspection">
+              <img src="assets/workcells/plate_analysis_cell.webp" alt="" width="1600" height="900" loading="lazy" decoding="async">
+              <span class="workcell-cover-caption">
+                <strong data-i18n="workcell_analysis">Microplate processing &amp; analysis</strong>
+                <span class="workcell-models" hidden data-i18n="analysis_inventory">Flex · a4S · KS 4000 · Cytomat 2 C-LIN · 5910 Ri · BioShake · XPeel · CLARIOstar Plus</span>
+                <span class="workcell-open-label" data-i18n="workcell_open">Open 3D view</span>
+              </span>
+            </button>
+            <button type="button" class="workcell-cover" data-open-assembly="screening_cell" aria-controls="workcell-inspection">
+              <img src="assets/workcells/screening_cell.webp" alt="" width="1600" height="900" loading="lazy" decoding="async">
+              <span class="workcell-cover-caption">
+                <strong data-i18n="workcell_screening">High-throughput screening</strong>
+                <span class="workcell-models" hidden>Opentrons Flex · Echo 650 · CellXpert C170i · XPeel · a4S · BioShake 3000 elm · CLARIOstar Plus</span>
+                <span class="workcell-open-label" data-i18n="workcell_open">Open 3D view</span>
+              </span>
+            </button>
+            <button type="button" class="workcell-cover" data-open-assembly="chromatography_cell" aria-controls="workcell-inspection">
+              <img src="assets/workcells/chromatography_cell.webp" alt="" width="1600" height="900" loading="lazy" decoding="async">
+              <span class="workcell-cover-caption">
+                <strong data-i18n="workcell_chromatography">Chromatography</strong>
+                <span class="workcell-models" hidden>Agilent 1260 Infinity III · 1290 Infinity II · 8890B GC · 8697</span>
+                <span class="workcell-open-label" data-i18n="workcell_open">Open 3D view</span>
+              </span>
+            </button>
+            <button type="button" class="workcell-cover" data-open-assembly="materials_cell" aria-controls="workcell-inspection">
+              <img src="assets/workcells/materials_cell.webp" alt="" width="1600" height="900" loading="lazy" decoding="async">
+              <span class="workcell-cover-caption">
+                <strong data-i18n="workcell_materials">Solid materials characterization</strong>
+                <span class="workcell-models" hidden>MiniFlex 600 · DSC 2500 · TGA 5500 · Quantos Q2 · MP70</span>
+                <span class="workcell-open-label" data-i18n="workcell_open">Open 3D view</span>
+              </span>
+            </button>
+            <button type="button" class="workcell-cover" data-open-assembly="plate_cell" aria-controls="workcell-inspection">
+              <img src="assets/workcells/plate_cell.webp" alt="" width="1600" height="900" loading="lazy" decoding="async">
+              <span class="workcell-cover-caption">
+                <strong data-i18n="workcell_plate">Plate handling</strong>
+                <span class="workcell-models" hidden>Multidrop Combi · BioTek 405 TS · BioShake 3000 elm</span>
+                <span class="workcell-open-label" data-i18n="workcell_open">Open 3D view</span>
+              </span>
+            </button>
+            <button type="button" class="workcell-cover" data-open-assembly="water_cell" aria-controls="workcell-inspection">
+              <img src="assets/workcells/water_cell.webp" alt="" width="1600" height="900" loading="lazy" decoding="async">
+              <span class="workcell-cover-caption">
+                <strong data-i18n="workcell_water">Water analysis</strong>
+                <span class="workcell-models" hidden>TOC-L · Dionex Integrion · ICPMS-2030 · OMNIS</span>
+                <span class="workcell-open-label" data-i18n="workcell_open">Open 3D view</span>
+              </span>
+            </button>
+            <button type="button" class="workcell-cover" data-open-assembly="optics_cell" aria-controls="workcell-inspection">
+              <img src="assets/workcells/optics_cell.webp" alt="" width="1600" height="900" loading="lazy" decoding="async">
+              <span class="workcell-cover-caption">
+                <strong data-i18n="workcell_optics">Optical characterization</strong>
+                <span class="workcell-models" hidden>Unchained Labs Stunner · BMG LABTECH CLARIOstar Plus</span>
+                <span class="workcell-open-label" data-i18n="workcell_open">Open 3D view</span>
+              </span>
+            </button>
+            <button type="button" class="workcell-cover" data-open-assembly="dispensing_cell" aria-controls="workcell-inspection">
+              <img src="assets/workcells/dispensing_cell.webp" alt="" width="1600" height="900" loading="lazy" decoding="async">
+              <span class="workcell-cover-caption">
+                <strong data-i18n="workcell_dispensing">Liquid handling</strong>
+                <span class="workcell-models" hidden>Plate hotel · Opentrons Flex · Multidrop Combi · RGB imager</span>
+                <span class="workcell-open-label" data-i18n="workcell_open">Open 3D view</span>
+              </span>
+            </button>
+          </div>
+          <figure id="workcell-inspection" class="arch-figure" data-view-state="idle" hidden>
+            <div class="workcell-toolbar">
+              <div class="workcell-selector" role="group" aria-label="Workcell" data-i18n-label="workcell_choose">
+                <button type="button" class="field-preview-control" data-assembly-choice="maglev_line" aria-pressed="true" data-i18n="workcell_maglev">Maglev Loop</button>
+                <button type="button" class="field-preview-control" data-assembly-choice="dna_rail_automation" aria-pressed="false" data-i18n="workcell_dna">DNA Rail Line</button>
+                <button type="button" class="field-preview-control" data-assembly-choice="l5_biofoundry_hall" aria-pressed="false" data-i18n="workcell_l5_hall">LabDojo Foundry One</button>
+                <button type="button" class="field-preview-control" data-assembly-choice="plate_analysis_cell" aria-pressed="false" data-i18n="workcell_analysis">Microplate processing &amp; analysis</button>
+                <button type="button" class="field-preview-control" data-assembly-choice="screening_cell" aria-pressed="false" data-i18n="workcell_screening">High-throughput screening</button>
+                <button type="button" class="field-preview-control" data-assembly-choice="chromatography_cell" aria-pressed="false" data-i18n="workcell_chromatography">Chromatography</button>
+                <button type="button" class="field-preview-control" data-assembly-choice="materials_cell" aria-pressed="false" data-i18n="workcell_materials">Solid materials characterization</button>
+                <button type="button" class="field-preview-control" data-assembly-choice="plate_cell" aria-pressed="false" data-i18n="workcell_plate">Plate handling</button>
+                <button type="button" class="field-preview-control" data-assembly-choice="water_cell" aria-pressed="false" data-i18n="workcell_water">Water analysis</button>
+                <button type="button" class="field-preview-control" data-assembly-choice="optics_cell" aria-pressed="false" data-i18n="workcell_optics">Optical characterization</button>
+                <button type="button" class="field-preview-control" data-assembly-choice="dispensing_cell" aria-pressed="false" data-i18n="workcell_dispensing">Liquid handling</button>
+              </div>
+              <label id="workcell-arm" hidden>
+                <span data-i18n="arm_sweep">PF400 shoulder</span>
+                <input type="range" min="-90" max="90" value="0" step="1" id="arm-angle">
+                <output for="arm-angle">0°</output>
+              </label>
+              <div class="workcell-controls" role="group" aria-label="View controls" data-i18n-label="workcell_view_controls">
+                <button type="button" class="field-preview-control" id="analysis-docks" data-view-action="docks" data-i18n="analysis_docks" aria-pressed="false" hidden>Dock view</button>
+                <button type="button" class="field-preview-control workcell-zoom" data-view-action="zoom-out" aria-label="Zoom out" data-i18n-label="workcell_zoom_out" disabled>−</button>
+                <button type="button" class="field-preview-control workcell-zoom" data-view-action="zoom-in" aria-label="Zoom in" data-i18n-label="workcell_zoom_in" disabled>+</button>
+                <button type="button" class="field-preview-control" data-view-action="reset" data-i18n="workcell_reset" disabled>Reset view</button>
+                <button type="button" class="field-preview-control" id="workcell-close" data-i18n="workcell_close" hidden>Close 3D</button>
+              </div>
+            </div>
+            <div class="workcell-viewport">
+              <img src="assets/workcells/maglev_line.webp" alt="Maglev Loop"
+                data-i18n-alt="workcell_maglev" width="1600" height="900" loading="lazy" decoding="async">
+              <canvas id="workcell-canvas" aria-label="Maglev Loop" data-i18n-label="workcell_maglev"
+                aria-describedby="workcell-status" role="img" tabindex="-1"></canvas>
+              <div id="dock-labels" aria-hidden="true" hidden></div>
+              <canvas id="workcell-l5-canvas" aria-label="LabDojo Foundry One" data-i18n-label="workcell_l5_hall"
+                aria-describedby="workcell-status" role="img" tabindex="-1" hidden></canvas>
+            </div>
+            <figcaption class="workcell-caption">
+              <div>
+                <p data-i18n="arch_caption">View mechanical motion and empty carriers on the selected line.</p>
+                <p id="workcell-inventory" hidden></p>
+                <p id="workcell-replay-note" class="re-arch-note" data-i18n="workcell_station_map_note" hidden>Highlighted stations match the recorded devices. Arm positions are illustrative.</p>
+                <p id="workcell-status" role="status"></p>
+              </div>
+              <div class="workcell-controls">
+                <div id="analysis-replays" hidden>
+                  <a class="field-preview-control" href="replays.html#replay=tab=schedule_two_plates&amp;view=occupancy&amp;step=16" data-replay-link="replays.html#replay=tab=schedule_two_plates&amp;view=occupancy&amp;step=16" data-i18n="analysis_schedule">Two-plate scheduling</a>
+                  <a class="field-preview-control" href="replays.html#replay=tab=device_fault_recovery&amp;view=occupancy&amp;step=7" data-replay-link="replays.html#replay=tab=device_fault_recovery&amp;view=occupancy&amp;step=7" data-i18n="analysis_fault">Fault recovery</a>
+                </div>
+                <a class="field-preview-control" id="screening-replay-link" href="replays.html#replay=tab=unknown_wide_range&amp;view=readings&amp;step=4" data-replay-link="replays.html#replay=tab=unknown_wide_range&amp;view=readings&amp;step=4" data-i18n="screening_wide_range" hidden>Wide-range readings</a>
+                <a class="field-preview-control" id="workcell-dispatch-link" href="replays.html#replay=tab=foundry_optics&amp;step=1&amp;t=0" data-replay-link="replays.html#replay=tab=foundry_optics&amp;step=1&amp;t=0" data-i18n="workcell_foundry_dispatch" hidden>179 steps · Colour QC</a>
+                <a class="field-preview-control" id="workcell-replay-link" href="replays.html#replay=tab=scale_pool" data-replay-link="replays.html#replay=tab=scale_pool" data-i18n="workcell_open_replay" hidden>Rule-based replay (4 zones)</a>
+                <button type="button" class="field-preview-control workcell-play" id="workcell-play" data-i18n="workcell_open">Open 3D view</button>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+
+        <section class="replay-entries" id="replay-entries" aria-labelledby="replay-entries-heading">
+          <div class="re-head">
+            <div>
+              <h3 id="replay-entries-heading" data-i18n="re_title">Curated experiment replays</h3>
+              <p class="re-intro" data-i18n="re_intro">Step through recorded simulations and compare public receipts, optical readings, plate states and device occupancy.</p>
+            </div>
+            <a class="re-all-cta" href="replays.html" data-replay-link="replays.html" data-i18n="re_open_all">Open replay workspace</a>
+          </div>
+
+          <div class="re-grid">
+            <a class="re-dispatch" href="replays.html#replay=tab=foundry_optics&amp;step=1&amp;t=0" data-replay-link="replays.html#replay=tab=foundry_optics&amp;step=1&amp;t=0">
+              <img src="assets/workcells/l5_biofoundry_hall.webp" alt="" width="1600" height="1120" loading="lazy" decoding="async">
+              <span class="re-dispatch-info">
+                <span class="re-badge" data-i18n="re_dispatch_badge">Gemini · Foundry One</span>
+                <strong data-i18n="re_dispatch_title">Which plates need another check?</strong>
+                <span data-i18n="re_dispatch_body">Follow eight plates through imaging and absorbance checks. See which results prompted Gemini to mix or recheck.</span>
+                <span class="re-dispatch-link"><span aria-hidden="true"></span><span data-i18n="re_dispatch_cta">111 instrument jobs · 60 arm transfers · 8 maglev legs</span></span>
+              </span>
+            </a>
+          </div>
+
+          <div class="re-grid">
+            <article class="re-card">
+              <div class="re-card-top">
+                <span class="re-badge" data-i18n="re_badge_recorded">Simulation replay</span>
+                <span class="re-seed">Seed 101</span>
+              </div>
+              <h4 class="re-card-title" data-i18n="re_c1_title">1. Closed-Loop Serial Dilution</h4>
+              <p class="re-card-body" data-i18n="re_c1_body">Calibrates Flex aspirate and dispense heights from a diagnostic 450 nm read, passing tolerance where the same-seed open-loop blind run fails.</p>
+              <dl class="re-facts">
+                <div><dt data-i18n="re_fact_devices">Devices</dt><dd>3</dd></div>
+                <div><dt data-i18n="re_fact_steps">Steps</dt><dd data-i18n="re_c1_steps">5 (vs 3 blind)</dd></div>
+                <div><dt data-i18n="re_fact_result">Public Result</dt><dd class="is-pass" data-i18n="re_c1_result">0.956 vs 0.000</dd></div>
+              </dl>
+              <div class="re-card-actions">
+                <a class="link-inline" href="replays.html#replay=tab=serial_dilution&amp;variant=adaptive&amp;view=readings&amp;step=3" data-replay-link="replays.html#replay=tab=serial_dilution&amp;variant=adaptive&amp;view=readings&amp;step=3" data-i18n="re_inspect_cta">Inspect replay</a>
+              </div>
+            </article>
+
+            <article class="re-card">
+              <div class="re-card-top">
+                <span class="re-badge" data-i18n="re_badge_recorded">Simulation replay</span>
+                <span class="re-seed">Seed 801</span>
+              </div>
+              <h4 class="re-card-title" data-i18n="re_c2_title">2. Two-Plate Multi-Device Scheduling</h4>
+              <p class="re-card-body" data-i18n="re_c2_body">P1 and P2 share seven devices. In the current simulation replay, P2 misses its read window. Compare the parallel steps on the timeline.</p>
+              <dl class="re-facts">
+                <div><dt data-i18n="re_fact_devices">Devices</dt><dd>7</dd></div>
+                <div><dt data-i18n="re_fact_steps">Steps</dt><dd>33</dd></div>
+                <div><dt data-i18n="re_fact_result">Public Result</dt><dd class="is-limited" data-i18n="re_c2_result">Result not reproduced</dd></div>
+              </dl>
+              <div class="re-card-actions">
+                <a class="link-inline" href="replays.html#replay=tab=schedule_two_plates&amp;view=occupancy&amp;step=16" data-replay-link="replays.html#replay=tab=schedule_two_plates&amp;view=occupancy&amp;step=16" data-i18n="re_inspect_cta">Inspect replay</a>
+              </div>
+            </article>
+
+            <article class="re-card">
+              <div class="re-card-top">
+                <span class="re-badge" data-i18n="re_badge_recorded">Simulation replay</span>
+                <span class="re-seed">Seed 904</span>
+              </div>
+              <h4 class="re-card-title" data-i18n="re_c3_title">3. Multi-Device Fault Recovery</h4>
+              <p class="re-card-body" data-i18n="re_c3_body">Detects a Step 7 rotor imbalance interlock halt across a 9-device workcell, runs public fault recovery, and finishes within tolerance.</p>
+              <dl class="re-facts">
+                <div><dt data-i18n="re_fact_devices">Devices</dt><dd>9</dd></div>
+                <div><dt data-i18n="re_fact_steps">Steps</dt><dd>14</dd></div>
+                <div><dt data-i18n="re_fact_result">Public Result</dt><dd class="is-pass" data-i18n="re_c3_result">0.986 Pass</dd></div>
+              </dl>
+              <div class="re-card-actions">
+                <a class="link-inline" href="replays.html#replay=tab=device_fault_recovery&amp;view=occupancy&amp;step=7" data-replay-link="replays.html#replay=tab=device_fault_recovery&amp;view=occupancy&amp;step=7" data-i18n="re_inspect_cta">Inspect replay</a>
+              </div>
+            </article>
+
+            <article class="re-card">
+              <div class="re-card-top">
+                <span class="re-badge" data-i18n="re_badge_recorded">Simulation replay</span>
+                <span class="re-seed">Seed 904</span>
+              </div>
+              <h4 class="re-card-title" data-i18n="re_c4_title">4. Wide-Range Quantification</h4>
+              <p class="re-card-body" data-i18n="re_c4_body">The run switches to fluorescence after the absorbance signal saturates. The archive preserves the readings but lacks the structured submission needed to reproduce the score.</p>
+              <dl class="re-facts">
+                <div><dt data-i18n="re_fact_devices">Devices</dt><dd>3</dd></div>
+                <div><dt data-i18n="re_fact_steps">Steps</dt><dd>9</dd></div>
+                <div><dt data-i18n="re_fact_result">Public Result</dt><dd class="is-limited" data-i18n="re_c4_result">Readings only</dd></div>
+              </dl>
+              <div class="re-card-actions">
+                <a class="link-inline" href="replays.html#replay=tab=unknown_wide_range&amp;view=readings&amp;step=4" data-replay-link="replays.html#replay=tab=unknown_wide_range&amp;view=readings&amp;step=4" data-i18n="re_inspect_cta">Inspect replay</a>
+              </div>
+            </article>
+          </div>
+
+          <div class="re-arch-banner">
+            <div class="re-arch-copy">
+              <span class="re-badge re-badge--arch" data-i18n="re_arch_badge">Rule-based simulation · LabDojo Foundry One</span>
+              <strong data-i18n="re_arch_title">Two policies across four work zones</strong>
+              <span class="re-arch-note" data-i18n="re_arch_body">Start with the same seed and compare two responses to an unexpected reading. Follow the recorded decisions and handoffs. The 3D motion illustrates those events.</span>
+            </div>
+            <a class="link-inline" href="replays.html#replay=tab=scale_pool" data-replay-link="replays.html#replay=tab=scale_pool" data-i18n="re_arch_cta">Compare both runs</a>
+          </div>
+
+          <div class="sample-links">
+            <button class="link-inline" id="inert-open" type="button" aria-haspopup="dialog" aria-controls="recorded-run" disabled data-i18n="inert_open">Inert beads · Compare two runs</button>
+            <a class="link-inline" href="docs/concepts/samples-and-clock/" data-wiki-link="docs/concepts/samples-and-clock/" data-i18n="sample_link">Samples and simulation clock</a>
+            <a class="link-inline" href="docs/getting-started/installation/" data-wiki-link="docs/getting-started/installation/" data-i18n="sample_setup_link">Access scope &amp; local setup</a>
+          </div>
+        </section>
+
+        <div class="arch-pillars">
+          <article class="pillar" data-reveal style="--delay:60ms">
+            <h3 data-i18n="pillar1_title">S0 / S1 / S2 Visibility Contract</h3>
+            <p data-i18n="pillar1_body">
+              Public manuals and operator readouts remain strictly isolated from hidden calibration drift, true stock volumes, and fault triggers. Automated anti-leakage checks run across every CLI receipt and evaluation artifact.
+            </p>
+            <a class="link-inline" href="docs/concepts/visibility-and-replay/" data-wiki-link="docs/concepts/visibility-and-replay/" data-i18n="pillar1_link">Visibility &amp; Replay Contract</a>
+          </article>
+
+          <article class="pillar" data-reveal style="--delay:130ms">
+            <h3 data-i18n="pillar2_title">Idempotent Execution &amp; Strict Replay</h3>
+            <p data-i18n="pillar2_body">
+              Use --request-id to avoid charging twice for a retry. Strict replay checks receipts against the frozen version. Each historical example shows what could be verified.
+            </p>
+            <a class="link-inline" href="docs/concepts/official-ops-model/" data-wiki-link="docs/concepts/official-ops-model/" data-i18n="pillar2_link">Official Ops Execution Model</a>
+          </article>
+
+          <article class="pillar" data-reveal style="--delay:200ms">
+            <h3 data-i18n="pillar3_title">3D Panel, Visual &amp; Real-Mesh Collision</h3>
+            <p data-i18n="pillar3_body">
+              Inspect live transfers and replay logs in the browser 3D panel, or enable PF400 fine_ops multi-view observation (software, wgpu, mujoco) and opt-in headless MuJoCo real-GLB collision checks.
+            </p>
+            <a class="link-inline" href="docs/interfaces/transport-and-workcell/" data-wiki-link="docs/interfaces/transport-and-workcell/" data-i18n="pillar3_link">Transport, Visual &amp; Collision Guide</a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <p class="footer-wordmark" data-reveal><img src="assets/labdojo-lockup-light.png" width="1376" height="372" alt="LabDojo"></p>
+          <p class="footer-desc" data-i18n="footer_desc">
+            Deterministic wet-lab workcell simulation, registered official_ops CLI modes, and strict replay verification for autonomous science agents.
+          </p>
+        </div>
+
+        <div class="footer-install" data-reveal style="--delay:80ms">
+          <p class="footer-heading" data-i18n="footer_install_title">Local setup (restricted access)</p>
+          <pre class="install-code"><code id="footer-install-cmd">pip install -e .
+# Optional real-GLB 3D visual / collision backends:
+pip install -e '.[visual-mujoco]'
+labdojo --help</code></pre>
+          <button type="button" class="btn-ghost-dark" id="copy-install-btn" data-i18n="copy_install">Copy commands</button>
+        </div>
+
+        <div class="footer-nav-col" data-reveal style="--delay:140ms">
+          <p class="footer-heading" data-i18n="footer_wiki_title">Documentation</p>
+          <ul class="footer-links">
+            <li><a href="docs/">English Developer Wiki</a></li>
+            <li><a href="docs/zh/">中文开发者文档</a></li>
+            <li><a href="docs/getting-started/installation/" data-wiki-link="docs/getting-started/installation/" data-i18n="footer_install_link">Access Scope &amp; Setup</a></li>
+            <li><a href="docs/concepts/architecture/" data-wiki-link="docs/concepts/architecture/" data-i18n="footer_arch_link">System Architecture</a></li>
+            <li><a href="docs/quality-and-contributing/testing-and-gates/" data-wiki-link="docs/quality-and-contributing/testing-and-gates/" data-i18n="footer_gates_link">Testing &amp; Validation Gates</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-meta" id="footer-release" data-i18n="footer_release">
+          Academic / non-commercial research preview (simulator source and task packs are restricted-access). Third-party instrument 3D models follow their upstream licenses (including CC BY-NC 4.0 for ChemLab-Assets and CC BY 4.0 for antoniocao/bio-lab-simready-101).
+        </p>
+        <p class="footer-meta">
+          <a href="#top" class="footer-top-link" data-i18n="back_to_top">Back to top</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="instrument-dialog" class="inst-dialog" closedby="any" aria-labelledby="dialog-title">
+    <div class="dialog-inner">
+      <div class="dialog-head">
+        <div>
+          <h3 id="dialog-title" class="dialog-title">Instrument</h3>
+          <p id="dialog-asset-meta" class="dialog-meta"></p>
+        </div>
+        <button type="button" class="dialog-close" id="dialog-close-btn" aria-label="Close instrument details" data-i18n="close_btn">Close</button>
+      </div>
+
+      <div class="dialog-grid">
+        <div class="dialog-media">
+          <div class="dialog-preview">
+            <img id="dialog-img" alt="" width="640" height="480">
+            <canvas id="instrument-motion-canvas" aria-hidden="true" hidden></canvas>
+          </div>
+          <div class="dialog-motion-controls">
+            <span id="instrument-motion-label" role="status" data-i18n="detail_static">Static view</span>
+            <button type="button" id="instrument-motion-toggle" class="field-preview-control"
+              data-i18n="detail_play" disabled>Play preview</button>
+          </div>
+        </div>
+        <div class="dialog-details">
+          <dl class="dialog-facts">
+            <div>
+              <dt data-i18n="dlg_instance">Scene instance</dt>
+              <dd><code id="dialog-instance"></code></dd>
+            </div>
+            <div>
+              <dt data-i18n="dlg_catalog_impl">Catalog behavior</dt>
+              <dd id="dialog-catalog-impl"></dd>
+            </div>
+            <div>
+              <dt data-i18n="dlg_status">CLI registration</dt>
+              <dd id="dialog-status"></dd>
+            </div>
+            <div>
+              <dt data-i18n="dlg_scenario">Primary scenario</dt>
+              <dd><code id="dialog-scenario"></code></dd>
+            </div>
+            <div id="dialog-appearance-fact" hidden>
+              <dt data-i18n="dlg_appearance">Website model</dt>
+              <dd id="dialog-appearance"></dd>
+            </div>
+            <div id="dialog-scenario-model-fact" hidden>
+              <dt data-i18n="dlg_scenario_model">Scenario reference model</dt>
+              <dd id="dialog-scenario-model"></dd>
+            </div>
+            <div>
+              <dt data-i18n="dlg_coverage">Verification boundary</dt>
+              <dd id="dialog-coverage"></dd>
+            </div>
+          </dl>
+
+          <div class="dialog-block">
+            <p class="dialog-subhead" data-i18n="dlg_caps">Static catalog capabilities</p>
+            <ul id="dialog-caps" class="cap-list"></ul>
+          </div>
+
+          <div class="dialog-block" id="dialog-cli-block">
+            <p class="dialog-subhead" data-i18n="dlg_cli">CLI inspection</p>
+            <pre class="dialog-code"><code id="dialog-cmd"></code></pre>
+          </div>
+
+          <div class="dialog-actions">
+            <button type="button" class="btn btn-primary" id="dialog-open-3d" data-i18n="workcell_open" hidden>Open 3D view</button>
+            <a id="dialog-wiki-link" class="btn btn-primary" href="docs/instruments/" data-i18n="dlg_wiki_cta">Open Wiki Specification</a>
+            <button type="button" class="btn-secondary" id="dialog-copy-cmd" data-i18n="copy_btn">Copy command</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module" src="assets/site.js"></script>
+</body>
+</html>

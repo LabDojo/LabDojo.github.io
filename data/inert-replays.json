@@ -1,0 +1,193 @@
+{
+  "runs": [
+    {
+      "seed": 541,
+      "title": {
+        "zh": "种子 541",
+        "en": "Seed 541"
+      },
+      "summary": {
+        "en": "The model chooses to shake the inert beads after an A2 reading of 0.0609 net OD. The separate A4 aliquot reads 0.1035 net OD.",
+        "zh": "A2 净 OD 为 0.0609，模型随后选择摇动惰性微珠。另取的 A4 分样净 OD 为 0.1035。"
+      },
+      "steps": [
+        {
+          "time": 13.095833,
+          "actor": "workcell",
+          "title": {
+            "zh": "从 A1 分样，读取 A2 和空白孔 A3",
+            "en": "Sample A1 and read A2 with blank A3"
+          },
+          "detail": {
+            "en": "The Flex prepares a fresh aliquot. At 450 nm on plate-1, A2 reads 0.0609 OD and the A3 water blank reads 0.0000 OD.",
+            "zh": "Flex 取一份新分样。在 plate-1 上以 450 nm 读取，A2 为 0.0609 OD，A3 水空白为 0.0000 OD。"
+          },
+          "assets": [
+            "liquid_handler",
+            "absorbance_reader"
+          ],
+          "locations": [
+            "flex.destination",
+            "reader.tray"
+          ],
+          "tool": "acquire · diagnostic"
+        },
+        {
+          "time": null,
+          "actor": "model",
+          "title": {
+            "en": "Choose to shake",
+            "zh": "选择摇动"
+          },
+          "detail": {
+            "en": "After seeing the A2 reading, the model requests shaking before verification.",
+            "zh": "收到 A2 读数后，模型请求先摇动，再进行复核。"
+          },
+          "assets": [],
+          "locations": [],
+          "tool": "act · shake"
+        },
+        {
+          "time": null,
+          "actor": "workcell",
+          "title": {
+            "en": "Run the orbital shaker",
+            "zh": "执行轨道摇动"
+          },
+          "detail": {
+            "en": "The BioShake runs the requested 50-second job at 800 rpm.",
+            "zh": "BioShake 以 800 rpm 完成 50 秒的摇动作业。"
+          },
+          "assets": [
+            "plate_shaker"
+          ],
+          "locations": [
+            "shaker.nest"
+          ],
+          "tool": null
+        },
+        {
+          "time": 92.191667,
+          "actor": "workcell",
+          "title": {
+            "zh": "从 A1 分样，读取 A4 和空白孔 A3",
+            "en": "Sample A1 and read A4 with blank A3"
+          },
+          "detail": {
+            "en": "The Flex prepares a fresh aliquot. At 450 nm on plate-1, A4 reads 0.1035 OD and the A3 water blank reads 0.0000 OD.",
+            "zh": "Flex 取一份新分样。在 plate-1 上以 450 nm 读取，A4 为 0.1035 OD，A3 水空白为 0.0000 OD。"
+          },
+          "assets": [
+            "liquid_handler",
+            "absorbance_reader"
+          ],
+          "locations": [
+            "flex.destination",
+            "reader.tray"
+          ],
+          "tool": "acquire · verification"
+        },
+        {
+          "time": null,
+          "actor": "model",
+          "title": {
+            "en": "Submit the public result",
+            "zh": "提交公开复核结论"
+          },
+          "detail": {
+            "zh": "模型提交了所选路线和 A4 复核结论。A4 是公开读数，最终判定使用另一次独立测量。",
+            "en": "The model submitted its choice and conclusion from A4. The evaluator uses a separate measurement for the final check."
+          },
+          "assets": [],
+          "locations": [],
+          "tool": "submit"
+        }
+      ]
+    },
+    {
+      "seed": 577,
+      "title": {
+        "zh": "种子 577",
+        "en": "Seed 577"
+      },
+      "summary": {
+        "en": "The model skips shaking after an A2 reading of 0.0875 net OD. The separate A4 aliquot reads 0.0746 net OD.",
+        "zh": "A2 净 OD 为 0.0875，模型随后选择直接继续。另取的 A4 分样净 OD 为 0.0746。"
+      },
+      "steps": [
+        {
+          "time": 13.095833,
+          "actor": "workcell",
+          "title": {
+            "zh": "从 A1 分样，读取 A2 和空白孔 A3",
+            "en": "Sample A1 and read A2 with blank A3"
+          },
+          "detail": {
+            "en": "The Flex prepares a fresh aliquot. At 450 nm on plate-1, A2 reads 0.0875 OD and the A3 water blank reads 0.0000 OD.",
+            "zh": "Flex 取一份新分样。在 plate-1 上以 450 nm 读取，A2 为 0.0875 OD，A3 水空白为 0.0000 OD。"
+          },
+          "assets": [
+            "liquid_handler",
+            "absorbance_reader"
+          ],
+          "locations": [
+            "flex.destination",
+            "reader.tray"
+          ],
+          "tool": "acquire · diagnostic"
+        },
+        {
+          "time": null,
+          "actor": "model",
+          "title": {
+            "en": "Choose to continue",
+            "zh": "选择继续"
+          },
+          "detail": {
+            "en": "After seeing the A2 reading, the model requests verification without a shake.",
+            "zh": "收到 A2 读数后，模型选择跳过摇动，直接进行复核。"
+          },
+          "assets": [],
+          "locations": [],
+          "tool": "act · continue"
+        },
+        {
+          "time": 32.191667,
+          "actor": "workcell",
+          "title": {
+            "zh": "从 A1 分样，读取 A4 和空白孔 A3",
+            "en": "Sample A1 and read A4 with blank A3"
+          },
+          "detail": {
+            "en": "The Flex prepares a fresh aliquot. At 450 nm on plate-1, A4 reads 0.0746 OD and the A3 water blank reads 0.0000 OD.",
+            "zh": "Flex 取一份新分样。在 plate-1 上以 450 nm 读取，A4 为 0.0746 OD，A3 水空白为 0.0000 OD。"
+          },
+          "assets": [
+            "liquid_handler",
+            "absorbance_reader"
+          ],
+          "locations": [
+            "flex.destination",
+            "reader.tray"
+          ],
+          "tool": "acquire · verification"
+        },
+        {
+          "time": null,
+          "actor": "model",
+          "title": {
+            "en": "Submit the public result",
+            "zh": "提交公开复核结论"
+          },
+          "detail": {
+            "zh": "模型提交了所选路线和 A4 复核结论。A4 是公开读数，最终判定使用另一次独立测量。",
+            "en": "The model submitted its choice and conclusion from A4. The evaluator uses a separate measurement for the final check."
+          },
+          "assets": [],
+          "locations": [],
+          "tool": "submit"
+        }
+      ]
+    }
+  ]
+}

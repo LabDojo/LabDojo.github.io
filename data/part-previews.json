@@ -1,0 +1,731 @@
+{
+  "assets": [
+    {
+      "asset": "absorbance_reader",
+      "source": "assets/part-previews/absorbance_reader.webp",
+      "width": 192,
+      "height": 144,
+      "frames": 24,
+      "columns": 6
+    },
+    {
+      "asset": "plate_shaker",
+      "source": "assets/part-previews/plate_shaker.webp",
+      "width": 192,
+      "height": 144,
+      "frames": 24,
+      "columns": 6
+    },
+    {
+      "asset": "plate_incubator",
+      "source": "assets/part-previews/plate_incubator.webp",
+      "width": 192,
+      "height": 144,
+      "frames": 24,
+      "columns": 6
+    },
+    {
+      "asset": "centrifuge",
+      "source": "assets/part-previews/centrifuge.webp",
+      "width": 192,
+      "height": 144,
+      "frames": 24,
+      "columns": 6
+    },
+    {
+      "asset": "plate_peeler",
+      "source": "assets/part-previews/plate_peeler.webp",
+      "width": 192,
+      "height": 144,
+      "frames": 24,
+      "columns": 6
+    },
+    {
+      "asset": "rgb_imager",
+      "source": "assets/part-previews/rgb_imager.webp",
+      "width": 192,
+      "height": 144,
+      "frames": 24,
+      "columns": 6
+    },
+    {
+      "asset": "cell_imager",
+      "source": "assets/part-previews/cell_imager.webp",
+      "width": 192,
+      "height": 144,
+      "frames": 24,
+      "columns": 6
+    },
+    {
+      "asset": "plate_washer",
+      "source": "assets/part-previews/plate_washer.webp",
+      "width": 192,
+      "height": 144,
+      "frames": 24,
+      "columns": 6
+    },
+    {
+      "asset": "agilent_hplc1260",
+      "source": "assets/part-previews/agilent_hplc1260.webp",
+      "width": 192,
+      "height": 144,
+      "frames": 24,
+      "columns": 6
+    },
+    {
+      "asset": "thermo_orbitrapexploris",
+      "source": "assets/part-previews/thermo_orbitrapexploris.webp",
+      "width": 192,
+      "height": 144,
+      "frames": 24,
+      "columns": 6
+    },
+    {
+      "asset": "agilent_1290infinity",
+      "source": "assets/part-previews/agilent_1290infinity.webp",
+      "width": 192,
+      "height": 144,
+      "frames": 24,
+      "columns": 6
+    },
+    {
+      "asset": "sciex_pa800",
+      "source": "assets/part-previews/sciex_pa800.webp",
+      "width": 192,
+      "height": 144,
+      "frames": 24,
+      "columns": 6
+    },
+    {
+      "asset": "agilent_gc8890b",
+      "source": "assets/part-previews/agilent_gc8890b.webp",
+      "width": 192,
+      "height": 144,
+      "frames": 24,
+      "columns": 6
+    },
+    {
+      "asset": "agilent_hs8697",
+      "source": "assets/part-previews/agilent_hs8697.webp",
+      "width": 192,
+      "height": 144,
+      "frames": 24,
+      "columns": 6
+    },
+    {
+      "asset": "thermo_dionexintegrion",
+      "source": "assets/part-previews/thermo_dionexintegrion.webp",
+      "width": 192,
+      "height": 144,
+      "frames": 24,
+      "columns": 6
+    },
+    {
+      "asset": "agilent_1260sfc",
+      "source": "assets/part-previews/agilent_1260sfc.webp",
+      "width": 192,
+      "height": 144,
+      "frames": 24,
+      "columns": 6
+    },
+    {
+      "asset": "shimadzu_icpms2030",
+      "source": "assets/part-previews/shimadzu_icpms2030.webp",
+      "width": 192,
+      "height": 144,
+      "frames": 24,
+      "columns": 6
+    },
+    {
+      "asset": "elementar_varioel",
+      "source": "assets/part-previews/elementar_varioel.webp",
+      "width": 192,
+      "height": 144,
+      "frames": 24,
+      "columns": 6
+    },
+    {
+      "asset": "biotage_extrahera",
+      "source": "assets/part-previews/biotage_extrahera.webp",
+      "width": 192,
+      "height": 144,
+      "frames": 24,
+      "columns": 6
+    },
+    {
+      "asset": "cytiva_biacoret200",
+      "source": "assets/part-previews/cytiva_biacoret200.webp",
+      "width": 192,
+      "height": 144,
+      "frames": 24,
+      "columns": 6
+    },
+    {
+      "asset": "ta_dsc2500",
+      "source": "assets/part-previews/ta_dsc2500.webp",
+      "width": 192,
+      "height": 144,
+      "frames": 24,
+      "columns": 6
+    },
+    {
+      "asset": "malvern_peaqitc_automated",
+      "source": "assets/part-previews/malvern_peaqitc_automated.webp",
+      "width": 192,
+      "height": 144,
+      "frames": 24,
+      "columns": 6
+    },
+    {
+      "asset": "wyatt_dynapro_pr3",
+      "source": "assets/part-previews/wyatt_dynapro_pr3.webp",
+      "width": 192,
+      "height": 144,
+      "frames": 24,
+      "columns": 6
+    },
+    {
+      "asset": "unchained_uncle",
+      "source": "assets/part-previews/unchained_uncle.webp",
+      "width": 192,
+      "height": 144,
+      "frames": 24,
+      "columns": 6
+    },
+    {
+      "asset": "proteinsimple_maurice",
+      "source": "assets/part-previews/proteinsimple_maurice.webp",
+      "width": 192,
+      "height": 144,
+      "frames": 24,
+      "columns": 6
+    },
+    {
+      "asset": "bd_facsariaiii",
+      "source": "assets/part-previews/bd_facsariaiii.webp",
+      "width": 192,
+      "height": 144,
+      "frames": 24,
+      "columns": 6
+    },
+    {
+      "asset": "cedex_hires",
+      "source": "assets/part-previews/cedex_hires.webp",
+      "width": 192,
+      "height": 144,
+      "frames": 24,
+      "columns": 6
+    },
+    {
+      "asset": "kingfisher_flex",
+      "source": "assets/part-previews/kingfisher_flex.webp",
+      "width": 192,
+      "height": 144,
+      "frames": 24,
+      "columns": 6
+    },
+    {
+      "asset": "nephelostar_plus",
+      "source": "assets/part-previews/nephelostar_plus.webp",
+      "width": 192,
+      "height": 144,
+      "frames": 24,
+      "columns": 6
+    },
+    {
+      "asset": "powder_dosing_station",
+      "source": "assets/part-previews/powder_dosing_station.webp",
+      "width": 192,
+      "height": 144,
+      "frames": 24,
+      "columns": 6
+    },
+    {
+      "asset": "tube_decapper",
+      "source": "assets/part-previews/tube_decapper.webp",
+      "width": 192,
+      "height": 144,
+      "frames": 24,
+      "columns": 6
+    },
+    {
+      "asset": "vacuum_concentrator",
+      "source": "assets/part-previews/vacuum_concentrator.webp",
+      "width": 192,
+      "height": 144,
+      "frames": 24,
+      "columns": 6
+    },
+    {
+      "asset": "acoustic_dispenser",
+      "source": "assets/part-previews/acoustic_dispenser.webp",
+      "width": 192,
+      "height": 144,
+      "frames": 24,
+      "columns": 6
+    },
+    {
+      "asset": "reagent_dispenser",
+      "source": "assets/part-previews/reagent_dispenser.webp",
+      "width": 192,
+      "height": 144,
+      "frames": 24,
+      "columns": 6
+    },
+    {
+      "asset": "mermade_192e",
+      "source": "assets/part-previews/mermade_192e.webp",
+      "width": 192,
+      "height": 144,
+      "frames": 24,
+      "columns": 6
+    },
+    {
+      "asset": "agilent_5400",
+      "source": "assets/part-previews/agilent_5400.webp",
+      "width": 192,
+      "height": 144,
+      "frames": 24,
+      "columns": 6
+    },
+    {
+      "asset": "qubit_flex",
+      "source": "assets/part-previews/qubit_flex.webp",
+      "width": 192,
+      "height": 144,
+      "frames": 24,
+      "columns": 6
+    },
+    {
+      "asset": "seqstudio",
+      "source": "assets/part-previews/seqstudio.webp",
+      "width": 192,
+      "height": 144,
+      "frames": 24,
+      "columns": 6
+    },
+    {
+      "asset": "liconic_stx44_dc2sa",
+      "source": "assets/part-previews/liconic_stx44_dc2sa.webp",
+      "width": 192,
+      "height": 144,
+      "frames": 24,
+      "columns": 6
+    },
+    {
+      "asset": "liconic_stx44_dfsa",
+      "source": "assets/part-previews/liconic_stx44_dfsa.webp",
+      "width": 192,
+      "height": 144,
+      "frames": 24,
+      "columns": 6
+    },
+    {
+      "asset": "metrohm_899",
+      "source": "assets/part-previews/metrohm_899.webp",
+      "width": 192,
+      "height": 144,
+      "frames": 24,
+      "columns": 6
+    },
+    {
+      "asset": "ta_tga5500",
+      "source": "assets/part-previews/ta_tga5500.webp",
+      "width": 192,
+      "height": 144,
+      "frames": 24,
+      "columns": 6
+    },
+    {
+      "asset": "sms_dvs",
+      "source": "assets/part-previews/sms_dvs.webp",
+      "width": 192,
+      "height": 144,
+      "frames": 24,
+      "columns": 6
+    },
+    {
+      "asset": "buchi_lyo",
+      "source": "assets/part-previews/buchi_lyo.webp",
+      "width": 192,
+      "height": 144,
+      "frames": 24,
+      "columns": 6
+    },
+    {
+      "asset": "binder_kbf",
+      "source": "assets/part-previews/binder_kbf.webp",
+      "width": 192,
+      "height": 144,
+      "frames": 24,
+      "columns": 6
+    },
+    {
+      "asset": "ignite",
+      "source": "assets/part-previews/ignite.webp",
+      "width": 192,
+      "height": 144,
+      "frames": 24,
+      "columns": 6
+    },
+    {
+      "asset": "antonpaar_monowave400",
+      "source": "assets/part-previews/antonpaar_monowave400.webp",
+      "width": 192,
+      "height": 144,
+      "frames": 24,
+      "columns": 6
+    },
+    {
+      "asset": "syrris_asiadiscovery",
+      "source": "assets/part-previews/syrris_asiadiscovery.webp",
+      "width": 192,
+      "height": 144,
+      "frames": 24,
+      "columns": 6
+    },
+    {
+      "asset": "biotage_selekt",
+      "source": "assets/part-previews/biotage_selekt.webp",
+      "width": 192,
+      "height": 144,
+      "frames": 24,
+      "columns": 6
+    },
+    {
+      "asset": "cem_libertyblue",
+      "source": "assets/part-previews/cem_libertyblue.webp",
+      "width": 192,
+      "height": 144,
+      "frames": 24,
+      "columns": 6
+    },
+    {
+      "asset": "cytiva_oligosynt",
+      "source": "assets/part-previews/cytiva_oligosynt.webp",
+      "width": 192,
+      "height": 144,
+      "frames": 24,
+      "columns": 6
+    },
+    {
+      "asset": "pf400_z750",
+      "source": "assets/part-previews/pf400_z750.webp",
+      "width": 192,
+      "height": 144,
+      "frames": 24,
+      "columns": 6
+    },
+    {
+      "asset": "pf400_z1160",
+      "source": "assets/part-previews/pf400_z1160.webp",
+      "width": 192,
+      "height": 144,
+      "frames": 24,
+      "columns": 6
+    },
+    {
+      "asset": "pf400_ext_z1160",
+      "source": "assets/part-previews/pf400_ext_z1160.webp",
+      "width": 192,
+      "height": 144,
+      "frames": 24,
+      "columns": 6
+    },
+    {
+      "asset": "ufactory_xarm6",
+      "source": "assets/part-previews/ufactory_xarm6.webp",
+      "width": 192,
+      "height": 144,
+      "frames": 24,
+      "columns": 6
+    },
+    {
+      "asset": "unchained_sunscreen",
+      "source": "assets/part-previews/unchained_sunscreen.webp",
+      "width": 192,
+      "height": 144,
+      "frames": 24,
+      "columns": 6
+    },
+    {
+      "asset": "unchained_lunatic",
+      "source": "assets/part-previews/unchained_lunatic.webp",
+      "width": 192,
+      "height": 144,
+      "frames": 24,
+      "columns": 6
+    },
+    {
+      "asset": "unchained_stunner",
+      "source": "assets/part-previews/unchained_stunner.webp",
+      "width": 192,
+      "height": 144,
+      "frames": 24,
+      "columns": 6
+    },
+    {
+      "asset": "unchained_aunty",
+      "source": "assets/part-previews/unchained_aunty.webp",
+      "width": 192,
+      "height": 144,
+      "frames": 24,
+      "columns": 6
+    },
+    {
+      "asset": "malvern_peaqdsc_automated",
+      "source": "assets/part-previews/malvern_peaqdsc_automated.webp",
+      "width": 192,
+      "height": 144,
+      "frames": 24,
+      "columns": 6
+    },
+    {
+      "asset": "hte_96well_reactor",
+      "source": "assets/part-previews/hte_96well_reactor.webp",
+      "width": 192,
+      "height": 144,
+      "frames": 24,
+      "columns": 6
+    },
+    {
+      "asset": "hamilton_microlab_star",
+      "source": "assets/part-previews/hamilton_microlab_star.webp",
+      "width": 192,
+      "height": 144,
+      "frames": 24,
+      "columns": 6
+    },
+    {
+      "asset": "unchained_big_tuna",
+      "source": "assets/part-previews/unchained_big_tuna.webp",
+      "width": 192,
+      "height": 144,
+      "frames": 24,
+      "columns": 6
+    },
+    {
+      "asset": "spt_dragonfly_discovery",
+      "source": "assets/part-previews/spt_dragonfly_discovery.webp",
+      "width": 192,
+      "height": 144,
+      "frames": 24,
+      "columns": 6
+    },
+    {
+      "asset": "spt_mosquito_hv",
+      "source": "assets/part-previews/spt_mosquito_hv.webp",
+      "width": 192,
+      "height": 144,
+      "frames": 24,
+      "columns": 6
+    },
+    {
+      "asset": "carterra_lsa_lsaxt",
+      "source": "assets/part-previews/carterra_lsa_lsaxt.webp",
+      "width": 192,
+      "height": 144,
+      "frames": 24,
+      "columns": 6
+    },
+    {
+      "asset": "revvity_labchip_gxii_touch",
+      "source": "assets/part-previews/revvity_labchip_gxii_touch.webp",
+      "width": 192,
+      "height": 144,
+      "frames": 24,
+      "columns": 6
+    },
+    {
+      "asset": "telesis_bioxp_9600",
+      "source": "assets/part-previews/telesis_bioxp_9600.webp",
+      "width": 192,
+      "height": 144,
+      "frames": 24,
+      "columns": 6
+    },
+    {
+      "asset": "thermo_cytomat_incubator",
+      "source": "assets/part-previews/thermo_cytomat_incubator.webp",
+      "width": 192,
+      "height": 144,
+      "frames": 24,
+      "columns": 6
+    },
+    {
+      "asset": "agilent_vspin_centrifuge",
+      "source": "assets/part-previews/agilent_vspin_centrifuge.webp",
+      "width": 192,
+      "height": 144,
+      "frames": 24,
+      "columns": 6
+    },
+    {
+      "asset": "bionex_hig_centrifuge",
+      "source": "assets/part-previews/bionex_hig_centrifuge.webp",
+      "width": 192,
+      "height": 144,
+      "frames": 24,
+      "columns": 6
+    },
+    {
+      "asset": "inheco_scila_odtc_thermoshake",
+      "source": "assets/part-previews/inheco_scila_odtc_thermoshake.webp",
+      "width": 192,
+      "height": 144,
+      "frames": 24,
+      "columns": 6
+    },
+    {
+      "asset": "integra_viaflo_96",
+      "source": "assets/part-previews/integra_viaflo_96.webp",
+      "width": 192,
+      "height": 144,
+      "frames": 24,
+      "columns": 6
+    },
+    {
+      "asset": "waters_halo_aura_plus",
+      "source": "assets/part-previews/waters_halo_aura_plus.webp",
+      "width": 192,
+      "height": 144,
+      "frames": 24,
+      "columns": 6
+    },
+    {
+      "asset": "beckman_biomek_i5_i7",
+      "source": "assets/part-previews/beckman_biomek_i5_i7.webp",
+      "width": 192,
+      "height": 144,
+      "frames": 24,
+      "columns": 6
+    },
+    {
+      "asset": "tecan_fluent_evo",
+      "source": "assets/part-previews/tecan_fluent_evo.webp",
+      "width": 192,
+      "height": 144,
+      "frames": 24,
+      "columns": 6
+    }
+  ],
+  "stills": [
+    {
+      "asset": "liquid_handler",
+      "source": "assets/instrument-scale/liquid_handler.webp"
+    },
+    {
+      "asset": "incubated_shaker",
+      "source": "assets/instrument-scale/incubated_shaker.webp"
+    },
+    {
+      "asset": "plate_sealer",
+      "source": "assets/instrument-scale/plate_sealer.webp"
+    },
+    {
+      "asset": "plate_mover",
+      "source": "assets/instrument-scale/plate_mover.webp"
+    },
+    {
+      "asset": "arx_x5",
+      "source": "assets/instrument-scale/arx_x5.webp"
+    },
+    {
+      "asset": "qpcr_cycler",
+      "source": "assets/instrument-scale/qpcr_cycler.webp"
+    },
+    {
+      "asset": "microvolume_uv",
+      "source": "assets/instrument-scale/microvolume_uv.webp"
+    },
+    {
+      "asset": "protein_sec",
+      "source": "assets/instrument-scale/protein_sec.webp"
+    },
+    {
+      "asset": "protein_bli",
+      "source": "assets/instrument-scale/protein_bli.webp"
+    },
+    {
+      "asset": "protein_nanodsf",
+      "source": "assets/instrument-scale/protein_nanodsf.webp"
+    },
+    {
+      "asset": "shimadzu_tocl",
+      "source": "assets/instrument-scale/shimadzu_tocl.webp"
+    },
+    {
+      "asset": "gridion_mk1",
+      "source": "assets/instrument-scale/gridion_mk1.webp"
+    },
+    {
+      "asset": "metrohm_omnis",
+      "source": "assets/instrument-scale/metrohm_omnis.webp"
+    },
+    {
+      "asset": "mt_mp70",
+      "source": "assets/instrument-scale/mt_mp70.webp"
+    },
+    {
+      "asset": "rigaku_xrd",
+      "source": "assets/instrument-scale/rigaku_xrd.webp"
+    },
+    {
+      "asset": "liquid_handler_8ch",
+      "source": "assets/instrument-scale/liquid_handler_8ch.webp"
+    },
+    {
+      "asset": "liquid_handler_96",
+      "source": "assets/instrument-scale/liquid_handler_96.webp"
+    },
+    {
+      "asset": "radleys_mya4",
+      "source": "assets/instrument-scale/radleys_mya4.webp"
+    },
+    {
+      "asset": "planar_motor_platform",
+      "source": "assets/instrument-scale/planar_motor_platform.webp"
+    },
+    {
+      "asset": "maglev_line",
+      "source": "assets/instrument-scale/maglev_line.webp"
+    },
+    {
+      "asset": "rail_arm",
+      "source": "assets/instrument-scale/rail_arm.webp"
+    },
+    {
+      "asset": "plate_hotel",
+      "source": "assets/instrument-scale/plate_hotel.webp"
+    }
+  ],
+  "workcells": [
+    {
+      "asset": "maglev_line",
+      "source": "assets/part-previews/maglev_line.webp",
+      "width": 640,
+      "height": 400,
+      "frames": 24,
+      "columns": 6,
+      "duration_ms": 4080
+    },
+    {
+      "asset": "rail_arm",
+      "source": "assets/part-previews/rail_arm.webp",
+      "width": 640,
+      "height": 400,
+      "frames": 24,
+      "columns": 6,
+      "duration_ms": 4080
+    },
+    {
+      "asset": "planar_motor_platform",
+      "source": "assets/part-previews/planar_motor_platform.webp",
+      "width": 640,
+      "height": 400,
+      "frames": 24,
+      "columns": 6,
+      "duration_ms": 4080
+    }
+  ]
+}

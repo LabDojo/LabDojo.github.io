@@ -1,0 +1,1878 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Bilingual LabDojo developer documentation for wet-lab simulation, the CLI, and evaluation.">
+      
+      
+      
+      
+        <link rel="prev" href="../authoring-scenarios/">
+      
+      
+        <link rel="next" href="../custom-3d-assets/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Multi-Instrument Workflows - LabDojo</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/site-shell.css">
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/wiki_shell.css">
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/wiki_instruments.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#multi-instrument-workflows" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+  
+  
+  
+  
+  <header class="md-header site-nav labdojo-doc-header" data-md-component="header">
+    <nav class="nav-inner" aria-label="Site navigation">
+      <label class="md-header__button md-icon" for="__drawer" aria-label="Documentation sidebar">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+      </label>
+      <a class="wordmark" href="../../../">
+        <img src="../../assets/labdojo-lockup.png" width="1376" height="372" alt="LabDojo">
+      </a>
+      <ul class="nav-links">
+        <li><a href="../../../#instruments">Instruments</a></li>
+        <li><a href="../../../#pipelines">Pipelines &amp; CLI</a></li>
+        <li><a href="../../../#architecture">Workcells</a></li>
+        <li><a href="../../../replays.html">Replays</a></li>
+        <li><a href="../../" >Docs</a></li>
+      </ul>
+      <div class="nav-right">
+        
+          <label class="md-header__button md-icon" for="__search" aria-label="Search">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+          </label>
+          <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+        
+        
+          <a class="lang-toggle" href="../../zh/developer-guides/multi-instrument-workflows/" hreflang="zh"
+             aria-label="Switch to Chinese">
+            <span class="lang-opt is-active" aria-hidden="true">EN</span>
+            <span class="lang-sep" aria-hidden="true">/</span>
+            <span class="lang-opt" aria-hidden="true">中文</span>
+          </a>
+        
+      </div>
+    </nav>
+  </header>
+
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="LabDojo" class="md-nav__button md-logo" aria-label="LabDojo" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    LabDojo
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting Started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quickstart
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/first-agent-run/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    First Agent Run
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Core Concepts
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Core Concepts
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/samples-and-clock/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Samples and Clock
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/visibility-and-replay/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Visibility and Replay
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/official-ops-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Official Ops Model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interfaces
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Interfaces
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../interfaces/cli-reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../interfaces/action-log-and-errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Action Log and Errors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../interfaces/transport-and-workcell/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Transport and Workcell
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../instruments/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Instruments
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Instruments
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../instruments/liquid-and-plate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Liquid Handling and Plate Devices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../instruments/nucleic-acid-and-cell/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Nucleic Acid and Cell Systems
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../instruments/analytical-and-protein/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analytical, Synthesis and Protein Systems
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../instruments/transport-and-arms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Transport and Robotic Arms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Developer Guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Developer Guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../add-an-instrument/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Add an Instrument
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../add-cli-and-mcp-adapter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI Adapter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../authoring-scenarios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Authoring Scenarios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multi-Instrument Workflows
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multi-Instrument Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#cross-device-coordination-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cross-Device Coordination Model
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#flagship-official_ops-long-chain-workcells-v1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Flagship official_ops Long-Chain Workcells (v1)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Flagship official_ops Long-Chain Workcells (v1)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-high-throughput-microplate-screening-pipeline-official_ops_workcell_hts_assay_v1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. High-Throughput Microplate Screening Pipeline (official_ops_workcell_hts_assay_v1)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-dna-synthesis-to-purification-and-sequencing-qc-pipeline-official_ops_workcell_dna_qc_pipeline_v1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. DNA Synthesis to Purification and Sequencing QC Pipeline (official_ops_workcell_dna_qc_pipeline_v1)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#running-the-validation-suite" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Running the Validation Suite
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#other-multi-instrument-reference-lines" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Other Multi-Instrument Reference Lines
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#long-chain-scenario-design-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Long-Chain Scenario Design Checklist
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next-whole-line-benchmarks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next Whole-Line Benchmarks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related-pages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Related Pages
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../custom-3d-assets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Custom 3D Assets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Panel and Replay
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Panel and Replay
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../panel-and-replay/web-panel-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web Panel Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../panel-and-replay/replay-studio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Replay Studio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../panel-and-replay/panel-http-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Panel HTTP API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quality and Contributing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Quality and Contributing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quality-and-contributing/testing-and-gates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Testing and Gates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quality-and-contributing/versioning-and-compat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Versioning and Compatibility
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quality-and-contributing/faq-and-troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FAQ and Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#cross-device-coordination-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cross-Device Coordination Model
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#flagship-official_ops-long-chain-workcells-v1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Flagship official_ops Long-Chain Workcells (v1)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Flagship official_ops Long-Chain Workcells (v1)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-high-throughput-microplate-screening-pipeline-official_ops_workcell_hts_assay_v1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. High-Throughput Microplate Screening Pipeline (official_ops_workcell_hts_assay_v1)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-dna-synthesis-to-purification-and-sequencing-qc-pipeline-official_ops_workcell_dna_qc_pipeline_v1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. DNA Synthesis to Purification and Sequencing QC Pipeline (official_ops_workcell_dna_qc_pipeline_v1)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#running-the-validation-suite" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Running the Validation Suite
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#other-multi-instrument-reference-lines" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Other Multi-Instrument Reference Lines
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#long-chain-scenario-design-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Long-Chain Scenario Design Checklist
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next-whole-line-benchmarks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next Whole-Line Benchmarks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related-pages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Related Pages
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="multi-instrument-workflows">Multi-Instrument Workflows<a class="headerlink" href="#multi-instrument-workflows" title="Permanent link">&para;</a></h1>
+<p>Automated wet-lab protocols span liquid handling, mixing, thermal sealing, incubation, peeling, bead purification, fluorometric quantification, fragment sizing, and sequencing. LabDojo connects <code>official_ops</code> instruments into end-to-end workcell tasks using shared sample lineage, one integrated simulation clock (<code>clock = "integrated"</code>), port interlocks, and canonical JSONL replay.</p>
+<h2 id="cross-device-coordination-model">Cross-Device Coordination Model<a class="headerlink" href="#cross-device-coordination-model" title="Permanent link">&para;</a></h2>
+<pre class="mermaid"><code>flowchart LR
+    LH["Liquid &amp; Acoustic Handling&lt;br/&gt;(Opentrons Flex / Echo 650)"] --&gt; |"PF400 Robotic Transfer"| SEAL["Mixing / Sealing / Peeling&lt;br/&gt;(BioShake / a4S / XPeel)"]
+    SEAL --&gt; |"Interlocked Handoff"| PROC["Incubation / Synthesis / Beads&lt;br/&gt;(CellXpert / MerMade / KingFisher)"]
+    PROC --&gt; |"Shared Plate &amp; Clock"| READ["Readout &amp; Sequencing QC&lt;br/&gt;(CLARIOstar / Qubit / Agilent 5400 / SeqStudio)"]
+    READ --&gt; |"Public Observation Loop"| DECIDE["Adaptive Agent Decisions&lt;br/&gt;(screen / verify / submit)"]</code></pre>
+<p>Long-chain workcell scenarios maintain five cross-instrument invariants:</p>
+<ol>
+<li><strong>Shared Sample Lineage</strong>: Transfers, acoustic dispenses, mixing, bead elution, and plate routing record origin, volume conservation, and composition history under <code>16_lineage.toml</code>, so downstream measurements reflect physical upstream operations.</li>
+<li><strong>Interlocked Port Handoffs</strong>: Robotic moves succeed only when upstream access conditions are met (clamp unlocked, door or drawer open, active job finished) and the destination port is ready and empty.</li>
+<li><strong>One Integrated Clock</strong>: All stations share a single simulation timeline. Evaporation, mixing state, dye binding kinetics, and thermal history integrate continuously across incubation, synthesis, electrophoresis, and transfers.</li>
+<li><strong>Public-Only Preparation and Recovery</strong>: Agents complete startup checks, preheating, priming, leak checks, water-pan refills, and fault recovery (<code>recover</code>) from <code>describe</code>, <code>read</code>, and job receipts alone.</li>
+<li><strong>Single Canonical Log and Strict Replay</strong>: Every call across all instruments goes into one JSONL log. Offline grading runs <code>strict_replay=True</code> from the initial seed and verifies receipts and physical endpoints.</li>
+</ol>
+<h2 id="flagship-official_ops-long-chain-workcells-v1">Flagship <code>official_ops</code> Long-Chain Workcells (v1)<a class="headerlink" href="#flagship-official_ops-long-chain-workcells-v1" title="Permanent link">&para;</a></h2>
+<p>LabDojo ships two flagship end-to-end <code>official_ops</code> workcell scenarios under <code>labdojo/cli/scenarios/</code>. Both are graded by <code>labdojo/evaluation/official_ops_workcell_longchain_eval.py</code>, verified by <code>labdojo/tests/validate_official_ops_workcell_longchain_eval.py</code>, and indexed alongside the registered <code>official_ops</code> CLI adapters (see the <a href="../../instruments/">Instrument Catalog</a> for per-device catalog tags and verification boundaries).</p>
+<h3 id="1-high-throughput-microplate-screening-pipeline-official_ops_workcell_hts_assay_v1">1. High-Throughput Microplate Screening Pipeline (<code>official_ops_workcell_hts_assay_v1</code>)<a class="headerlink" href="#1-high-throughput-microplate-screening-pipeline-official_ops_workcell_hts_assay_v1" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Scenario and layout</strong>: <code>labdojo/cli/scenarios/official_ops_workcell_hts_assay_v1.toml</code>, <code>labdojo/cli/layouts/official_ops_workcell_hts_assay_v1.toml</code></li>
+<li><strong>Connected stations (7 <code>official_ops</code> instruments + 1 <code>plate_mover</code>)</strong>: <code>echo</code> (<code>acoustic_dispenser</code>), <code>flex</code> (<code>liquid_handler</code>), <code>shaker</code> (<code>plate_shaker</code>), <code>sealer</code> (<code>plate_sealer</code>), <code>inc</code> (<code>plate_incubator</code>), <code>peeler</code> (<code>plate_peeler</code>), <code>reader</code> (<code>absorbance_reader</code>), and <code>arm</code> (<code>plate_mover</code>).</li>
+<li><strong>End-to-end flow and physical causal chain</strong>:</li>
+<li><code>echo</code> homes its transducer, degasses coupling fluid, surveys <code>src-384pp</code> to reject hydrated and low-volume wells, acoustically transfers 25, 50, and 100 nL from qualified source well <code>A1</code> into <code>dst-384</code> (<code>B1</code>, <code>B2</code>, <code>B3</code>), and logs conserved <code>Sample Lineage</code> events.</li>
+<li><code>flex</code> verifies its closed door, homes the gantry, calibrates deck offsets, transfers 25 uL from dye stock <code>A4</code> into reaction well <code>B1</code> with a fresh tip, switches to a second fresh tip to transfer 25 uL from buffer <code>C1</code> into blank control <code>B2</code>, and enters standby. Skipping deck calibration under-delivers <code>B1</code>, propagating across five downstream stations to shift the final <code>reader</code> OD; reusing a dirty tip contaminates blank control <code>B2</code>.</li>
+<li><code>arm</code> routes the same <code>plate-1</code> through <code>shaker</code> (home, clamp lock, 800 rpm for 120 s, unlock), <code>sealer</code> (preheat platen to 175 C and heat-seal at 175 C for 2 s), <code>inc</code> (check and refill water pan, equilibrate to 37.0 C and 5.0% CO2 at &gt;= 90% RH, incubate 1800 s), <code>peeler</code> (check tape, advance tape, peel foil), and <code>reader</code> (optics self-test, dark calibration, Z auto-focus on <code>A4</code>, 450 nm absorbance and 485/520 nm fluorescence reads).</li>
+<li>Skipping <code>shaker</code> homing leaves wall droplets that are pulled off during sealing and peeling, lowering downstream absorbance. Cold sealing, dry incubator pans, or missing reader dark calibration and Z focus each fail their corresponding physical gates (<code>H1..H5</code>).</li>
+</ul>
+<h3 id="2-dna-synthesis-to-purification-and-sequencing-qc-pipeline-official_ops_workcell_dna_qc_pipeline_v1">2. DNA Synthesis to Purification and Sequencing QC Pipeline (<code>official_ops_workcell_dna_qc_pipeline_v1</code>)<a class="headerlink" href="#2-dna-synthesis-to-purification-and-sequencing-qc-pipeline-official_ops_workcell_dna_qc_pipeline_v1" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Scenario and layout</strong>: <code>labdojo/cli/scenarios/official_ops_workcell_dna_qc_pipeline_v1.toml</code>, <code>labdojo/cli/layouts/official_ops_workcell_dna_qc_pipeline_v1.toml</code></li>
+<li><strong>Connected stations (5 <code>official_ops</code> instruments + 1 <code>plate_mover</code> on <code>DnaChainWorkcell</code>, <code>time_model = 2</code>)</strong>: <code>mermade</code> (<code>mermade_192e</code>), <code>bead</code> (<code>kingfisher_flex</code>), <code>qubit</code> (<code>qubit_flex</code>), <code>fa</code> (<code>agilent_5400</code>), <code>seqstudio</code> (<code>seqstudio</code>), and <code>arm</code> (<code>plate_mover</code>).</li>
+<li><strong>End-to-end flow and three-stage QC funnel</strong>:</li>
+<li><code>mermade</code> loads left and right column plates, primes reagent lines, flushes manifolds, runs dual-plate <code>vacuum_check</code> to select the sealed plate, synthesizes 20 nt primers in <code>A1</code> and <code>B1</code>, and runs <code>cleave_deprotect_desalt</code> into shared workcell stock <code>primer_f</code>. Picking the leaky plate drops <code>primer_f</code> full-length purity below threshold.</li>
+<li><code>bead</code> verifies the 96 deep-well magnetic head and tip comb, preheats the elution block to 65.0 C, and executes <code>bind</code>, <code>wash</code>, and <code>elute</code> into <code>bead-elution</code>. Skipping head verification and preheating drops elution recovery below threshold.</li>
+<li><code>arm</code> moves 8-tube strip <code>strip-1</code> into <code>qubit</code>, sets <code>1X dsDNA HS</code>, verifies optics, incubates the strip for &gt;= 120 s, calibrates with standards <code>A1</code> and <code>B1</code>, and quantifies clone tubes <code>C1..F1</code> (mapped to clones <code>A1..D1</code>) against the &gt;= 10.0 ng/uL gate. Short incubation under-binds dye and misclassifies passing clone <code>A1</code>.</li>
+<li><code>arm</code> moves <code>plate-1</code> into <code>fa</code> (<code>DNF-477</code> gel, capillary flush, conditioning, optics check, <code>DNF-477-33 HS Small Fragment</code> with ladder <code>H12</code>) to filter amplicons inside 300 to 600 bp (rejecting 850 bp clone <code>C1</code>), then transfers <strong>the same <code>plate-1</code></strong> directly from <code>fa.sample_drawer</code> to <code>seqstudio.sample_tray</code>, applies septa, installs the cartridge, primes polymer, runs spatial calibration, preheats the oven to 60.0 C, and sequences <code>A1..D1</code> (rejecting low-signal <code>B1</code> and primer-contaminated <code>D1</code>).</li>
+<li>Gates <code>D1..D5</code> check five-station startup order, upstream purity and bead recovery, per-well quantitative accuracy, and the three-stage intersection <code>final_qualified_clones = ["A1"]</code>.</li>
+</ul>
+<h3 id="running-the-validation-suite">Running the Validation Suite<a class="headerlink" href="#running-the-validation-suite" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># Run the long-chain workflow gate (13 physical traps and 6 E10 mutations)</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nv">PYTHONPATH</span><span class="o">=</span>.<span class="w"> </span>.venv/bin/python<span class="w"> </span>-B<span class="w"> </span>-m<span class="w"> </span>labdojo.tests.validate_official_ops_workcell_longchain_eval
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="c1"># Run the registered official_ops evaluation matrix and replay/budget gate</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="nv">PYTHONPATH</span><span class="o">=</span>.<span class="w"> </span>.venv/bin/python<span class="w"> </span>-B<span class="w"> </span>-m<span class="w"> </span>labdojo.tests.validate_official_ops_eval_matrix
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="nv">PYTHONPATH</span><span class="o">=</span>.<span class="w"> </span>.venv/bin/python<span class="w"> </span>-B<span class="w"> </span>-m<span class="w"> </span>labdojo.tests.validate_official_ops_replay_and_budget_gate
+</code></pre></div>
+<h2 id="other-multi-instrument-reference-lines">Other Multi-Instrument Reference Lines<a class="headerlink" href="#other-multi-instrument-reference-lines" title="Permanent link">&para;</a></h2>
+<p>The repository also includes specialized multi-station layouts and test suites:</p>
+<table>
+<thead>
+<tr>
+<th>Workcell / Line</th>
+<th>Key Layouts &amp; Modules</th>
+<th>Capabilities Covered</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>General multi-plate workcell</td>
+<td><code>multi_plate_workcell.toml</code>, <code>validate_multi_plate_workcell.py</code></td>
+<td>Concurrent multi-plate routing across liquid handling, shaker, centrifuge, reader, and hotel</td>
+</tr>
+<tr>
+<td>Base DNA automation line</td>
+<td><code>dna_core_workcell.toml</code>, <code>dna_chain_query_workcell.toml</code>, <code>dna_chain_workcell.py</code></td>
+<td>Synthesis, Qubit quantification, fragment analysis, SeqStudio sequencing, and StoreX storage</td>
+</tr>
+<tr>
+<td>Protein purification &amp; biophysics line</td>
+<td><code>protein_sec_workcell.toml</code>, <code>protein_bli_workcell.toml</code>, <code>protein_nanodsf_workcell.toml</code></td>
+<td>SEC fraction collection, BLI binding kinetics, and nanoDSF thermal stability</td>
+</tr>
+<tr>
+<td>Time-window kinetic &amp; culture workcells</td>
+<td><code>tmb_time_window_workcell.toml</code>, <code>culture_time_window_workcell.toml</code></td>
+<td>Deadline-sensitive scheduling, transfer-latency compensation, and timed measurements</td>
+</tr>
+<tr>
+<td>High-throughput transport lines</td>
+<td><code>maglev_line_multi_plate_dev.toml</code>, <code>pf400_multi_plate_dev.toml</code>, <code>planar_motor_multi_plate_dev.toml</code></td>
+<td>Parallel routing across PF400 arms, planar motor platforms, and maglev conveyor tracks</td>
+</tr>
+</tbody>
+</table>
+<h2 id="long-chain-scenario-design-checklist">Long-Chain Scenario Design Checklist<a class="headerlink" href="#long-chain-scenario-design-checklist" title="Permanent link">&para;</a></h2>
+<p>When adding a multi-instrument scenario, check four requirements:</p>
+<ul>
+<li><strong>Physical causal closure</strong>: Upstream errors (under-dispensing, dirty-tip carryover, eccentric wall splash, cold sealing, short dye incubation, unwashed capillaries) propagate into downstream readouts so non-blind graders catch them directly.</li>
+<li><strong>Balanced budgets and readiness order</strong>: Action, move, and time budgets allow full operation while enforcing real startup, calibration, transfer, and terminal standby order.</li>
+<li><strong>Side-effect-free dry runs</strong>: Multi-device command batches stay verifiable through <code>batch --dry-run --text ...</code> without mutating station state.</li>
+<li><strong>Gate coverage</strong>: Pass <code>validate_official_ops_workcell_longchain_eval</code>, <code>validate_official_ops_eval_matrix</code>, <code>validate_official_ops_replay_and_budget_gate</code>, <code>validate_cli_visibility</code>, and <code>validate_panel_official_ops_scenario_layouts</code>.</li>
+</ul>
+<h2 id="next-whole-line-benchmarks">Next Whole-Line Benchmarks<a class="headerlink" href="#next-whole-line-benchmarks" title="Permanent link">&para;</a></h2>
+<p>After the initial HTS screening and DNA synthesis-to-sequencing QC lines, two further whole-line benchmarks are planned:</p>
+<ol>
+<li><strong>Protein engineering characterization line</strong>: Sample prep, SEC peak fractionation, BLI affinity kinetics, and nanoDSF thermal-shift ranking under finite consumable and wall-time budgets.</li>
+<li><strong>Closed-loop synthesis and analytical QC line</strong>: Parallel synthesis reactors, microwave and automated reactors, HPLC/GC/LC-MS analytical injections, and thermal or moisture assays with safety interlocks, calibration routines, and fault recovery.</li>
+</ol>
+<h2 id="related-pages">Related Pages<a class="headerlink" href="#related-pages" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../../interfaces/transport-and-workcell/">Transport Systems and Workcell Orchestration</a></li>
+<li><a href="../authoring-scenarios/">Authoring Scenarios, Reference Flows, and Graders</a></li>
+<li><a href="../../panel-and-replay/web-panel-guide/">3D Web Panel Guide</a></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.indexes", "navigation.top", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../assets/javascripts/wiki_lightbox.js"></script>
+      
+    
+  </body>
+</html>

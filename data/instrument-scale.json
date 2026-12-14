@@ -1,0 +1,1001 @@
+{
+  "pixels_per_m": 192,
+  "direction": [
+    0.68,
+    1.18,
+    1.52
+  ],
+  "entries": {
+    "liquid_handler": {
+      "source": "assets/instrument-scale/liquid_handler.webp",
+      "width_px": 287,
+      "height_px": 267,
+      "size_m": [
+        0.870000008,
+        0.840000011,
+        0.690879997
+      ]
+    },
+    "plate_shaker": {
+      "source": "assets/instrument-scale/plate_shaker.webp",
+      "width_px": 47,
+      "height_px": 34,
+      "size_m": [
+        0.142099999,
+        0.062800001,
+        0.09922
+      ]
+    },
+    "incubated_shaker": {
+      "source": "assets/instrument-scale/incubated_shaker.webp",
+      "width_px": 221,
+      "height_px": 203,
+      "size_m": [
+        0.579999983,
+        0.52,
+        0.750000005
+      ]
+    },
+    "plate_incubator": {
+      "source": "assets/instrument-scale/plate_incubator.webp",
+      "width_px": 258,
+      "height_px": 268,
+      "size_m": [
+        0.719999991,
+        0.914399988,
+        0.715299994
+      ]
+    },
+    "centrifuge": {
+      "source": "assets/instrument-scale/centrifuge.webp",
+      "width_px": 263,
+      "height_px": 183,
+      "size_m": [
+        0.720000029,
+        0.368175309,
+        0.828000009
+      ]
+    },
+    "plate_sealer": {
+      "source": "assets/instrument-scale/plate_sealer.webp",
+      "width_px": 110,
+      "height_px": 116,
+      "size_m": [
+        0.231219995,
+        0.403000018,
+        0.507500019
+      ]
+    },
+    "plate_peeler": {
+      "source": "assets/instrument-scale/plate_peeler.webp",
+      "width_px": 150,
+      "height_px": 143,
+      "size_m": [
+        0.3739,
+        0.3734,
+        0.637800017
+      ]
+    },
+    "rgb_imager": {
+      "source": "assets/instrument-scale/rgb_imager.webp",
+      "width_px": 167,
+      "height_px": 152,
+      "size_m": [
+        0.550999999,
+        0.45299999,
+        0.425000012
+      ]
+    },
+    "cell_imager": {
+      "source": "assets/instrument-scale/cell_imager.webp",
+      "width_px": 165,
+      "height_px": 137,
+      "size_m": [
+        0.455,
+        0.358,
+        0.465
+      ]
+    },
+    "absorbance_reader": {
+      "source": "assets/instrument-scale/absorbance_reader.webp",
+      "width_px": 172,
+      "height_px": 152,
+      "size_m": [
+        0.451200008,
+        0.400999999,
+        0.516799986
+      ]
+    },
+    "plate_mover": {
+      "source": "assets/instrument-scale/plate_mover.webp",
+      "width_px": 180,
+      "height_px": 168,
+      "size_m": [
+        0.802362799,
+        0.678962545,
+        0.235000014
+      ]
+    },
+    "arx_x5": {
+      "source": "assets/instrument-scale/arx_x5.webp",
+      "width_px": 87,
+      "height_px": 109,
+      "size_m": [
+        0.443378471,
+        0.633688629,
+        0.174000047
+      ]
+    },
+    "qpcr_cycler": {
+      "source": "assets/instrument-scale/qpcr_cycler.webp",
+      "width_px": 141,
+      "height_px": 135,
+      "size_m": [
+        0.330000013,
+        0.360000014,
+        0.560800016
+      ]
+    },
+    "microvolume_uv": {
+      "source": "assets/instrument-scale/microvolume_uv.webp",
+      "width_px": 81,
+      "height_px": 90,
+      "size_m": [
+        0.200000003,
+        0.324372755,
+        0.254050002
+      ]
+    },
+    "plate_washer": {
+      "source": "assets/instrument-scale/plate_washer.webp",
+      "width_px": 140,
+      "height_px": 122,
+      "size_m": [
+        0.355599999,
+        0.254000077,
+        0.56990005
+      ]
+    },
+    "protein_sec": {
+      "source": "assets/instrument-scale/protein_sec.webp",
+      "width_px": 271,
+      "height_px": 174,
+      "size_m": [
+        0.945,
+        0.629,
+        0.585
+      ]
+    },
+    "protein_bli": {
+      "source": "assets/instrument-scale/protein_bli.webp",
+      "width_px": 290,
+      "height_px": 265,
+      "size_m": [
+        0.8,
+        0.77,
+        0.8
+      ]
+    },
+    "protein_nanodsf": {
+      "source": "assets/instrument-scale/protein_nanodsf.webp",
+      "width_px": 146,
+      "height_px": 166,
+      "size_m": [
+        0.35,
+        0.51,
+        0.55
+      ]
+    },
+    "agilent_hplc1260": {
+      "source": "assets/instrument-scale/agilent_hplc1260.webp",
+      "width_px": 151,
+      "height_px": 184,
+      "size_m": [
+        0.395999998,
+        0.659999967,
+        0.46799998
+      ]
+    },
+    "thermo_orbitrapexploris": {
+      "source": "assets/instrument-scale/thermo_orbitrapexploris.webp",
+      "width_px": 357,
+      "height_px": 251,
+      "size_m": [
+        1.07499999,
+        0.703000009,
+        0.939149999
+      ]
+    },
+    "agilent_1290infinity": {
+      "source": "assets/instrument-scale/agilent_1290infinity.webp",
+      "width_px": 155,
+      "height_px": 221,
+      "size_m": [
+        0.436499998,
+        0.899999976,
+        0.481000003
+      ]
+    },
+    "sciex_pa800": {
+      "source": "assets/instrument-scale/sciex_pa800.webp",
+      "width_px": 241,
+      "height_px": 244,
+      "size_m": [
+        0.6353,
+        0.741999998,
+        0.7232
+      ]
+    },
+    "agilent_gc8890b": {
+      "source": "assets/instrument-scale/agilent_gc8890b.webp",
+      "width_px": 206,
+      "height_px": 159,
+      "size_m": [
+        0.580300033,
+        0.489999995,
+        0.550000018
+      ]
+    },
+    "agilent_hs8697": {
+      "source": "assets/instrument-scale/agilent_hs8697.webp",
+      "width_px": 184,
+      "height_px": 217,
+      "size_m": [
+        0.460950899,
+        0.8,
+        0.64
+      ]
+    },
+    "thermo_dionexintegrion": {
+      "source": "assets/instrument-scale/thermo_dionexintegrion.webp",
+      "width_px": 133,
+      "height_px": 183,
+      "size_m": [
+        0.300000012,
+        0.625,
+        0.577000007
+      ]
+    },
+    "agilent_1260sfc": {
+      "source": "assets/instrument-scale/agilent_1260sfc.webp",
+      "width_px": 212,
+      "height_px": 237,
+      "size_m": [
+        0.694499988,
+        1.060974872,
+        0.493999999
+      ]
+    },
+    "shimadzu_icpms2030": {
+      "source": "assets/instrument-scale/shimadzu_icpms2030.webp",
+      "width_px": 278,
+      "height_px": 247,
+      "size_m": [
+        1.013272822,
+        0.856999999,
+        0.64575
+      ]
+    },
+    "elementar_varioel": {
+      "source": "assets/instrument-scale/elementar_varioel.webp",
+      "width_px": 216,
+      "height_px": 189,
+      "size_m": [
+        0.815000005,
+        0.570000018,
+        0.562
+      ]
+    },
+    "shimadzu_tocl": {
+      "source": "assets/instrument-scale/shimadzu_tocl.webp",
+      "width_px": 152,
+      "height_px": 172,
+      "size_m": [
+        0.353449999,
+        0.48,
+        0.674719999
+      ]
+    },
+    "biotage_extrahera": {
+      "source": "assets/instrument-scale/biotage_extrahera.webp",
+      "width_px": 213,
+      "height_px": 213,
+      "size_m": [
+        0.860000023,
+        0.730000011,
+        0.570019994
+      ]
+    },
+    "cytiva_biacoret200": {
+      "source": "assets/instrument-scale/cytiva_biacoret200.webp",
+      "width_px": 222,
+      "height_px": 219,
+      "size_m": [
+        0.600000024,
+        0.689999998,
+        0.615000005
+      ]
+    },
+    "ta_dsc2500": {
+      "source": "assets/instrument-scale/ta_dsc2500.webp",
+      "width_px": 193,
+      "height_px": 188,
+      "size_m": [
+        0.529999971,
+        0.610000014,
+        0.50999999
+      ]
+    },
+    "malvern_peaqitc_automated": {
+      "source": "assets/instrument-scale/malvern_peaqitc_automated.webp",
+      "width_px": 218,
+      "height_px": 227,
+      "size_m": [
+        0.61,
+        0.76,
+        0.58005
+      ]
+    },
+    "wyatt_dynapro_pr3": {
+      "source": "assets/instrument-scale/wyatt_dynapro_pr3.webp",
+      "width_px": 151,
+      "height_px": 131,
+      "size_m": [
+        0.36,
+        0.25,
+        0.60005
+      ]
+    },
+    "unchained_uncle": {
+      "source": "assets/instrument-scale/unchained_uncle.webp",
+      "width_px": 191,
+      "height_px": 185,
+      "size_m": [
+        0.54,
+        0.58,
+        0.5002
+      ]
+    },
+    "proteinsimple_maurice": {
+      "source": "assets/instrument-scale/proteinsimple_maurice.webp",
+      "width_px": 170,
+      "height_px": 167,
+      "size_m": [
+        0.42,
+        0.44,
+        0.61
+      ]
+    },
+    "bd_facsariaiii": {
+      "source": "assets/instrument-scale/bd_facsariaiii.webp",
+      "width_px": 432,
+      "height_px": 272,
+      "size_m": [
+        2.13499999,
+        0.709999979,
+        0.970849999
+      ]
+    },
+    "cedex_hires": {
+      "source": "assets/instrument-scale/cedex_hires.webp",
+      "width_px": 158,
+      "height_px": 157,
+      "size_m": [
+        0.405000001,
+        0.470000003,
+        0.505000012
+      ]
+    },
+    "kingfisher_flex": {
+      "source": "assets/instrument-scale/kingfisher_flex.webp",
+      "width_px": 200,
+      "height_px": 165,
+      "size_m": [
+        0.68,
+        0.379999995,
+        0.600000008
+      ]
+    },
+    "nephelostar_plus": {
+      "source": "assets/instrument-scale/nephelostar_plus.webp",
+      "width_px": 167,
+      "height_px": 134,
+      "size_m": [
+        0.439999998,
+        0.319999993,
+        0.480199993
+      ]
+    },
+    "powder_dosing_station": {
+      "source": "assets/instrument-scale/powder_dosing_station.webp",
+      "width_px": 106,
+      "height_px": 144,
+      "size_m": [
+        0.263000009,
+        0.495000009,
+        0.541999984
+      ]
+    },
+    "tube_decapper": {
+      "source": "assets/instrument-scale/tube_decapper.webp",
+      "width_px": 64,
+      "height_px": 81,
+      "size_m": [
+        0.170000002,
+        0.299999997,
+        0.239999995
+      ]
+    },
+    "vacuum_concentrator": {
+      "source": "assets/instrument-scale/vacuum_concentrator.webp",
+      "width_px": 140,
+      "height_px": 118,
+      "size_m": [
+        0.3605,
+        0.3002,
+        0.456702068
+      ]
+    },
+    "acoustic_dispenser": {
+      "source": "assets/instrument-scale/acoustic_dispenser.webp",
+      "width_px": 214,
+      "height_px": 262,
+      "size_m": [
+        0.538,
+        0.915,
+        0.746
+      ]
+    },
+    "reagent_dispenser": {
+      "source": "assets/instrument-scale/reagent_dispenser.webp",
+      "width_px": 127,
+      "height_px": 98,
+      "size_m": [
+        0.355,
+        0.22,
+        0.33
+      ]
+    },
+    "mermade_192e": {
+      "source": "assets/instrument-scale/mermade_192e.webp",
+      "width_px": 315,
+      "height_px": 223,
+      "size_m": [
+        1.220000029,
+        0.610000014,
+        0.51000005
+      ]
+    },
+    "agilent_5400": {
+      "source": "assets/instrument-scale/agilent_5400.webp",
+      "width_px": 144,
+      "height_px": 173,
+      "size_m": [
+        0.360000015,
+        0.610000014,
+        0.51000005
+      ]
+    },
+    "qubit_flex": {
+      "source": "assets/instrument-scale/qubit_flex.webp",
+      "width_px": 75,
+      "height_px": 59,
+      "size_m": [
+        0.186000004,
+        0.103000008,
+        0.282000005
+      ]
+    },
+    "seqstudio": {
+      "source": "assets/instrument-scale/seqstudio.webp",
+      "width_px": 192,
+      "height_px": 173,
+      "size_m": [
+        0.495000035,
+        0.442000031,
+        0.648000006
+      ]
+    },
+    "gridion_mk1": {
+      "source": "assets/instrument-scale/gridion_mk1.webp",
+      "width_px": 135,
+      "height_px": 103,
+      "size_m": [
+        0.36500001,
+        0.220000014,
+        0.370000005
+      ]
+    },
+    "liconic_stx44_dc2sa": {
+      "source": "assets/instrument-scale/liconic_stx44_dc2sa.webp",
+      "width_px": 180,
+      "height_px": 288,
+      "size_m": [
+        0.486000031,
+        1.243000031,
+        0.661300006
+      ]
+    },
+    "liconic_stx44_dfsa": {
+      "source": "assets/instrument-scale/liconic_stx44_dfsa.webp",
+      "width_px": 180,
+      "height_px": 288,
+      "size_m": [
+        0.486000031,
+        1.243000031,
+        0.661300006
+      ]
+    },
+    "metrohm_omnis": {
+      "source": "assets/instrument-scale/metrohm_omnis.webp",
+      "width_px": 75,
+      "height_px": 112,
+      "size_m": [
+        0.142000005,
+        0.35799998,
+        0.39961
+      ]
+    },
+    "metrohm_899": {
+      "source": "assets/instrument-scale/metrohm_899.webp",
+      "width_px": 164,
+      "height_px": 142,
+      "size_m": [
+        0.4435,
+        0.45,
+        0.44
+      ]
+    },
+    "mt_mp70": {
+      "source": "assets/instrument-scale/mt_mp70.webp",
+      "width_px": 77,
+      "height_px": 79,
+      "size_m": [
+        0.180600002,
+        0.19,
+        0.351850498
+      ]
+    },
+    "ta_tga5500": {
+      "source": "assets/instrument-scale/ta_tga5500.webp",
+      "width_px": 207,
+      "height_px": 182,
+      "size_m": [
+        0.560000002,
+        0.610000014,
+        0.560000002
+      ]
+    },
+    "sms_dvs": {
+      "source": "assets/instrument-scale/sms_dvs.webp",
+      "width_px": 198,
+      "height_px": 257,
+      "size_m": [
+        0.519999991,
+        0.980000019,
+        0.610000014
+      ]
+    },
+    "rigaku_xrd": {
+      "source": "assets/instrument-scale/rigaku_xrd.webp",
+      "width_px": 183,
+      "height_px": 193,
+      "size_m": [
+        0.620000005,
+        0.722000003,
+        0.455999987
+      ]
+    },
+    "buchi_lyo": {
+      "source": "assets/instrument-scale/buchi_lyo.webp",
+      "width_px": 197,
+      "height_px": 221,
+      "size_m": [
+        0.503000021,
+        0.896000013,
+        0.645000006
+      ]
+    },
+    "binder_kbf": {
+      "source": "assets/instrument-scale/binder_kbf.webp",
+      "width_px": 297,
+      "height_px": 300,
+      "size_m": [
+        0.905500025,
+        1.049999952,
+        0.797100008
+      ]
+    },
+    "ignite": {
+      "source": "assets/instrument-scale/ignite.webp",
+      "width_px": 134,
+      "height_px": 126,
+      "size_m": [
+        0.380999999,
+        0.379999998,
+        0.3527
+      ]
+    },
+    "liquid_handler_8ch": {
+      "source": "assets/instrument-scale/liquid_handler_8ch.webp",
+      "width_px": 287,
+      "height_px": 267,
+      "size_m": [
+        0.870000008,
+        0.840000011,
+        0.690879997
+      ]
+    },
+    "liquid_handler_96": {
+      "source": "assets/instrument-scale/liquid_handler_96.webp",
+      "width_px": 287,
+      "height_px": 267,
+      "size_m": [
+        0.870000008,
+        0.840000011,
+        0.690879997
+      ]
+    },
+    "antonpaar_monowave400": {
+      "source": "assets/instrument-scale/antonpaar_monowave400.webp",
+      "width_px": 167,
+      "height_px": 142,
+      "size_m": [
+        0.42035,
+        0.31015,
+        0.5594
+      ]
+    },
+    "syrris_asiadiscovery": {
+      "source": "assets/instrument-scale/syrris_asiadiscovery.webp",
+      "width_px": 275,
+      "height_px": 170,
+      "size_m": [
+        1.229999998,
+        0.512373869,
+        0.309000001
+      ]
+    },
+    "radleys_mya4": {
+      "source": "assets/instrument-scale/radleys_mya4.webp",
+      "width_px": 203,
+      "height_px": 157,
+      "size_m": [
+        0.600000024,
+        0.499232501,
+        0.611000009
+      ]
+    },
+    "biotage_selekt": {
+      "source": "assets/instrument-scale/biotage_selekt.webp",
+      "width_px": 129,
+      "height_px": 147,
+      "size_m": [
+        0.335000008,
+        0.544999998,
+        0.393
+      ]
+    },
+    "cem_libertyblue": {
+      "source": "assets/instrument-scale/cem_libertyblue.webp",
+      "width_px": 279,
+      "height_px": 218,
+      "size_m": [
+        1.149040464,
+        0.750000001,
+        0.500000007
+      ]
+    },
+    "cytiva_oligosynt": {
+      "source": "assets/instrument-scale/cytiva_oligosynt.webp",
+      "width_px": 198,
+      "height_px": 186,
+      "size_m": [
+        0.701793387,
+        0.62997493,
+        0.507486162
+      ]
+    },
+    "planar_motor_platform": {
+      "source": "assets/instrument-scale/planar_motor_platform.webp",
+      "width_px": 381,
+      "height_px": 292,
+      "size_m": [
+        1.196999997,
+        0.678962545,
+        1.398999984
+      ]
+    },
+    "maglev_line": {
+      "source": "assets/instrument-scale/maglev_line.webp",
+      "width_px": 1045,
+      "height_px": 737,
+      "size_m": [
+        5.081,
+        1.186,
+        3.969981981
+      ]
+    },
+    "rail_arm": {
+      "source": "assets/instrument-scale/rail_arm.webp",
+      "width_px": 1120,
+      "height_px": 740,
+      "size_m": [
+        1.97107577,
+        1.090000011,
+        1.240200004
+      ],
+      "view_id": "dna_rail_automation"
+    },
+    "pf400_z750": {
+      "source": "assets/instrument-scale/pf400_z750.webp",
+      "width_px": 180,
+      "height_px": 222,
+      "size_m": [
+        0.802362799,
+        1.028962569,
+        0.235000014
+      ]
+    },
+    "pf400_z1160": {
+      "source": "assets/instrument-scale/pf400_z1160.webp",
+      "width_px": 182,
+      "height_px": 287,
+      "size_m": [
+        0.802362799,
+        1.438962535,
+        0.235000014
+      ]
+    },
+    "pf400_ext_z1160": {
+      "source": "assets/instrument-scale/pf400_ext_z1160.webp",
+      "width_px": 208,
+      "height_px": 295,
+      "size_m": [
+        0.958362799,
+        1.438962535,
+        0.235000014
+      ]
+    },
+    "plate_hotel": {
+      "source": "assets/instrument-scale/plate_hotel.webp",
+      "width_px": 173,
+      "height_px": 269,
+      "size_m": [
+        0.486,
+        1.186,
+        0.56488
+      ]
+    },
+    "ufactory_xarm6": {
+      "source": "assets/instrument-scale/ufactory_xarm6.webp",
+      "width_px": 76,
+      "height_px": 118,
+      "size_m": [
+        0.336783576,
+        0.594381073,
+        0.205247521
+      ]
+    },
+    "unchained_sunscreen": {
+      "source": "assets/instrument-scale/unchained_sunscreen.webp",
+      "width_px": 194,
+      "height_px": 177,
+      "size_m": [
+        0.900000021,
+        0.599999998,
+        0.400000006
+      ]
+    },
+    "unchained_lunatic": {
+      "source": "assets/instrument-scale/unchained_lunatic.webp",
+      "width_px": 106,
+      "height_px": 117,
+      "size_m": [
+        0.370000005,
+        0.330000006,
+        0.460000008
+      ]
+    },
+    "unchained_stunner": {
+      "source": "assets/instrument-scale/unchained_stunner.webp",
+      "width_px": 113,
+      "height_px": 124,
+      "size_m": [
+        0.370000005,
+        0.330000006,
+        0.540000021
+      ]
+    },
+    "unchained_aunty": {
+      "source": "assets/instrument-scale/unchained_aunty.webp",
+      "width_px": 127,
+      "height_px": 141,
+      "size_m": [
+        0.430000007,
+        0.39,
+        0.589999983
+      ]
+    },
+    "malvern_peaqdsc_automated": {
+      "source": "assets/instrument-scale/malvern_peaqdsc_automated.webp",
+      "width_px": 234,
+      "height_px": 215,
+      "size_m": [
+        1.009999991,
+        0.699999972,
+        0.679999986
+      ]
+    },
+    "hte_96well_reactor": {
+      "source": "assets/instrument-scale/hte_96well_reactor.webp",
+      "width_px": 33,
+      "height_px": 28,
+      "size_m": [
+        0.127759993,
+        0.058000001,
+        0.085479997
+      ]
+    },
+    "hamilton_microlab_star": {
+      "source": "assets/instrument-scale/hamilton_microlab_star.webp",
+      "width_px": 373,
+      "height_px": 306,
+      "size_m": [
+        1.674023876,
+        0.909023898,
+        1.025024729
+      ]
+    },
+    "unchained_big_tuna": {
+      "source": "assets/instrument-scale/unchained_big_tuna.webp",
+      "width_px": 238,
+      "height_px": 331,
+      "size_m": [
+        0.969515735,
+        1.300007048,
+        0.833255842
+      ]
+    },
+    "spt_dragonfly_discovery": {
+      "source": "assets/instrument-scale/spt_dragonfly_discovery.webp",
+      "width_px": 117,
+      "height_px": 119,
+      "size_m": [
+        0.427987436,
+        0.470004162,
+        0.522489422
+      ]
+    },
+    "spt_mosquito_hv": {
+      "source": "assets/instrument-scale/spt_mosquito_hv.webp",
+      "width_px": 153,
+      "height_px": 140,
+      "size_m": [
+        0.790000316,
+        0.658003438,
+        0.385982395
+      ]
+    },
+    "carterra_lsa_lsaxt": {
+      "source": "assets/instrument-scale/carterra_lsa_lsaxt.webp",
+      "width_px": 207,
+      "height_px": 198,
+      "size_m": [
+        0.901999213,
+        0.620017052,
+        0.684021047
+      ]
+    },
+    "revvity_labchip_gxii_touch": {
+      "source": "assets/instrument-scale/revvity_labchip_gxii_touch.webp",
+      "width_px": 130,
+      "height_px": 148,
+      "size_m": [
+        0.51501901,
+        0.693359637,
+        0.498733437
+      ]
+    },
+    "telesis_bioxp_9600": {
+      "source": "assets/instrument-scale/telesis_bioxp_9600.webp",
+      "width_px": 277,
+      "height_px": 226,
+      "size_m": [
+        1.231780087,
+        0.649987112,
+        0.780925259
+      ]
+    },
+    "thermo_cytomat_incubator": {
+      "source": "assets/instrument-scale/thermo_cytomat_incubator.webp",
+      "width_px": 126,
+      "height_px": 240,
+      "size_m": [
+        0.572034239,
+        0.905494595,
+        0.6804999
+      ],
+      "display_size_m": [
+        0.490999997,
+        1.15199995,
+        0.606500015
+      ],
+      "view_id": "cytomat-2c"
+    },
+    "agilent_vspin_centrifuge": {
+      "source": "assets/instrument-scale/agilent_vspin_centrifuge.webp",
+      "width_px": 110,
+      "height_px": 119,
+      "size_m": [
+        0.356004253,
+        0.207842661,
+        0.730999261
+      ]
+    },
+    "bionex_hig_centrifuge": {
+      "source": "assets/instrument-scale/bionex_hig_centrifuge.webp",
+      "width_px": 112,
+      "height_px": 120,
+      "size_m": [
+        0.402894424,
+        0.292934133,
+        0.551404625
+      ]
+    },
+    "inheco_scila_odtc_thermoshake": {
+      "source": "assets/instrument-scale/inheco_scila_odtc_thermoshake.webp",
+      "width_px": 118,
+      "height_px": 98,
+      "size_m": [
+        0.546000285,
+        0.305005503,
+        0.296001827
+      ]
+    },
+    "integra_viaflo_96": {
+      "source": "assets/instrument-scale/integra_viaflo_96.webp",
+      "width_px": 102,
+      "height_px": 127,
+      "size_m": [
+        0.422024182,
+        0.541998324,
+        0.314520672
+      ]
+    },
+    "waters_halo_aura_plus": {
+      "source": "assets/instrument-scale/waters_halo_aura_plus.webp",
+      "width_px": 102,
+      "height_px": 113,
+      "size_m": [
+        0.343698987,
+        0.329987975,
+        0.472900017
+      ]
+    },
+    "beckman_biomek_i5_i7": {
+      "source": "assets/instrument-scale/beckman_biomek_i5_i7.webp",
+      "width_px": 367,
+      "height_px": 326,
+      "size_m": [
+        1.729356943,
+        1.134009744,
+        0.838037743
+      ]
+    },
+    "tecan_fluent_evo": {
+      "source": "assets/instrument-scale/tecan_fluent_evo.webp",
+      "width_px": 323,
+      "height_px": 308,
+      "size_m": [
+        1.459931834,
+        1.151931879,
+        0.891211429
+      ]
+    }
+  },
+  "renderer": {
+    "name": "Blender",
+    "version": "5.3.0"
+  }
+}

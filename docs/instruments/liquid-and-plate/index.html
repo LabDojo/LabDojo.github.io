@@ -1,0 +1,2168 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Bilingual LabDojo developer documentation for wet-lab simulation, the CLI, and evaluation.">
+      
+      
+      
+      
+        <link rel="prev" href="../">
+      
+      
+        <link rel="next" href="../nucleic-acid-and-cell/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Liquid Handling and Plate Devices - LabDojo</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/site-shell.css">
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/wiki_shell.css">
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/wiki_instruments.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#liquid-handling-compound-management-and-plate-devices" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+  
+  
+  
+  
+  <header class="md-header site-nav labdojo-doc-header" data-md-component="header">
+    <nav class="nav-inner" aria-label="Site navigation">
+      <label class="md-header__button md-icon" for="__drawer" aria-label="Documentation sidebar">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+      </label>
+      <a class="wordmark" href="../../../">
+        <img src="../../assets/labdojo-lockup.png" width="1376" height="372" alt="LabDojo">
+      </a>
+      <ul class="nav-links">
+        <li><a href="../../../#instruments">Instruments</a></li>
+        <li><a href="../../../#pipelines">Pipelines &amp; CLI</a></li>
+        <li><a href="../../../#architecture">Workcells</a></li>
+        <li><a href="../../../replays.html">Replays</a></li>
+        <li><a href="../../" >Docs</a></li>
+      </ul>
+      <div class="nav-right">
+        
+          <label class="md-header__button md-icon" for="__search" aria-label="Search">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+          </label>
+          <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+        
+        
+          <a class="lang-toggle" href="../../zh/instruments/liquid-and-plate/" hreflang="zh"
+             aria-label="Switch to Chinese">
+            <span class="lang-opt is-active" aria-hidden="true">EN</span>
+            <span class="lang-sep" aria-hidden="true">/</span>
+            <span class="lang-opt" aria-hidden="true">中文</span>
+          </a>
+        
+      </div>
+    </nav>
+  </header>
+
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="LabDojo" class="md-nav__button md-logo" aria-label="LabDojo" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    LabDojo
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting Started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quickstart
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/first-agent-run/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    First Agent Run
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Core Concepts
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Core Concepts
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/samples-and-clock/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Samples and Clock
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/visibility-and-replay/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Visibility and Replay
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/official-ops-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Official Ops Model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interfaces
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Interfaces
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../interfaces/cli-reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../interfaces/action-log-and-errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Action Log and Errors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../interfaces/transport-and-workcell/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Transport and Workcell
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Instruments
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Instruments
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Liquid Handling and Plate Devices
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Liquid Handling and Plate Devices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#catalog-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Catalog Reference
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#integration-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Integration Notes
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../nucleic-acid-and-cell/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Nucleic Acid and Cell Systems
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../analytical-and-protein/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analytical, Synthesis and Protein Systems
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../transport-and-arms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Transport and Robotic Arms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Developer Guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Developer Guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developer-guides/add-an-instrument/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Add an Instrument
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developer-guides/add-cli-and-mcp-adapter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI Adapter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developer-guides/authoring-scenarios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Authoring Scenarios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developer-guides/multi-instrument-workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multi-Instrument Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developer-guides/custom-3d-assets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Custom 3D Assets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Panel and Replay
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Panel and Replay
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../panel-and-replay/web-panel-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web Panel Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../panel-and-replay/replay-studio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Replay Studio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../panel-and-replay/panel-http-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Panel HTTP API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quality and Contributing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Quality and Contributing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quality-and-contributing/testing-and-gates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Testing and Gates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quality-and-contributing/versioning-and-compat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Versioning and Compatibility
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quality-and-contributing/faq-and-troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FAQ and Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#catalog-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Catalog Reference
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#integration-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Integration Notes
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="liquid-handling-compound-management-and-plate-devices">Liquid Handling, Compound Management and Plate Devices<a class="headerlink" href="#liquid-handling-compound-management-and-plate-devices" title="Permanent link">&para;</a></h1>
+<p>Benchtop microplate stations, multichannel liquid handlers, acoustic and reagent dispensers, powder dosing, tube decappers, vacuum concentrators, plate sealers and peelers, and RGB or absorbance plate readers.</p>
+<h2 id="catalog-reference">Catalog Reference<a class="headerlink" href="#catalog-reference" title="Permanent link">&para;</a></h2>
+<!-- BEGIN GENERATED -->
+<p>This category lists <strong>26</strong> formal catalog entries (<strong>25</strong> behavior-implemented, <strong>0</strong> preview/catalog-only): <strong>26</strong> registered in CLI <code>official_ops</code> and <strong>0</strong> transport or arm platforms (CLI registration does not imply full live verification; click any image to zoom).</p>
+<div class="ld-instrument-grid">
+<div class="ld-instrument-card">
+<div class="ld-card-media">
+<p><img alt="absorbance_reader" loading="lazy" src="../../assets/instruments/absorbance_reader.webp" /></p>
+</div>
+<div class="ld-card-body">
+<div class="ld-card-title">
+<p><a href="../devices/absorbance_reader/"><strong>BMG LABTECH CLARIOstar Plus</strong></a> (<code>absorbance_reader</code>)</p>
+</div>
+<div class="ld-card-subtitle">Microplate absorbance reader</div>
+<ul class="ld-card-meta">
+<li>Catalog Behavior: Runnable example (<code>runnable_example</code>)</li>
+<li>CLI Registration: CLI registered (<code>official_ops</code>) (6 actions)</li>
+<li>Static Capabilities: <code>read_absorbance</code>, <code>read_fluorescence</code></li>
+<li>Scenarios: <code>official_ops_absorbance_reader_qc_v1</code>, <code>official_ops_workcell_hts_assay_v1</code></li>
+<li>Catalog: <code>instrument_assets.toml</code></li>
+</ul>
+<div class="ld-card-footer">
+<p><a href="../devices/absorbance_reader/">CLI commands &amp; details -&gt;</a></p>
+</div>
+</div>
+</div>
+<div class="ld-instrument-card">
+<div class="ld-card-media">
+<p><img alt="acoustic_dispenser" loading="lazy" src="../../assets/instruments/acoustic_dispenser.webp" /></p>
+</div>
+<div class="ld-card-body">
+<div class="ld-card-title">
+<p><a href="../devices/acoustic_dispenser/"><strong>Beckman Coulter Echo 650</strong></a> (<code>acoustic_dispenser</code>)</p>
+</div>
+<div class="ld-card-subtitle">Acoustic liquid handler</div>
+<ul class="ld-card-meta">
+<li>Catalog Behavior: Behavior model (<code>behavior_model</code>)</li>
+<li>CLI Registration: CLI registered (<code>official_ops</code>) (6 actions)</li>
+<li>Static Capabilities: <code>acoustic_transfer</code></li>
+<li>Scenarios: <code>official_ops_echo_dmso_v1</code>, <code>official_ops_workcell_hts_assay_v1</code></li>
+<li>Catalog: <code>compound_management_assets.toml</code></li>
+</ul>
+<div class="ld-card-footer">
+<p><a href="../devices/acoustic_dispenser/">CLI commands &amp; details -&gt;</a></p>
+</div>
+</div>
+</div>
+<div class="ld-instrument-card">
+<div class="ld-card-media">
+<p><img alt="agilent_vspin_centrifuge" loading="lazy" src="../../assets/instruments/agilent_vspin_centrifuge.webp" /></p>
+</div>
+<div class="ld-card-body">
+<div class="ld-card-title">
+<p><a href="../devices/agilent_vspin_centrifuge/"><strong>Agilent VSpin Microplate Centrifuge</strong></a> (<code>agilent_vspin_centrifuge</code>)</p>
+</div>
+<div class="ld-card-subtitle">Automated compact SBS microplate centrifuge with integrated plate loader</div>
+<ul class="ld-card-meta">
+<li>Catalog Behavior: Behavior model (<code>behavior_model</code>)</li>
+<li>CLI Registration: CLI registered (<code>official_ops</code>) (5 actions)</li>
+<li>Static Capabilities: <code>spin</code></li>
+<li>Scenarios: none</li>
+<li>Catalog: <code>simready_sbs_assets.toml</code></li>
+</ul>
+<div class="ld-card-footer">
+<p><a href="../devices/agilent_vspin_centrifuge/">CLI commands &amp; details -&gt;</a></p>
+</div>
+</div>
+</div>
+<div class="ld-instrument-card">
+<div class="ld-card-media">
+<p><img alt="beckman_biomek_i5_i7" loading="lazy" src="../../assets/instruments/beckman_biomek_i5_i7.webp" /></p>
+</div>
+<div class="ld-card-body">
+<div class="ld-card-title">
+<p><a href="../devices/beckman_biomek_i5_i7/"><strong>Beckman Coulter Biomek i5 / i7</strong></a> (<code>beckman_biomek_i5_i7</code>)</p>
+</div>
+<div class="ld-card-subtitle">Automated dual-pod SBS microplate liquid handling workstation</div>
+<ul class="ld-card-meta">
+<li>Catalog Behavior: Behavior model (<code>behavior_model</code>)</li>
+<li>CLI Registration: CLI registered (<code>official_ops</code>) (6 actions)</li>
+<li>Static Capabilities: <code>air_displacement_pipetting</code>, <code>transfer_batch</code></li>
+<li>Scenarios: none</li>
+<li>Catalog: <code>simready_sbs_assets.toml</code></li>
+</ul>
+<div class="ld-card-footer">
+<p><a href="../devices/beckman_biomek_i5_i7/">CLI commands &amp; details -&gt;</a></p>
+</div>
+</div>
+</div>
+<div class="ld-instrument-card">
+<div class="ld-card-media">
+<p><img alt="bionex_hig_centrifuge" loading="lazy" src="../../assets/instruments/bionex_hig_centrifuge.webp" /></p>
+</div>
+<div class="ld-card-body">
+<div class="ld-card-title">
+<p><a href="../devices/bionex_hig_centrifuge/"><strong>BioNex HiG Automated Centrifuge</strong></a> (<code>bionex_hig_centrifuge</code>)</p>
+</div>
+<div class="ld-card-subtitle">Automated high-G SBS microplate centrifuge</div>
+<ul class="ld-card-meta">
+<li>Catalog Behavior: Behavior model (<code>behavior_model</code>)</li>
+<li>CLI Registration: CLI registered (<code>official_ops</code>) (5 actions)</li>
+<li>Static Capabilities: <code>spin</code></li>
+<li>Scenarios: none</li>
+<li>Catalog: <code>simready_sbs_assets.toml</code></li>
+</ul>
+<div class="ld-card-footer">
+<p><a href="../devices/bionex_hig_centrifuge/">CLI commands &amp; details -&gt;</a></p>
+</div>
+</div>
+</div>
+<div class="ld-instrument-card">
+<div class="ld-card-media">
+<p><img alt="centrifuge" loading="lazy" src="../../assets/instruments/centrifuge.webp" /></p>
+</div>
+<div class="ld-card-body">
+<div class="ld-card-title">
+<p><a href="../devices/centrifuge/"><strong>Eppendorf Centrifuge 5910 Ri</strong></a> (<code>centrifuge</code>)</p>
+</div>
+<div class="ld-card-subtitle">Plate centrifuge</div>
+<ul class="ld-card-meta">
+<li>Catalog Behavior: Behavior model (<code>behavior_model</code>)</li>
+<li>CLI Registration: CLI registered (<code>official_ops</code>) (8 actions)</li>
+<li>Static Capabilities: <code>spin_plate</code></li>
+<li>Scenarios: <code>official_ops_centrifuge_spin_v1</code>, <code>official_ops_plate_peeler_tape_v1</code></li>
+<li>Catalog: <code>instrument_assets.toml</code></li>
+</ul>
+<div class="ld-card-footer">
+<p><a href="../devices/centrifuge/">CLI commands &amp; details -&gt;</a></p>
+</div>
+</div>
+</div>
+<div class="ld-instrument-card">
+<div class="ld-card-media">
+<p><img alt="hamilton_microlab_star" loading="lazy" src="../../assets/instruments/hamilton_microlab_star.webp" /></p>
+</div>
+<div class="ld-card-body">
+<div class="ld-card-title">
+<p><a href="../devices/hamilton_microlab_star/"><strong>Hamilton Microlab STAR</strong></a> (<code>hamilton_microlab_star</code>)</p>
+</div>
+<div class="ld-card-subtitle">Automated multi-channel SBS microplate liquid handling workstation</div>
+<ul class="ld-card-meta">
+<li>Catalog Behavior: Behavior model (<code>behavior_model</code>)</li>
+<li>CLI Registration: CLI registered (<code>official_ops</code>) (6 actions)</li>
+<li>Static Capabilities: <code>air_displacement_pipetting</code>, <code>transfer_batch</code></li>
+<li>Scenarios: none</li>
+<li>Catalog: <code>simready_sbs_assets.toml</code></li>
+</ul>
+<div class="ld-card-footer">
+<p><a href="../devices/hamilton_microlab_star/">CLI commands &amp; details -&gt;</a></p>
+</div>
+</div>
+</div>
+<div class="ld-instrument-card">
+<div class="ld-card-media">
+<p><img alt="incubated_shaker" loading="lazy" src="../../assets/instruments/incubated_shaker.webp" /></p>
+</div>
+<div class="ld-card-body">
+<div class="ld-card-title">
+<p><a href="../devices/incubated_shaker/"><strong>IKA KS 4000 i control</strong></a> (<code>incubated_shaker</code>)</p>
+</div>
+<div class="ld-card-subtitle">Incubated orbital shaker</div>
+<ul class="ld-card-meta">
+<li>Catalog Behavior: Behavior model (<code>behavior_model</code>)</li>
+<li>CLI Registration: CLI registered (<code>official_ops</code>) (6 actions)</li>
+<li>Static Capabilities: <code>heat_plate</code>, <code>shake_plate</code></li>
+<li>Scenarios: <code>official_ops_incubated_shaker_v1</code></li>
+<li>Catalog: <code>instrument_assets.toml</code></li>
+</ul>
+<div class="ld-card-footer">
+<p><a href="../devices/incubated_shaker/">CLI commands &amp; details -&gt;</a></p>
+</div>
+</div>
+</div>
+<div class="ld-instrument-card">
+<div class="ld-card-media">
+<p><img alt="inheco_scila_odtc_thermoshake" loading="lazy" src="../../assets/instruments/inheco_scila_odtc_thermoshake.webp" /></p>
+</div>
+<div class="ld-card-body">
+<div class="ld-card-title">
+<p><a href="../devices/inheco_scila_odtc_thermoshake/"><strong>INHECO SCILA / ODTC / Thermoshake Suite</strong></a> (<code>inheco_scila_odtc_thermoshake</code>)</p>
+</div>
+<div class="ld-card-subtitle">Modular INHECO SCILA incubator, ODTC thermal cycler, and Thermoshake SBS suite</div>
+<ul class="ld-card-meta">
+<li>Catalog Behavior: Behavior model (<code>behavior_model</code>)</li>
+<li>CLI Registration: CLI registered (<code>official_ops</code>) (8 actions)</li>
+<li>Static Capabilities: <code>incubate</code>, <code>shake</code>, <code>thermal_cycle</code></li>
+<li>Scenarios: none</li>
+<li>Catalog: <code>simready_sbs_assets.toml</code></li>
+</ul>
+<div class="ld-card-footer">
+<p><a href="../devices/inheco_scila_odtc_thermoshake/">CLI commands &amp; details -&gt;</a></p>
+</div>
+</div>
+</div>
+<div class="ld-instrument-card">
+<div class="ld-card-media">
+<p><img alt="integra_viaflo_96" loading="lazy" src="../../assets/instruments/integra_viaflo_96.webp" /></p>
+</div>
+<div class="ld-card-body">
+<div class="ld-card-title">
+<p><a href="../devices/integra_viaflo_96/"><strong>INTEGRA VIAFLO 96</strong></a> (<code>integra_viaflo_96</code>)</p>
+</div>
+<div class="ld-card-subtitle">Benchtop 96-channel handheld electronic SBS microplate pipette</div>
+<ul class="ld-card-meta">
+<li>Catalog Behavior: Behavior model (<code>behavior_model</code>)</li>
+<li>CLI Registration: CLI registered (<code>official_ops</code>) (6 actions)</li>
+<li>Static Capabilities: <code>air_displacement_pipetting</code>, <code>transfer_batch</code></li>
+<li>Scenarios: none</li>
+<li>Catalog: <code>simready_sbs_assets.toml</code></li>
+</ul>
+<div class="ld-card-footer">
+<p><a href="../devices/integra_viaflo_96/">CLI commands &amp; details -&gt;</a></p>
+</div>
+</div>
+</div>
+<div class="ld-instrument-card">
+<div class="ld-card-media">
+<p><img alt="liquid_handler" loading="lazy" src="../../assets/instruments/liquid_handler.webp" /></p>
+</div>
+<div class="ld-card-body">
+<div class="ld-card-title">
+<p><a href="../devices/liquid_handler/"><strong>Opentrons Flex</strong></a> (<code>liquid_handler</code>)</p>
+</div>
+<div class="ld-card-subtitle">Liquid handling workstation</div>
+<ul class="ld-card-meta">
+<li>Catalog Behavior: Base definition (<code>definition</code>)</li>
+<li>CLI Registration: CLI registered (<code>official_ops</code>) (8 actions)</li>
+<li>Static Capabilities: <code>mix</code>, <code>pipette</code></li>
+<li>Scenarios: <code>official_ops_liquid_handler_flex_v1</code>, <code>official_ops_workcell_hts_assay_v1</code></li>
+<li>Catalog: <code>instrument_assets.toml</code></li>
+</ul>
+<div class="ld-card-footer">
+<p><a href="../devices/liquid_handler/">CLI commands &amp; details -&gt;</a></p>
+</div>
+</div>
+</div>
+<div class="ld-instrument-card">
+<div class="ld-card-media">
+<p><img alt="liquid_handler_8ch" loading="lazy" src="../../assets/instruments/liquid_handler_8ch.webp" /></p>
+</div>
+<div class="ld-card-body">
+<div class="ld-card-title">
+<p><a href="../devices/liquid_handler_8ch/"><strong>Opentrons Flex 8 通道</strong></a> (<code>liquid_handler_8ch</code>)</p>
+</div>
+<div class="ld-card-subtitle">8-channel liquid handling workstation</div>
+<ul class="ld-card-meta">
+<li>Catalog Behavior: Behavior model (<code>behavior_model</code>)</li>
+<li>CLI Registration: CLI registered (<code>official_ops</code>) (4 actions)</li>
+<li>Static Capabilities: <code>pipette</code></li>
+<li>Scenarios: <code>official_ops_multichannel_tips_v1</code></li>
+<li>Catalog: <code>pipetting_assets.toml</code></li>
+</ul>
+<div class="ld-card-footer">
+<p><a href="../devices/liquid_handler_8ch/">CLI commands &amp; details -&gt;</a></p>
+</div>
+</div>
+</div>
+<div class="ld-instrument-card">
+<div class="ld-card-media">
+<p><img alt="liquid_handler_96" loading="lazy" src="../../assets/instruments/liquid_handler_96.webp" /></p>
+</div>
+<div class="ld-card-body">
+<div class="ld-card-title">
+<p><a href="../devices/liquid_handler_96/"><strong>Opentrons Flex 96 头</strong></a> (<code>liquid_handler_96</code>)</p>
+</div>
+<div class="ld-card-subtitle">96-channel liquid handling workstation</div>
+<ul class="ld-card-meta">
+<li>Catalog Behavior: Behavior model (<code>behavior_model</code>)</li>
+<li>CLI Registration: CLI registered (<code>official_ops</code>) (4 actions)</li>
+<li>Static Capabilities: <code>pipette</code></li>
+<li>Scenarios: <code>official_ops_multichannel_tips_v1</code></li>
+<li>Catalog: <code>pipetting_assets.toml</code></li>
+</ul>
+<div class="ld-card-footer">
+<p><a href="../devices/liquid_handler_96/">CLI commands &amp; details -&gt;</a></p>
+</div>
+</div>
+</div>
+<div class="ld-instrument-card">
+<div class="ld-card-media">
+<p><img alt="plate_incubator" loading="lazy" src="../../assets/instruments/plate_incubator.webp" /></p>
+</div>
+<div class="ld-card-body">
+<div class="ld-card-title">
+<p><a href="../devices/plate_incubator/"><strong>Eppendorf CellXpert C170i</strong></a> (<code>plate_incubator</code>)</p>
+</div>
+<div class="ld-card-subtitle">Humidified plate incubator</div>
+<ul class="ld-card-meta">
+<li>Catalog Behavior: Behavior model (<code>behavior_model</code>)</li>
+<li>CLI Registration: CLI registered (<code>official_ops</code>) (7 actions)</li>
+<li>Static Capabilities: <code>incubate_plate</code></li>
+<li>Scenarios: <code>official_ops_plate_incubator_v1</code>, <code>official_ops_workcell_hts_assay_v1</code></li>
+<li>Catalog: <code>instrument_assets.toml</code></li>
+</ul>
+<div class="ld-card-footer">
+<p><a href="../devices/plate_incubator/">CLI commands &amp; details -&gt;</a></p>
+</div>
+</div>
+</div>
+<div class="ld-instrument-card">
+<div class="ld-card-media">
+<p><img alt="plate_peeler" loading="lazy" src="../../assets/instruments/plate_peeler.webp" /></p>
+</div>
+<div class="ld-card-body">
+<div class="ld-card-title">
+<p><a href="../devices/plate_peeler/"><strong>Azenta XPeel</strong></a> (<code>plate_peeler</code>)</p>
+</div>
+<div class="ld-card-subtitle">Plate seal peeler</div>
+<ul class="ld-card-meta">
+<li>Catalog Behavior: Behavior model (<code>behavior_model</code>)</li>
+<li>CLI Registration: CLI registered (<code>official_ops</code>) (3 actions)</li>
+<li>Static Capabilities: <code>peel_plate</code></li>
+<li>Scenarios: <code>official_ops_plate_peeler_tape_v1</code>, <code>official_ops_workcell_hts_assay_v1</code></li>
+<li>Catalog: <code>instrument_assets.toml</code></li>
+</ul>
+<div class="ld-card-footer">
+<p><a href="../devices/plate_peeler/">CLI commands &amp; details -&gt;</a></p>
+</div>
+</div>
+</div>
+<div class="ld-instrument-card">
+<div class="ld-card-media">
+<p><img alt="plate_sealer" loading="lazy" src="../../assets/instruments/plate_sealer.webp" /></p>
+</div>
+<div class="ld-card-body">
+<div class="ld-card-title">
+<p><a href="../devices/plate_sealer/"><strong>Azenta Automated Roll Heat Sealer (a4S)</strong></a> (<code>plate_sealer</code>)</p>
+</div>
+<div class="ld-card-subtitle">Plate heat sealer</div>
+<ul class="ld-card-meta">
+<li>Catalog Behavior: Behavior model (<code>behavior_model</code>)</li>
+<li>CLI Registration: CLI registered (<code>official_ops</code>) (3 actions)</li>
+<li>Static Capabilities: <code>seal_plate</code></li>
+<li>Scenarios: <code>official_ops_plate_sealer_foil_v1</code>, <code>official_ops_workcell_hts_assay_v1</code></li>
+<li>Catalog: <code>instrument_assets.toml</code></li>
+</ul>
+<div class="ld-card-footer">
+<p><a href="../devices/plate_sealer/">CLI commands &amp; details -&gt;</a></p>
+</div>
+</div>
+</div>
+<div class="ld-instrument-card">
+<div class="ld-card-media">
+<p><img alt="plate_shaker" loading="lazy" src="../../assets/instruments/plate_shaker.webp" /></p>
+</div>
+<div class="ld-card-body">
+<div class="ld-card-title">
+<p><a href="../devices/plate_shaker/"><strong>QINSTRUMENTS BioShake 3000 elm</strong></a> (<code>plate_shaker</code>)</p>
+</div>
+<div class="ld-card-subtitle">Microplate shaker</div>
+<ul class="ld-card-meta">
+<li>Catalog Behavior: Behavior model (<code>behavior_model</code>)</li>
+<li>CLI Registration: CLI registered (<code>official_ops</code>) (5 actions)</li>
+<li>Static Capabilities: <code>shake_plate</code></li>
+<li>Scenarios: <code>official_ops_plate_peeler_tape_v1</code>, <code>official_ops_plate_shaker_v1</code> (+1)</li>
+<li>Catalog: <code>instrument_assets.toml</code></li>
+</ul>
+<div class="ld-card-footer">
+<p><a href="../devices/plate_shaker/">CLI commands &amp; details -&gt;</a></p>
+</div>
+</div>
+</div>
+<div class="ld-instrument-card">
+<div class="ld-card-media">
+<p><img alt="plate_washer" loading="lazy" src="../../assets/instruments/plate_washer.webp" /></p>
+</div>
+<div class="ld-card-body">
+<div class="ld-card-title">
+<p><a href="../devices/plate_washer/"><strong>Agilent BioTek 405 TS</strong></a> (<code>plate_washer</code>)</p>
+</div>
+<div class="ld-card-subtitle">Microplate washer</div>
+<ul class="ld-card-meta">
+<li>Catalog Behavior: Behavior model (<code>behavior_model</code>)</li>
+<li>CLI Registration: CLI registered (<code>official_ops</code>) (5 actions)</li>
+<li>Static Capabilities: <code>wash_plate</code></li>
+<li>Scenarios: <code>official_ops_plate_washer_v1</code></li>
+<li>Catalog: <code>instrument_assets.toml</code></li>
+</ul>
+<div class="ld-card-footer">
+<p><a href="../devices/plate_washer/">CLI commands &amp; details -&gt;</a></p>
+</div>
+</div>
+</div>
+<div class="ld-instrument-card">
+<div class="ld-card-media">
+<p><img alt="powder_dosing_station" loading="lazy" src="../../assets/instruments/powder_dosing_station.webp" /></p>
+</div>
+<div class="ld-card-body">
+<div class="ld-card-title">
+<p><a href="../devices/powder_dosing_station/"><strong>METTLER TOLEDO Quantos Q2 + XPE206DR</strong></a> (<code>powder_dosing_station</code>)</p>
+</div>
+<div class="ld-card-subtitle">Automated powder dosing</div>
+<ul class="ld-card-meta">
+<li>Catalog Behavior: Behavior model (<code>behavior_model</code>)</li>
+<li>CLI Registration: CLI registered (<code>official_ops</code>) (6 actions)</li>
+<li>Static Capabilities: <code>powder_dose</code></li>
+<li>Scenarios: <code>official_ops_powder_dose_v1</code></li>
+<li>Catalog: <code>compound_management_assets.toml</code></li>
+</ul>
+<div class="ld-card-footer">
+<p><a href="../devices/powder_dosing_station/">CLI commands &amp; details -&gt;</a></p>
+</div>
+</div>
+</div>
+<div class="ld-instrument-card">
+<div class="ld-card-media">
+<p><img alt="reagent_dispenser" loading="lazy" src="../../assets/instruments/reagent_dispenser.webp" /></p>
+</div>
+<div class="ld-card-body">
+<div class="ld-card-title">
+<p><a href="../devices/reagent_dispenser/"><strong>Thermo Scientific Multidrop Combi</strong></a> (<code>reagent_dispenser</code>)</p>
+</div>
+<div class="ld-card-subtitle">Reagent dispenser</div>
+<ul class="ld-card-meta">
+<li>Catalog Behavior: Behavior model (<code>behavior_model</code>)</li>
+<li>CLI Registration: CLI registered (<code>official_ops</code>) (6 actions)</li>
+<li>Static Capabilities: <code>reagent_dispense</code></li>
+<li>Scenarios: <code>official_ops_multidrop_prime_v1</code></li>
+<li>Catalog: <code>compound_management_assets.toml</code></li>
+</ul>
+<div class="ld-card-footer">
+<p><a href="../devices/reagent_dispenser/">CLI commands &amp; details -&gt;</a></p>
+</div>
+</div>
+</div>
+<div class="ld-instrument-card">
+<div class="ld-card-media">
+<p><img alt="rgb_imager" loading="lazy" src="../../assets/instruments/rgb_imager.webp" /></p>
+</div>
+<div class="ld-card-body">
+<div class="ld-card-title">
+<p><a href="../devices/rgb_imager/"><strong>Molecular Devices ImageXpress Pico</strong></a> (<code>rgb_imager</code>)</p>
+</div>
+<div class="ld-card-subtitle">RGB plate imager</div>
+<ul class="ld-card-meta">
+<li>Catalog Behavior: Behavior model (<code>behavior_model</code>)</li>
+<li>CLI Registration: CLI registered (<code>official_ops</code>) (3 actions)</li>
+<li>Static Capabilities: <code>capture_rgb</code></li>
+<li>Scenarios: <code>official_ops_rgb_dye_qc_v1</code></li>
+<li>Catalog: <code>instrument_assets.toml</code></li>
+</ul>
+<div class="ld-card-footer">
+<p><a href="../devices/rgb_imager/">CLI commands &amp; details -&gt;</a></p>
+</div>
+</div>
+</div>
+<div class="ld-instrument-card">
+<div class="ld-card-media">
+<p><img alt="spt_dragonfly_discovery" loading="lazy" src="../../assets/instruments/spt_dragonfly_discovery.webp" /></p>
+</div>
+<div class="ld-card-body">
+<div class="ld-card-title">
+<p><a href="../devices/spt_dragonfly_discovery/"><strong>SPT Labtech dragonfly discovery</strong></a> (<code>spt_dragonfly_discovery</code>)</p>
+</div>
+<div class="ld-card-subtitle">Non-contact positive-displacement SBS microplate reagent dispenser</div>
+<ul class="ld-card-meta">
+<li>Catalog Behavior: Behavior model (<code>behavior_model</code>)</li>
+<li>CLI Registration: CLI registered (<code>official_ops</code>) (6 actions)</li>
+<li>Static Capabilities: <code>positive_displacement_dispensing</code>, <code>transfer_batch</code></li>
+<li>Scenarios: none</li>
+<li>Catalog: <code>simready_sbs_assets.toml</code></li>
+</ul>
+<div class="ld-card-footer">
+<p><a href="../devices/spt_dragonfly_discovery/">CLI commands &amp; details -&gt;</a></p>
+</div>
+</div>
+</div>
+<div class="ld-instrument-card">
+<div class="ld-card-media">
+<p><img alt="spt_mosquito_hv" loading="lazy" src="../../assets/instruments/spt_mosquito_hv.webp" /></p>
+</div>
+<div class="ld-card-body">
+<div class="ld-card-title">
+<p><a href="../devices/spt_mosquito_hv/"><strong>SPT Labtech mosquito HV</strong></a> (<code>spt_mosquito_hv</code>)</p>
+</div>
+<div class="ld-card-subtitle">Positive-displacement nanoliter-to-microliter SBS liquid handler</div>
+<ul class="ld-card-meta">
+<li>Catalog Behavior: Behavior model (<code>behavior_model</code>)</li>
+<li>CLI Registration: CLI registered (<code>official_ops</code>) (6 actions)</li>
+<li>Static Capabilities: <code>positive_displacement_dispensing</code>, <code>transfer_batch</code></li>
+<li>Scenarios: none</li>
+<li>Catalog: <code>simready_sbs_assets.toml</code></li>
+</ul>
+<div class="ld-card-footer">
+<p><a href="../devices/spt_mosquito_hv/">CLI commands &amp; details -&gt;</a></p>
+</div>
+</div>
+</div>
+<div class="ld-instrument-card">
+<div class="ld-card-media">
+<p><img alt="tecan_fluent_evo" loading="lazy" src="../../assets/instruments/tecan_fluent_evo.webp" /></p>
+</div>
+<div class="ld-card-body">
+<div class="ld-card-title">
+<p><a href="../devices/tecan_fluent_evo/"><strong>Tecan Fluent / Freedom EVO</strong></a> (<code>tecan_fluent_evo</code>)</p>
+</div>
+<div class="ld-card-subtitle">Automated multi-arm SBS microplate liquid handling workstation</div>
+<ul class="ld-card-meta">
+<li>Catalog Behavior: Behavior model (<code>behavior_model</code>)</li>
+<li>CLI Registration: CLI registered (<code>official_ops</code>) (6 actions)</li>
+<li>Static Capabilities: <code>air_displacement_pipetting</code>, <code>transfer_batch</code></li>
+<li>Scenarios: none</li>
+<li>Catalog: <code>simready_sbs_assets.toml</code></li>
+</ul>
+<div class="ld-card-footer">
+<p><a href="../devices/tecan_fluent_evo/">CLI commands &amp; details -&gt;</a></p>
+</div>
+</div>
+</div>
+<div class="ld-instrument-card">
+<div class="ld-card-media">
+<p><img alt="tube_decapper" loading="lazy" src="../../assets/instruments/tube_decapper.webp" /></p>
+</div>
+<div class="ld-card-body">
+<div class="ld-card-title">
+<p><a href="../devices/tube_decapper/"><strong>Azenta IntelliXcap S1 46-0001</strong></a> (<code>tube_decapper</code>)</p>
+</div>
+<div class="ld-card-subtitle">Automated tube decapper and recapper</div>
+<ul class="ld-card-meta">
+<li>Catalog Behavior: Behavior model (<code>behavior_model</code>)</li>
+<li>CLI Registration: CLI registered (<code>official_ops</code>) (5 actions)</li>
+<li>Static Capabilities: <code>decap_cycle</code></li>
+<li>Scenarios: <code>official_ops_decapper_rack_v1</code></li>
+<li>Catalog: <code>compound_management_assets.toml</code></li>
+</ul>
+<div class="ld-card-footer">
+<p><a href="../devices/tube_decapper/">CLI commands &amp; details -&gt;</a></p>
+</div>
+</div>
+</div>
+<div class="ld-instrument-card">
+<div class="ld-card-media">
+<p><img alt="vacuum_concentrator" loading="lazy" src="../../assets/instruments/vacuum_concentrator.webp" /></p>
+</div>
+<div class="ld-card-body">
+<div class="ld-card-title">
+<p><a href="../devices/vacuum_concentrator/"><strong>Genevac miVac 2 Duo</strong></a> (<code>vacuum_concentrator</code>)</p>
+</div>
+<div class="ld-card-subtitle">Centrifugal vacuum concentrator</div>
+<ul class="ld-card-meta">
+<li>Catalog Behavior: Behavior model (<code>behavior_model</code>)</li>
+<li>CLI Registration: CLI registered (<code>official_ops</code>) (7 actions)</li>
+<li>Static Capabilities: <code>vacuum_evaporation</code></li>
+<li>Scenarios: <code>official_ops_vacconc_evap_v1</code></li>
+<li>Catalog: <code>compound_management_assets.toml</code></li>
+</ul>
+<div class="ld-card-footer">
+<p><a href="../devices/vacuum_concentrator/">CLI commands &amp; details -&gt;</a></p>
+</div>
+</div>
+</div>
+</div>
+<!-- END GENERATED -->
+
+<h2 id="integration-notes">Integration Notes<a class="headerlink" href="#integration-notes" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Under <code>clock = "integrated"</code>, plate shakers, incubated shakers, centrifuges, and plate incubators couple active job conditions directly into <code>IntegratedClock</code> while preserving ambient conditions during <code>official_ops</code> preparation steps.</li>
+<li>Use <code>describe &lt;device&gt; --available</code> to inspect active <code>official_ops</code> actions and parameter bounds for any enabled station.</li>
+</ul>
+<p>Return to <a href="../">Catalog Overview</a>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.indexes", "navigation.top", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../assets/javascripts/wiki_lightbox.js"></script>
+      
+    
+  </body>
+</html>
