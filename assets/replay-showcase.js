@@ -51,8 +51,8 @@ function showEvidence(els, step, zh, goal) {
 function timedEvidence(els, run, step, zh) {
   const panel = els.currentCommand;
   panel.closest('.rs-finding-card').querySelector('.re-goal p').textContent = zh
-    ? '在四个工区完成八块色板的光学质检，逐板判断是否需要复测。'
-    : 'Inspect eight plates across four zones and decide which need another reading.';
+    ? '在 B1 和 D1 两个工作岛完成八块色板的光学质检，逐板判断是否需要复测。'
+    : 'Inspect eight plates at work islands B1 and D1 and decide which need another reading.';
   els.sideSummary.hidden = false;
   const turn = run.decisions[step.turn];
   const line = d => panelCommand([d.plate, d.action]);

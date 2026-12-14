@@ -82,7 +82,7 @@ import { initRecordedReplay } from './recorded-replay.js';
       nav_replays: 'Replays',
       nav_docs: 'Docs',
       switch_language: 'Switch to Chinese',
-      hero_line1: 'Foundry-scale wet labs',
+      hero_line1: 'Foundry-scale wet lab simulation',
       hero_line2: 'for AI agent training and evaluation',
       replay_heading: 'Recorded runs',
       replay_subtitle: 'Inert beads · Blind simulation · gpt-6.2-sol',
@@ -184,7 +184,7 @@ import { initRecordedReplay } from './recorded-replay.js';
       re_c4_title: "Wide-range quantification",
       re_c4_body: "Switch from absorbance to fluorescence",
       re_c5_title: "Foundry One",
-      re_c5_body: "Inspect eight plates across four zones",
+      re_c5_body: "Inspect eight plates at work islands B1 and D1",
       re_arch_badge: "Rule-based simulation · LabDojo Foundry One",
       re_arch_title: "Two policies across four work zones",
       re_arch_body: "Start with the same seed and compare two responses to an unexpected reading. Follow the recorded decisions and handoffs. The 3D motion illustrates those events.",
@@ -208,7 +208,7 @@ import { initRecordedReplay } from './recorded-replay.js';
       sample_link: "Samples and simulation clock",
       sample_setup_link: "Access scope & local setup",
       pillar1_link: 'Visibility & Replay Contract',
-      footer_desc: 'Foundry-scale wet labs for AI agent training and evaluation.',
+      footer_desc: 'Foundry-scale wet lab simulation for AI agent training and evaluation.',
       footer_feat_kernel: 'Unified LabWorld kernel and shared simulation clock',
       footer_feat_lineage: 'End-to-end sample tracking, composition dynamics, and provenance lineage',
       footer_feat_instruments: 'Physics-grounded instrument modeling with fault injection and 3D workcells',
@@ -428,7 +428,7 @@ import { initRecordedReplay } from './recorded-replay.js';
       re_c4_title: "宽量程定量",
       re_c4_body: "从吸光度切换到荧光检测",
       re_c5_title: "Foundry One",
-      re_c5_body: "跨四个工区调度八块板",
+      re_c5_body: "在 B1 和 D1 两个工作岛检查八块色板",
       re_arch_badge: "规则策略仿真记录 · LabDojo Foundry One",
       re_arch_title: "两种策略，同一套四工区",
       re_arch_body: "从同一随机种子出发，对照两种策略如何处理一条异常读数。逐步查看仿真记录里的决策和转运，3D 动作用于示意。",
@@ -585,6 +585,14 @@ import { initRecordedReplay } from './recorded-replay.js';
       document.title = state.lang === 'zh'
         ? 'LabDojo 实验回放 · 多设备仿真记录'
         : 'LabDojo | Recorded simulations';
+    } else {
+      const zh = state.lang === 'zh';
+      const tagline = [t('hero_line1'), t('hero_line2')].join(zh ? '' : ' ');
+      document.title = 'LabDojo | ' + tagline;
+      const description = document.querySelector('meta[name="description"]');
+      if (description) description.content = tagline + (zh
+        ? '。探索虚拟仪器、自动化工作站和交互式实验回放。'
+        : '. Explore virtual instruments, automated workcells and interactive experiment replays.');
     }
     document.querySelectorAll('[data-i18n]').forEach((el) => {
       const key = el.getAttribute('data-i18n');
@@ -820,7 +828,7 @@ import { initRecordedReplay } from './recorded-replay.js';
         meta.textContent = zh ? `${inst.asset} · 3D 耗材 / 载具模型` : `${inst.asset} · 3D Labware / Carrier`;
       } else if (inst.kind === 'workcell_line') {
         meta.textContent = inst.asset === 'l5_biofoundry_hall'
-          ? (zh ? '四工区生物制造母厅' : 'Four-zone biofoundry hall')
+          ? (zh ? '四个工区，六个工作岛' : 'Four zones, six work islands')
           : zh ? `${inst.asset} · 3D 工作站` : `${inst.asset} · 3D Workcell`;
       } else {
         meta.textContent = zh
