@@ -91,6 +91,7 @@
         <span id="instrument-tooltip" class="field-tooltip" hidden></span>
       </div>
 
+      <button id="inert-open" type="button" aria-haspopup="dialog" aria-controls="recorded-run" hidden disabled data-i18n="inert_open">Inert beads · Compare two runs</button>
       <dialog id="recorded-run" class="recorded-run" aria-labelledby="replay-heading">
         <div class="replay-heading">
           <div>
@@ -280,8 +281,6 @@
         <h2 id="samples-heading" class="section-title" data-i18n="sample_detail_title">Sample composition and dynamics</h2>
         <p class="section-note" data-i18n="sample_model">LabDojo tracks what each sample contains, how it changes over time and where each portion goes as instruments process it.</p>
         <div class="sample-explorer">
-          <div class="sample-scene">
-            <canvas id="sample-view" role="img" aria-labelledby="sample-mix" aria-describedby="sample-mix-note"></canvas>
             <div class="sample-components" role="group" aria-labelledby="sample-mix">
               <button type="button" class="component-option" data-component="dna" aria-pressed="true">
                 <svg viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(35 50 50)" fill="none" stroke-linecap="round">
@@ -291,7 +290,6 @@
   <path stroke="#2459ad" stroke-width="7" d="M63 64C60 68 53 71 47 74"/>
 </g></svg>
                 <strong data-i18n="component_dna">DNA</strong>
-                <span data-i18n="component_dna_fields">Mass · Integrity</span>
               </button>
               <button type="button" class="component-option" data-component="rna" aria-pressed="false">
                 <svg viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(31 50 50)" fill="none" stroke-linecap="round">
@@ -300,7 +298,6 @@
   <path stroke="#47b9a9" stroke-width="5" d="M35 35V27C34 11 47 6 55 14"/>
 </g></svg>
                 <strong data-i18n="component_rna">RNA</strong>
-                <span data-i18n="component_rna_fields">Copies · Integrity</span>
               </button>
               <button type="button" class="component-option" data-component="protein" aria-pressed="false">
                 <svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -311,7 +308,6 @@
   <path d="M29 68Q43 65 56 60" stroke="#b49be7" stroke-width="6"/>
 </g></svg>
                 <strong data-i18n="component_protein">Proteins &amp; peptides</strong>
-                <span data-i18n="component_protein_fields">Folding · Chain length</span>
               </button>
               <button type="button" class="component-option" data-component="cell" aria-pressed="false">
                 <svg viewBox="0 0 100 100" aria-hidden="true"><defs>
@@ -324,7 +320,6 @@
 <path d="M39 27q9-7 18 0M27 55q-6-4-3-12M65 68q9-4 7-11M36 69q4 7 13 5" stroke="#d8874d" fill="none" stroke-width="5" stroke-linecap="round"/>
 <g fill="#df855e"><circle cx="67" cy="37" r="4"/><circle cx="58" cy="71" r="2.6"/><circle cx="71" cy="47" r="2"/><circle cx="28" cy="35" r="2.4"/></g></svg>
                 <strong data-i18n="component_cell">Cells</strong>
-                <span data-i18n="component_cell_fields">Count · Viability</span>
               </button>
               <button type="button" class="component-option" data-component="molecule" aria-pressed="false">
                 <svg viewBox="0 0 100 100" aria-hidden="true">
@@ -335,7 +330,6 @@
                   <circle cx="88" cy="18" r="9" fill="#dc655a"/><circle cx="43" cy="93" r="6" fill="#e5a343"/>
                 </svg>
                 <strong data-i18n="component_molecule">Small molecules</strong>
-                <span data-i18n="component_molecule_fields">Amount · Purity</span>
               </button>
               <button type="button" class="component-option" data-component="lipid" aria-pressed="false">
                 <svg viewBox="0 0 100 100" aria-hidden="true">
@@ -360,7 +354,6 @@
                   <circle cx="85" cy="35" r="5.6" fill="#f5b43c" stroke="#d47a1e" stroke-width="1.4"/>
                 </svg>
                 <strong data-i18n="component_lipid">Lipids &amp; nanoparticles</strong>
-                <span data-i18n="component_lipid_fields">Size · Dispersity</span>
               </button>
               <button type="button" class="component-option" data-component="solvent" aria-pressed="false">
                 <svg viewBox="0 0 100 100" aria-hidden="true">
@@ -369,7 +362,6 @@
                   <path d="M31 53H47M39 45V61M55 70H69" stroke="#fff" stroke-width="4" fill="none"/>
                 </svg>
                 <strong data-i18n="component_solvent">Solvents &amp; ions</strong>
-                <span data-i18n="component_solvent_fields">Volume · Ion content</span>
               </button>
               <button type="button" class="component-option" data-component="solid" aria-pressed="false">
                 <svg viewBox="0 0 100 100" aria-hidden="true">
@@ -380,35 +372,38 @@
                   <circle cx="83" cy="80" r="7" fill="#af7344"/><circle cx="83" cy="27" r="7" fill="#e3a46b"/>
                 </svg>
                 <strong data-i18n="component_solid">Solids &amp; particles</strong>
-                <span data-i18n="component_solid_fields">Size · Settling</span>
               </button>
-              <p class="component-detail" aria-live="polite"></p>
             </div>
-            <button class="link-inline" id="inert-open" type="button" aria-haspopup="dialog" aria-controls="recorded-run" hidden disabled data-i18n="inert_open">Inert beads · Compare two runs</button>
+          <div class="sample-scene">
+            <canvas id="sample-view" role="img" aria-labelledby="sample-name sample-mix" aria-describedby="sample-mix-note"></canvas>
+            <div class="sample-caption" aria-live="polite">
+              <strong class="component-detail" id="sample-name">DNA</strong>
+              <span class="sample-properties">Mass · Integrity</span>
+            </div>
             <button class="sample-play" type="button" aria-label="Pause animation">
               <svg aria-hidden="true" viewBox="0 0 20 20"><path class="pause" d="M5 4h3v12H5zm7 0h3v12h-3z"/><path class="play" d="M5 3l12 7-12 7z"/></svg>
             </button>
           </div>
           <div class="sample-views" role="group" aria-labelledby="samples-heading">
-            <button type="button" data-view="mix" aria-pressed="true" aria-controls="sample-view" aria-labelledby="sample-mix" aria-describedby="sample-mix-note">
+            <button type="button" data-view="mix" aria-pressed="true" aria-controls="sample-view" aria-labelledby="sample-name sample-mix" aria-describedby="sample-mix-note">
               <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18M5 4v14l2 3h10l2-3V4M5 11q4-3 7 0t7 0"/><circle cx="10" cy="15" r="1"/><circle cx="15" cy="17" r="1"/></svg>
               <strong id="sample-mix" data-i18n="sample_mix">Sample composition</strong>
-              <span id="sample-mix-note" data-i18n="sample_mix_note">Select one of eight sample categories to see which properties LabDojo tracks, from DNA integrity to particle size.</span>
+              <span id="sample-mix-note">Two samples can contain the same mass of double-stranded DNA but differ in integrity.</span>
             </button>
             <button type="button" data-view="change" aria-pressed="false" aria-controls="sample-view" aria-labelledby="sample-change" aria-describedby="sample-change-note">
               <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 7q5-4 10 0t10 0M2 12q5-4 10 0t10 0M2 17q5-4 10 0t10 0"/></svg>
               <strong id="sample-change" data-i18n="sample_change">Sample dynamics</strong>
-              <span id="sample-change-note" data-i18n="sample_change_note">Particles settle and liquids evaporate over time. RNA can degrade, and cell counts and viability can change.</span>
+              <span id="sample-change-note">Long DNA strands can break into shorter fragments. The sample can lose integrity even if its total DNA mass stays the same.</span>
             </button>
             <button type="button" data-view="action" aria-pressed="false" aria-controls="sample-view" aria-labelledby="sample-action" aria-describedby="sample-action-note">
               <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 3h6m-5 0v6l-6 9q-1 3 2 3h12q3 0 2-3l-6-9V3M7 14h10m-14-7h3M2 10h3m13-3h3m-2 3h3"/></svg>
               <strong id="sample-action" data-i18n="sample_action">Instrument interaction</strong>
-              <span id="sample-action-note" data-i18n="sample_action_note">Shaking can bring settled particles back into suspension. A reader can then detect a change in absorbance.</span>
+              <span id="sample-action-note">A fluorescence reader detects dye bound to double-stranded DNA. The signal alone cannot tell us how long the fragments are.</span>
             </button>
             <button type="button" data-view="history" aria-pressed="false" aria-controls="sample-view" aria-labelledby="sample-history" aria-describedby="sample-history-note">
               <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="6" rx="1.5"/><rect x="2" y="16" width="6" height="6" rx="1.5"/><rect x="16" y="16" width="6" height="6" rx="1.5"/><path d="M12 8v4m-7 4v-4h14v4"/></svg>
               <strong id="sample-history" data-i18n="sample_history">Sample lineage</strong>
-              <span id="sample-history-note" data-i18n="sample_history_note">When a sample splits, each portion keeps a link to its source. Trace a reading back through the wells and instruments involved.</span>
+              <span id="sample-history-note">Two portions come from the same DNA sample. Each retains its own mass and a link to the original tube.</span>
             </button>
             <p class="sample-mobile-note" aria-hidden="true"></p>
           </div>
