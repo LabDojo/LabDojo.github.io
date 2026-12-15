@@ -24,7 +24,8 @@ export function validOptics(run, entry) {
   if (![run, entry].every(r => r?.kind === 'recorded_optics' && r.task === 'foundry_optics_v3' &&
       r.command_interface === 'labdojo_cli' && r.agent === 'cli_qc_policy' &&
       r.scored === false && r.physics_kernel_coupled === true &&
-      r.provenance === 'recorded' && r.sample === 'synthetic_dye' && r.clock === 'LabWorld' &&
+      r.provenance === 'recorded' && r.sample === 'synthetic_dye' &&
+      r.world_backend === 'legacy' && r.clock === 'IntegratedClock' &&
       r.visual_motion === 'recorded_kinematics' && r.local_handling === 'recorded_rail_arm' &&
       r.mechanical_schema_version === 1 &&
       !('score' in r || 'success' in r || 'reward' in r)) ||

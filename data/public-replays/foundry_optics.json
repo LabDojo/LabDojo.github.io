@@ -9,7 +9,8 @@
   "command_interface": "labdojo_cli",
   "agent": "cli_qc_policy",
   "sample": "synthetic_dye",
-  "clock": "LabWorld",
+  "world_backend": "legacy",
+  "clock": "IntegratedClock",
   "local_handling": "recorded_rail_arm",
   "mechanical_schema_version": 1,
   "gated_assets": [

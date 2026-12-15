@@ -2812,8 +2812,8 @@ export function initReplayStage(initialLang = 'en', preview = null) {
         if (optics) {
           const commands = optics.steps.reduce((n, step) => n + step.cli_commands.length, 0);
           noteBar.textContent = state.lang === 'zh'
-            ? `质检策略根据公开读数逐板决策。机械臂和磁悬浮转运按记录的轨迹回放。全部 ${commands} 条 labdojo CLI 命令均在 LabWorld 中执行，并通过严格回放校验。`
-            : `The QC policy made decisions for each plate using public readings. The robot arms and maglev shuttles follow recorded paths. All ${commands} commands ran through the official labdojo CLI in LabWorld and passed strict replay.`;
+            ? `质检策略根据公开读数逐板决策。机械臂和磁悬浮转运按记录的轨迹回放。本次录制使用 Workcell 和 IntegratedClock，全部 ${commands} 条 labdojo CLI 命令均通过严格回放校验。`
+            : `The QC policy used public readings to decide what to do with each plate. Arms and maglev shuttles follow recorded paths. This run used Workcell and IntegratedClock. All ${commands} commands ran through the official labdojo CLI and passed strict replay.`;
         } else {
           noteBar.textContent = isOptics() ? '' : ui().l5EngNote;
         }
