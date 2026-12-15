@@ -1,4 +1,4 @@
-import { dispositionAfter, panelCommand } from './replay-commands.js';
+import { dispositionAfter, primaryCliCommand } from './replay-commands.js';
 import { initReplayStage } from './replay-stage.js';
 
 function element(tag, className, text) {
@@ -54,17 +54,26 @@ function timedEvidence(els, run, step, zh) {
     ? '在 B1 和 D1 两个工作岛完成八块色板的光学质检，逐板判断是否需要复测。'
     : 'Inspect eight plates at work islands B1 and D1 and decide which need another reading.';
   els.sideSummary.hidden = false;
-  const turn = run.decisions[step.turn];
-  const line = d => panelCommand([d.plate, d.action]);
+  const turn = run.decisions?.[step.turn];
+  const baseCommands = Array.isArray(step.cli_commands) && step.cli_commands.length
+    ? step.cli_commands.map(String)
+    : (() => {
+      const fallback = primaryCliCommand(turn?.cli_commands);
+      return fallback ? [fallback] : [];
+    })();
   const label = zh ? 'Agent 实际调用' : 'Recorded agent command';
   const close = dispositionAfter(run, step);
   let complete;
   return phase => {
     if (complete === (phase >= 1)) return;
     complete = phase >= 1;
-    const commands = [line(turn)];
-    if (complete && close) commands.push(line(close));
-    panel.replaceChildren(disclosure(commands, label));
+    const commands = [...baseCommands];
+    if (complete && close) {
+      const closeCmd = primaryCliCommand(close.cli_commands);
+      if (closeCmd && !commands.includes(closeCmd)) commands.push(closeCmd);
+    }
+    if (commands.length) panel.replaceChildren(disclosure(commands, label));
+    else panel.replaceChildren();
   };
 }
 

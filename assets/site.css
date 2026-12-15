@@ -3558,6 +3558,36 @@ body.replays-page .footer-meta {
   color: #0f766e;
 }
 
+.rs-plate-tag[data-plate="p3"] {
+  background: #f3ecff;
+  color: #6d28d9;
+}
+
+.rs-plate-tag[data-plate="p4"] {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.rs-plate-tag[data-plate="p5"] {
+  background: #fce7f3;
+  color: #9d174d;
+}
+
+.rs-plate-tag[data-plate="p6"] {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.rs-plate-tag[data-plate="p7"] {
+  background: #ecfccb;
+  color: #3f6212;
+}
+
+.rs-plate-tag[data-plate="p8"] {
+  background: #ffedd5;
+  color: #9a3412;
+}
+
 .rs-plate-tag[hidden] {
   display: none;
 }
@@ -5351,73 +5381,6 @@ body.is-replays-page .footer-bottom {
 .qc-receipt { margin-top: .5rem; color: var(--ink-muted); font-size: .86rem; }
 .qc-receipt summary { cursor: pointer; }
 .qc-receipt pre { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 14rem; overflow: auto; }
-.qc-jump {
-  width: 100%; display: grid; grid-template-columns: 2rem minmax(0, 1fr) auto;
-  gap: .5rem; align-items: center; cursor: pointer; text-align: left;
-  border: 1px solid transparent; background: #f6f8fc; border-radius: .43rem;
-  color: var(--ink); padding: .5rem .62rem; font: inherit; font-size: .86rem;
-}
-.qc-jump small, .qc-jump time { font: .78rem var(--font-mono); color: var(--ink-muted); }
-.qc-jump.is-later { background: transparent; color: var(--ink-muted); }
-.qc-jump.is-transfer { color: var(--ink-muted); font-size: .85rem; }
-.qc-jump.is-arm { color: #0f5c52; font-size: .85rem; }
-.qc-jump.is-arm.is-later { color: var(--ink-muted); }
-.qc-jump[aria-current], .qc-jump:hover { border-color: #a5bce1; color: var(--accent-strong); background: #edf3ff; }
-.qc-jump[aria-current] { font-weight: 600; }
-
-/* Optics vertical timeline rail + status dots aligned with .rs-trace-item. */
-.is-optics .rs-trace-list {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 0.24rem;
-}
-.is-optics .qc-line {
-  position: relative;
-  min-width: 0;
-  padding-left: 1.4rem;
-}
-.is-optics .qc-line::before {
-  content: "";
-  position: absolute;
-  left: 0.5rem;
-  top: -0.24rem;
-  bottom: -0.24rem;
-  width: 2px;
-  background: var(--surface-line);
-}
-.is-optics .qc-line:first-child::before { top: 0.92rem; }
-.is-optics .qc-line:last-child::before { bottom: calc(100% - 0.92rem); }
-.is-optics .qc-line::after {
-  content: "";
-  position: absolute;
-  left: 0.2rem;
-  top: 0.72rem;
-  width: 0.66rem;
-  height: 0.66rem;
-  border-radius: 50%;
-  background: var(--surface-hi);
-  border: 2px solid #2658b8;
-  z-index: 1;
-}
-.is-optics .qc-line[data-kind="operation"]::after { border-color: #2658b8; }
-.is-optics .qc-line[data-kind="handling"]::after { border-color: #0d7a6d; }
-.is-optics .qc-line[data-kind="transport"]::after { border-color: #8a5a14; }
-.is-optics .qc-line.is-later::after { border-color: #aeb8c9; background: var(--surface-hi); }
-.is-optics .qc-line.is-current::after {
-  background: #2658b8;
-  border-color: #2658b8;
-  box-shadow: 0 0 0 3px rgba(38, 88, 184, 0.2);
-}
-.is-optics .qc-line.is-current[data-kind="handling"]::after {
-  background: #0d7a6d;
-  border-color: #0d7a6d;
-  box-shadow: 0 0 0 3px rgba(13, 122, 109, 0.2);
-}
-.is-optics .qc-line.is-current[data-kind="transport"]::after {
-  background: #8a5a14;
-  border-color: #8a5a14;
-  box-shadow: 0 0 0 3px rgba(138, 90, 20, 0.2);
-}
 
 /* Optics quick jump bar next to #rs-colour-cards inside #rs-variant-bar. */
 #rs-optics-jumps:not([hidden]) {
@@ -5628,23 +5591,11 @@ body.is-replays-page .footer-bottom {
 }
 
 /* Keep the actual call next to its event, including in the compact layout. */
-#rs-optics-filters:not([hidden]) { display: flex; flex-wrap: wrap; gap: .35rem; }
 .dispatch-jump > [hidden] { display: none; }
-.qc-call {
-  display: grid; grid-template-columns: 2rem minmax(0, 1fr) auto; align-items: baseline;
-  gap: .25rem .45rem; width: 100%; padding: .4rem .6rem;
-  border-radius: .45rem; border: 1px solid transparent; background: #f6f8fc;
-  color: var(--ink); cursor: pointer; font: inherit; text-align: left;
-}
-.qc-call[aria-current], .qc-call:hover { background: #edf3ff; border-color: #a5bce1; }
-.qc-call code { color: var(--accent-strong); font: .81rem var(--font-mono); overflow-wrap: anywhere; }
-.qc-call time, .qc-call small { color: var(--ink-muted); font: .76rem var(--font-mono); }
-.qc-call span { grid-column: 2 / -1; color: var(--ink-muted); font-size: .82rem; }
-.qc-call span.is-off { color: #9b4007; }
 .rs-trace-card .rs-card-head { flex-wrap: wrap; gap: .35rem .5rem; }
 .rs-trace-card .rs-filter-btn { padding-inline: .54rem; }
 .rs-trace-item.is-transfer:not(.is-active) .rs-trace-title { font-weight: 500; color: var(--ink-muted); }
-.rs-current-command .rs-cmd-pre { font-size: .83rem; overflow-wrap: anywhere; }
+.rs-current-command .rs-cmd-pre { font-size: .81rem; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; max-height: 7.5rem; overflow: auto; }
 .rs-cmd-box .rs-cmd-label { font-size: .76rem; }
 .rs-current-command { min-width: 0; }
 .rs-current-command .rs-cli-body { max-height: 17rem; overflow: auto; }
@@ -5660,23 +5611,13 @@ body.is-replays-page .footer-bottom {
   color: var(--ink-muted); font-variant-numeric: tabular-nums;
 }
 .rs-command-result .rs-cli-pre { max-height: 13rem; margin: .25rem; }
-.dispatch-log, .qc-line, .rs-timed-call .rs-step-cli { min-width: 0; }
-.is-optics .rs-trace-list, .is-dispatch .rs-trace-list { grid-template-columns: minmax(0, 1fr); }
+.dispatch-log, .rs-timed-call .rs-step-cli { min-width: 0; }
+.is-dispatch .rs-trace-list { grid-template-columns: minmax(0, 1fr); }
 .dispatch-jump.is-later { background: transparent; color: var(--ink-muted); }
 .rs-l5-table tr.is-future { opacity: 0.72; }
-.qc-jump .qc-previous { display: inline-block; margin-inline-start: .55rem; }
-.qc-jump .qc-previous.is-off { color: #9b4007; }
-.qc-jump { font-size: .86rem; }
 .rs-trace-scroll { overscroll-behavior: contain; }
 
 .rs-event-track .rs-gantt-bar.is-future > span { background: #cbd4e2; }
-.rs-past-call {
-  display: block;
-  margin: .05rem .6rem .48rem;
-  font: .78rem/1.45 var(--font-mono);
-  color: var(--accent-strong);
-  overflow-wrap: anywhere;
-}
 .rs-timed-call .rs-step-cli > summary { justify-content: start; gap: .42rem; }
 .rs-timed-call .rs-step-cli > summary::before { content: "▸"; }
 .rs-timed-call .rs-step-cli[open] > summary::before { content: "▾"; }

@@ -96,12 +96,13 @@
       "scored": false,
       "physics_kernel_coupled": true,
       "visual_motion": "recorded_kinematics",
-      "agent": "gemini-4-neon-xhigh",
+      "command_interface": "labdojo_cli",
+      "agent": "cli_qc_policy",
       "sample": "synthetic_dye",
       "clock": "LabWorld",
       "local_handling": "recorded_rail_arm",
       "file": "data/public-replays/foundry_optics.json",
-      "task": "foundry_optics_v2",
+      "task": "foundry_optics_v3",
       "mechanical_schema_version": 1,
       "steps": 179,
       "counts": {
@@ -109,7 +110,7 @@
         "handling": 60,
         "transport": 8
       },
-      "source_digest_sha256": "c1ba2e5401c8f18f9cc8ad02a44e9faae85c6c820fc42bac637790a0d8c32d26"
+      "source_digest_sha256": "59e0d46825751289bb85bbdaa16128f736253ecb45358cd21f74445348ad689d"
     }
   },
   "tabs": [
@@ -499,7 +500,8 @@
       "scored": false,
       "physics_kernel_coupled": true,
       "visual_motion": "recorded_kinematics",
-      "agent": "gemini-4-neon-xhigh",
+      "command_interface": "labdojo_cli",
+      "agent": "cli_qc_policy",
       "sample": "synthetic_dye",
       "clock": "LabWorld",
       "local_handling": "recorded_rail_arm",

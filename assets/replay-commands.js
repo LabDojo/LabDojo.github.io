@@ -1,7 +1,9 @@
-// Only recorded operator argument lists can produce a panel command.
-// Historical CLI projections are labelled separately by the caller.
-export function panelCommand(args) {
-  return ['python3', '-B', 'panel.py', ...args].join(' ');
+// Display recorded official labdojo CLI commands directly without synthetic wrappers.
+export function primaryCliCommand(commands) {
+  if (!Array.isArray(commands) || !commands.length) return '';
+  const submit = commands.find(cmd => typeof cmd === 'string' && cmd.startsWith('labdojo submit'));
+  if (submit) return submit;
+  return String(commands[0]);
 }
 
 function node(tag, cls, text) {
@@ -57,51 +59,25 @@ export function dispositionAfter(run, step) {
   return next;
 }
 
-// Render one command per model turn. For a multi-job turn, attach its
-// history to the first event. The current event always shows the full call.
-function pastCall(row, args, turn) {
-  const code = node('code', 'rs-past-call', '$ ' + panelCommand(args));
-  code.dataset.turn = turn;
-  row.append(code);
-}
-
 export function mountTimedCommand(els, run, step, zh) {
-  const trace = els.traceList;
   const group = node('div', 'rs-timed-call');
   const decision = run.decisions?.[step.turn];
-  const cmd = decision ? [decision.plate, decision.action] : step.command;
+  const stepLines = Array.isArray(step.cli_commands) && step.cli_commands.length
+    ? step.cli_commands.map(String)
+    : (Array.isArray(decision?.cli_commands) ? decision.cli_commands.map(String) : []);
   const turn = decision ? step.turn : step.index;
-  for (const row of trace.children) {
-    const event = run.steps[Number(row.firstElementChild?.dataset.rsTraceIdx)];
-    // Rows are reused while scrubbing. Drop all future calls on rewind.
-    for (const old of row.querySelectorAll('.rs-past-call')) old.remove();
-    if (!event || event.index >= step.index) continue;
-    if (run.decisions) {
-      const issued = run.decisions[event.turn];
-      if (issued.before_step === event.index && event.turn !== turn) {
-        pastCall(row, [issued.plate, issued.action], event.turn);
-      }
-      const close = dispositionAfter(run, event);
-      if (close) {
-        pastCall(row, [close.plate, close.action], event.turn + 1);
-      }
-    } else {
-      pastCall(row, event.command, event.index);
-    }
-  }
   const index = turn + 1;
   const total = decision ? run.decisions.length : run.steps.length;
-  const label = zh ? 'Agent 实际调用' : 'Recorded agent command';
-  const box = commandBox([panelCommand(cmd)], `${label} · ${index}/${total}`, zh);
+  const label = zh ? 'Agent 实际调用' : (stepLines.length === 1 ? 'Recorded agent command' : 'Recorded agent commands');
+  const groupLabel = decision ? (zh ? '决策 ' : 'Decision ') : '';
+  const box = commandBox(stepLines, `${label} · ${groupLabel}${index}/${total}`, zh);
   const caption = node('p', 'rs-call-context');
-  const first = decision?.before_step ?? step.index;
-  const count = decision ? run.steps.filter(s => s.turn === turn).length : 1;
-  const part = count > 1
-    ? zh ? ` · 指令内第 ${step.index-first+1}/${count} 项` : ` · Event ${step.index-first+1}/${count} in this call`
-    : '';
-  const at = decision?.at_s ?? step.receipt.start_s;
-  const when = zh ? `${at.toFixed(1)} s 发出` : `Sent at ${at.toFixed(1)} s`;
-  caption.textContent = when + part;
+  // A decision can span several steps. Only the current step's commands are shown.
+  const at = (step.t_start_s ?? step.receipt?.start_s ?? decision?.at_s ?? 0).toFixed(1);
+  const count = stepLines.length;
+  caption.textContent = zh
+    ? `本步开始于 ${at} s · ${count} 条 CLI 命令`
+    : `Step starts at ${at} s · ${count} CLI ${count === 1 ? 'command' : 'commands'}`;
   const result = node('div', 'rs-command-result');
   group.append(box, caption, result);
   els.currentCommand.replaceChildren(group);
@@ -125,10 +101,10 @@ export function mountTimedCommand(els, run, step, zh) {
       node('pre', 'rs-cli-pre', JSON.stringify(receipt, null, 2)));
     result.append(details);
     const closing = dispositionAfter(run, step);
-    if (closing) {
+    if (closing?.cli_commands?.length) {
       const choice = zh ? '收到读数后，Agent 调用' : 'Agent command after reading';
-      result.append(commandBox([panelCommand([closing.plate, closing.action])],
-        `${choice} · ${index + 1}/${total}`, zh));
+      result.append(commandBox(closing.cli_commands.map(String),
+        `${choice} · ${groupLabel}${index + 1}/${total}`, zh));
     }
   };
 }

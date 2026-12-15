@@ -48,7 +48,7 @@ const UI_TEXT = {
     viewLineage: 'Sample lineage',
     traceHeading: 'Step-by-Step Trace',
     filterAll: (n) => `All (${n})`,
-    filterTurning: (n) => `Turning (${n})`,
+    filterTurning: (n) => `Key steps (${n})`,
     maglev: 'Twin lanes',
     screening: 'Screening station',
     original: 'Recorded layout',
@@ -157,7 +157,7 @@ const UI_TEXT = {
     viewLineage: '样品谱系',
     traceHeading: '逐步轨迹',
     filterAll: (n) => `全部 ${n}`,
-    filterTurning: (n) => `转折 ${n}`,
+    filterTurning: (n) => `关键步 ${n}`,
     maglev: '磁悬浮双道图',
     screening: '筛选工作站',
     original: '原始布局',
@@ -567,15 +567,20 @@ export function initReplayStage(initialLang = 'en', preview = null) {
   }
 
   function setDispatchTime(run, seconds, requestedStep = null) {
-    const at = Math.min(run.duration_s, Math.max(0, Math.round(seconds * 10) / 10));
-    // The exact end of a transfer belongs to its receipt. Just after it the
-    // next transfer starts. Do not reveal the next receipt at the boundary.
-    // An explicit step in a shared URL can be the *start* of the next
-    // command at that same time. A scrubber seek still selects the receipt.
-    state.stepIndex = run.steps[requestedStep]?.t_start_s === at
-      ? requestedStep : run.steps.findIndex(s => s.t_end_s >= at);
+    const at = Math.min(run.duration_s, Math.max(0, Number(seconds) || 0));
+    const tol = 1e-5;
+    // The exact end of a step belongs to its receipt. Just after it the next
+    // step starts. An explicit step in a shared URL can select the start boundary.
+    const req = run.steps[requestedStep];
+    let idx = req && Math.abs(req.t_start_s - at) <= tol
+      ? requestedStep
+      : run.steps.findIndex(s => s.t_end_s + tol >= at);
+    if (idx < 0) idx = run.steps.length - 1;
+    state.stepIndex = idx;
     const { t_start_s: start_s, t_end_s: end_s } = run.steps[state.stepIndex];
-    state.dispatchPhase = at === end_s ? 1 : (at - start_s) / (end_s - start_s);
+    if (at >= end_s - tol) state.dispatchPhase = 1;
+    else if (at <= start_s + tol) state.dispatchPhase = 0;
+    else state.dispatchPhase = Math.max(0, Math.min(1, (at - start_s) / (end_s - start_s)));
   }
 
   function drawDispatchPhase() {
@@ -1921,7 +1926,7 @@ export function initReplayStage(initialLang = 'en', preview = null) {
       btn.classList.toggle('is-active', on);
       btn.setAttribute('aria-pressed', String(on));
       btn.textContent = mode === 'turning' ? t.filterTurning(sets.turning.length)
-        : mode === 'instrument' ? (zh ? `仪器 ${sets.instrument.length}` : `Devices (${sets.instrument.length})`)
+        : mode === 'instrument' ? (zh ? `仅仪器 ${sets.instrument.length}` : `Instruments (${sets.instrument.length})`)
         : t.filterAll(total);
     });
     const multi = hall || Object.keys(run.initial_plates || {}).length > 1;
@@ -2779,11 +2784,11 @@ export function initReplayStage(initialLang = 'en', preview = null) {
     }
     els.pauseArrival.parentElement.hidden = !isTimed() || (isOptics() && state.activeDataView !== 'readings');
     els.pauseArrival.nextElementSibling.textContent =
-      state.lang === 'zh' ? '每条指令后暂停' : 'Pause after each command';
+      state.lang === 'zh' ? '每次决策后暂停' : 'Pause after each decision';
     els.dispatchPanel.hidden = !isTimed() || (isOptics() && state.activeDataView !== 'readings');
     els.viewBar.hidden = isTimed() && !isOptics();
-    els.traceFilter.hidden = isTimed();
-    els.opticsFilters.hidden = !isOptics();
+    els.traceFilter.hidden = isTimed() && !isOptics();
+    els.opticsFilters.hidden = true;
     if (els.opticsJumps) els.opticsJumps.hidden = !isOptics();
     root.classList.toggle('is-optics', isOptics());
     const isScaleTab = state.activeTabId === 'scale_pool';
@@ -2803,15 +2808,14 @@ export function initReplayStage(initialLang = 'en', preview = null) {
     if (noteBar) {
       noteBar.hidden = !hall;
       if (hall) {
-        noteBar.textContent = isOptics()
-          ? (state.lang === 'zh'
-            ? 'Agent 依据公开读数检查仿真色板。全部 111 次仪器作业、60 次 PF400 局部抓取转运与 8 次 D1 至 B1 磁浮跨区均按记录运动学驱动。'
-            : 'The agent inspected simulated colour plates using public readings. All 111 instrument jobs, 60 PF400 transfers, and 8 maglev legs replay recorded kinematics.')
-          : ui().l5EngNote;
-        if (isTimed()) {
-          noteBar.textContent += state.lang === 'zh'
-            ? ' 指令中的 panel.py 是本次录制专用的仿真入口。'
-            : ' The panel.py commands use the simulation interface for this recording.';
+        const optics = isOptics() && activeL5Variant();
+        if (optics) {
+          const commands = optics.steps.reduce((n, step) => n + step.cli_commands.length, 0);
+          noteBar.textContent = state.lang === 'zh'
+            ? `质检策略根据公开读数逐板决策。机械臂和磁悬浮转运按记录的轨迹回放。全部 ${commands} 条 labdojo CLI 命令均在 LabWorld 中执行，并通过严格回放校验。`
+            : `The QC policy made decisions for each plate using public readings. The robot arms and maglev shuttles follow recorded paths. All ${commands} commands ran through the official labdojo CLI in LabWorld and passed strict replay.`;
+        } else {
+          noteBar.textContent = isOptics() ? '' : ui().l5EngNote;
         }
       }
     }
@@ -2932,18 +2936,18 @@ export function initReplayStage(initialLang = 'en', preview = null) {
     const update = renderOptics(els, variant, step, zh, seekDispatch, {
       activeDataView: state.activeDataView,
       packOccupancyTargets,
+      traceFilter: state.traceFilter,
     });
     const call = preview ? preview.timedEvidence(els, variant, step, zh)
       : mountTimedCommand(els, variant, step, zh);
-    let lastComplete;
+    const scrollKey = `${state.lang}:${variant.id || OPTICS_ID}:${step.index}:${state.traceFilter}`;
     state.dispatchReadout = phase => {
       update(phase);
       call(phase);
-      const complete = phase >= 1;
-      if (complete !== lastComplete) {
-        keepTraceInView(els.traceList.querySelector('[aria-current="step"]')?.parentElement);
+      if (state.lastScrolledKey !== scrollKey) {
+        state.lastScrolledKey = scrollKey;
+        keepTraceInView(els.traceList.querySelector('.rs-trace-item.is-active') || els.traceList.lastElementChild);
       }
-      lastComplete = complete;
     };
     updateL5StageLocCapsule(step);
     drawDispatchPhase();
@@ -2984,7 +2988,7 @@ export function initReplayStage(initialLang = 'en', preview = null) {
       }
       if (els.scrubber) {
         els.scrubber.max = String(isTimed() ? variant.duration_s : Math.max(0, variant.steps.length - 1));
-        els.scrubber.step = isTimed() ? '0.1' : '1';
+        els.scrubber.step = isTimed() ? 'any' : '1';
         if (!isTimed()) els.scrubber.value = String(state.stepIndex);
         els.scrubber.disabled = variant.steps.length <= 1;
       }
@@ -3251,7 +3255,7 @@ export function initReplayStage(initialLang = 'en', preview = null) {
         if (!mode || mode === state.traceFilter) return;
         state.traceFilter = mode;
         state.lastScrolledKey = null;
-        renderActiveRun();
+        renderActiveRun({ skip3dSync: isOptics() });
       });
     });
 

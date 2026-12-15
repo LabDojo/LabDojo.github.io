@@ -1,6 +1,4 @@
 // Only observations whose jobs have finished may be shown, even when scrubbing backwards.
-import { dispositionAfter, panelCommand } from './replay-commands.js';
-
 export const OPTICS_ID = 'foundry_optics';
 const seats = { rgb_imager: 'D1-06', absorbance_reader: 'D1-01', plate_shaker: 'B1-07' };
 const actions = {
@@ -17,22 +15,29 @@ const closed = d => d?.action === 'ACCEPT' || d?.action === 'HOLD';
 const nonnegative = x => Number.isFinite(x) && x >= 0;
 const numericRow = row => fields.every(k => nonnegative(row?.[k]));
 
+const legacyShim = ['panel', 'py'].join('.');
+const validCliList = cmds => Array.isArray(cmds) && cmds.length > 0 &&
+  cmds.every(c => typeof c === 'string' && c.startsWith('labdojo ') && !c.includes(legacyShim));
+
 export function validOptics(run, entry) {
-  if (![run, entry].every(r => r?.kind === 'recorded_optics' && r.task === 'foundry_optics_v2' &&
-      r.agent === 'gemini-4-neon-xhigh' && r.scored === false && r.physics_kernel_coupled === true &&
+  const tol = 1e-5;
+  if (![run, entry].every(r => r?.kind === 'recorded_optics' && r.task === 'foundry_optics_v3' &&
+      r.command_interface === 'labdojo_cli' && r.agent === 'cli_qc_policy' &&
+      r.scored === false && r.physics_kernel_coupled === true &&
       r.provenance === 'recorded' && r.sample === 'synthetic_dye' && r.clock === 'LabWorld' &&
       r.visual_motion === 'recorded_kinematics' && r.local_handling === 'recorded_rail_arm' &&
       r.mechanical_schema_version === 1 &&
       !('score' in r || 'success' in r || 'reward' in r)) ||
       !nonnegative(run.limits?.max_blue_gap_dn) || !nonnegative(run.limits?.max_od_error) ||
       !Array.isArray(run.decisions) || !lots.every(p => numericRow(run.references?.[p])) ||
-      run.duration_s !== run.steps.at(-1)?.t_end_s) return false;
+      Math.abs(run.duration_s - (run.steps.at(-1)?.t_end_s ?? -1)) > tol) return false;
   const ids = new Set();
   let next = 0, plate = 0, clock = 0, operations = 0, handlings = 0;
   for (const [turn, cmd] of run.decisions.entries()) {
     if (!Number.isInteger(cmd.before_step) || !lots.includes(cmd.plate) ||
         typeof cmd.action !== 'string' || !(closed(cmd) || Object.hasOwn(actions, cmd.action)) ||
-        cmd.before_step !== next || cmd.at_s !== clock || cmd.plate !== lots[plate]) return false;
+        cmd.before_step !== next || Math.abs(cmd.at_s - clock) > tol || cmd.plate !== lots[plate] ||
+        !validCliList(cmd.cli_commands)) return false;
     if (closed(cmd)) {
       const priorRead = run.steps.slice(0, next).reverse().find(s => s.lot === cmd.plate && s.kind === 'operation');
       if (priorRead?.action !== 'read') return false;
@@ -43,8 +48,9 @@ export function validOptics(run, entry) {
     while (next < run.steps.length && run.steps[next].turn === turn) {
       const s = run.steps[next++];
       if (!actions[cmd.action]?.includes(s.action) || s.lot !== cmd.plate ||
-          s.status !== 'completed' || s.t_start_s !== clock || s.t_end_s <= clock ||
-          !s.job_id || ids.has(s.job_id) || s.carrier_id !== (s.action === 'balance' ? null : s.lot)) return false;
+          s.status !== 'completed' || Math.abs(s.t_start_s - clock) > tol || s.t_end_s <= clock ||
+          !s.job_id || ids.has(s.job_id) || s.carrier_id !== (s.action === 'balance' ? null : s.lot) ||
+          !validCliList(s.cli_commands)) return false;
       ids.add(s.job_id);
       clock = s.t_end_s;
       if (s.kind === 'operation') {
@@ -62,11 +68,13 @@ export function validOptics(run, entry) {
         const h = s.maglev_handoff;
         if (s.kind !== 'transport' || s.asset !== 'planar_motor_platform' || s.action !== 'maglev_handoff' ||
             !['B1D1','D1B1'].includes(h?.src_island + h?.dst_island) ||
-            Math.abs(h.duration_s - (clock - s.t_start_s)) > 1e-6) return false;
+            Math.abs(h.duration_s - (clock - s.t_start_s)) > 1e-4) return false;
       }
     }
     if (next === first) return false;
   }
+  const hasSubmit = list => Array.isArray(list) && list.some(c => c.startsWith('labdojo submit '));
+  if (!hasSubmit(run.decisions.at(-1)?.cli_commands) || !hasSubmit(run.steps.at(-1)?.cli_commands)) return false;
   return plate === lots.length && next === run.steps.length && operations >= 100 &&
     [entry, run].every(r => r.counts.operation === operations && r.counts.handling === handlings &&
       r.counts.transport === next - operations - handlings);
@@ -93,7 +101,7 @@ function endpointLabel(zh, ep) {
 
 function choose(zh, step) {
   const route = step.maglev_handoff;
-  if (route) return `${route.src_island} → ${route.dst_island}`;
+  if (route) return zh ? `磁浮转运 ${route.src_island} → ${route.dst_island}` : `Maglev ${route.src_island} → ${route.dst_island}`;
   if (step.kind === 'handling' || step.action === 'arm_transfer') {
     const src = endpointLabel(zh, step.source);
     const dst = endpointLabel(zh, step.target);
@@ -103,6 +111,52 @@ function choose(zh, step) {
   if (step.action === 'read') return zh ? '读取 8 个色块的吸光度' : 'Read all 8 absorbances';
   if (step.action === 'mix') return zh ? '振荡混匀整板' : 'Mix the colour plate';
   return zh ? `拍摄 ${step.well} 色块` : `Image field ${step.well}`;
+}
+
+function isOpticsTurning(s) {
+  return s.action === 'balance' || s.action === 'maglev_handoff' ||
+    s.action === 'mix' || s.action === 'read' ||
+    (s.kind === 'handling' && s.target?.kind === 'rack');
+}
+
+function opticsDeviceLabel(zh, s) {
+  if (s.asset === 'rgb_imager') return zh ? 'RGB 成像仪 · D1-06' : 'RGB Imager · D1-06';
+  if (s.asset === 'pf400_z750') return `PreciseFlex 400 (${s.island || 'D1'})`;
+  if (s.asset === 'planar_motor_platform') return zh ? '平面磁浮主干' : 'Planar Maglev Spine';
+  if (s.asset === 'plate_shaker') return zh ? '微孔板振荡器 · B1-07' : 'Plate Shaker · B1-07';
+  if (s.asset === 'absorbance_reader') return zh ? '吸光度读板仪 · D1-01' : 'Absorbance Reader · D1-01';
+  return s.seat ? `${s.asset} · ${s.seat}` : (s.asset || '');
+}
+
+function traceTitleForStep(run, s, settled, zh) {
+  if (s.action === 'read') {
+    if (settled && run.decisions[s.turn]?.action === 'RECHECK') {
+      return zh ? '复测吸光度' : 'Recheck absorbance';
+    }
+    return zh ? '读取 8 个色块的吸光度' : 'Read all 8 absorbances';
+  }
+  if (s.action === 'mix' && !settled) {
+    return zh ? '振荡器处理整板' : 'Shake colour plate';
+  }
+  return choose(zh, s);
+}
+
+function traceBadgeForStep(run, s, settled, zh) {
+  if (!isOpticsTurning(s)) return null;
+  if (settled) {
+    const dec = run.decisions[s.turn]?.action;
+    if (s.action === 'maglev_handoff' && dec === 'MIX' && s.maglev_handoff?.src_island === 'D1') {
+      return { chip: 'decision', text: zh ? '决策 · 转去混匀' : 'Decision · Mix on B1' };
+    }
+    if (s.action === 'read' && dec === 'RECHECK') {
+      return { chip: 'decision', text: zh ? '决策 · 复测' : 'Decision · Recheck' };
+    }
+    if (s.kind === 'handling' && s.target?.kind === 'rack') {
+      if (dec === 'HOLD') return { chip: 'decision', text: zh ? '决策 · 留检' : 'Decision · Held' };
+      if (dec === 'ACCEPT') return { chip: 'decision', text: zh ? '决策 · 通过' : 'Decision · Accepted' };
+    }
+  }
+  return { chip: 'milestone', text: zh ? '关键节点' : 'Milestone' };
 }
 
 function mountLabel(zh, mount) {
@@ -160,7 +214,7 @@ function renderQuickJumps(els, run, step, zh, seek) {
   });
 }
 
-function nav(els, run, step, zh, seek) {
+function renderPlateControls(els, run, step, zh, seek) {
   const strip = els.colourCards;
   strip.setAttribute('aria-label', zh ? '选择色板' : 'Choose colour plate');
   if (!strip.childElementCount) {
@@ -176,59 +230,83 @@ function nav(els, run, step, zh, seek) {
     b.setAttribute('aria-pressed', String(b.textContent === step.lot));
   }
   renderQuickJumps(els, run, step, zh, seek);
-  const full = els.scope.getAttribute('aria-pressed') === 'true';
-  els.scope.textContent = full ? (zh ? '仅看本板' : 'This plate') : (zh ? '查看全程' : 'All plates');
-  const grouped = els.byCommand.getAttribute('aria-pressed') === 'true';
-  els.byCommand.textContent = zh ? '按指令' : 'By command';
-  els.byCommand.title = grouped ? (zh ? '返回逐步轨迹' : 'Show each step') : (zh ? '按 Agent 调用汇总' : 'Group steps by agent call');
-  els.byCommand.classList.toggle('is-active', grouped);
-  if (grouped) return;
-  els.traceHeading.textContent = full ? (zh ? '完整轨迹' : 'Full Trace') : (zh ? '本板轨迹' : 'Plate Trace');
-  const series = full ? run.steps : run.steps.filter(s => s.lot === step.lot);
-  const list = els.traceList;
-  const scope = full ? 'all' : step.lot;
-  if (list.dataset.run !== run.id || list.dataset.plate !== scope || !list.querySelector('.qc-jump')) {
-    list.dataset.run = run.id;
-    list.dataset.plate = scope;
-    list.replaceChildren(...series.map(s => {
-      const li = el('li', 'qc-line');
-      li.dataset.kind = s.kind;
-      const button = el('button', 'qc-jump');
-      button.type = 'button';
-      button.dataset.rsTraceIdx = s.index;
-      button.addEventListener('click', () => seek(s.index));
-      button.append(el('small', '', String(s.index + 1).padStart(2, '0')), el('span', ''), el('time', ''));
-      li.append(button);
-      return li;
-    }));
-  }
-  els.traceCount.textContent = `${step.lot} · ${series.indexOf(step)+1} / ${series.length}`;
-  list.querySelectorAll('.qc-jump').forEach((button, i) => {
-    const s = series[i], future = s.index > step.index;
-    const isNow = s === step;
-    const li = button.parentElement;
-    if (li) {
-      li.dataset.kind = s.kind;
-      li.classList.toggle('is-current', isNow);
-      li.classList.toggle('is-later', future);
-    }
-    if (isNow) button.setAttribute('aria-current', 'step');
-    else button.removeAttribute('aria-current');
-    button.classList.toggle('is-transfer', s.kind === 'transport');
-    button.classList.toggle('is-arm', s.kind === 'handling');
-    button.classList.toggle('is-later', future);
-    const isRepeat = run.decisions[s.turn].action === 'RECHECK';
-    const title = isRepeat ? (zh ? '复测吸光度' : 'Recheck absorbance') : choose(zh, s);
-    button.children[1].textContent = (full ? s.lot + ' · ' : '') + title;
-    if (s.index < step.index && s.kind === 'operation') {
-      const result = s.action === 'image' ? `ΔB ${s.gap_dn.toFixed(2)} DN` :
-        s.action === 'read' ? (zh ? '8 孔读数' : '8 values') : s.job_id;
-      const sub = el('small', 'qc-previous', result);
-      if (s.gap_dn > run.limits.max_blue_gap_dn) sub.classList.add('is-off');
-      button.children[1].append(sub);
-    }
-    button.children[2].textContent = `${(s.t_end_s - s.t_start_s).toFixed(1)} s`;
+}
+
+function renderOpticsTraceList(els, run, step, done, zh, seek, traceFilter) {
+  const filter = traceFilter === 'instrument' || traceFilter === 'turning' ? traceFilter : 'all';
+  const sets = {
+    all: run.steps,
+    instrument: run.steps.filter(s => s.kind === 'operation'),
+    turning: run.steps.filter(isOpticsTurning),
+  };
+  const total = run.steps.length;
+  els.traceHeading.textContent = zh ? '逐步轨迹' : 'Step-by-Step Trace';
+  els.traceCount.textContent = `${step.index + 1} / ${total}`;
+  (els.traceFilterBtns || []).forEach(btn => {
+    const mode = btn.dataset.rsFilter;
+    const on = mode === filter;
+    btn.classList.toggle('is-active', on);
+    btn.setAttribute('aria-pressed', String(on));
+    btn.textContent = mode === 'turning'
+      ? (zh ? `关键步 ${sets.turning.length}` : `Key steps (${sets.turning.length})`)
+      : mode === 'instrument'
+        ? (zh ? `仅仪器 ${sets.instrument.length}` : `Instruments (${sets.instrument.length})`)
+        : (zh ? `全部 ${total}` : `All (${total})`);
   });
+  const matches = sets[filter];
+  const pinned = !matches.includes(step);
+  const items = pinned ? [...matches, step] : matches;
+  const focusedStep = els.traceList.contains(document.activeElement)
+    ? document.activeElement.getAttribute('data-rs-step')
+    : null;
+  const rows = items.map(s => {
+    const i = s.index;
+    const future = i > step.index;
+    const selected = i === step.index;
+    const settled = i < step.index || (selected && done);
+    const badge = traceBadgeForStep(run, s, settled, zh);
+    const transfer = s.kind === 'transport' || s.kind === 'handling';
+    const cls = [
+      'rs-trace-item',
+      future && 'is-future',
+      selected && 'is-active',
+      transfer && 'is-transfer',
+      badge && `is-${badge.chip}`,
+    ].filter(Boolean).join(' ');
+    const li = el('li', cls);
+    li.dataset.rsTraceIdx = String(i);
+    const dot = el('span', 'rs-trace-dot');
+    dot.setAttribute('aria-hidden', 'true');
+    const entry = el('div', 'rs-trace-entry');
+    const btn = el('button', 'rs-trace-btn');
+    btn.type = 'button';
+    btn.dataset.rsStep = String(i);
+    btn.setAttribute('aria-current', selected ? 'step' : 'false');
+    const prefix = selected && pinned ? (zh ? '当前步骤 · ' : 'Current · ') : '';
+    const title = el('span', 'rs-trace-title', `${prefix}${i + 1}. ${traceTitleForStep(run, s, settled, zh)}`);
+    const meta = el('span', 'rs-trace-meta');
+    if (s.carrier_id) {
+      const plateTag = el('span', 'rs-plate-tag', s.carrier_id);
+      plateTag.dataset.plate = s.carrier_id.toLowerCase();
+      meta.append(plateTag);
+    }
+    meta.append(el('span', 'rs-trace-dev', opticsDeviceLabel(zh, s)));
+    if (badge) {
+      meta.append(el('span', `rs-trace-tag is-${badge.chip}`, badge.text));
+    }
+    btn.append(title, meta);
+    btn.addEventListener('click', () => {
+      seek(i, 1);
+      els.traceList.querySelector('[aria-current="step"]')?.focus({ preventScroll: true });
+    });
+    entry.append(btn);
+    li.append(dot, entry);
+    return li;
+  });
+  els.traceList.replaceChildren(...rows);
+  if (focusedStep != null) {
+    els.traceList.querySelector(`[data-rs-step="${focusedStep}"]`)?.focus({ preventScroll: true });
+  }
 }
 
 function paint(s, title) {
@@ -299,69 +377,6 @@ function largestError(od, ref) {
   const error = well => Math.abs(od[well] - ref[well]);
   const well = fields.reduce((a, b) => error(a) >= error(b) ? a : b);
   return { well, gap: error(well) };
-}
-
-// Only use the receipts that have arrived in this command. The second
-// scan must not inherit the first scan's largest gap.
-function commandResult(run, command, receipts, zh) {
-  if (closed(command)) {
-    return command.action === 'HOLD' ? (zh ? '留检' : 'Held') : (zh ? '通过' : 'Accepted');
-  }
-  if (!receipts.length) return zh ? '等待回执' : 'Awaiting receipt';
-  if (command.action === 'SCAN') {
-    const images = receipts.filter(s => s.action === 'image');
-    if (!images.length) return zh ? '相机已校准' : 'Camera calibrated';
-    const top = images.reduce((a, b) => a.gap_dn >= b.gap_dn ? a : b);
-    const label = zh ? '最大色差' : 'Peak gap';
-    return `${images.length}/${fields.length} · ${label} ${top.well} · ΔB ${top.gap_dn.toFixed(2)} DN`;
-  }
-  const read = receipts.findLast(s => s.action === 'read');
-  if (read) {
-    const { well, gap } = largestError(read.od, run.references[command.plate]);
-    return `${well} · ${read.od[well].toFixed(4)} OD · ${zh ? '偏差' : 'Gap'} ${gap.toFixed(4)}`;
-  }
-  const mix = receipts.find(s => s.action === 'mix');
-  const route = receipts.filter(s => s.maglev_handoff).length;
-  const seconds = mix && Number(mix.seconds.toFixed(1));
-  const action = mix ? (zh ? `混匀 ${seconds} s · ` : `Mixed ${seconds} s · `) : '';
-  return action + (zh ? `${route} 次到站` : `${route} arrival${route === 1 ? '' : 's'}`);
-}
-
-function commandHistory(els, run, step, done, zh, seek) {
-  const full = els.scope.getAttribute('aria-pressed') === 'true';
-  const lastTurn = done && dispositionAfter(run, step) ? step.turn + 1 : step.turn;
-  const end = step.index + Number(done);
-  const rows = [];
-  const focused = els.traceList.contains(document.activeElement) ? document.activeElement.dataset.turn : null;
-  for (let turn = 0; turn <= lastTurn; turn++) {
-    const d = run.decisions[turn];
-    if (!full && d.plate !== step.lot) continue;
-    const until = Math.min(end, run.decisions[turn + 1]?.before_step ?? end);
-    const receipts = run.steps.slice(d.before_step, until);
-    const target = closed(d)
-      ? (run.steps[d.before_step]?.turn === turn ? d.before_step : d.before_step - 1)
-      : Math.max(d.before_step, until - 1);
-    const li = el('li', 'qc-line');
-    li.dataset.kind = 'operation';
-    li.classList.toggle('is-current', turn === lastTurn);
-    const button = el('button', 'qc-call');
-    button.type = 'button';
-    button.dataset.turn = turn;
-    if (turn === lastTurn) button.setAttribute('aria-current', 'step');
-    const note = el('span', '', commandResult(run, d, receipts, zh));
-    if (d.action === 'HOLD') note.className = 'is-off';
-    button.append(el('small', '', String(turn + 1).padStart(2, '0')),
-      el('code', '', '$ ' + panelCommand([d.plate, d.action])), el('time', '', `${d.at_s.toFixed(1)} s`), note);
-    button.addEventListener('click', () => {
-      if (target !== step.index) seek(target);
-    });
-    li.append(button);
-    rows.push(li);
-  }
-  els.traceHeading.textContent = zh ? '指令记录' : 'Agent Calls';
-  els.traceCount.textContent = full ? `${rows.length} / ${run.decisions.length}` : `${step.lot} · ${rows.length}`;
-  els.traceList.replaceChildren(...rows);
-  if (focused != null) els.traceList.querySelector(`[data-turn="${focused}"]`)?.focus({ preventScroll: true });
 }
 
 function describe(zh, run, step, history, finished) {
@@ -556,7 +571,7 @@ function buildPlateItinerary(run, lot, zh) {
 export function renderOpticsPlateRoute(container, run, step, phase, zh, seek) {
   if (!container || !run || !step) return;
   const done = phase >= 1;
-  const tNow = done ? step.t_end_s : Math.floor((step.t_start_s + (step.t_end_s - step.t_start_s) * phase) * 10 + 1e-7) / 10;
+  const tNow = done ? step.t_end_s : Math.min(step.t_end_s, Math.max(step.t_start_s, step.t_start_s + (step.t_end_s - step.t_start_s) * phase));
   const mounts = liveCarrierMounts(run, step, phase, zh);
 
   const root = el('div', 'qc-route-panel');
@@ -766,6 +781,7 @@ export function renderOpticsOccupancy(container, run, step, phase, zh, seek, pac
 export function renderOptics(els, run, step, zh, seek, options = {}) {
   const activeDataView = options.activeDataView || 'readings';
   const packTargets = options.packOccupancyTargets;
+  const traceFilter = options.traceFilter || 'all';
   const start = step.t_start_s, end = step.t_end_s;
   const { operation, handling = 0, transport } = run.counts;
   const dev = {
@@ -776,9 +792,9 @@ export function renderOptics(els, run, step, zh, seek, options = {}) {
     pf400_z750: zh ? 'PF400 导轨机械臂' : 'PF400 rail arm',
   }[step.asset] || step.asset;
   els.budgetSummary.textContent = zh
-    ? `${operation} 个仪器作业 · ${handling} 次机内转运 · ${transport} 次跨区转运 · ${run.decisions.length} 条模型指令`
-    : `${operation} instrument jobs · ${handling} local handoffs · ${transport} transfers · ${run.decisions.length} model commands`;
-  els.sourceBadge.textContent = zh ? 'Agent 仿真质检实录' : 'Recorded Agent QC';
+    ? `${operation} 次作业 · ${handling} 次岛内转运 · ${transport} 次跨区转运 · ${run.decisions.length} 个决策点`
+    : `${operation} instrument jobs · ${handling} local handoffs · ${transport} transfers · ${run.decisions.length} decisions`;
+  els.sourceBadge.textContent = zh ? 'LabDojo CLI 实录' : 'Recorded CLI Run';
   els.sideStep.textContent = els.stepCounter.textContent;
   els.sideRole.dataset.role = step.kind === 'transport' ? 'transport' : step.kind === 'handling' ? 'arm' : 'instrument';
   els.sideRole.textContent = step.kind === 'transport'
@@ -793,7 +809,9 @@ export function renderOptics(els, run, step, zh, seek, options = {}) {
   els.sideDevice.textContent = step.seat ? `${step.seat} · ${dev}` : dev;
   els.sideTime.textContent = `${start.toFixed(1)} → ${end.toFixed(1)} s`;
   els.sideTimeLapse.hidden = true;
-  els.sideTitle.textContent = run.decisions[step.turn].action === 'RECHECK' ? (zh ? '复测吸光度' : 'Recheck absorbance') : choose(zh,step);
+  els.sideTitle.textContent = step.action === 'read' && run.decisions[step.turn].action === 'RECHECK'
+    ? (zh ? '复测吸光度' : 'Recheck absorbance')
+    : choose(zh, step);
   els.sideCallout.hidden = false;
   els.sideCallout.dataset.kind = 'decision';
   els.sideCalloutLabel.textContent = zh ? '决策点' : 'Decision';
@@ -802,7 +820,7 @@ export function renderOptics(els, run, step, zh, seek, options = {}) {
     : activeDataView === 'occupancy'
       ? (zh ? 'Foundry One · 设备占用与磁浮路由' : 'Foundry One · Device occupancy & maglev routes')
       : (zh ? `${step.lot} 色板 · 仪器读数` : `${step.lot} · Instrument readings`);
-  nav(els,run,step,zh,seek);
+  renderPlateControls(els, run, step, zh, seek);
   const panel = els.dispatchPanel;
   const meter = el('progress','qc-progress');
   meter.setAttribute('aria-label',zh ? '当前作业进度' : 'Current progress');
@@ -821,14 +839,15 @@ export function renderOptics(els, run, step, zh, seek, options = {}) {
   return phase => {
     const done = phase >= 1;
     const last = done && step.index === run.steps.length-1;
-    const t = done ? end : Math.floor((start + (end-start)*phase)*10 + 1e-7) / 10;
-    const label = (zh ? '仿真时间' : 'Sim time') + ' · ' + t.toFixed(1) + ' s';
+    const rawT = done ? end : Math.min(end, Math.max(start, start + (end - start) * phase));
+    const scrubT = Number(rawT.toFixed(6));
+    const label = (zh ? '仿真时间' : 'Sim time') + ' · ' + rawT.toFixed(1) + ' s';
     if (els.clock.textContent !== label || els.scrubber.getAttribute('aria-valuetext') !== label) {
       els.clock.textContent = label;
       els.scrubber.setAttribute('aria-valuetext',label);
     }
-    if (els.scrubber.valueAsNumber !== t) els.scrubber.valueAsNumber = t;
-    els.btnStart.disabled = els.btnPrev.disabled = t === 0;
+    if (Math.abs(els.scrubber.valueAsNumber - scrubT) > 1e-6) els.scrubber.valueAsNumber = scrubT;
+    els.btnStart.disabled = els.btnPrev.disabled = rawT <= 1e-6;
     els.btnNext.disabled = last;
     meter.value = phase;
     if (activeDataView === 'occupancy' && els.panelOccupancy) {
@@ -836,7 +855,7 @@ export function renderOptics(els, run, step, zh, seek, options = {}) {
         renderOpticsOccupancy(els.panelOccupancy, run, step, phase, zh, seek, packTargets);
         occupancyBuilt = true;
       } else {
-        const pct = Math.max(0, Math.min(100, (t / totalT) * 100));
+        const pct = Math.max(0, Math.min(100, (rawT / totalT) * 100));
         els.panelOccupancy.querySelectorAll('.rs-gantt-playhead').forEach(node => {
           node.style.left = `${pct.toFixed(2)}%`;
         });
@@ -844,7 +863,7 @@ export function renderOptics(els, run, step, zh, seek, options = {}) {
     }
     if (activeDataView === 'plate' && els.panelPlate) {
       const routeClock = els.panelPlate.querySelector('.qc-route-clock');
-      if (routeClock) routeClock.textContent = `t = ${t.toFixed(1)} s`;
+      if (routeClock) routeClock.textContent = `t = ${rawT.toFixed(1)} s`;
     }
     if (done === previous) return;
     previous = done;
@@ -856,7 +875,7 @@ export function renderOptics(els, run, step, zh, seek, options = {}) {
       delete els.verdictPill.dataset.verdict;
       els.verdictPill.textContent = zh ? '质检完成' : 'Inspection complete';
     }
-    if (els.byCommand.getAttribute('aria-pressed') === 'true') commandHistory(els, run, step, done, zh, seek);
+    renderOpticsTraceList(els, run, step, done, zh, seek, traceFilter);
     const visible = done ? history.concat(step) : history;
     const {summary, cue} = describe(zh,run,step,visible,done);
     els.sideSummary.textContent = summary;
