@@ -796,7 +796,7 @@ samp {
 
 /* Instrument catalog */
 .section-film { padding-block: clamp(44px, 5vw, 80px); scroll-margin-top: 6rem; }
-.section-film .section-note { max-width: 110ch; font-size: 1.12rem; line-height: 1.55; margin: .85rem 0 0; }
+.section-film .section-note { max-width: none; font-size: clamp(1.12rem, 1.45vw, 1.25rem); text-wrap: pretty; line-height: 1.55; margin: .85rem 0 0; }
 .section-film .section-note:last-of-type { margin-bottom: 1.75rem; }
 #intro-film { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #030914; border-radius: 16px; }
 
