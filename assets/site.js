@@ -44,6 +44,9 @@ import { initRecordedReplay } from './recorded-replay.js';
       component_solid: "Solids & particles",
       component_solid_fields: "Size · Settling",
       component_solid_detail: "Powder models track particle size. In a suspension, particles can settle or return to the liquid.",
+      film_title: "Inside One Command",
+      film_original: "1080p original",
+      film_note: "90 seconds · English and Chinese subtitles",
       sample_detail_title: "Sample composition and dynamics",
       sample_model: "LabDojo tracks what each sample contains, how it changes over time and where each portion goes as instruments process it.",
       sample_mix: "Sample composition",
@@ -336,6 +339,9 @@ import { initRecordedReplay } from './recorded-replay.js';
       component_solid: "固体与颗粒",
       component_solid_fields: "粒径 · 沉降",
       component_solid_detail: "粉末模型记录粒径。对于悬浮液，仿真还区分悬浮颗粒和已经沉底的颗粒。",
+      film_title: "一条指令的背后",
+      film_original: "1080p 原片",
+      film_note: "90 秒 · 中英双语字幕",
       sample_detail_title: "样品组成与动态演化",
       sample_model: "LabDojo 记录每份样品的组成，模拟样品随时间和仪器操作发生的变化，并追踪每次分样的来源与去向。",
       sample_mix: "样品组成",
@@ -690,6 +696,8 @@ import { initRecordedReplay } from './recorded-replay.js';
         ? '。探索虚拟仪器、自动化工作站和交互式实验回放。'
         : '. Explore virtual instruments, automated workcells and interactive experiment replays.');
     }
+    const film = document.getElementById('intro-film');
+    if (film) film.poster = 'assets/film/cover-' + (state.lang === 'zh' ? 'zh' : 'en') + '.jpg';
     document.querySelectorAll('[data-i18n]').forEach((el) => {
       const key = el.getAttribute('data-i18n');
       if (key && STRINGS[state.lang][key]) {
