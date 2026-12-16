@@ -795,10 +795,10 @@ samp {
 }
 
 /* Instrument catalog */
-.section-film { padding-block: 0 clamp(44px, 5vw, 80px); scroll-margin-top: 6rem; }
-.film-heading { display: flex; align-items: baseline; flex-wrap: wrap; gap: .65rem 2rem; justify-content: space-between; }
+.section-film { padding-block: clamp(44px, 5vw, 80px); scroll-margin-top: 6rem; }
+.film-caption { margin-top: .85rem; color: var(--muted); font-size: .95rem; display: flex; align-items: baseline; flex-wrap: wrap; gap: .65rem 2rem; justify-content: space-between; }
 .film-original { color: var(--ink); font-weight: 600; text-underline-offset: .2em; }
-.section-film .section-note { margin: .75rem 0 1.5rem; }
+.section-film .section-note { max-width: 100ch; font-size: 1.12rem; line-height: 1.55; margin: .85rem 0 1.75rem; }
 #intro-film { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #030914; border-radius: 16px; }
 
 .section-wall { background-color: var(--bg); }
