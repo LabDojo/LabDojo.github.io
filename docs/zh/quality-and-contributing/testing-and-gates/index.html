@@ -1629,6 +1629,9 @@
 
 
 <h1 id="_1">测试体系与质量门禁<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>公开预览版</strong>　安装自检只需运行 <code>labdojo check</code>。本页涉及的 Wiki 生成工具和完整评测检查仅供维护者使用。请参考<a href="../../getting-started/installation/">预览版安装指南</a>。</p>
+</blockquote>
 <p>LabDojo 的验证体系由 <code>labdojo/tests/</code> 下的 <code>494</code> 个独立 <code>validate_*.py</code> 模块与 <code>parameter_registry --check</code>（<code>3,679</code> 项登记参数 / <code>42,165</code> 项自动校验）组成，并由统一调度入口 <code>labdojo check</code>（<code>labdojo/tests/__main__.py</code>）在独立子进程中并发执行。这套体系按风险分级覆盖物理仿真、统一实验室 <code>LabWorld</code> 跨家族守恒、可见性防泄漏、CLI 协议、严格回放、PF400 精细操控与视觉/碰撞后端、3D 面板资源以及开发者文档一致性。</p>
 <h2 id="labdojo-check">使用 <code>labdojo check</code> 运行测试<a class="headerlink" href="#labdojo-check" title="Permanent link">&para;</a></h2>
 <p><code>labdojo check</code> 会自动发现 <code>labdojo/tests/validate_*.py</code>，支持按模块名筛选、设置并发数，并在运行结束时输出每项耗时与最慢 10 项排行：</p>

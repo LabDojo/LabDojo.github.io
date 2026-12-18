@@ -402,25 +402,26 @@
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
+        完整评测环境
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="完整评测环境">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
         标准智能体交互闭环
       
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        运行外部智能体
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -428,6 +429,11 @@
       
     </span>
   </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1516,25 +1522,26 @@
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
+        完整评测环境
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="完整评测环境">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
         标准智能体交互闭环
       
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        运行外部智能体
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1542,6 +1549,11 @@
       
     </span>
   </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1563,8 +1575,16 @@
 
 
 <h1 id="_1">首次智能体运行<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
-<p>智能体通过公开 CLI与 LabDojo 交互，最后用 <code>submit</code> 提交结构化 JSON 答案并封存会话，再由评分器从零重放 JSONL 日志完成确定性判分。</p>
-<h2 id="_2">标准智能体交互闭环<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<p>在 v0.1.0 Research Preview 中，按<a href="../quickstart/">快速上手</a>连接默认工作站。让智能体进程继承终端 2 的 <code>LAB_SOCKET</code> 和 <code>LAB_TOKEN_FILE</code>，并在同一目录运行。先查看任务和设备，再读取读板仪状态。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>labdojo<span class="w"> </span>task
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>labdojo<span class="w"> </span>list<span class="w"> </span>--kind<span class="w"> </span>devices
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>labdojo<span class="w"> </span>describe<span class="w"> </span>reader<span class="w"> </span>--available
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>labdojo<span class="w"> </span><span class="nb">read</span><span class="w"> </span>reader<span class="w"> </span>--json
+</code></pre></div>
+<p>根据返回的 <code>result.state</code> 和可用操作选择下一步，详见 <a href="../../interfaces/cli-reference/">CLI 命令参考</a>。</p>
+<h2 id="_2">完整评测环境<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<p>以下流程需要另行提供的评测任务包和评分程序。公开预览版可以运行上面的交互示例，不包含下方的评分工具。</p>
+<h3 id="_3">标准智能体交互闭环<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
 <pre class="mermaid"><code>flowchart LR
     A["1. labdojo task"] --&gt; B["2. describe --available 与 read"]
     B --&gt; C["3. 完成仪器开机准备 (official_ops)"]
@@ -1578,13 +1598,7 @@
 <li><strong>完整执行准备作业</strong>：中途取消排泡、预热或平衡等准备作业时，系统只会按已运行时长做部分物理结算，不会将设备标记为完全就绪。</li>
 <li><strong>使用 <code>submit</code> 正常封存</strong>：执行 <code>submit --answer '&lt;json&gt;'</code> 后会话进入封存态，后续写操作会返回 <code>SessionSealed</code>。</li>
 </ul>
-<h2 id="_3">运行外部智能体<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
-<p>按<a href="../quickstart/">快速上手</a>启动本地会话服务。通过 <code>LAB_SOCKET</code> 和 <code>LAB_TOKEN_FILE</code> 让智能体进程连接同一个套接字并读取令牌。给智能体提供任务简报，由它通过 CLI 查询状态、执行动作和提交答案。</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>labdojo<span class="w"> </span>task
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>labdojo<span class="w"> </span>list<span class="w"> </span>--kind<span class="w"> </span>devices
-</code></pre></div>
-<p><a href="../../interfaces/cli-reference/">CLI 命令参考</a>给出了从探查到提交的完整命令示例。</p>
-<h2 id="_4">回放并评分<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<h3 id="_4">回放并评分<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
 <p>在评估宿主上，使用基准运行器保存的评估方 JSONL 和对应的冻结题包。<code>labdojo log</code> 输出的是智能体可见的会话记录。</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>python3<span class="w"> </span>-B<span class="w"> </span>-m<span class="w"> </span>labdojo.packaging.export_cli_benchmark_pack<span class="w"> </span>grade<span class="w"> </span><span class="se">\</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span>--pack<span class="w"> </span><span class="s2">"</span><span class="nv">$PACK_DIR</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>

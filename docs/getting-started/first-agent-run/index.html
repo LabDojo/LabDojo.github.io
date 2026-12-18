@@ -399,6 +399,18 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#full-benchmark-environment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Full benchmark environment
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Full benchmark environment">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
   <a href="#agent-loop-pattern" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -408,19 +420,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#run-an-external-agent" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Run an External Agent
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#grade-the-run" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -428,6 +429,11 @@
       
     </span>
   </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1513,6 +1519,18 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#full-benchmark-environment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Full benchmark environment
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Full benchmark environment">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
   <a href="#agent-loop-pattern" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1522,19 +1540,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#run-an-external-agent" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Run an External Agent
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#grade-the-run" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1542,6 +1549,11 @@
       
     </span>
   </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1563,8 +1575,16 @@
 
 
 <h1 id="first-agent-run">First Agent Run<a class="headerlink" href="#first-agent-run" title="Permanent link">&para;</a></h1>
-<p>An agent talks to LabDojo through the public CLI, submits a structured JSON answer via <code>submit</code>, and gets scored by replaying the recorded JSONL log from scratch.</p>
-<h2 id="agent-loop-pattern">Agent Loop Pattern<a class="headerlink" href="#agent-loop-pattern" title="Permanent link">&para;</a></h2>
+<p>In v0.1.0 Research Preview, connect to the default workcell using the <a href="../quickstart/">quickstart</a>. Run the agent from the same directory with the <code>LAB_SOCKET</code> and <code>LAB_TOKEN_FILE</code> variables from terminal 2. Inspect the task and available devices before reading the reader state.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>labdojo<span class="w"> </span>task
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>labdojo<span class="w"> </span>list<span class="w"> </span>--kind<span class="w"> </span>devices
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>labdojo<span class="w"> </span>describe<span class="w"> </span>reader<span class="w"> </span>--available
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>labdojo<span class="w"> </span><span class="nb">read</span><span class="w"> </span>reader<span class="w"> </span>--json
+</code></pre></div>
+<p>Choose the next action using <code>result.state</code> and the available operations. See the <a href="../../interfaces/cli-reference/">CLI reference</a>.</p>
+<h2 id="full-benchmark-environment">Full benchmark environment<a class="headerlink" href="#full-benchmark-environment" title="Permanent link">&para;</a></h2>
+<p>The workflow below requires separate benchmark packs and grading software. The public preview supports the interactive example above and excludes the grader below.</p>
+<h3 id="agent-loop-pattern">Agent Loop Pattern<a class="headerlink" href="#agent-loop-pattern" title="Permanent link">&para;</a></h3>
 <pre class="mermaid"><code>flowchart LR
     A["1. labdojo task"] --&gt; B["2. describe --available &amp; read"]
     B --&gt; C["3. Prepare instrument (official_ops)"]
@@ -1578,13 +1598,7 @@
 <li>Let preparation jobs finish. Cancelling a purge, warmup, or equilibration job early settles only the elapsed partial progress and leaves the readiness flag unset.</li>
 <li>Close the session with <code>submit --answer '&lt;json&gt;'</code>. After submission, the session seals and further mutations fail with <code>SessionSealed</code>.</li>
 </ul>
-<h2 id="run-an-external-agent">Run an External Agent<a class="headerlink" href="#run-an-external-agent" title="Permanent link">&para;</a></h2>
-<p>Start the local session service as shown in <a href="../quickstart/">Quickstart</a>. Give the agent process access to the same socket and token file through <code>LAB_SOCKET</code> and <code>LAB_TOKEN_FILE</code>. Supply the task brief and use the CLI to observe state, run actions, and submit the answer.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>labdojo<span class="w"> </span>task
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>labdojo<span class="w"> </span>list<span class="w"> </span>--kind<span class="w"> </span>devices
-</code></pre></div>
-<p>The <a href="../../interfaces/cli-reference/">CLI Reference</a> shows a complete example of the command sequence from inspection to submission.</p>
-<h2 id="grade-the-run">Grade the Run<a class="headerlink" href="#grade-the-run" title="Permanent link">&para;</a></h2>
+<h3 id="grade-the-run">Grade the Run<a class="headerlink" href="#grade-the-run" title="Permanent link">&para;</a></h3>
 <p>On the evaluator host, use the evaluator JSONL saved by the benchmark runner and the corresponding frozen package. The public <code>labdojo log</code> output is the agent's view of the session.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>python3<span class="w"> </span>-B<span class="w"> </span>-m<span class="w"> </span>labdojo.packaging.export_cli_benchmark_pack<span class="w"> </span>grade<span class="w"> </span><span class="se">\</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span>--pack<span class="w"> </span><span class="s2">"</span><span class="nv">$PACK_DIR</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>

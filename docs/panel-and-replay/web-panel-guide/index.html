@@ -1634,12 +1634,7 @@
 <p>Start the local HTTP server from the repository root (bound strictly to <code>127.0.0.1</code>, default port <code>8765</code>):</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>labdojo<span class="w"> </span>panel<span class="w"> </span>--port<span class="w"> </span><span class="m">8765</span>
 </code></pre></div>
-<p>Open <code>http://127.0.0.1:8765/</code> in a browser. You can override the default standalone scenario or workcell layout via CLI flags:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>labdojo<span class="w"> </span>panel<span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span>--port<span class="w"> </span><span class="m">8765</span><span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">  </span>--scenario<span class="w"> </span>labdojo/examples/absorbance_reader.toml<span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">  </span>--layout<span class="w"> </span>labdojo/examples/minimal_workcell.toml
-</code></pre></div>
+<p>Open the <a href="http://127.0.0.1:8765/">local panel</a>. The v0.1.0 Research Preview includes the default layout, so you can omit <code>--layout</code>. Press Ctrl+C to stop the server.</p>
 <h2 id="panel-views-and-navigation">Panel Views and Navigation<a class="headerlink" href="#panel-views-and-navigation" title="Permanent link">&para;</a></h2>
 <p>The panel organizes views under <code>?view=&lt;mode&gt;&amp;id=&lt;target&gt;</code> while preserving <code>302</code> redirects from legacy URLs (<code>/?demo=...</code>, <code>/?asset=...</code>) and surfacing clear fallback notices when an unknown ID is requested:</p>
 <pre class="mermaid"><code>flowchart TD

@@ -1629,6 +1629,9 @@
 
 
 <h1 id="testing-and-quality-gates">Testing and Quality Gates<a class="headerlink" href="#testing-and-quality-gates" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Research Preview</strong>　Run <code>labdojo check</code> to verify the installation. The Wiki generator and full benchmark checks on this page require the maintainer environment. See the <a href="../../getting-started/installation/">preview installation guide</a>.</p>
+</blockquote>
 <p>LabDojo's verification suite has <code>494</code> standalone <code>validate_*.py</code> modules under <code>labdojo/tests/</code>, run in isolated subprocesses by <code>labdojo check</code> (<code>labdojo/tests/__main__.py</code>), alongside <code>parameter_registry --check</code> (<code>3,679</code> registered parameters / <code>42,165</code> automated checks). Checks cover simulation physics, unified <code>LabWorld</code> cross-family conservation, visibility anti-leakage, CLI contracts, strict replay, PF400 fine manipulation and visual/collision backends, 3D panel integrity, and bilingual documentation parity.</p>
 <h2 id="running-checks-with-labdojo-check">Running Checks with <code>labdojo check</code><a class="headerlink" href="#running-checks-with-labdojo-check" title="Permanent link">&para;</a></h2>
 <p><code>labdojo check</code> discovers every <code>labdojo/tests/validate_*.py</code>, supports filtering by module suffix, runs jobs in parallel, and prints per-module wall times plus the slowest 10 checks:</p>

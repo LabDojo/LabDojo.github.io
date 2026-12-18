@@ -1472,11 +1472,7 @@
 
 
 <h1 id="_1">仪器目录总览<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
-<p>本节的设备清单直接从仓库目录与注册表生成，数据来源包括 <code>labdojo/instrument_assets.toml</code>、<code>labdojo/transport_assets.toml</code>、各批次 <code>*_assets.toml</code>（经 <code>station_catalog</code> 汇总）、当前 <code>OPT_IN_MODES</code> 注册表以及磁盘上的公开场景文件。设备缩略图由工作站 <code>.glb</code> 模型批量渲染生成，统一存放在 <code>docs/wiki/assets/instruments/</code>。</p>
-<p>新增仪器或 CLI 适配器后，可用以下命令刷新并校验参考表：</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nv">PYTHONPATH</span><span class="o">=</span>.<span class="w"> </span>python3<span class="w"> </span>-B<span class="w"> </span>-m<span class="w"> </span>labdojo.tools.build_wiki_reference
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nv">PYTHONPATH</span><span class="o">=</span>.<span class="w"> </span>python3<span class="w"> </span>-B<span class="w"> </span>-m<span class="w"> </span>labdojo.tools.build_wiki_reference<span class="w"> </span>--check
-</code></pre></div>
+<p>目录展示完整平台的仪器型号。v0.1.0 Research Preview 的默认会话只启用部分设备。按<a href="../getting-started/quickstart/">快速上手</a>连接后，用 <code>labdojo list --kind devices</code> 查看当前设备。</p>
 <h2 id="_2">目录实时汇总<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
 <!-- BEGIN GENERATED -->
 <ul>

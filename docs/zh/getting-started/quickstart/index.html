@@ -371,10 +371,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1" class="md-nav__link">
+  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. 启动工作站会话服务
+        运行染料示例
       
     </span>
   </a>
@@ -382,10 +382,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2" class="md-nav__link">
+  <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. 查看任务与设备状态
+        启动交互会话
       
     </span>
   </a>
@@ -393,21 +393,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3" class="md-nav__link">
+  <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. 执行动作与推进仿真时钟
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#4" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        4. 无副作用批量预检
+        修改设置并检查结果
       
     </span>
   </a>
@@ -1524,10 +1513,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1" class="md-nav__link">
+  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. 启动工作站会话服务
+        运行染料示例
       
     </span>
   </a>
@@ -1535,10 +1524,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2" class="md-nav__link">
+  <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. 查看任务与设备状态
+        启动交互会话
       
     </span>
   </a>
@@ -1546,21 +1535,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3" class="md-nav__link">
+  <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. 执行动作与推进仿真时钟
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#4" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        4. 无副作用批量预检
+        修改设置并检查结果
       
     </span>
   </a>
@@ -1585,51 +1563,33 @@
 
 
 <h1 id="_1">快速上手<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
-<p>本指南演示如何通过本地 Unix 域套接字启动单会话的 LabDojo 工作站服务，并用 CLI 客户端查看任务、调用设备和推进仿真时间。</p>
-<h2 id="1">1. 启动工作站会话服务<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
-<p>从 <code>labdojo/cli/scenarios/</code> 选择一份场景 TOML（例如 <code>official_ops_hplc_sst_assay_v1.toml</code>），启动 <code>labdojo serve</code>：</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">LAB_SOCKET</span><span class="o">=</span><span class="s2">"/tmp/labdojo_quickstart.sock"</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nb">export</span><span class="w"> </span><span class="nv">LAB_TOKEN_FILE</span><span class="o">=</span><span class="s2">"/tmp/labdojo_quickstart.token"</span>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>labdojo<span class="w"> </span>serve<span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">  </span>--socket<span class="w"> </span><span class="s2">"</span><span class="nv">$LAB_SOCKET</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">  </span>--token-file<span class="w"> </span><span class="s2">"</span><span class="nv">$LAB_TOKEN_FILE</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">  </span>--scenario<span class="w"> </span>labdojo/cli/scenarios/official_ops_hplc_sst_assay_v1.toml
+<p>完成<a href="../installation/">安装与自检</a>后，在项目根目录操作。v0.1.0 Research Preview 提供两种独立的使用方式。运行染料示例无需启动服务，交互会话则从新的工作站状态开始。</p>
+<h2 id="_2">运行染料示例<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>labdojo<span class="w"> </span>workcell<span class="w"> </span>&gt;<span class="w"> </span>run.json
 </code></pre></div>
-<p>服务端会以 <code>0600</code> 权限创建套接字和令牌文件。</p>
-<h2 id="2">2. 查看任务与设备状态<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
-<p>在第二个终端中导出相同的 <code>LAB_SOCKET</code> 与 <code>LAB_TOKEN_FILE</code>：</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># 查看公开任务简报、剩余预算与提交格式</span>
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>labdojo<span class="w"> </span>task
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="c1"># 列出已启用的设备、板件与端口/路由</span>
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>labdojo<span class="w"> </span>list<span class="w"> </span>--kind<span class="w"> </span>devices
-<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>labdojo<span class="w"> </span>list<span class="w"> </span>--kind<span class="w"> </span>plates
-<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>labdojo<span class="w"> </span>list<span class="w"> </span>--kind<span class="w"> </span>ports
-<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>
-<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="c1"># 查看某台设备的可用动作清单与当前公开状态</span>
-<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>labdojo<span class="w"> </span>describe<span class="w"> </span>hplc<span class="w"> </span>--available
-<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>labdojo<span class="w"> </span><span class="nb">read</span><span class="w"> </span>hplc
+<p>打开 <code>run.json</code>，在 <code>timeline</code> 中查看转运与读板事件，在 <code>reads</code> 中查看测量结果。默认示例 <code>dye-absorbance</code> 在 450 nm 下的模拟吸光度分别为 A1 0.0、A2 0.2、A3 0.4。若目录中已有同名文件，重定向会覆盖它。</p>
+<h2 id="_3">启动交互会话<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<p><strong>终端 1</strong>。在已激活的虚拟环境中启动服务，保持终端打开。省略 <code>--scenario</code> 会加载随包提供的 <code>labdojo/examples/preview.toml</code>。服务会在本地创建权限为 <code>0600</code> 的套接字和令牌文件。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>labdojo<span class="w"> </span>serve<span class="w"> </span>--socket<span class="w"> </span>.venv/lab.sock<span class="w"> </span>--token-file<span class="w"> </span>.venv/lab.token
 </code></pre></div>
-<h2 id="3">3. 执行动作与推进仿真时钟<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
-<p>每次 CLI 调用均返回规范化的单行 JSON 回执，包含 <code>ok</code>、<code>request_id</code>、<code>time_s</code> 与 <code>result</code>（写操作同时附带 <code>budget_remaining</code>）：</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># 执行同步泵排泡与色谱柱平衡（带幂等 --request-id）</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>labdojo<span class="w"> </span>call<span class="w"> </span>hplc<span class="w"> </span>purge<span class="w"> </span>--channel<span class="w"> </span>A<span class="w"> </span>--flow<span class="w"> </span><span class="m">5</span>.0<span class="w"> </span>--duration_min<span class="w"> </span><span class="m">2</span><span class="w"> </span>--purge_valve<span class="w"> </span><span class="nb">true</span><span class="w"> </span>--request-id<span class="w"> </span>req-purge-1
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>labdojo<span class="w"> </span>call<span class="w"> </span>hplc<span class="w"> </span>equilibrate<span class="w"> </span>--duration_min<span class="w"> </span><span class="m">10</span><span class="w"> </span>--request-id<span class="w"> </span>req-eq-1
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="c1"># 发起异步进样序列作业并推进仿真时间直至结束</span>
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>labdojo<span class="w"> </span>call<span class="w"> </span>hplc<span class="w"> </span>run_sequence<span class="w"> </span>--rows<span class="w"> </span><span class="s1">'[{"position":"1","sample_name":"sst-std","injections":1}]'</span><span class="w"> </span>--request-id<span class="w"> </span>req-seq-1
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>labdojo<span class="w"> </span><span class="nb">wait</span><span class="w"> </span>job-1
-<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>
-<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="c1"># 读取作业结果与更新后的设备公开状态</span>
-<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>labdojo<span class="w"> </span>result<span class="w"> </span>job-1
-<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>labdojo<span class="w"> </span><span class="nb">read</span><span class="w"> </span>hplc
+<p><strong>终端 2</strong>。进入同一个项目根目录，运行以下命令。两个终端必须使用相同的套接字和令牌路径。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nb">source</span><span class="w"> </span>.venv/bin/activate
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="nb">export</span><span class="w"> </span><span class="nv">LAB_SOCKET</span><span class="o">=</span>.venv/lab.sock
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="nb">export</span><span class="w"> </span><span class="nv">LAB_TOKEN_FILE</span><span class="o">=</span>.venv/lab.token
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>labdojo<span class="w"> </span>task
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>labdojo<span class="w"> </span>list<span class="w"> </span>--kind<span class="w"> </span>devices
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>labdojo<span class="w"> </span>describe<span class="w"> </span>reader<span class="w"> </span>--available
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>labdojo<span class="w"> </span><span class="nb">read</span><span class="w"> </span>reader
 </code></pre></div>
-<h2 id="4">4. 无副作用批量预检<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
-<p>在提交多步操作序列前，可使用 <code>--dry-run</code> 校验语法和参数范围，不改变时钟、状态与预算：</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>labdojo<span class="w"> </span>batch<span class="w"> </span>--dry-run<span class="w"> </span>--text<span class="w"> </span><span class="s1">$'read hplc\ntime'</span>
+<p>默认会话包含 <code>arm</code>、<code>flex</code>、<code>imager</code>、<code>reader</code> 和 <code>shaker</code>。仪器目录覆盖更多型号，当前能操作哪些设备以会话返回的列表为准。</p>
+<h2 id="_4">修改设置并检查结果<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<p>继续在终端 2 操作。把读板仪的闪光次数设为 5，推进仿真时钟 1 秒，再以 JSON 格式读取设备状态。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>labdojo<span class="w"> </span><span class="nb">set</span><span class="w"> </span>reader<span class="w"> </span>--flashes<span class="w"> </span><span class="m">5</span><span class="w"> </span>--request-id<span class="w"> </span>preview-set-1
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>labdojo<span class="w"> </span><span class="nb">wait</span><span class="w"> </span><span class="m">1</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>labdojo<span class="w"> </span><span class="nb">read</span><span class="w"> </span>reader<span class="w"> </span>--json
 </code></pre></div>
-<p>接下来阅读<a href="../first-agent-run/">首次智能体运行</a>，了解如何连接智能体，并使用评估方日志回放评分。</p>
+<p>检查 <code>result.settings.flashes</code> 是否为 <code>5</code>。这一步只验证设备设置。上面的染料示例会实际生成模拟读数。</p>
+<p>结束时回到终端 1 按 Ctrl+C。更多用法见 <a href="../../interfaces/cli-reference/">CLI 命令参考</a>和<a href="../first-agent-run/">首次智能体运行</a>。</p>
 
 
 

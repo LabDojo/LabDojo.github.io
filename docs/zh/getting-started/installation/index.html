@@ -346,7 +346,7 @@
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        许可与学术非商用范围
+        安装公开预览版
       
     </span>
   </a>
@@ -357,38 +357,15 @@
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        面向已授权开发者：私有仓库本地配置
+        环境自检
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="面向已授权开发者：私有仓库本地配置">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_4" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        环境要求
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        基础配置
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
         可选依赖
@@ -397,20 +374,15 @@
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
-  <a href="#_7" class="md-nav__link">
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
-        环境自检
+        许可与署名
       
     </span>
   </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -1555,7 +1527,7 @@
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        许可与学术非商用范围
+        安装公开预览版
       
     </span>
   </a>
@@ -1566,38 +1538,15 @@
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        面向已授权开发者：私有仓库本地配置
+        环境自检
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="面向已授权开发者：私有仓库本地配置">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_4" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        环境要求
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        基础配置
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
         可选依赖
@@ -1606,20 +1555,15 @@
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
-  <a href="#_7" class="md-nav__link">
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
-        环境自检
+        许可与署名
       
     </span>
   </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -1640,72 +1584,52 @@
 
 
 
-<h1 id="_1">访问范围与本地配置<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
-<p>网站提供<a href="../../instruments/">仪器目录</a>、交互式 3D 产线和仿真回放。查阅<a href="../../concepts/architecture/">系统架构</a>、<a href="../../concepts/samples-and-clock/">样品与仿真时钟</a>和<a href="../../concepts/visibility-and-replay/">可见性与回放契约</a>无需安装。</p>
-<p>仿真器源码、完整评测题包和评分程序仅限已授权的开发者访问。下文的本地安装步骤需要私有仓库权限。</p>
-<h2 id="_2">许可与学术非商用范围<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
-<p>当前公开站点属于 <strong>学术与非商业研究预览</strong>。官网与 3D 产线中展示的第三方仪器 3D 模型保留各自上游许可与署名（包括 ChemLab-Assets 的 <strong>CC BY-NC 4.0</strong> 非商业学术许可、<code>antoniocao/bio-lab-simready-101</code> 的 <strong>CC BY 4.0</strong> 许可，以及 PyLabRobot PF400 几何模型的 <strong>MIT</strong> 许可）。</p>
-<hr />
-<h2 id="_3">面向已授权开发者：私有仓库本地配置<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
-<p>如已获得 LabDojo 私有仓库访问权限，核心仿真引擎、CLI 会话服务和验收门禁只依赖 Python 3.11+ 标准库；如需本地构建文档站点或启用 3D 真机视觉与碰撞后端，再按需安装对应可选依赖即可。</p>
-<h3 id="_4">环境要求<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
-<ul>
-<li><strong>Python</strong>：3.11 及以上版本（使用标准库 <code>tomllib</code> 解析 TOML 配置）。</li>
-<li><strong>操作系统</strong>：macOS 或 Linux（<code>labdojo serve</code> 使用 <code>0600</code> 权限的 Unix 域套接字）。</li>
-<li><strong>Git</strong>：建议安装，用于记录源码版本和校验文档链接。</li>
-</ul>
-<h3 id="_5">基础配置<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
-<p>在仓库根目录创建独立虚拟环境，并通过可编辑安装或内置 <code>bin/</code> 入口启用 <code>labdojo</code> 命令：</p>
+<h1 id="_1">安装与环境配置<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
+<p><a href="https://github.com/LabDojo/LabDojo">LabDojo v0.1.0 Research Preview</a> 公开了仿真内核、CLI、示例和 3D 面板。安装预览版无需私有仓库权限或 API 密钥。官方评测任务包、隐藏场景和评分程序不随预览版分发。</p>
+<p>只想浏览？可以直接查看<a href="../../instruments/">仪器目录</a>、<a href="../../concepts/architecture/">系统架构</a>、<a href="../../concepts/samples-and-clock/">样品与仿真时钟</a>和<a href="../../concepts/visibility-and-replay/">可见性与回放契约</a>。</p>
+<h2 id="_2">安装公开预览版<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<p>在 macOS 或 Linux 上使用 Python 3.11 或更高版本。下载并解压<a href="https://github.com/LabDojo/LabDojo">公开仓库</a>，或用 Git 克隆。进入包含 <code>pyproject.toml</code> 的项目根目录，再运行以下命令。</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nb">source</span><span class="w"> </span>.venv/bin/activate
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="c1"># 方式 A：可编辑安装（或运行 `uv pip install -e .`）</span>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>pip<span class="w"> </span>install<span class="w"> </span>--no-deps<span class="w"> </span>--no-build-isolation<span class="w"> </span>-e<span class="w"> </span>.
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="c1"># 方式 B：免安装，直接将仓库 bin 目录加入 PATH</span>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="nb">export</span><span class="w"> </span><span class="nv">PATH</span><span class="o">=</span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">/bin:</span><span class="nv">$PATH</span><span class="s2">"</span>
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>labdojo<span class="w"> </span>--help
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>.
 </code></pre></div>
-<p>如暂不安装也不修改 <code>PATH</code>，所有 <code>labdojo &lt;命令&gt;</code> 均可在仓库根目录等价回退为 <code>PYTHONPATH=. python3 -B -m labdojo &lt;命令&gt;</code>。</p>
-<p>顶层 <code>labdojo</code> 命令提供 <code>workcell</code>、<code>panel</code>、<code>benchmark</code>、<code>check</code> 和 <code>serve</code> 等项目子命令；其余会话命令（<code>task</code>、<code>list</code>、<code>describe</code>、<code>read</code>、<code>set</code>、<code>call</code>、<code>wait</code>、<code>submit</code> 等）会自动转发给当前连接的 <code>labdojo serve</code> 本地服务。</p>
-<h3 id="_6">可选依赖<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<p>每次打开新终端，都要回到项目根目录并运行 <code>source .venv/bin/activate</code>。</p>
+<h2 id="_3">环境自检<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>labdojo<span class="w"> </span>--version
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>labdojo<span class="w"> </span>check
+</code></pre></div>
+<p>确认版本为 <code>LabDojo 0.1.0 Research Preview</code>，且自检成功退出。自检覆盖本地安装和示例，不验证仿真与真实仪器的一致性。构建 Wiki 属于文档维护流程，无需安装文档工具。</p>
+<p>接下来按<a href="../quickstart/">快速上手</a>运行染料示例或启动交互会话。也可以直接打开 <a href="../../panel-and-replay/web-panel-guide/">3D 面板</a>。</p>
+<h2 id="_4">可选依赖<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<p>基础示例只需要上述安装。需要额外功能时，在同一虚拟环境中选装对应扩展。</p>
 <table>
 <thead>
 <tr>
-<th>用途</th>
+<th>功能</th>
 <th>安装命令</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>本地构建与预览开发者文档站点</td>
-<td><code>pip install -r docs/wiki/requirements-docs.txt</code></td>
+<td>PyLabRobot 适配</td>
+<td><code>python -m pip install '.[plr]'</code></td>
 </tr>
 <tr>
-<td>PyLabRobot 移液适配扩展检查</td>
-<td><code>pip install -r labdojo/requirements-plr.txt</code></td>
+<td>MuJoCo 后端</td>
+<td><code>python -m pip install '.[visual-mujoco]'</code></td>
 </tr>
 <tr>
-<td>离屏真机 GLB 3D 渲染与无头纯 CPU 网格碰撞（<code>mujoco</code>）</td>
-<td><code>pip install -e '.[visual-mujoco]'</code></td>
+<td>wgpu 后端</td>
+<td><code>python -m pip install '.[visual-wgpu]'</code></td>
 </tr>
 <tr>
-<td>原生 GPU（<code>wgpu</code> / <code>pygfx</code>）真机 GLB 3D 离屏渲染</td>
-<td><code>pip install -e '.[visual-wgpu]'</code></td>
-</tr>
-<tr>
-<td>同时安装两套原生 3D 视觉后端（<code>wgpu</code> + <code>mujoco</code>）</td>
-<td><code>pip install -e '.[visual]'</code></td>
+<td>两种视觉后端</td>
+<td><code>python -m pip install '.[visual]'</code></td>
 </tr>
 </tbody>
 </table>
-<h3 id="_7">环境自检<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
-<p>在仓库根目录运行快速自检确认环境正常：</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nv">PYTHONPATH</span><span class="o">=</span>.<span class="w"> </span>python3<span class="w"> </span>-B<span class="w"> </span>-m<span class="w"> </span>labdojo.tests.validate_cli_fingerprint
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nv">PYTHONPATH</span><span class="o">=</span>.<span class="w"> </span>python3<span class="w"> </span>-B<span class="w"> </span>-m<span class="w"> </span>labdojo.tools.build_wiki_reference<span class="w"> </span>--check
-</code></pre></div>
-<p>接下来可继续阅读 <a href="../quickstart/">快速上手</a> 启动本地工作站会话。</p>
+<h2 id="_5">许可与署名<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<p>原创软件采用 PolyForm Noncommercial 1.0.0 许可。第三方模型沿用各自的许可和署名要求，详见<a href="https://github.com/LabDojo/LabDojo/blob/main/LICENSE">许可文件</a>和<a href="https://github.com/LabDojo/LabDojo#license">来源说明</a>。</p>
 
 
 

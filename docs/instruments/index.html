@@ -1472,11 +1472,7 @@
 
 
 <h1 id="instrument-catalog-overview">Instrument Catalog Overview<a class="headerlink" href="#instrument-catalog-overview" title="Permanent link">&para;</a></h1>
-<p>These reference tables pull directly from the catalog TOML files (<code>labdojo/instrument_assets.toml</code>, <code>labdojo/transport_assets.toml</code>, and batch <code>*_assets.toml</code> loaded through <code>station_catalog</code>), the <code>OPT_IN_MODES</code> registry, and the public scenario files on disk. Instrument thumbnails are rendered from the workcell <code>.glb</code> models into <code>docs/wiki/assets/instruments/</code>.</p>
-<p>To regenerate or check these tables after adding instruments or CLI adapters:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nv">PYTHONPATH</span><span class="o">=</span>.<span class="w"> </span>python3<span class="w"> </span>-B<span class="w"> </span>-m<span class="w"> </span>labdojo.tools.build_wiki_reference
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nv">PYTHONPATH</span><span class="o">=</span>.<span class="w"> </span>python3<span class="w"> </span>-B<span class="w"> </span>-m<span class="w"> </span>labdojo.tools.build_wiki_reference<span class="w"> </span>--check
-</code></pre></div>
+<p>The catalog describes the full platform. The default v0.1.0 Research Preview session enables a subset of devices. Follow the <a href="../getting-started/quickstart/">quickstart</a> and run <code>labdojo list --kind devices</code> to see which devices are available.</p>
 <h2 id="live-catalog-summary">Live Catalog Summary<a class="headerlink" href="#live-catalog-summary" title="Permanent link">&para;</a></h2>
 <!-- BEGIN GENERATED -->
 <ul>
