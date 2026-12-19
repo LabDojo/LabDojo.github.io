@@ -1099,7 +1099,7 @@
   <a href="#4" class="md-nav__link">
     <span class="md-ellipsis">
       
-        步骤 4：默认模式隔离与契约验证
+        步骤 4：公开预览版自检与指纹校验
       
     </span>
   </a>
@@ -1108,6 +1108,17 @@
       
         <li class="md-nav__item">
   <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        完整评测环境与维护专用检查
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
         相关文档
@@ -1593,7 +1604,7 @@
   <a href="#4" class="md-nav__link">
     <span class="md-ellipsis">
       
-        步骤 4：默认模式隔离与契约验证
+        步骤 4：公开预览版自检与指纹校验
       
     </span>
   </a>
@@ -1602,6 +1613,17 @@
       
         <li class="md-nav__item">
   <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        完整评测环境与维护专用检查
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
         相关文档
@@ -1629,6 +1651,9 @@
 
 
 <h1 id="cli">新增 CLI 适配器<a class="headerlink" href="#cli" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>公开预览版</strong>　预览用户运行 <code>labdojo check</code> 即可核查安装和随包示例。本页列出的专项检查中，只有 <code>labdojo.tests.validate_cli_fingerprint</code> 在预览版可用，其余可见性契约与回放门禁仅供维护环境使用。</p>
+</blockquote>
 <p>LabDojo 的 CLI 会话服务（<code>labdojo serve</code>）通过工作站适配器注册表和可见性契约访问设备。在 <code>OPT_IN_MODES</code> 注册适配器并声明公开字段和动作后，CLI 即可发现并调用这些动作。会话支持 <code>batch --dry-run</code> 预检和 <code>--request-id</code> 幂等重试。</p>
 <h2 id="_1">适配器架构与调用路径<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
 <pre class="mermaid"><code>flowchart LR
@@ -1647,11 +1672,13 @@
 <li><strong>回放与预检兼容</strong>：适配器的 <code>read</code>、<code>set</code>、<code>call</code>、<code>cancel</code>、<code>recover</code> 均需保证在状态副本（<code>batch --dry-run</code>）与 JSONL 严格重放模式下产生完全一致的确定性结果。</li>
 </ol>
 <h2 id="2-opt_in_modes">步骤 2：注册 <code>OPT_IN_MODES</code><a class="headerlink" href="#2-opt_in_modes" title="Permanent link">&para;</a></h2>
-<p>在 <code>labdojo/cli/stations/__init__.py</code>（及 <code>official_ops/__init__.py</code>）中将新设备的 <code>(asset_or_kind, "official_ops")</code> 映射到对应适配器工厂函数：</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># 示意：在 official_ops 注册表中挂载新适配器</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">OPT_IN_MODES</span><span class="p">[(</span><span class="s2">"example_device"</span><span class="p">,</span> <span class="s2">"official_ops"</span><span class="p">)]</span> <span class="o">=</span> <span class="n">build_example_official_ops_station</span>
+<p>在适配器注册阶段，把 <code>layout_opt_in=True</code> 的 <code>Station</code> 实例交给 <code>register</code>。例如，假设你的工厂函数返回一台已配置的 <code>Station</code>。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">labdojo.cli.stations</span><span class="w"> </span><span class="kn">import</span> <span class="n">register</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">station</span> <span class="o">=</span> <span class="n">build_example_official_ops_station</span><span class="p">()</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">register</span><span class="p">(</span><span class="n">station</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">"official_ops"</span><span class="p">)</span>
 </code></pre></div>
-<p>注册后，任何 layout 文件只要声明：</p>
+<p>以下是布局片段。请将 <code>example_device</code> 换成已登记的资产名，并在完整布局中提供所需端口和路线。</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[devices.example_1]</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">asset</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"example_device"</span>
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">position_m</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">]</span>
@@ -1666,28 +1693,30 @@
 <li><strong><code>labdojo/visibility_contract/17_cli.toml</code></strong>：登记 CLI 层面允许暴露的动作、参数与回执字段；若有专属域文件（如 <code>15_transport.toml</code>、<code>18_dna_chain.toml</code>），按归属域同步维护。</li>
 <li><strong>严禁登记评估方内部字段</strong>：任何仅用于评分的真实浓度、校准偏置或内部隐藏结构都不应出现在公开白名单中。</li>
 </ul>
-<h2 id="4">步骤 4：默认模式隔离与契约验证<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
-<p>完成适配器与契约声明后，运行以下秒级门禁验证可见性白名单、CLI 指纹与严格回放规则：</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># 1. 验证可见性契约 TOML 语法与覆盖范围</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="nv">PYTHONPATH</span><span class="o">=</span>.<span class="w"> </span>python3<span class="w"> </span>-B<span class="w"> </span>-m<span class="w"> </span>labdojo.tests.validate_visibility_contract_files
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="c1"># 2. 验证 CLI 表面公开字段不泄漏内部状态</span>
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="nv">PYTHONPATH</span><span class="o">=</span>.<span class="w"> </span>python3<span class="w"> </span>-B<span class="w"> </span>-m<span class="w"> </span>labdojo.tests.validate_cli_visibility
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="c1"># 3. 验证 CLI 指纹与既有默认基准零回归</span>
-<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="nv">PYTHONPATH</span><span class="o">=</span>.<span class="w"> </span>python3<span class="w"> </span>-B<span class="w"> </span>-m<span class="w"> </span>labdojo.tests.validate_cli_fingerprint
-<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>
-<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="c1"># 4. 验证 official_ops 严格回放与预算门禁</span>
-<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="nv">PYTHONPATH</span><span class="o">=</span>.<span class="w"> </span>python3<span class="w"> </span>-B<span class="w"> </span>-m<span class="w"> </span>labdojo.tests.validate_official_ops_replay_and_budget_gate
+<h2 id="4">步骤 4：公开预览版自检与指纹校验<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
+<p>在公开预览版中，先运行 <code>labdojo check</code> 验证安装和随包示例。本页列出的专项检查中，只有 <code>labdojo.tests.validate_cli_fingerprint</code> 随预览版提供，用于确认 CLI 指纹基线与默认模式保持兼容：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>labdojo<span class="w"> </span>check
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>python3<span class="w"> </span>-B<span class="w"> </span>-m<span class="w"> </span>labdojo.tests.validate_cli_fingerprint
 </code></pre></div>
-<p>同时应编写至少一条单站专项测试（例如 <code>validate_cli_station_&lt;name&gt;.py</code>），覆盖以下场景：</p>
+<h2 id="_2">完整评测环境与维护专用检查<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<p>以下可见性契约、<code>official_ops</code> 严格回放和单站专项门禁仅存在于完整维护仓库中，不随 v0.1.0 Research Preview 分发：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># 1. 验证可见性契约 TOML 语法与覆盖范围</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="nv">PYTHONPATH</span><span class="o">=</span>.<span class="w"> </span>python3<span class="w"> </span>-B<span class="w"> </span>-m<span class="w"> </span>labdojo.tests.validate_visibility_contract_files
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="c1"># 2. 验证 CLI 表面公开字段不泄漏内部状态</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="nv">PYTHONPATH</span><span class="o">=</span>.<span class="w"> </span>python3<span class="w"> </span>-B<span class="w"> </span>-m<span class="w"> </span>labdojo.tests.validate_cli_visibility
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="c1"># 3. 验证 official_ops 严格回放与预算门禁</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="nv">PYTHONPATH</span><span class="o">=</span>.<span class="w"> </span>python3<span class="w"> </span>-B<span class="w"> </span>-m<span class="w"> </span>labdojo.tests.validate_official_ops_replay_and_budget_gate
+</code></pre></div>
+<p>在维护仓库中还应编写至少一条单站专项测试（例如 <code>validate_cli_station_&lt;name&gt;.py</code>），覆盖以下场景：</p>
 <ul>
 <li>默认模式（<code>cli_mode = None</code>）不暴露任何 <code>official_ops</code> 动作与状态字段。</li>
 <li><code>official_ops</code> 模式下 <code>describe</code>、<code>read</code>、<code>set</code>、<code>call</code>、<code>wait</code>、<code>cancel</code>、<code>recover</code> 均可正常执行。</li>
 <li><code>batch --dry-run</code> 不推进时钟、不消耗预算、不改变设备状态。</li>
 <li>相同 <code>--request-id</code> 重放返回缓存回执且不重复执行物理步骤。</li>
 </ul>
-<h2 id="_2">相关文档<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<h2 id="_3">相关文档<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="../../interfaces/cli-reference/">CLI 命令参考</a></li>
 <li><a href="../../concepts/visibility-and-replay/">可见性契约与严格回放</a></li>

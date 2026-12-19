@@ -1331,21 +1331,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#get-apireplay" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        回放工作室端点（GET /api/replay/*）
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        静态文件、旧路由重定向与安全头
+        公开预览版的回放
       
     </span>
   </a>
@@ -1356,7 +1345,7 @@
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        命令行调用示例
+        静态文件、旧路由重定向与安全头
       
     </span>
   </a>
@@ -1365,6 +1354,17 @@
       
         <li class="md-nav__item">
   <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        命令行调用示例
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
         相关文档
@@ -1612,21 +1612,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#get-apireplay" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        回放工作室端点（GET /api/replay/*）
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        静态文件、旧路由重定向与安全头
+        公开预览版的回放
       
     </span>
   </a>
@@ -1637,7 +1626,7 @@
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        命令行调用示例
+        静态文件、旧路由重定向与安全头
       
     </span>
   </a>
@@ -1646,6 +1635,17 @@
       
         <li class="md-nav__item">
   <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        命令行调用示例
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
         相关文档
@@ -1696,7 +1696,7 @@
 <td><code>--scenario</code></td>
 <td><code>Path</code></td>
 <td><code>labdojo/examples/absorbance_reader.toml</code></td>
-<td><code>/api</code> 根演示使用的单机场景文件</td>
+<td>读板仪演示配置。会话文件使用 <code>labdojo serve --scenario FILE</code></td>
 </tr>
 <tr>
 <td><code>--layout</code></td>
@@ -1717,8 +1717,8 @@
     REQ["HTTP Request (127.0.0.1:&lt;port&gt;)"] --&gt; GET{"Method"}
     GET --&gt;|GET| R1["/api/instruments&lt;br/&gt;目录元数据 (station_catalog)"]
     GET --&gt;|GET| R2["/api/manual/&lt;asset&gt;&lt;br/&gt;单机原厂手册摘要"]
-    GET --&gt;|GET| R3["/api/assembly/&lt;id&gt;&lt;br/&gt;装配动画定义 (assemblies/*.toml)"]
-    GET --&gt;|GET| R4["/api/replay/*&lt;br/&gt;回放列表 / 快照 / 题面 / 轨迹"]
+    GET --&gt;|GET| R3["/api/assembly/&lt;id&gt;&lt;br/&gt;装配动画定义 (models/workcells/)"]
+    GET --&gt;|GET| R4["/api/replay/reader&lt;br/&gt;/api/replay/pipeline"]
     GET --&gt;|GET| R5["&lt;demo_prefix&gt;/state&lt;br/&gt;读取演示工作站当前公开状态"]
     GET --&gt;|GET| R6["静态文件 (*.html / *.js / *.css / *.glb)&lt;br/&gt;ETag + 差异化 Cache-Control"]
     GET --&gt;|POST| P1["同源校验 (127.0.0.1 / localhost)&lt;br/&gt;&lt;demo_prefix&gt;/step 与 /reset"]</code></pre>
@@ -1745,7 +1745,7 @@
 <tr>
 <td><code>GET /api/assembly/&lt;id&gt;</code></td>
 <td><code>serve_panel.assembly_response()</code></td>
-<td>返回 <code>labdojo/assemblies/&lt;id&gt;.toml</code> 解析后的 JSON（如 <code>dna_empty_line</code>、<code>dna_rail_automation</code>、<code>maglev_line</code>、<code>planar_motor_platform</code>、<code>rail_arm</code>）；不存在返回 <code>404</code></td>
+<td>从 <code>labdojo/panel/models/workcells/</code> 读取装配定义，例如 <code>maglev_line</code>。未找到时返回 <code>404</code>。</td>
 </tr>
 </tbody>
 </table>
@@ -1823,41 +1823,9 @@
 <li><code>POST &lt;prefix&gt;/step</code>：推进演示一步并返回最新状态 JSON。</li>
 <li><code>POST &lt;prefix&gt;/reset</code>：重置演示到初始状态并返回初始快照 JSON。</li>
 </ul>
-<h2 id="get-apireplay">回放工作室端点（<code>GET /api/replay/*</code>）<a class="headerlink" href="#get-apireplay" title="Permanent link">&para;</a></h2>
-<p>由 <code>labdojo/evaluation/replay_runs.py</code> 提供支持：</p>
-<table>
-<thead>
-<tr>
-<th>端点</th>
-<th>查询参数</th>
-<th>说明</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>GET /api/replay/runs</code></td>
-<td>无</td>
-<td>扫描结果目录并返回所有可回放记录索引；按 <code>(path, mtime_ns, size)</code> 缓存并自动剔除已删除文件条目</td>
-</tr>
-<tr>
-<td><code>GET /api/replay/run</code></td>
-<td><code>file=&lt;rel_path&gt;&amp;index=&lt;int&gt;</code></td>
-<td>对目标 JSONL 记录执行严格重放（<code>replay_runs.replay</code>），返回逐步快照、事件泳道与评分信息</td>
-</tr>
-<tr>
-<td><code>GET /api/replay/prompt</code></td>
-<td><code>file=&lt;rel_path&gt;&amp;index=&lt;int&gt;</code></td>
-<td>按记录对应的历史任务版本重建当时的完整题面（<code>replay_runs.prompt</code>）</td>
-</tr>
-<tr>
-<td><code>GET /api/replay/trace</code></td>
-<td><code>file=&lt;rel_path&gt;&amp;index=&lt;int&gt;</code></td>
-<td>返回智能体动作调用与推理分组轨迹（<code>replay_runs.trace_view</code>）</td>
-</tr>
-</tbody>
-</table>
-<p>当 <code>file</code> 不存在、<code>index</code> 越界或参数不合法时，服务端返回 HTTP <code>422</code> 及 <code>{"error": "..."}</code> JSON。</p>
-<h2 id="_2">静态文件、旧路由重定向与安全头<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<h2 id="_2">公开预览版的回放<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<p><code>GET /api/replay/reader</code> 和 <code>GET /api/replay/pipeline</code> 分别返回读板仪和三设备流水线的本地示例。其他回放来自随包静态记录。可在<a href="http://127.0.0.1:8765/?view=replay">回放列表</a>中选择。评测环境的运行目录和题面接口不随公开预览版提供。</p>
+<h2 id="_3">静态文件、旧路由重定向与安全头<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
 <ol>
 <li><strong>MIME 与缓存策略</strong>：</li>
 <li><code>.glb</code> 文件使用 <code>Content-Type: model/gltf-binary</code>、<code>ETag</code> 与 <code>Cache-Control: public, max-age=3600</code>。</li>
@@ -1866,17 +1834,12 @@
 <li><strong>旧版 URL 重定向</strong>：请求 <code>/?demo=&lt;id&gt;</code> 或 <code>/?asset=&lt;id&gt;</code> 且未携带 <code>view</code> 参数时，<code>legacy_location()</code> 返回 <code>302</code> 重定向至 <code>/?view=demo&amp;id=...</code> 或 <code>/?view=instrument&amp;id=...</code>。</li>
 <li><strong>同源保护（CSRF 防护）</strong>：所有 <code>POST</code> 请求必须满足 <code>Host</code> 属于 <code>{127.0.0.1:&lt;port&gt;, localhost:&lt;port&gt;}</code>；如果携带 <code>Origin</code> 头，也必须指向对应的本机地址，否则返回 <code>403 Forbidden</code>。</li>
 </ol>
-<h2 id="_3">命令行调用示例<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># 获取所有目录仪器 JSON</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>curl<span class="w"> </span>-s<span class="w"> </span>http://127.0.0.1:8765/api/instruments<span class="w"> </span><span class="p">|</span><span class="w"> </span>python3<span class="w"> </span>-m<span class="w"> </span>json.tool<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-n<span class="w"> </span><span class="m">30</span>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="c1"># 读取回放列表</span>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>curl<span class="w"> </span>-s<span class="w"> </span>http://127.0.0.1:8765/api/replay/runs<span class="w"> </span><span class="p">|</span><span class="w"> </span>python3<span class="w"> </span>-m<span class="w"> </span>json.tool<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-n<span class="w"> </span><span class="m">30</span>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="c1"># 推进一步 Flex 8 通道演示（携带同源 Host）</span>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>curl<span class="w"> </span>-s<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>http://127.0.0.1:8765/api/flex/liquid_handler_8ch/step<span class="w"> </span><span class="p">|</span><span class="w"> </span>python3<span class="w"> </span>-m<span class="w"> </span>json.tool<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-n<span class="w"> </span><span class="m">30</span>
+<h2 id="_4">命令行调用示例<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>curl<span class="w"> </span>-fsS<span class="w"> </span>http://127.0.0.1:8765/api/instruments
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>curl<span class="w"> </span>-fsS<span class="w"> </span>http://127.0.0.1:8765/api/replay/reader
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>curl<span class="w"> </span>-fsS<span class="w"> </span>http://127.0.0.1:8765/api/replay/pipeline
 </code></pre></div>
-<h2 id="_4">相关文档<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<h2 id="_5">相关文档<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="../web-panel-guide/">3D Web 面板使用指南</a></li>
 <li><a href="../replay-studio/">回放工作室使用指南</a></li>

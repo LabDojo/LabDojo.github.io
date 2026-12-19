@@ -1485,7 +1485,7 @@
   <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
-        升级后必跑的兼容性门禁
+        公开预览版检查
       
     </span>
   </a>
@@ -1494,6 +1494,17 @@
       
         <li class="md-nav__item">
   <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        完整评测环境与维护专用检查
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
     <span class="md-ellipsis">
       
         相关文档
@@ -1649,7 +1660,7 @@
   <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
-        升级后必跑的兼容性门禁
+        公开预览版检查
       
     </span>
   </a>
@@ -1658,6 +1669,17 @@
       
         <li class="md-nav__item">
   <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        完整评测环境与维护专用检查
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
     <span class="md-ellipsis">
       
         相关文档
@@ -1685,6 +1707,9 @@
 
 
 <h1 id="_1">任务版本升级与历史兼容<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>公开预览版</strong>　预览用户运行 <code>labdojo check</code> 即可完成安装与示例自检。本页列出的专项检查中，只有 <code>labdojo.tests.validate_cli_fingerprint</code> 在预览版可用，题面哈希锁与历史回放门禁仅供维护环境使用。</p>
+</blockquote>
 <p>LabDojo 的评测结果依赖长期可复现的历史 JSONL 运行日志。为了在不破坏旧记录回放的前提下演进仿真物理、工具界面与任务设计，系统通过<strong>任务版本号递增</strong>、<strong>历史题面哈希锁定</strong>和<strong>源码评估指纹映射</strong>三套机制保证向后兼容。</p>
 <h2 id="_2">何时必须升级任务版本<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
 <p>判断一项改动是否需要升级既有任务版本号，只需问两个问题：</p>
@@ -1722,18 +1747,21 @@
 <li>开工前先明确分配各自的目标版本号（例如分支 A 占 <code>vN</code>，分支 B 占 <code>vN+1</code>），避免两个不兼容的接口同时占用同一版本号。</li>
 <li>后合入的分支在对齐主干时，重新检查 <code>VERSION_FIELDS</code> 与历史版本表，并运行 <code>validate_prompt_versions</code> 确认前一个刚合入版本的题面哈希原封不动。</li>
 </ol>
-<h2 id="_5">升级后必跑的兼容性门禁<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># 1. 验证全部历史任务版本的题面哈希与版本分派</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nv">PYTHONPATH</span><span class="o">=</span>.<span class="w"> </span>python3<span class="w"> </span>-B<span class="w"> </span>-m<span class="w"> </span>labdojo.tests.validate_prompt_versions
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="c1"># 2. 验证源码评估指纹分离与等价映射完整</span>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="nv">PYTHONPATH</span><span class="o">=</span>.<span class="w"> </span>python3<span class="w"> </span>-B<span class="w"> </span>-m<span class="w"> </span>labdojo.tests.validate_cli_fingerprint
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="c1"># 3. 验证严格回放规则与历史记录重放</span>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="nv">PYTHONPATH</span><span class="o">=</span>.<span class="w"> </span>python3<span class="w"> </span>-B<span class="w"> </span>-m<span class="w"> </span>labdojo.tests.validate_replay_rules
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="nv">PYTHONPATH</span><span class="o">=</span>.<span class="w"> </span>python3<span class="w"> </span>-B<span class="w"> </span>-m<span class="w"> </span>labdojo.tests.validate_replay
+<h2 id="_5">公开预览版检查<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<p>在公开预览版中，先运行 <code>labdojo check</code> 核查安装与随包示例。本页列出的专项检查中，只有 <code>labdojo.tests.validate_cli_fingerprint</code> 随预览版提供，用于验证源码评估指纹与默认模式基线：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>labdojo<span class="w"> </span>check
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>python3<span class="w"> </span>-B<span class="w"> </span>-m<span class="w"> </span>labdojo.tests.validate_cli_fingerprint
 </code></pre></div>
-<h2 id="_6">相关文档<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
+<h2 id="_6">完整评测环境与维护专用检查<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
+<p>以下历史题面哈希与严格回放门禁仅存在于完整维护仓库中，不随 v0.1.0 Research Preview 分发：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># 1. 验证全部历史任务版本的题面哈希与版本分派</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nv">PYTHONPATH</span><span class="o">=</span>.<span class="w"> </span>python3<span class="w"> </span>-B<span class="w"> </span>-m<span class="w"> </span>labdojo.tests.validate_prompt_versions
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="c1"># 2. 验证严格回放规则与历史记录重放</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="nv">PYTHONPATH</span><span class="o">=</span>.<span class="w"> </span>python3<span class="w"> </span>-B<span class="w"> </span>-m<span class="w"> </span>labdojo.tests.validate_replay_rules
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="nv">PYTHONPATH</span><span class="o">=</span>.<span class="w"> </span>python3<span class="w"> </span>-B<span class="w"> </span>-m<span class="w"> </span>labdojo.tests.validate_replay
+</code></pre></div>
+<h2 id="_7">相关文档<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="../../concepts/visibility-and-replay/">可见性契约与严格回放</a></li>
 <li><a href="../../developer-guides/authoring-scenarios/">编写场景、参考流程与非盲检评分器</a></li>

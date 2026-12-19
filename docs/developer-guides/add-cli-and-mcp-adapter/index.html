@@ -1096,10 +1096,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#step-4-verify-isolation-and-contract-gates" class="md-nav__link">
+  <a href="#step-4-research-preview-checks-and-fingerprint-verification" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Step 4: Verify Isolation and Contract Gates
+        Step 4: Research Preview Checks and Fingerprint Verification
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#full-benchmark-environment-and-maintainer-checks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Full benchmark environment and maintainer checks
       
     </span>
   </a>
@@ -1590,10 +1601,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#step-4-verify-isolation-and-contract-gates" class="md-nav__link">
+  <a href="#step-4-research-preview-checks-and-fingerprint-verification" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Step 4: Verify Isolation and Contract Gates
+        Step 4: Research Preview Checks and Fingerprint Verification
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#full-benchmark-environment-and-maintainer-checks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Full benchmark environment and maintainer checks
       
     </span>
   </a>
@@ -1629,6 +1651,9 @@
 
 
 <h1 id="adding-a-cli-adapter">Adding a CLI Adapter<a class="headerlink" href="#adding-a-cli-adapter" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Research Preview</strong>　Run <code>labdojo check</code> to verify the installation and bundled examples. Among the developer checks on this page, only <code>labdojo.tests.validate_cli_fingerprint</code> is available in the Research Preview. The remaining visibility contract and replay gates are for the maintainer environment.</p>
+</blockquote>
 <p>LabDojo's Unix socket CLI service (<code>labdojo serve</code>) uses a station adapter registry and a visibility contract. Register an adapter under <code>OPT_IN_MODES</code> and declare its public fields and actions so the CLI can discover and invoke it. Session commands also support <code>batch --dry-run</code> and idempotent retries with <code>--request-id</code>.</p>
 <h2 id="adapter-architecture-and-request-flow">Adapter Architecture and Request Flow<a class="headerlink" href="#adapter-architecture-and-request-flow" title="Permanent link">&para;</a></h2>
 <pre class="mermaid"><code>flowchart LR
@@ -1643,22 +1668,24 @@
 <ol>
 <li>Every public action declares its name, summary, argument schema (types, required keys, valid bounds), and whether it mutates state, so <code>describe &lt;dev&gt; --available</code> reflects the exact contract.</li>
 <li>The adapter loads only when the layout sets <code>cli_mode = "official_ops"</code>. Under <code>cli_mode = None</code>, routing stays on the legacy adapter with no added action names or state fields.</li>
-<li>Kernel interlock and validation exceptions map to standard SiLA 2 error codes (<code>DoorOpen</code>, <code>TrayOpen</code>, <code>DeviceInStandby</code>, <code>ValidationError</code>, <code>HardwareFault</code>) so CLI exit codes and JSON receipts stay uniform.</li>
+<li>Kernel interlock and validation exceptions map to CLI error codes (<code>DoorOpen</code>, <code>TrayOpen</code>, <code>DeviceInStandby</code>, <code>ValidationError</code>, <code>HardwareFault</code>) so CLI exit codes and JSON receipts stay uniform.</li>
 <li><code>read</code>, <code>set</code>, <code>call</code>, <code>cancel</code>, and <code>recover</code> produce identical results across cloned dry-run states (<code>batch --dry-run</code>) and strict JSONL replay.</li>
 </ol>
 <h2 id="step-2-register-in-opt_in_modes">Step 2: Register in <code>OPT_IN_MODES</code><a class="headerlink" href="#step-2-register-in-opt_in_modes" title="Permanent link">&para;</a></h2>
-<p>Wire the factory into <code>labdojo/cli/stations/__init__.py</code> (and <code>official_ops/__init__.py</code>):</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># Example registration in the opt-in station table</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">OPT_IN_MODES</span><span class="p">[(</span><span class="s2">"example_device"</span><span class="p">,</span> <span class="s2">"official_ops"</span><span class="p">)]</span> <span class="o">=</span> <span class="n">build_example_official_ops_station</span>
+<p>During adapter registration, pass a <code>Station</code> instance with <code>layout_opt_in=True</code> to <code>register</code>. This example assumes your factory returns a configured <code>Station</code>.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">labdojo.cli.stations</span><span class="w"> </span><span class="kn">import</span> <span class="n">register</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">station</span> <span class="o">=</span> <span class="n">build_example_official_ops_station</span><span class="p">()</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">register</span><span class="p">(</span><span class="n">station</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">"official_ops"</span><span class="p">)</span>
 </code></pre></div>
-<p>Once registered, any layout declaring:</p>
+<p>This layout fragment uses a placeholder asset. Replace <code>example_device</code> with a registered asset ID and include the required ports and routes in the full layout.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[devices.example_1]</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">asset</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"example_device"</span>
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">position_m</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">]</span>
 <a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="n">cli_enabled</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
 <a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="n">cli_mode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"official_ops"</span>
 </code></pre></div>
-<p>can be loaded by <code>labdojo serve --scenario &lt;scenario.toml&gt;</code> when the scenario uses that layout.</p>
+<p>Load a scenario that references this layout with <code>labdojo serve --scenario &lt;scenario.toml&gt;</code>.</p>
 <h2 id="step-3-declare-the-visibility-contract-visibility_contracttoml">Step 3: Declare the Visibility Contract (<code>visibility_contract/*.toml</code>)<a class="headerlink" href="#step-3-declare-the-visibility-contract-visibility_contracttoml" title="Permanent link">&para;</a></h2>
 <p>LabDojo whitelists every agent-visible field and action in <code>labdojo/visibility_contract/</code> so internal evaluator state cannot leak:</p>
 <ul>
@@ -1666,21 +1693,23 @@
 <li><code>labdojo/visibility_contract/17_cli.toml</code> declares CLI action names, arguments, and public receipt fields (alongside domain-specific files such as <code>15_transport.toml</code> or <code>18_dna_chain.toml</code> where needed).</li>
 <li>Ground-truth concentrations, calibration biases, and hidden physical parameters stay outside the public contract.</li>
 </ul>
-<h2 id="step-4-verify-isolation-and-contract-gates">Step 4: Verify Isolation and Contract Gates<a class="headerlink" href="#step-4-verify-isolation-and-contract-gates" title="Permanent link">&para;</a></h2>
-<p>Run the fast verification gates to check contract syntax, public surface isolation, CLI fingerprints, and replay compatibility:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># 1. Validate visibility contract TOML structure</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="nv">PYTHONPATH</span><span class="o">=</span>.<span class="w"> </span>python3<span class="w"> </span>-B<span class="w"> </span>-m<span class="w"> </span>labdojo.tests.validate_visibility_contract_files
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="c1"># 2. Verify CLI public outputs do not leak evaluator state</span>
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="nv">PYTHONPATH</span><span class="o">=</span>.<span class="w"> </span>python3<span class="w"> </span>-B<span class="w"> </span>-m<span class="w"> </span>labdojo.tests.validate_cli_visibility
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="c1"># 3. Verify CLI fingerprint integrity and legacy default-mode compatibility</span>
-<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="nv">PYTHONPATH</span><span class="o">=</span>.<span class="w"> </span>python3<span class="w"> </span>-B<span class="w"> </span>-m<span class="w"> </span>labdojo.tests.validate_cli_fingerprint
-<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>
-<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="c1"># 4. Verify official_ops strict replay and budget gates</span>
-<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="nv">PYTHONPATH</span><span class="o">=</span>.<span class="w"> </span>python3<span class="w"> </span>-B<span class="w"> </span>-m<span class="w"> </span>labdojo.tests.validate_official_ops_replay_and_budget_gate
+<h2 id="step-4-research-preview-checks-and-fingerprint-verification">Step 4: Research Preview Checks and Fingerprint Verification<a class="headerlink" href="#step-4-research-preview-checks-and-fingerprint-verification" title="Permanent link">&para;</a></h2>
+<p>In the Research Preview, run <code>labdojo check</code> to verify the installation and bundled examples. Among the developer checks on this page, only <code>labdojo.tests.validate_cli_fingerprint</code> is shipped in the preview to verify CLI fingerprint integrity and default-mode compatibility:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>labdojo<span class="w"> </span>check
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>python3<span class="w"> </span>-B<span class="w"> </span>-m<span class="w"> </span>labdojo.tests.validate_cli_fingerprint
 </code></pre></div>
-<p>Pair these gates with a station-specific test (<code>validate_cli_station_&lt;name&gt;.py</code>) asserting:</p>
+<h2 id="full-benchmark-environment-and-maintainer-checks">Full benchmark environment and maintainer checks<a class="headerlink" href="#full-benchmark-environment-and-maintainer-checks" title="Permanent link">&para;</a></h2>
+<p>The visibility contract, <code>official_ops</code> strict replay, and station-specific gates below exist only in the maintainer repository and are not included in v0.1.0 Research Preview:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># 1. Validate visibility contract TOML structure</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="nv">PYTHONPATH</span><span class="o">=</span>.<span class="w"> </span>python3<span class="w"> </span>-B<span class="w"> </span>-m<span class="w"> </span>labdojo.tests.validate_visibility_contract_files
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="c1"># 2. Verify CLI public outputs do not leak evaluator state</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="nv">PYTHONPATH</span><span class="o">=</span>.<span class="w"> </span>python3<span class="w"> </span>-B<span class="w"> </span>-m<span class="w"> </span>labdojo.tests.validate_cli_visibility
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="c1"># 3. Verify official_ops strict replay and budget gates</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="nv">PYTHONPATH</span><span class="o">=</span>.<span class="w"> </span>python3<span class="w"> </span>-B<span class="w"> </span>-m<span class="w"> </span>labdojo.tests.validate_official_ops_replay_and_budget_gate
+</code></pre></div>
+<p>In the maintainer repository, pair these gates with a station-specific test (<code>validate_cli_station_&lt;name&gt;.py</code>) asserting:</p>
 <ul>
 <li>Default mode (<code>cli_mode = None</code>) exposes no <code>official_ops</code> actions or state keys.</li>
 <li><code>describe</code>, <code>read</code>, <code>set</code>, <code>call</code>, <code>wait</code>, <code>cancel</code>, and <code>recover</code> execute cleanly under <code>official_ops</code>.</li>

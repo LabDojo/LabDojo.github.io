@@ -1197,15 +1197,26 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#playwright-qa" class="md-nav__link">
+  <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        自动化完整性门禁与 Playwright 视觉 QA
+        公开预览版检查
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="自动化完整性门禁与 Playwright 视觉 QA">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        完整评测环境与维护专用检查
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="完整评测环境与维护专用检查">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -1236,7 +1247,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_1" class="md-nav__link">
+  <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
         相关文档
@@ -1652,15 +1663,26 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#playwright-qa" class="md-nav__link">
+  <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        自动化完整性门禁与 Playwright 视觉 QA
+        公开预览版检查
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="自动化完整性门禁与 Playwright 视觉 QA">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        完整评测环境与维护专用检查
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="完整评测环境与维护专用检查">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -1691,7 +1713,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_1" class="md-nav__link">
+  <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
         相关文档
@@ -1719,19 +1741,21 @@
 
 
 <h1 id="3d">自定义 3D 资产与可动部件指南<a class="headerlink" href="#3d" title="Permanent link">&para;</a></h1>
-<p>LabDojo 的 3D Web 面板使用 Three.js 加载二进制 glTF（<code>.glb</code>）仪器模型，并通过声明式状态绑定驱动舱门、盖板、托盘、夹具、移液头、转运机械臂与状态指示灯。本指南介绍基础资产、衍生 <code>_ops.glb</code> 资产、<code>panel_views.py</code> 与 <code>official_ops_bindings.js</code> 的绑定约定及可视化 QA 流程。</p>
+<blockquote>
+<p><strong>公开预览版</strong>　本地安装自检请运行 <code>labdojo check</code>，查看 3D 模型可运行 <code>labdojo panel --port 8765</code>。后半部分的完整面板结构门禁与 Playwright 视觉回归仅供维护环境使用。</p>
+</blockquote>
+<p>LabDojo 的 3D Web 面板使用 Three.js 加载二进制 glTF（<code>.glb</code>）仪器模型，并通过声明式状态绑定驱动舱门、盖板、托盘、夹具、移液头、转运机械臂与状态指示灯。本指南介绍共享模型、可动 <code>_ops.glb</code> 资产、<code>panel_views.py</code> 与 <code>official_ops_bindings.js</code> 的绑定约定及 QA 流程。</p>
 <h2 id="3d_1">3D 资产目录与渲染链路<a class="headerlink" href="#3d_1" title="Permanent link">&para;</a></h2>
 <pre class="mermaid"><code>flowchart LR
-    RAW["原始资产&lt;br/&gt;models/chemlab-assets/*.glb"] --&gt; DER["衍生可动资产&lt;br/&gt;models/chemlab-derived/*_ops.glb"]
-    DER --&gt; PV["视角与模型映射&lt;br/&gt;labdojo/interfaces/panel_views.py"]
+    SHARED["共享模型与可动资产&lt;br/&gt;labdojo/panel/models/*.glb"] --&gt; PV["视角与模型映射&lt;br/&gt;labdojo/interfaces/panel_views.py"]
+    WC["工作站布局与模型&lt;br/&gt;labdojo/panel/models/workcells/"] --&gt; PV
     PV --&gt; BIND["可动部件绑定&lt;br/&gt;labdojo/panel/official_ops_bindings.js"]
     BIND --&gt; SCENE["Three.js 渲染与缓存&lt;br/&gt;scene.js + sbs96_preview_models.js"]
-    SCENE --&gt; QA["结构门禁 + Playwright 视觉 QA"]</code></pre>
-<p>面板资产存放在 <code>labdojo/panel/models/</code> 下，按用途分为三类：</p>
+    SCENE --&gt; QA["本地面板检查与视觉 QA"]</code></pre>
+<p>面板资产存放在 <code>labdojo/panel/models/</code> 下，按用途分为两类：</p>
 <ul>
-<li><code>models/chemlab-assets/*.glb</code>：基础静态或原始多部件仪器模型。</li>
-<li><code>models/chemlab-derived/*_ops.glb</code>（以及 <code>opentrons_flex_8ch.glb</code>、<code>*_inspection.glb</code> 等）：衍生模型。在保持外观与轮廓一致的前提下，把门盖、载板托盘、加样抽屉、夹具与指示灯拆成独立的可动节点（node），并校准各自的枢轴（pivot）。</li>
-<li><code>models/transport/</code> 与 <code>labdojo/assemblies/*.toml</code>：转运平台、导轨臂、磁悬浮产线与多设备装配动画配置。</li>
+<li><code>labdojo/panel/models/*.glb</code>：共享仪器、耗材、转运设备以及可动衍生模型（如 <code>*_ops.glb</code>、<code>opentrons_flex_8ch.glb</code>、<code>*_inspection.glb</code> 等）。可动模型在保持外观与轮廓一致的前提下，把门盖、载板托盘、加样抽屉、夹具与指示灯拆成独立的可动节点（node），并校准各自的枢轴（pivot）。</li>
+<li><code>labdojo/panel/models/workcells/</code>：工作站子目录（例如默认工作站 <code>labdojo/panel/models/workcells/pipeline/layout.toml</code>），存放多设备工作站布局、转运装配与场景模型。</li>
 </ul>
 <h2 id="glb">GLB 几何、节点命名与材质规范<a class="headerlink" href="#glb" title="Permanent link">&para;</a></h2>
 <p>制作或派生新的 <code>_ops.glb</code> 资产时，须满足以下技术要求：</p>
@@ -1746,7 +1770,7 @@
 <h2 id="panel_viewspyofficial_ops_bindingsjs">后端视角映射（<code>panel_views.py</code>）与前端绑定（<code>official_ops_bindings.js</code>）<a class="headerlink" href="#panel_viewspyofficial_ops_bindingsjs" title="Permanent link">&para;</a></h2>
 <p>状态驱动动画分为两层协作：</p>
 <h3 id="1-labdojointerfacespanel_viewspy">1. <code>labdojo/interfaces/panel_views.py</code><a class="headerlink" href="#1-labdojointerfacespanel_viewspy" title="Permanent link">&para;</a></h3>
-<p>负责根据场景或设备配置选择面板加载的具体模型文件与视角参数，例如将多通道移液工作站映射到 <code>opentrons_flex_8ch.glb</code> / <code>opentrons_flex_96ch.glb</code>，或为支持 <code>official_ops</code> 的设备切换至对应的 <code>models/chemlab-derived/*_ops.glb</code>。</p>
+<p>负责根据场景或设备配置选择面板加载的具体模型文件与视角参数，例如将多通道移液工作站映射到 <code>opentrons_flex_8ch.glb</code> / <code>opentrons_flex_96ch.glb</code>，或为支持 <code>official_ops</code> 的设备切换至 <code>labdojo/panel/models/</code> 下对应的 <code>*_ops.glb</code>。</p>
 <h3 id="2-labdojopanelofficial_ops_bindingsjs">2. <code>labdojo/panel/official_ops_bindings.js</code><a class="headerlink" href="#2-labdojopanelofficial_ops_bindingsjs" title="Permanent link">&para;</a></h3>
 <p>以不可变注册表 <code>OFFICIAL_OPS_DOOR_BINDINGS</code> 声明每台仪器的模型路径、节点名、动作类型（旋转/平移/指示灯色）、目标状态字段与分阶段互锁顺序：</p>
 <ul>
@@ -1755,17 +1779,21 @@
 <li><strong><code>stepStagedParts(...)</code> / <code>partWaitsForStage(...)</code></strong>：支持多部件分阶段有序动作（例如先开外舱门、再伸出内部托盘，防止几何穿模）。</li>
 <li><strong><code>readOfficialOpsBoolean(state, deviceId, stateFields, nonEmptyArrayFields)</code></strong>：统一从公开仿真快照读取布尔标志或非空数组状态，不依赖任何评估方内部字段。</li>
 </ul>
-<h2 id="playwright-qa">自动化完整性门禁与 Playwright 视觉 QA<a class="headerlink" href="#playwright-qa" title="Permanent link">&para;</a></h2>
-<p>每次新增或修改 <code>_ops.glb</code>、绑定规则或视角配置后，需执行两类验证：</p>
+<h2 id="_1">公开预览版检查<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<p>在公开预览版中，运行 <code>labdojo check</code> 验证安装与随包示例；如需在本地浏览器中查看模型渲染与交互，可按 <a href="../../panel-and-replay/web-panel-guide/">3D Web 面板使用指南</a>启动 <code>labdojo panel --port 8765</code>。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>labdojo<span class="w"> </span>check
+</code></pre></div>
+<h2 id="_2">完整评测环境与维护专用检查<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<p>以下 <code>validate_panel_*</code> 结构门禁模块与 Playwright 视觉回归流程仅存在于完整维护仓库中，不随 v0.1.0 Research Preview 分发。每次在维护仓库中新增或修改 <code>_ops.glb</code>、绑定规则或视角配置后，执行两类验证：</p>
 <h3 id="1-python">1. Python 静态结构与真实内核收敛门禁<a class="headerlink" href="#1-python" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># 检查所有衍生 _ops.glb 文件存在性、节点名与绑定表一致性</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nv">PYTHONPATH</span><span class="o">=</span>.<span class="w"> </span>python3<span class="w"> </span>-B<span class="w"> </span>-m<span class="w"> </span>labdojo.tests.validate_panel_derived_glb_integrity
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="c1"># 检查 official_ops 前端绑定与真实仿真内核公开状态对齐</span>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="nv">PYTHONPATH</span><span class="o">=</span>.<span class="w"> </span>python3<span class="w"> </span>-B<span class="w"> </span>-m<span class="w"> </span>labdojo.tests.validate_panel_official_ops
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="nv">PYTHONPATH</span><span class="o">=</span>.<span class="w"> </span>python3<span class="w"> </span>-B<span class="w"> </span>-m<span class="w"> </span>labdojo.tests.validate_panel_official_ops_workcell_convergence
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="nv">PYTHONPATH</span><span class="o">=</span>.<span class="w"> </span>python3<span class="w"> </span>-B<span class="w"> </span>-m<span class="w"> </span>labdojo.tests.validate_panel_official_ops_js_edge_cases
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="nv">PYTHONPATH</span><span class="o">=</span>.<span class="w"> </span>python3<span class="w"> </span>-B<span class="w"> </span>-m<span class="w"> </span>labdojo.tests.validate_panel_official_ops_http
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># 检查所有衍生 _ops.glb 文件存在性、节点名与绑定表一致性</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nv">PYTHONPATH</span><span class="o">=</span>.<span class="w"> </span>python3<span class="w"> </span>-B<span class="w"> </span>-m<span class="w"> </span>labdojo.tests.validate_panel_derived_glb_integrity
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="c1"># 检查 official_ops 前端绑定与真实仿真内核公开状态对齐</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="nv">PYTHONPATH</span><span class="o">=</span>.<span class="w"> </span>python3<span class="w"> </span>-B<span class="w"> </span>-m<span class="w"> </span>labdojo.tests.validate_panel_official_ops
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="nv">PYTHONPATH</span><span class="o">=</span>.<span class="w"> </span>python3<span class="w"> </span>-B<span class="w"> </span>-m<span class="w"> </span>labdojo.tests.validate_panel_official_ops_workcell_convergence
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="nv">PYTHONPATH</span><span class="o">=</span>.<span class="w"> </span>python3<span class="w"> </span>-B<span class="w"> </span>-m<span class="w"> </span>labdojo.tests.validate_panel_official_ops_js_edge_cases
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="nv">PYTHONPATH</span><span class="o">=</span>.<span class="w"> </span>python3<span class="w"> </span>-B<span class="w"> </span>-m<span class="w"> </span>labdojo.tests.validate_panel_official_ops_http
 </code></pre></div>
 <h3 id="2-playwright">2. 真实浏览器 Playwright 视觉核验<a class="headerlink" href="#2-playwright" title="Permanent link">&para;</a></h3>
 <p>启动本地面板服务（<code>labdojo panel --port 8765</code>）后，使用 Playwright 在桌面与移动端视口（如 <code>1440x900</code> 与 <code>390x844</code>）抓取单机开合态与工作站全景截图，重点核查：</p>
@@ -1774,7 +1802,7 @@
 <li>舱门打开、托盘伸出、夹具切换与指示灯变色过程无穿模、无浮空部件、无文字遮挡。</li>
 <li>切换不同视图与重复加载同一 <code>.glb</code> 时，浏览器命中 <code>glbBufferCache</code> 内存缓存或 <code>Cache-Control: public, max-age=3600</code> 静态缓存。</li>
 </ul>
-<h2 id="_1">相关文档<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<h2 id="_3">相关文档<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="../../panel-and-replay/web-panel-guide/">3D Web 面板使用指南</a></li>
 <li><a href="../../panel-and-replay/replay-studio/">回放工作室使用指南</a></li>

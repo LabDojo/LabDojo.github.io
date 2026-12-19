@@ -1197,15 +1197,26 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#integrity-gates-and-playwright-visual-qa" class="md-nav__link">
+  <a href="#research-preview-verification" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Integrity Gates and Playwright Visual QA
+        Research Preview Verification
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Integrity Gates and Playwright Visual QA">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#full-benchmark-environment-and-maintainer-checks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Full benchmark environment and maintainer checks
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Full benchmark environment and maintainer checks">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -1652,15 +1663,26 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#integrity-gates-and-playwright-visual-qa" class="md-nav__link">
+  <a href="#research-preview-verification" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Integrity Gates and Playwright Visual QA
+        Research Preview Verification
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Integrity Gates and Playwright Visual QA">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#full-benchmark-environment-and-maintainer-checks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Full benchmark environment and maintainer checks
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Full benchmark environment and maintainer checks">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -1719,19 +1741,21 @@
 
 
 <h1 id="custom-3d-assets-and-movable-parts">Custom 3D Assets and Movable Parts<a class="headerlink" href="#custom-3d-assets-and-movable-parts" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Research Preview</strong>　Run <code>labdojo check</code> to verify the installation and <code>labdojo panel --port 8765</code> to inspect models locally. The panel structural gates and Playwright regression checks later on this page are for the maintainer environment.</p>
+</blockquote>
 <p>LabDojo's 3D web panel renders binary glTF (<code>.glb</code>) instrument models in Three.js and drives doors, lids, trays, clamps, pipette heads, robotic arms, and status LEDs through declarative state bindings.</p>
 <h2 id="3d-asset-directory-and-render-pipeline">3D Asset Directory and Render Pipeline<a class="headerlink" href="#3d-asset-directory-and-render-pipeline" title="Permanent link">&para;</a></h2>
 <pre class="mermaid"><code>flowchart LR
-    RAW["Base Assets&lt;br/&gt;models/chemlab-assets/*.glb"] --&gt; DER["Derived Movable Assets&lt;br/&gt;models/chemlab-derived/*_ops.glb"]
-    DER --&gt; PV["View &amp; Model Selection&lt;br/&gt;labdojo/interfaces/panel_views.py"]
+    SHARED["Shared Models &amp; Movable Assets&lt;br/&gt;labdojo/panel/models/*.glb"] --&gt; PV["View &amp; Model Selection&lt;br/&gt;labdojo/interfaces/panel_views.py"]
+    WC["Workcell Models &amp; Layouts&lt;br/&gt;labdojo/panel/models/workcells/"] --&gt; PV
     PV --&gt; BIND["Movable Part Bindings&lt;br/&gt;labdojo/panel/official_ops_bindings.js"]
     BIND --&gt; SCENE["Three.js Scene &amp; Cache&lt;br/&gt;scene.js + sbs96_preview_models.js"]
-    SCENE --&gt; QA["Integrity Gates + Playwright Visual QA"]</code></pre>
-<p>Assets live under <code>labdojo/panel/models/</code> in three groups:</p>
+    SCENE --&gt; QA["Local Panel Checks &amp; Visual QA"]</code></pre>
+<p>Panel assets live under <code>labdojo/panel/models/</code> in two groups:</p>
 <ul>
-<li><code>models/chemlab-assets/*.glb</code>: Base instrument models.</li>
-<li><code>models/chemlab-derived/*_ops.glb</code> (plus variants such as <code>opentrons_flex_8ch.glb</code> and <code>*_inspection.glb</code>): Derived assets that preserve exterior geometry while separating doors, trays, drawers, clamps, and indicator LEDs into independently animatable nodes with calibrated pivots.</li>
-<li><code>models/transport/</code> and <code>labdojo/assemblies/*.toml</code>: Transport platforms, rail arms, maglev lines, and multi-station assembly timelines.</li>
+<li><code>labdojo/panel/models/*.glb</code>: Shared instrument, labware, transport, and derived movable models (such as <code>*_ops.glb</code>, <code>opentrons_flex_8ch.glb</code>, and <code>*_inspection.glb</code>). Derived movable models preserve exterior geometry while separating doors, trays, drawers, clamps, and indicator LEDs into independently animatable nodes with calibrated pivots.</li>
+<li><code>labdojo/panel/models/workcells/</code>: Workcell subdirectories (such as the default <code>labdojo/panel/models/workcells/pipeline/layout.toml</code>) holding multi-station workcell layouts, transport assemblies, and scene models.</li>
 </ul>
 <h2 id="glb-geometry-node-naming-and-material-conventions">GLB Geometry, Node Naming, and Material Conventions<a class="headerlink" href="#glb-geometry-node-naming-and-material-conventions" title="Permanent link">&para;</a></h2>
 <p>When authoring or deriving an <code>_ops.glb</code> asset:</p>
@@ -1744,7 +1768,7 @@
 <h2 id="view-mapping-panel_viewspy-and-state-bindings-official_ops_bindingsjs">View Mapping (<code>panel_views.py</code>) and State Bindings (<code>official_ops_bindings.js</code>)<a class="headerlink" href="#view-mapping-panel_viewspy-and-state-bindings-official_ops_bindingsjs" title="Permanent link">&para;</a></h2>
 <p>State-driven animation splits across two layers:</p>
 <h3 id="1-labdojointerfacespanel_viewspy">1. <code>labdojo/interfaces/panel_views.py</code><a class="headerlink" href="#1-labdojointerfacespanel_viewspy" title="Permanent link">&para;</a></h3>
-<p>Maps device configurations to panel model paths and view presets, routing multi-channel pipettors to <code>opentrons_flex_8ch.glb</code> or <code>opentrons_flex_96ch.glb</code> and selecting <code>models/chemlab-derived/*_ops.glb</code> when an instrument exposes movable <code>official_ops</code> components.</p>
+<p>Maps device configurations to panel model paths and view presets, routing multi-channel pipettors to <code>opentrons_flex_8ch.glb</code> or <code>opentrons_flex_96ch.glb</code> and selecting the corresponding <code>*_ops.glb</code> under <code>labdojo/panel/models/</code> when an instrument exposes movable <code>official_ops</code> components.</p>
 <h3 id="2-labdojopanelofficial_ops_bindingsjs">2. <code>labdojo/panel/official_ops_bindings.js</code><a class="headerlink" href="#2-labdojopanelofficial_ops_bindingsjs" title="Permanent link">&para;</a></h3>
 <p>Declares per-asset animation specs in the frozen registry <code>OFFICIAL_OPS_DOOR_BINDINGS</code>:</p>
 <ul>
@@ -1753,17 +1777,21 @@
 <li><code>stepStagedParts(...)</code> and <code>partWaitsForStage(...)</code> enforce sequential multi-part staging (for example opening an outer door before extending an inner tray to prevent clipping).</li>
 <li><code>readOfficialOpsBoolean(state, deviceId, stateFields, nonEmptyArrayFields)</code> reads boolean or non-empty array signals strictly from public simulation snapshots.</li>
 </ul>
-<h2 id="integrity-gates-and-playwright-visual-qa">Integrity Gates and Playwright Visual QA<a class="headerlink" href="#integrity-gates-and-playwright-visual-qa" title="Permanent link">&para;</a></h2>
-<p>After adding or updating any <code>_ops.glb</code>, binding spec, or view configuration, run both automated structural gates and real-browser visual checks:</p>
+<h2 id="research-preview-verification">Research Preview Verification<a class="headerlink" href="#research-preview-verification" title="Permanent link">&para;</a></h2>
+<p>In the Research Preview, run <code>labdojo check</code> to verify the installation and bundled examples. To inspect models in a local browser, follow the <a href="../../panel-and-replay/web-panel-guide/">3D Web Panel Guide</a> and launch <code>labdojo panel --port 8765</code>.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>labdojo<span class="w"> </span>check
+</code></pre></div>
+<h2 id="full-benchmark-environment-and-maintainer-checks">Full benchmark environment and maintainer checks<a class="headerlink" href="#full-benchmark-environment-and-maintainer-checks" title="Permanent link">&para;</a></h2>
+<p>The <code>validate_panel_*</code> structural gate modules and Playwright visual regression suite below exist only in the maintainer repository and are not included in v0.1.0 Research Preview. After adding or updating any <code>_ops.glb</code>, binding spec, or view configuration in the maintainer repository, run both checks:</p>
 <h3 id="1-python-structural-and-real-kernel-convergence-gates">1. Python Structural and Real-Kernel Convergence Gates<a class="headerlink" href="#1-python-structural-and-real-kernel-convergence-gates" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># Verify derived _ops.glb files, node names, and binding registry parity</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nv">PYTHONPATH</span><span class="o">=</span>.<span class="w"> </span>python3<span class="w"> </span>-B<span class="w"> </span>-m<span class="w"> </span>labdojo.tests.validate_panel_derived_glb_integrity
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="c1"># Verify official_ops bindings against real simulator kernel public states</span>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="nv">PYTHONPATH</span><span class="o">=</span>.<span class="w"> </span>python3<span class="w"> </span>-B<span class="w"> </span>-m<span class="w"> </span>labdojo.tests.validate_panel_official_ops
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="nv">PYTHONPATH</span><span class="o">=</span>.<span class="w"> </span>python3<span class="w"> </span>-B<span class="w"> </span>-m<span class="w"> </span>labdojo.tests.validate_panel_official_ops_workcell_convergence
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="nv">PYTHONPATH</span><span class="o">=</span>.<span class="w"> </span>python3<span class="w"> </span>-B<span class="w"> </span>-m<span class="w"> </span>labdojo.tests.validate_panel_official_ops_js_edge_cases
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="nv">PYTHONPATH</span><span class="o">=</span>.<span class="w"> </span>python3<span class="w"> </span>-B<span class="w"> </span>-m<span class="w"> </span>labdojo.tests.validate_panel_official_ops_http
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># Verify derived _ops.glb files, node names, and binding registry parity</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nv">PYTHONPATH</span><span class="o">=</span>.<span class="w"> </span>python3<span class="w"> </span>-B<span class="w"> </span>-m<span class="w"> </span>labdojo.tests.validate_panel_derived_glb_integrity
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="c1"># Verify official_ops bindings against real simulator kernel public states</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="nv">PYTHONPATH</span><span class="o">=</span>.<span class="w"> </span>python3<span class="w"> </span>-B<span class="w"> </span>-m<span class="w"> </span>labdojo.tests.validate_panel_official_ops
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="nv">PYTHONPATH</span><span class="o">=</span>.<span class="w"> </span>python3<span class="w"> </span>-B<span class="w"> </span>-m<span class="w"> </span>labdojo.tests.validate_panel_official_ops_workcell_convergence
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="nv">PYTHONPATH</span><span class="o">=</span>.<span class="w"> </span>python3<span class="w"> </span>-B<span class="w"> </span>-m<span class="w"> </span>labdojo.tests.validate_panel_official_ops_js_edge_cases
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="nv">PYTHONPATH</span><span class="o">=</span>.<span class="w"> </span>python3<span class="w"> </span>-B<span class="w"> </span>-m<span class="w"> </span>labdojo.tests.validate_panel_official_ops_http
 </code></pre></div>
 <h3 id="2-real-browser-playwright-visual-verification">2. Real-Browser Playwright Visual Verification<a class="headerlink" href="#2-real-browser-playwright-visual-verification" title="Permanent link">&para;</a></h3>
 <p>Launch the panel (<code>labdojo panel --port 8765</code>) and capture screenshots across desktop (<code>1440x900</code>) and mobile (<code>390x844</code>) viewports in closed and open states. Verify:</p>

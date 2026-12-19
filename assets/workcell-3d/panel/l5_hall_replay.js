@@ -272,6 +272,7 @@ const HALL_CLOSEUPS = Object.freeze({
   protein_sec: [135, 49, 44],
   qpcr_cycler: [68, 29, 42],
   qubit_flex: [68, 34, 22],
+  rgb_imager: [47, 39, 40],
   vacuum_concentrator: [-112, 40, 46],
   wyatt_dynapro_pr3: [-68, 44, 46.1],
 });

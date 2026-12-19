@@ -1262,7 +1262,7 @@
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        回放数据流架构
+        完整评测环境的回放与验证
       
     </span>
   </a>
@@ -1271,6 +1271,17 @@
       
         <li class="md-nav__item">
   <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        回放数据流架构
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
         核心功能面板
@@ -1331,7 +1342,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
         机械回放契约与双工作站实录
@@ -1365,10 +1376,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#3-foundry-one-foundry_optics_v2" class="md-nav__link">
+  <a href="#3-foundry-one" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Foundry One foundry_optics_v2 真实导轨机械臂实录
+        3. Foundry One 导轨机械臂记录
       
     </span>
   </a>
@@ -1377,17 +1388,6 @@
         
       </ul>
     </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        本地快速体验
-      
-    </span>
-  </a>
   
 </li>
       
@@ -1627,7 +1627,7 @@
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        回放数据流架构
+        完整评测环境的回放与验证
       
     </span>
   </a>
@@ -1636,6 +1636,17 @@
       
         <li class="md-nav__item">
   <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        回放数据流架构
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
         核心功能面板
@@ -1696,7 +1707,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
         机械回放契约与双工作站实录
@@ -1730,10 +1741,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#3-foundry-one-foundry_optics_v2" class="md-nav__link">
+  <a href="#3-foundry-one" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Foundry One foundry_optics_v2 真实导轨机械臂实录
+        3. Foundry One 导轨机械臂记录
       
     </span>
   </a>
@@ -1742,17 +1753,6 @@
         
       </ul>
     </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        本地快速体验
-      
-    </span>
-  </a>
   
 </li>
       
@@ -1785,8 +1785,14 @@
 
 
 <h1 id="_1">回放工作室使用指南<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
-<p>回放工作室（Replay Studio，位于面板 <code>/replay.html</code>，核心逻辑在 <code>labdojo/panel/replay.js</code> 与 <code>labdojo/evaluation/replay_runs.py</code>）用于可视化复现智能体评测的历史 JSONL 运行记录，并支持逐帧诊断。开发者可以在 3D 工作站视图中同步查看每一步机械臂转运、仪器参数变更、微孔板液体变化以及智能体决策轨迹。</p>
-<h2 id="_2">回放数据流架构<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<p>安装公开预览版后，用以下命令打开本地面板。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>labdojo<span class="w"> </span>panel<span class="w"> </span>--port<span class="w"> </span><span class="m">8765</span>
+</code></pre></div>
+<p>打开<a href="http://127.0.0.1:8765/?view=replay">回放列表</a>，选择本地生成的两条示例或七条随包归档。可以直接打开 <a href="http://127.0.0.1:8765/?view=replay&amp;id=foundry_optics">Foundry One 色板质检</a>。拖动进度条查看第 179 步，再回到第 1 步，比较仪器位置与已返回的读数。</p>
+<p>随包归档来自 <code>labdojo/panel/data/public-replays/</code>。浏览记录只会播放已有的动作和观测。核验运行指纹、重算分数和查看评测题面需要下文的维护环境。</p>
+<h2 id="_2">完整评测环境的回放与验证<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<p>以下接口、工具和运行目录仅适用于维护环境。</p>
+<h2 id="_3">回放数据流架构<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
 <pre class="mermaid"><code>sequenceDiagram
     participant UI as "Replay Studio (replay.js)"
     participant API as "serve_panel.py (/api/replay/*)"
@@ -1802,7 +1808,7 @@
     UI-&gt;&gt;API: GET /api/replay/prompt &amp; /api/replay/trace
     API--&gt;&gt;UI: "原始题面与决策调用链路"
     UI-&gt;&gt;Stage: "驱动时间轴、机械臂插值与微孔板高亮"</code></pre>
-<h2 id="_3">核心功能面板<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<h2 id="_4">核心功能面板<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
 <h3 id="1">1. 运行样本切换与竞态保护<a class="headerlink" href="#1" title="Permanent link">&para;</a></h3>
 <ul>
 <li>左侧或顶部的样本选择器列出由 <code>GET /api/replay/runs</code> 扫描到的全部历史评测文件与单条运行记录（包含任务名、模型标识、得分与步数摘要）。</li>
@@ -1826,7 +1832,7 @@
 <li><strong>泳道事件轨（Lanes）</strong>：<code>replay_runs.lanes_from(events)</code> 将多台设备的并行作业展开为时间泳道，直观识别串行空等、时间窗口错过或重复试错。</li>
 <li><strong>单步可读摘要（Step Description）</strong>：<code>describe_step(step)</code> 自动将孔位区间（如 <code>A1:H1</code>）、移液体积、耗材切换与参数旋钮变更整理为易读说明，配合右侧 JSON 原始参数用于深度排错。</li>
 </ul>
-<h2 id="_4">机械回放契约与双工作站实录<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<h2 id="_5">机械回放契约与双工作站实录<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
 <p>除传统基准 JSONL 逐步快照外，LabDojo 已落地统一的机械回放契约（<code>MECHANICAL_SCHEMA_VERSION = 1</code>），用于严格约束多臂工作站与大型大厅回放中的门架开合、机械臂抓放、平面磁浮走格与故障锁止语义。</p>
 <h3 id="1-python-js">1. 统一机械回放契约（Python 与 JS 双端一致）<a class="headerlink" href="#1-python-js" title="Permanent link">&para;</a></h3>
 <ul>
@@ -1843,28 +1849,17 @@
 </ul>
 <h3 id="2-plate_analysis_cell">2. <code>plate_analysis_cell</code> 四臂双道磁浮运动学与回放<a class="headerlink" href="#2-plate_analysis_cell" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>运动学底座</strong>：<code>labdojo/tools/build_plate_analysis_kinematics.py</code> 生成的 <code>labdojo/panel/plate_analysis_kinematics.json</code> 覆盖 4 台 PF400 机械臂（<code>arm_m1</code> 至 <code>arm_m4</code>）、8 台工艺站（<code>liquid_handler</code>、<code>plate_sealer</code>、<code>incubated_shaker</code>、<code>plate_incubator</code>、<code>centrifuge</code>、<code>plate_shaker</code>、<code>plate_peeler</code>、<code>absorbance_reader</code>）、16 条全障碍无碰轨迹、24 项静态摆拍姿态记录以及 66 块 <code>0.24 m</code> 双道磁浮网格。</li>
+<li><strong>运动学底座</strong>：<code>labdojo/tools/build_plate_analysis_kinematics.py</code> 生成的 <code>labdojo/panel/models/workcells/plate_analysis_cell/plate_analysis_kinematics.json</code> 覆盖 4 台 PF400 机械臂（<code>arm_m1</code> 至 <code>arm_m4</code>）、8 台工艺站（<code>liquid_handler</code>、<code>plate_sealer</code>、<code>incubated_shaker</code>、<code>plate_incubator</code>、<code>centrifuge</code>、<code>plate_shaker</code>、<code>plate_peeler</code>、<code>absorbance_reader</code>）、16 条全障碍无碰轨迹、24 项静态摆拍姿态记录以及 66 块 <code>0.24 m</code> 双道磁浮网格。</li>
 <li><strong>归档交接重建与原生闭环区分（<code>labdojo/tools/plate_analysis_replay.py</code>）</strong>：</li>
 <li><strong>归档交接重建（<code>mode = "recorded_handoffs_on_twin_lane"</code>）</strong>：在逐字段保留原始评测步骤、泳道、回执与结果的前提下，为 <code>site/data/public-replays/schedule_two_plates.json</code>（33 步、90 条机械事件，双板 <code>P1</code>/<code>P2</code> 沿双道磁浮正交避让）与 <code>site/data/public-replays/device_fault_recovery.json</code>（14 步、38 条机械事件，第 7 步记录离心机 <code>imbalance</code> 的 <code>fault_locked</code> 锁止、随后恢复解耦并重跑取板，零耗时归档检查点使用 <code>10 ms</code> 机械微窗衔接且不改原归档时间戳）附着实测运动学机械事件。</li>
 <li><strong>原生 <code>LabWorld</code> 双道闭环检验（<code>run_native_plate_analysis_closed_loop</code>）</strong>：不依赖历史归档，直接由真实 <code>LabWorld</code>、设备适配器与双道磁浮定时转运驱动双板交错调度、南道越行及离心失衡恢复（198.3 s、49 条机械事件），并通过 <code>world.check_invariants()</code> 与 Python / Node.js 双端契约校验。</li>
 </ul>
-<h3 id="3-foundry-one-foundry_optics_v2">3. Foundry One <code>foundry_optics_v2</code> 真实导轨机械臂实录<a class="headerlink" href="#3-foundry-one-foundry_optics_v2" title="Permanent link">&para;</a></h3>
-<ul>
-<li><strong>站点与模型升级</strong>：Foundry One 的 <code>D1-06</code> 工位 <code>rgb_imager</code> 已升级为第 24 台可动 Mid-LOD 站点（<code>labdojo/panel/models/l5_lods/mid/rgb_imager.glb</code>，保留 <code>TopLoadingDoor</code>、<code>SampleStage</code>、<code>PicoSpringClamp</code>、<code>SixPositionObjectiveTurret</code> 与 <code>InspectionPlate</code> 五处可动节点），并纳入 <code>labdojo/panel/l5_station_kinematics.json</code> 运动学表。</li>
-<li><strong>无瞬移实录规格</strong>：<code>labdojo/tools/site_foundry_optics.py</code> 将色板质检场景升级为 <code>foundry_optics_v2</code>（真实模型轮次归档位于 <code>labdojo/examples/recordings/foundry_optics_v2.json</code>，同时完整保留历史 <code>labdojo/examples/recordings/foundry_optics_v1.json</code>）。公开回放 <code>site/data/public-replays/foundry_optics.json</code> 包含 34 次决策、179 步（<code>operation = 111</code>、<code>handling = 60</code>、<code>transport = 8</code>）、283 条机械事件，总时长 <code>1175.2 s</code>，所有岛内搬板均由 <code>LabWorld</code> 计时导轨机械臂作业执行（<code>local_handling = "recorded_rail_arm"</code>，<code>visual_motion = "recorded_kinematics"</code>）。</li>
-</ul>
-<h2 id="_5">本地快速体验<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
-<ol>
-<li>启动面板服务：
-   <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>labdojo<span class="w"> </span>panel<span class="w"> </span>--port<span class="w"> </span><span class="m">8765</span>
-</code></pre></div></li>
-<li>在浏览器打开 <code>http://127.0.0.1:8765/replay.html</code>（或点击主页顶部导航的 Replay Studio 入口）。</li>
-<li>也可以直接用命令行验证回放引擎与机械回放契约：
-   <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nv">PYTHONPATH</span><span class="o">=</span>.<span class="w"> </span>python3<span class="w"> </span>-B<span class="w"> </span>-m<span class="w"> </span>labdojo.tests.validate_panel_replay_and_static_contract
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nv">PYTHONPATH</span><span class="o">=</span>.<span class="w"> </span>python3<span class="w"> </span>-B<span class="w"> </span>-m<span class="w"> </span>labdojo.tests<span class="w"> </span>--jobs<span class="w"> </span><span class="m">4</span><span class="w"> </span>mechanical_replay_contract<span class="w"> </span>plate_analysis_kinematics<span class="w"> </span>plate_analysis_mechanical_replay
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="nv">PYTHONPATH</span><span class="o">=</span>.<span class="w"> </span>python3<span class="w"> </span>-B<span class="w"> </span>-m<span class="w"> </span>labdojo.tools.site_foundry_optics
-</code></pre></div></li>
-</ol>
+<h3 id="3-foundry-one">3. Foundry One 导轨机械臂记录<a class="headerlink" href="#3-foundry-one" title="Permanent link">&para;</a></h3>
+<p>公开预览版内置的 <code>labdojo/panel/data/public-replays/foundry_optics.json</code> 对应 <code>foundry_optics_v3</code>。179 步中包含 111 次操作、60 次站内交接和 8 次转运。<code>local_handling</code> 为 <code>recorded_rail_arm</code>，<code>visual_motion</code> 为 <code>recorded_kinematics</code>。</p>
+<p>维护环境可用下列检查验证回放与机械运动契约。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>python3<span class="w"> </span>-B<span class="w"> </span>-m<span class="w"> </span>labdojo.tests.validate_panel_replay_and_static_contract
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>python3<span class="w"> </span>-B<span class="w"> </span>-m<span class="w"> </span>labdojo.tests<span class="w"> </span>--jobs<span class="w"> </span><span class="m">4</span><span class="w"> </span>mechanical_replay_contract<span class="w"> </span>plate_analysis_kinematics<span class="w"> </span>plate_analysis_mechanical_replay
+</code></pre></div>
 <h2 id="_6">相关文档<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="../web-panel-guide/">3D Web 面板使用指南</a></li>

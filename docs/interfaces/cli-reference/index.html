@@ -1745,10 +1745,12 @@
 </tr>
 </tbody>
 </table>
-<p>Run these commands from the project root. By default, <code>labdojo workcell</code> loads <code>labdojo/panel/models/workcells/pipeline/layout.toml</code> and <code>labdojo/examples/minimal_workflow.toml</code>. You can omit both paths.</p>
+<p>Run these commands after installation. By default, <code>labdojo workcell</code> loads <code>labdojo/panel/models/workcells/pipeline/layout.toml</code> and <code>labdojo/examples/minimal_workflow.toml</code>. You can omit both paths.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>labdojo<span class="w"> </span>check
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>labdojo<span class="w"> </span>workcell
 </code></pre></div>
+<p><strong>Check the workflow outcome.</strong> <code>labdojo workcell</code> prints JSON. By default, both a completed run and a run halted by a device fault exit with status <code>0</code>. Inspect the last event in <code>timeline</code>, or use <code>labdojo workcell --fail-on-halt</code> to return <code>1</code> on <code>workflow_halted</code> and keep the full JSON. Invalid configuration exits with status <code>2</code>.</p>
+<p><strong>Load a custom scenario.</strong> <code>labdojo serve --scenario FILE</code> and <code>LocalLab(FILE)</code> look for a relative <code>[public].layout</code> path inside the <code>labdojo</code> package first, then beside the scenario file. Absolute paths are used directly. <code>lab.command("batch", "commands.txt")</code> reads a trusted local UTF-8 file in the calling process. For command text, use <code>lab.command("batch", "--text", commands)</code>.</p>
 <h2 id="end-to-end-session-walkthrough">End-to-End Session Walkthrough<a class="headerlink" href="#end-to-end-session-walkthrough" title="Permanent link">&para;</a></h2>
 <p>Follow the <a href="../../getting-started/quickstart/">quickstart</a> to launch the default service and set both environment variables in terminal 2. In that terminal, inspect the reader, validate a batch without advancing the clock and check the current jobs.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>labdojo<span class="w"> </span>describe<span class="w"> </span>reader<span class="w"> </span>--available

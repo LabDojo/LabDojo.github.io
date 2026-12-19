@@ -1256,7 +1256,7 @@
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        机械回放底座与可动站点资产
+        查看回放
       
     </span>
   </a>
@@ -1571,7 +1571,7 @@
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        机械回放底座与可动站点资产
+        查看回放
       
     </span>
   </a>
@@ -1635,13 +1635,14 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>labdojo<span class="w"> </span>panel<span class="w"> </span>--port<span class="w"> </span><span class="m">8765</span>
 </code></pre></div>
 <p>在浏览器打开 <a href="http://127.0.0.1:8765/">本地面板</a>。v0.1.0 Research Preview 已包含默认工作站布局，无需指定 <code>--layout</code>。按 Ctrl+C 停止服务。</p>
+<p><code>labdojo panel --scenario FILE</code> 只接收读板仪演示配置，例如 <code>labdojo/examples/absorbance_reader.toml</code>。含 <code>[public]</code> 的会话文件（如 <code>labdojo/examples/preview.toml</code>）请交给 <code>labdojo serve --scenario FILE</code>。</p>
 <h2 id="_2">面板核心视图模式<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
 <p>面板顶部导航与 URL 查询参数（<code>?view=&lt;mode&gt;&amp;id=&lt;target&gt;</code>）支持四类视图，同时保留旧链接（<code>/?demo=...</code>、<code>/?asset=...</code>）到新路由的 <code>302</code> 自动重定向，并在遇到未知 <code>id</code> 时给出显式降级提示：</p>
 <pre class="mermaid"><code>flowchart TD
     HOME["面板入口 (/)"] --&gt; INST["单机仪器操作台&lt;br/&gt;?view=instrument&amp;id=&lt;asset_id&gt;"]
     HOME --&gt; DEMO["产线与演示工作站&lt;br/&gt;?view=demo&amp;id=&lt;demo_id&gt;"]
-    HOME --&gt; ASM["转运装配动画&lt;br/&gt;?view=demo&amp;id=dna-empty-line / dna-rail-automation"]
-    HOME --&gt; REPLAY["回放工作室&lt;br/&gt;/replay.html"]</code></pre>
+    HOME --&gt; ASM["转运装配动画&lt;br/&gt;?view=demo&amp;id=dna-rail-automation"]
+    HOME --&gt; REPLAY["回放工作室&lt;br/&gt;/?view=replay&amp;id=foundry_optics"]</code></pre>
 <table>
 <thead>
 <tr>
@@ -1658,7 +1659,7 @@
 </tr>
 <tr>
 <td><strong>交互式演示工作站（<code>DEMO_IDS</code>）</strong></td>
-<td>覆盖 <code>reader</code>、<code>pipeline</code>、<code>protein</code>、<code>protein-pipeline</code>、<code>flex</code>（1/8/96 通道）、<code>dna-empty-line</code>、<code>dna-rail-automation</code> 等演示</td>
+<td>覆盖 <code>reader</code>、<code>pipeline</code>、<code>protein</code>、<code>protein-pipeline</code>、<code>flex</code>（1/8/96 通道）、<code>dna-rail-automation</code> 等演示</td>
 <td>单步推进（<code>step</code>）、重置（<code>reset</code>）、策略对比（<code>fixed</code> / <code>agent</code> / <code>review</code>）、实时观测 3D 动作与状态栏</td>
 </tr>
 <tr>
@@ -1673,13 +1674,8 @@
 </tr>
 </tbody>
 </table>
-<h2 id="_3">机械回放底座与可动站点资产<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
-<p>为了将多臂工作站与大型大厅的 3D 动作严格绑定到可审计的机械时间线，面板目录已集成统一的求值模块与运动学表：</p>
-<ul>
-<li><strong>共享契约求值模块（<code>labdojo/panel/mechanical_replay.js</code>）</strong>：实现 <code>MECHANICAL_SCHEMA_VERSION = 1</code> 的浏览器与 Node.js 校验及状态求值，与后端 <code>labdojo/tools/mechanical_replay_contract.py</code> 保持一致，覆盖 <code>mechanism_state</code>、<code>arm_pick_place</code>、<code>mover_leg</code>、Tier 1 门架开合前置条件、单一物理父节点载具归属、Tier 3 <code>fault_locked</code> 故障锁止与零 S2 泄密边界。</li>
-<li><strong><code>plate_analysis_cell</code> 四臂双道运动学表（<code>labdojo/panel/plate_analysis_kinematics.json</code>）</strong>：由 <code>labdojo/tools/build_plate_analysis_kinematics.py</code> 生成，登记 <code>arm_m1</code> 至 <code>arm_m4</code> 四台 PF400、8 台工艺站的 16 条全障碍无碰轨迹、24 项静态摆拍复位表与 66 块 <code>0.24 m</code> 双道磁浮网格；配合 <code>labdojo/tools/plate_analysis_replay.py</code> 支持归档交接重建与原生 <code>LabWorld</code> 双道闭环校验（供后续前端机械播放器消费）。</li>
-<li><strong>Foundry One 可动 Mid-LOD 站点与 <code>foundry_optics_v2</code></strong>：<code>labdojo/panel/l5_station_kinematics.json</code> 现已覆盖 24 台可动 Mid-LOD 站点，其中 <code>D1-06</code> 工位 <code>rgb_imager</code> 使用 <code>labdojo/panel/models/l5_lods/mid/rgb_imager.glb</code>（保留门、载物台、弹簧夹、物镜转盘与检视板五处可动节点），配合 <code>foundry_optics_v2</code>（179 步、<code>1175.2 s</code>、<code>local_handling = "recorded_rail_arm"</code>、<code>visual_motion = "recorded_kinematics"</code>）实现真实导轨机械臂实录。完整字段与验证命令见 <a href="../replay-studio/">回放工作室使用指南</a>。</li>
-</ul>
+<h2 id="_3">查看回放<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<p>面板提供两条本地示例和七条随包归档。打开 <a href="http://127.0.0.1:8765/?view=replay&amp;id=foundry_optics">Foundry One 色板质检</a>，即可在 179 步之间拖动时间轴，核对操作、设备动作与观测结果。详见<a href="../replay-studio/">回放工作室</a>。</p>
 <h2 id="glb-http">GLB 内存缓存与 HTTP 缓存机制<a class="headerlink" href="#glb-http" title="Permanent link">&para;</a></h2>
 <p>为了降低多仪器场景与频繁切换目录时的 3D 资源加载延迟，面板实现了前后端双层缓存：</p>
 <ol>
@@ -1690,7 +1686,6 @@
 <li><strong><code>.glb</code> 二进制模型</strong>：返回内容 <code>ETag</code> 与 <code>Cache-Control: public, max-age=3600</code>，浏览器可直接命中本地磁盘/内存缓存，显著减少二次切换耗时。</li>
 <li><strong>HTML / JS / CSS 静态资源</strong>：返回内容 <code>ETag</code> 与 <code>Cache-Control: no-cache</code>，同时在 HTML 内自动为本地 <code>.css</code>/<code>.js</code> 注入 <code>?v=&lt;content_hash&gt;</code> 版本后缀，确保代码更新后即时生效。</li>
 <li><strong><code>/api/*</code> 动态 JSON 接口</strong>：返回 <code>Cache-Control: no-store</code>，保证状态读取实时准确。</li>
-<li><strong>后端元数据按文件签名缓存</strong>：<code>station_catalog.py</code> 与 <code>replay_runs.py</code> 基于 <code>(path, mtime_ns, size)</code> 缓存 TOML 目录与运行记录摘要，文件内容不变时避免重复读取和解析磁盘文件。</li>
 </ol>
 <h2 id="_4">桌面与移动端响应式适配<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
 <p>面板在桌面宽屏与移动端窄屏（如 <code>390x844</code>）下均保持可用：</p>
