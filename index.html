@@ -14,10 +14,12 @@
 <body>
   <a class="skip-link" href="#main-content" data-i18n="skip">Skip to main content</a>
 
-  <nav class="site-nav" aria-label="Primary">
+  <nav class="site-nav" aria-label="Primary" data-i18n-label="nav_primary">
     <div class="nav-inner">
       <a class="wordmark" href="#top"><img src="assets/labdojo-lockup.png" width="1376" height="372" alt="LabDojo"></a>
       <ul class="nav-links">
+        <li><a href="#sim" data-i18n="nav_sim">Sim</a></li>
+        <li><a href="#modules" data-i18n="nav_modules">Modules</a></li>
         <li><a href="#instruments" data-i18n="nav_instruments">Instruments</a></li>
         <li><a href="#samples" data-i18n="nav_samples">Samples</a></li>
         <li><a href="#architecture" data-i18n="nav_workcells">Workcells</a></li>
@@ -25,6 +27,11 @@
         <li><a href="docs/" data-wiki-link="docs/" data-i18n="nav_docs">Docs</a></li>
       </ul>
       <div class="nav-right">
+        <span class="company-slot">
+          <a class="company-link" href="https://ziran.science/" target="_blank" rel="noopener noreferrer" aria-label="Ziran Intelligence" lang="en">
+            <span class="company-name"><span class="company-ziran">Z<span>i</span>ran</span> Intelligence</span>
+          </a>
+        </span>
         <button type="button" class="lang-toggle" id="lang-toggle" aria-label="Switch to Chinese" data-i18n-label="switch_language">
           <span class="lang-opt is-active" data-lang-label="en" aria-hidden="true">EN</span>
           <span class="lang-sep" aria-hidden="true">/</span>
@@ -129,15 +136,15 @@
     <section id="film" class="section section-film" aria-labelledby="film-heading">
       <div class="container">
         <h2 id="film-heading" class="section-title" data-i18n="film_title">Overview</h2>
-        <p class="section-note" data-i18n="film_intro">LabDojo is a virtual wet lab for training and evaluating AI agents. Through a command-line interface (CLI), agents can operate a single instrument or coordinate an entire automated line. The platform includes 98 instruments and transport systems across 12 workcells and production lines.</p>
-        <p class="section-note" data-i18n="film_dynamics">LabDojo tracks each sample as it moves between instruments. Even while an agent waits, liquid can evaporate and particles can settle. The agent sees instrument readings and fault reports, then decides whether to continue, repeat a measurement, or adjust the next step.</p>
+        <p class="section-note"><span data-i18n="film_intro">LabDojo is a wet lab simulation platform developed by</span> <a class="company-link" href="https://ziran.science/" target="_blank" rel="noopener noreferrer" aria-label="Ziran Intelligence" lang="en"><span class="company-name"><span class="company-ziran">Z<span>i</span>ran</span> Intelligence</span></a> <span data-i18n="film_context">for training and evaluating AI agents. In Sim, agents use the command-line interface (CLI) to operate a single instrument or coordinate an entire automated line. Calibrate uses real lab data to refine how instruments respond and how samples change over time.</span></p>
+        <p class="section-note" data-i18n="film_dynamics">When a reading falls outside the expected range, should the agent repeat the measurement, check the instrument or change its plan? Train lets agents improve their decisions through repeated trials. Eval checks whether an agent meets the goal within budget. Bench provides standard tasks so researchers can compare agents under the same conditions.</p>
         <video id="intro-film" controls playsinline preload="none" width="1280" height="720"
                aria-labelledby="film-heading" poster="assets/film/cover-en.jpg" src="assets/film/inside-one-command.mp4"></video>
       </div>
     </section>
 
     <section class="decision" id="decision" aria-labelledby="decision-title">
-      <div class="container">
+      <div class="container" id="sim">
         <div class="how-header">
           <h2 class="section-title" id="decision-title" data-i18n="dc_title">How LabDojo simulates a wet lab</h2>
           <p class="section-note" data-i18n="dc_goal">Agents control virtual instruments and use readings and fault reports to decide what to do next.</p>
@@ -149,7 +156,7 @@
               <strong data-i18n="dc_agent">Agent</strong>
             </div>
             <div class="how-signals">
-              <span data-i18n="dc_command">CLI / MCP commands</span>
+              <span data-i18n="dc_command">CLI commands</span>
               <span data-i18n="dc_observe">Observations</span>
             </div>
             <img src="assets/labdojo-lockup.png" width="1376" height="372" alt="LabDojo">
@@ -194,6 +201,62 @@
             </li>
           </ul>
         </div>
+      </div>
+    </section>
+
+    <section id="modules" class="section section-modules" aria-labelledby="modules-title">
+      <div class="container" id="products">
+        <h2 class="section-title" id="modules-title" data-i18n="modules_title"><span class="brand-name">Lab<span>Dojo</span></span> modules</h2>
+        <ul class="module-list">
+          <li data-module="Sim">
+            <svg class="module-art" width="58" height="58" viewBox="0 0 100 100" fill="#18191c" aria-hidden="true" focusable="false">
+              <path fill="#3d5fa3" d="M50 2 94 25 50 48 6 25Z"/>
+              <path d="M4 33 45 55V98L4 76ZM96 33V76L55 98V55Z"/>
+              <path fill="#fff" d="M43 13H57V17H54V22L65 31 62 34H38L35 31 46 22V17H43Z"/>
+              <path fill="#3d5fa3" d="M43 28H57L60 31H40Z"/>
+            </svg>
+            <h3>Sim<span class="module-cn" lang="zh-Hans">湿实验仿真</span></h3>
+            <p data-i18n="module_sim">Model instrument behavior, sample composition and dynamics, and workflows across multiple instruments.</p>
+          </li>
+          <li data-module="Calibrate">
+            <svg class="module-art" width="58" height="58" viewBox="0 0 100 100" fill="#18191c" aria-hidden="true" focusable="false">
+              <path d="M4 7H18V78H95V92H18L4 78Z"/>
+              <path fill="#3e60a7" d="M25 63C44 61 43 54 53 39S71 19 93 17V28C75 29 71 32 62 46S48 72 25 74Z"/>
+              <circle cx="32" cy="47" r="5.6"/>
+              <circle cx="71" cy="53" r="5.6"/>
+              <circle cx="47" cy="25" r="5.6"/>
+              <circle cx="86" cy="10" r="5.6"/>
+            </svg>
+            <h3>Calibrate<span class="module-cn" lang="zh-Hans">仿真校准</span></h3>
+            <p data-i18n="module_calibrate">Calibrate instrument behavior, sample properties and dynamics against lab data. Measure the gap between simulation and reality.</p>
+          </li>
+          <li data-module="Eval">
+            <svg class="module-art" width="58" height="58" viewBox="0 0 100 100" fill="#18191c" aria-hidden="true" focusable="false">
+              <path d="M6 24 25 5H77L86 14 75 25 69 19H31L21 29V71L31 81H70L80 71V52L95 37V76L76 95H25L6 76Z"/>
+              <path fill="#3e60a7" d="M29 49 39 39 52 52 88 16 98 26 52 72Z"/>
+            </svg>
+            <h3>Eval<span class="module-cn" lang="zh-Hans">实验评测</span></h3>
+            <p data-i18n="module_eval">Define goals, resource limits and scoring rules. Assess how agents conduct experiments and the results they achieve.</p>
+          </li>
+          <li data-module="Bench">
+            <svg class="module-art" width="58" height="58" viewBox="0 0 100 100" fill="#18191c" aria-hidden="true" focusable="false">
+              <path fill="#18191c" d="M39 4H81L96 19V66H85V25L76 16H39ZM5 38H48L62 52V96H5Z"/>
+              <path fill="#3e60a7" d="M22 21H64L79 36V81H68V41L59 32H22Z"/>
+              <path fill="#fff" d="M16 57H39V64H16ZM16 74H51V81H16Z"/>
+            </svg>
+            <h3>Bench<span class="module-cn" lang="zh-Hans">基准测试</span></h3>
+            <p data-i18n="module_bench">Use standard tasks to test how agents design and run experiments, analyze data and recover from failures.</p>
+          </li>
+          <li data-module="Train">
+            <svg class="module-art" width="58" height="58" viewBox="0 0 100 100" fill="#18191c" aria-hidden="true" focusable="false">
+              <path d="M4 57V28L26 6H65V0L88 14 65 29V22H33L20 35V48Z"/>
+              <path fill="#3e60a7" d="M96 43V72L74 94H35V100L12 86 35 71V78H67L80 65V52Z"/>
+              <path d="M35 50 50 35 65 50 50 65Z"/>
+            </svg>
+            <h3>Train<span class="module-cn" lang="zh-Hans">智能体训练</span></h3>
+            <p data-i18n="module_train">Let agents run repeated experiments in a virtual lab and use observations and rewards to improve their decisions.</p>
+          </li>
+        </ul>
       </div>
     </section>
 

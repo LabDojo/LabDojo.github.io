@@ -603,6 +603,8 @@ samp {
 }
 .how-header .section-note { text-wrap: pretty; max-width: none; margin: .65rem 0 0; font-size: 1.06rem; }
 
+.decision #sim { scroll-margin-top: calc(4rem + clamp(40px, 4vw, 68px)); }
+
 .how-map {
   display: grid;
   grid-template-columns: 43% 12% 43%;
@@ -667,6 +669,52 @@ samp {
 
 .how-layers h3 a { color: inherit; text-decoration: none; }
 .how-layers h3 a:is(:hover, :focus-visible) { color: var(--accent); text-decoration: underline; text-underline-offset: .2em; }
+
+/* The five modules follow the simulation diagram. */
+.section-modules {
+  --module-padding: clamp(46px, 4vw, 72px);
+  padding-block: var(--module-padding);
+  background: var(--surface);
+  scroll-margin-top: 4rem;
+}
+.section-modules #products { scroll-margin-top: calc(4rem + var(--module-padding)); }
+.module-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.75rem), 1fr));
+  gap: clamp(26px, 2.65vw, 48px);
+  margin: clamp(32px, 3.2vw, 54px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.module-art { width: clamp(46px, 3.65vw, 57px); height: auto; display: block; }
+.module-list h3 {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 .52em;
+  margin: 1.05rem 0 .56rem;
+  color: var(--ink);
+  font-size: clamp(21px, 1.68vw, 26px);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -.015em;
+}
+.module-cn {
+  font-size: clamp(14px, 1.04vw, 16px);
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--accent-strong);
+  white-space: nowrap;
+}
+html:lang(en) .module-cn { display: none; }
+.module-list p {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: clamp(16px, 1.16vw, 18px);
+  line-height: 1.6;
+  text-wrap: balance;
+}
+html:lang(zh) .module-list p { line-height: 1.7; font-feature-settings: "halt" 1; }
 
 /* The four overview branches lead into three sections. */
 .section-samples, .section-replays { background: var(--surface-hi); }
@@ -797,6 +845,19 @@ samp {
 /* Instrument catalog */
 .section-film { padding-block: clamp(44px, 5vw, 80px); scroll-margin-top: 6rem; }
 .section-film .section-note { max-width: none; font-size: clamp(1.12rem, 1.45vw, 1.25rem); text-wrap: pretty; line-height: 1.55; margin: .85rem 0 0; }
+.section-film .company-link {
+  display: inline-block;
+  min-height: 0;
+  font-size: .96em;
+  vertical-align: baseline;
+}
+.section-film .company-link::before {
+  display: inline-block;
+  width: 1.12em;
+  height: 1.12em;
+  vertical-align: -.2em;
+  margin-inline-end: .22em;
+}
 .section-film .section-note:last-of-type { margin-bottom: 1.75rem; }
 #intro-film { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #030914; border-radius: 16px; }
 
@@ -3041,12 +3102,6 @@ a.field-preview-control[hidden] { display: none; }
 /* ============================================================
    Dedicated Replays Page (Layout A) & Homepage Curated Entries
    ============================================================ */
-
-.nav-links a.is-current {
-  color: var(--accent-strong);
-  text-decoration-color: var(--accent);
-  font-weight: 600;
-}
 
 .replays-main {
   padding: 0.65rem 0 2rem;

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="#b4ccfa">
+ <g transform="rotate(-36 50 50)">
+ <g id="arc">
+ <path d="M4 50A46 46 0 0 1 95 41C83 6 35 17 35 46A15.5 15.5 0 0 1 4 50Z"/>
+ <circle cx="50" cy="50" r="8"/>
+ </g><use href="#arc" transform="rotate(180 50 50)"/>
+ </g>
+</svg>

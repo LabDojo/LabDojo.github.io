@@ -45,8 +45,9 @@ import { initRecordedReplay } from './recorded-replay.js';
       component_solid_fields: "Size · Settling",
       component_solid_detail: "Powder models track particle size. In a suspension, particles can settle or return to the liquid.",
       film_title: "Overview",
-      film_intro: "LabDojo is a virtual wet lab for training and evaluating AI agents. Through a command-line interface (CLI), agents can operate a single instrument or coordinate an entire automated line. The platform includes 98 instruments and transport systems across 12 workcells and production lines.",
-      film_dynamics: "LabDojo tracks each sample as it moves between instruments. Even while an agent waits, liquid can evaporate and particles can settle. The agent sees instrument readings and fault reports, then decides whether to continue, repeat a measurement, or adjust the next step.",
+      film_intro: "LabDojo is a wet lab simulation platform developed by",
+      film_context: "for training and evaluating AI agents. In Sim, agents use the command-line interface (CLI) to operate a single instrument or coordinate an entire automated line. Calibrate uses real lab data to refine how instruments respond and how samples change over time.",
+      film_dynamics: "When a reading falls outside the expected range, should the agent repeat the measurement, check the instrument or change its plan? Train lets agents improve their decisions through repeated trials. Eval checks whether an agent meets the goal within budget. Bench provides standard tasks so researchers can compare agents under the same conditions.",
       sample_detail_title: "Sample composition and dynamics",
       sample_model: "LabDojo tracks what each sample contains, how it changes over time and where each portion goes as instruments process it.",
       sample_mix: "Sample composition",
@@ -116,7 +117,7 @@ import { initRecordedReplay } from './recorded-replay.js';
       dc_title: 'How LabDojo simulates a wet lab',
       dc_goal: 'Agents control virtual instruments and use readings and fault reports to decide what to do next.',
       dc_agent: 'Agent',
-      dc_command: 'CLI / MCP commands',
+      dc_command: 'CLI commands',
       dc_observe: 'Observations',
       dc_instrument: 'Instrument modeling',
       dc_instrument_note: 'Instruments check their state, return noisy readings and report faults.',
@@ -127,6 +128,15 @@ import { initRecordedReplay } from './recorded-replay.js';
       dc_composition: 'Sample composition',
       dc_composition_note: 'Track the amounts and origins of liquids, particles, nucleic acids, proteins and cells in each well.',
       skip: 'Skip to main content',
+      nav_primary: 'Primary',
+      nav_sim: 'Sim',
+      nav_modules: 'Modules',
+      modules_title: 'LabDojo modules',
+      module_sim: 'Model instrument behavior, sample composition and dynamics, and workflows across multiple instruments.',
+      module_calibrate: 'Calibrate instrument behavior, sample properties and dynamics against lab data. Measure the gap between simulation and reality.',
+      module_eval: 'Define goals, resource limits and scoring rules. Assess how agents conduct experiments and the results they achieve.',
+      module_bench: 'Use standard tasks to test how agents design and run experiments, analyze data and recover from failures.',
+      module_train: 'Let agents run repeated experiments in a virtual lab and use observations and rewards to improve their decisions.',
       nav_instruments: 'Instruments',
       nav_samples: 'Samples',
       nav_workcells: 'Workcells',
@@ -340,8 +350,9 @@ import { initRecordedReplay } from './recorded-replay.js';
       component_solid_fields: "粒径 · 沉降",
       component_solid_detail: "粉末模型记录粒径。对于悬浮液，仿真还区分悬浮颗粒和已经沉底的颗粒。",
       film_title: "项目概览",
-      film_intro: "LabDojo 是一个用于训练和评测 AI 智能体的虚拟湿实验室。平台提供 98 种仪器与转运设备，以及 12 套工作站与自动化产线。智能体通过命令行接口（CLI），既能操控单台仪器，也能协调一整条产线。",
-      film_dynamics: "样品在仪器之间流转时，LabDojo 会持续追踪它的状态。即使智能体在等待，液体也可能蒸发，颗粒也可能沉降。智能体根据仪器读数和故障反馈，决定是继续实验、重新测量，还是调整下一步操作。",
+      film_intro: "LabDojo 是由",
+      film_context: "开发的湿实验仿真平台，研究者可以在这里训练和评测 AI 智能体。在 Sim 中，智能体通过命令行接口（CLI）操作单台仪器或调度整条自动化产线。Calibrate 利用实测数据校准仪器响应和样品动力学参数。",
+      film_dynamics: "读数异常时，智能体该复测、检查仪器，还是调整实验计划？通过 Train，智能体可以在反复实验中改进决策。Eval 检验智能体能否在预算内完成实验目标，Bench 提供标准任务，让研究者在相同条件下比较不同智能体的表现。",
       sample_detail_title: "样品组成与动态演化",
       sample_model: "LabDojo 记录每份样品的组成，模拟样品随时间和仪器操作发生的变化，并追踪每次分样的来源与去向。",
       sample_mix: "样品组成",
@@ -411,7 +422,7 @@ import { initRecordedReplay } from './recorded-replay.js';
       dc_title: 'LabDojo 如何模拟湿实验室？',
       dc_goal: '智能体操控虚拟仪器，根据读数和故障提示决定下一步操作。',
       dc_agent: '智能体',
-      dc_command: '下达 CLI / MCP 指令',
+      dc_command: '下达 CLI 指令',
       dc_observe: '返回观测结果',
       dc_instrument: '仪器建模',
       dc_instrument_note: '仪器根据当前状态响应指令，返回带有测量误差的读数或故障提示。',
@@ -422,6 +433,15 @@ import { initRecordedReplay } from './recorded-replay.js';
       dc_composition: '多组分样品状态',
       dc_composition_note: '逐孔追踪液体、颗粒、核酸、蛋白质和细胞的含量与来源。',
       skip: '跳至正文内容',
+      nav_primary: '网站导航',
+      nav_sim: '仿真原理',
+      nav_modules: '功能模块',
+      modules_title: 'LabDojo 的五个模块',
+      module_sim: '模拟仪器行为、样品组成与动态演化，以及多设备协同执行的实验过程。',
+      module_calibrate: '利用实验数据校准仪器行为、样品状态与动力学参数，量化仿真与真实实验之间的差距。',
+      module_eval: '定义实验目标、资源约束与评分规则，评估智能体的实验执行过程和最终实验结果。',
+      module_bench: '通过标准化实验任务，衡量智能体的实验设计、操作执行、数据分析与异常恢复能力。',
+      module_train: '提供可重复交互的虚拟实验环境，让智能体根据实验观测与奖励反馈改进决策策略。',
       nav_instruments: '仪器目录',
       nav_samples: '样品',
       nav_workcells: '3D 工作站',
@@ -1096,6 +1116,11 @@ import { initRecordedReplay } from './recorded-replay.js';
     const langBtn = document.getElementById('lang-toggle');
     if (langBtn) {
       langBtn.addEventListener('click', () => {
+        // Translation can reflow earlier chapters while a smooth anchor jump is finishing.
+        // Re-align a nearby target only. A stale hash must not undo a manual scroll.
+        const target = document.getElementById(location.hash.slice(1));
+        const atAnchor = target?.matches('main > section, #sim, #products') &&
+          Math.abs(target.getBoundingClientRect().top - parseFloat(getComputedStyle(target).scrollMarginTop)) < 96;
         state.lang = state.lang === 'en' ? 'zh' : 'en';
         const url = new URL(location.href);
         if (state.lang === 'zh') {
@@ -1105,6 +1130,9 @@ import { initRecordedReplay } from './recorded-replay.js';
         }
         history.replaceState(history.state, '', url);
         applyLanguage();
+        if (atAnchor) requestAnimationFrame(() => {
+          if (location.hash === url.hash) target.scrollIntoView({ behavior: 'instant', block: 'start' });
+        });
       });
     }
 
@@ -1193,10 +1221,37 @@ import { initRecordedReplay } from './recorded-replay.js';
     }
   }
 
+  // Resolve links against the page, including the Sim section's legacy #decision anchor.
+  function trackNavigation() {
+    const nav = document.querySelector('.site-nav');
+    if (!nav) return;
+    const sections = Array.from(nav.querySelectorAll('.nav-links a[href^="#"]'), link => ({
+      link, section: document.getElementById(link.hash.slice(1))?.closest('section'),
+    })).filter(({ section }) => section);
+    if (!sections.length) return;
+
+    let current;
+    const update = () => {
+      const line = nav.getBoundingClientRect().bottom + 80;
+      const next = sections.find(({ section }) => {
+        const { top, bottom } = section.getBoundingClientRect();
+        return top <= line && line < bottom;
+      })?.link;
+      if (current === next) return;
+      current?.removeAttribute('aria-current');
+      next?.setAttribute('aria-current', 'location');
+      current = next;
+    };
+    window.addEventListener('scroll', update, { passive: true });
+    new ResizeObserver(update).observe(document.querySelector('main'));
+    update();
+  }
+
   async function boot() {
     initRevealObserver();
     wireEvents();
     applyLanguage();
+    trackNavigation();
 
     const samples = document.getElementById('samples');
     if (samples) updateSamples = initSampleExplorer(samples, t);

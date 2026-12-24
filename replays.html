@@ -15,17 +15,24 @@
 <body class="is-replays-page replays-page">
   <a class="skip-link" href="#main-content" data-i18n="skip">Skip to main content</a>
 
-  <nav class="site-nav" aria-label="Primary">
+  <nav class="site-nav" aria-label="Primary" data-i18n-label="nav_primary">
     <div class="nav-inner">
       <a class="wordmark" href="index.html" data-home-link="index.html"><img src="assets/labdojo-lockup.png" width="1376" height="372" alt="LabDojo"></a>
       <ul class="nav-links">
+        <li><a href="index.html#sim" data-home-link="index.html#sim" data-i18n="nav_sim">Sim</a></li>
+        <li><a href="index.html#modules" data-home-link="index.html#modules" data-i18n="nav_modules">Modules</a></li>
         <li><a href="index.html#instruments" data-home-link="index.html#instruments" data-i18n="nav_instruments">Instruments</a></li>
         <li><a href="index.html#samples" data-home-link="index.html#samples" data-i18n="nav_samples">Samples</a></li>
         <li><a href="index.html#architecture" data-home-link="index.html#architecture" data-i18n="nav_workcells">Workcells</a></li>
-        <li><a href="index.html#replay-entries" data-home-link="index.html#replay-entries" data-i18n="nav_replays">Replays</a></li>
+        <li><a href="index.html#replay-entries" data-home-link="index.html#replay-entries" data-i18n="nav_replays" aria-current="page">Replays</a></li>
         <li><a href="docs/" data-wiki-link="docs/" data-i18n="nav_docs">Docs</a></li>
       </ul>
       <div class="nav-right">
+        <span class="company-slot">
+          <a class="company-link" href="https://ziran.science/" target="_blank" rel="noopener noreferrer" aria-label="Ziran Intelligence" lang="en">
+            <span class="company-name"><span class="company-ziran">Z<span>i</span>ran</span> Intelligence</span>
+          </a>
+        </span>
         <button type="button" class="lang-toggle" id="lang-toggle" aria-label="Switch to Chinese" data-i18n-label="switch_language">
           <span class="lang-opt is-active" data-lang-label="en" aria-hidden="true">EN</span>
           <span class="lang-sep" aria-hidden="true">/</span>
