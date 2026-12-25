@@ -1,0 +1,2149 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Bilingual LabDojo developer documentation for wet-lab simulation, the CLI, and evaluation.">
+      
+      
+      
+      
+        <link rel="prev" href="../calibrate/">
+      
+      
+        <link rel="next" href="../train/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>LabDojo Eval - LabDojo</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/site-shell.css">
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/wiki_shell.css">
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/wiki_instruments.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#labdojo-eval" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+  
+  
+  
+  
+  <header class="md-header site-nav labdojo-doc-header" data-md-component="header">
+    <nav class="nav-inner" aria-label="Site navigation">
+      <label class="md-header__button md-icon" for="__drawer" aria-label="Documentation sidebar">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+      </label>
+      <a class="wordmark" href="../../../">
+        <img src="../../assets/labdojo-lockup.png" width="1376" height="372" alt="LabDojo">
+      </a>
+      <ul class="nav-links">
+        <li><a href="../../../#sim">Sim</a></li>
+        <li><a href="../../../#modules">Modules</a></li>
+        <li><a href="../../../#instruments">Instruments</a></li>
+        <li><a href="../../../#samples">Samples</a></li>
+        <li><a href="../../../#architecture">Workcells</a></li>
+        <li><a href="../../../#replay-entries">Replays</a></li>
+        <li><a href="../../" aria-current="location">Docs</a></li>
+      </ul>
+      <div class="nav-right">
+        <span class="company-slot">
+          <a class="company-link" href="https://ziran.science/" target="_blank" rel="noopener noreferrer" aria-label="Ziran Intelligence" lang="en">
+            <span class="company-name"><span class="company-ziran">Z<span>i</span>ran</span> Intelligence</span>
+          </a>
+        </span>
+        
+          <label class="md-header__button md-icon" for="__search" aria-label="Search">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+          </label>
+          <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+        
+        
+          <a class="lang-toggle" href="../../zh/guides/evaluate/" hreflang="zh"
+             aria-label="Switch to Chinese">
+            <span class="lang-opt is-active" aria-hidden="true">EN</span>
+            <span class="lang-sep" aria-hidden="true">/</span>
+            <span class="lang-opt" aria-hidden="true">中文</span>
+          </a>
+        
+      </div>
+    </nav>
+  </header>
+
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="LabDojo" class="md-nav__button md-logo" aria-label="LabDojo" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    LabDojo
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting Started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quickstart
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/first-agent-run/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    First Agent Run
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../calibrate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LabDojo Calibrate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LabDojo Eval
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LabDojo Eval
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#quickstart-with-balance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quickstart with balance
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reference-policy-and-actual-agents" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reference policy and actual agents
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#shared-budgets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Shared budgets
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#result-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Result files
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#visibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visibility
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trusted-local-tasks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trusted local tasks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#replay-boundaries-and-physical-validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Replay boundaries and physical validation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#harbor-and-reader-calibration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Harbor and reader calibration
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Harbor and reader calibration">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#harbor-isolation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Harbor isolation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reader-calibration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reader calibration
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related-guides" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Related guides
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../train/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LabDojo Train
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Core Concepts
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Core Concepts
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/samples-and-clock/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Samples and Clock
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/visibility-and-replay/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Visibility and Replay
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/official-ops-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Official Ops Model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interfaces
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Interfaces
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../interfaces/cli-reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../interfaces/action-log-and-errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Action Log and Errors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../interfaces/transport-and-workcell/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Transport and Workcell
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../instruments/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Instruments
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Instruments
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../instruments/liquid-and-plate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Liquid Handling and Plate Devices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../instruments/nucleic-acid-and-cell/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Nucleic Acid and Cell Systems
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../instruments/analytical-and-protein/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analytical, Synthesis and Protein Systems
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../instruments/transport-and-arms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Transport and Robotic Arms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Developer Guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Developer Guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developer-guides/add-an-instrument/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Add an Instrument
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developer-guides/add-cli-and-mcp-adapter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI Adapter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developer-guides/authoring-scenarios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Authoring Scenarios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developer-guides/multi-instrument-workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multi-Instrument Workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developer-guides/custom-3d-assets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Custom 3D Assets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Panel and Replay
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Panel and Replay
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../panel-and-replay/web-panel-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web Panel Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../panel-and-replay/replay-studio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Replay Studio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../panel-and-replay/panel-http-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Panel HTTP API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quality and Contributing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Quality and Contributing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quality-and-contributing/testing-and-gates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Testing and Gates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quality-and-contributing/versioning-and-compat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Versioning and Compatibility
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quality-and-contributing/faq-and-troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FAQ and Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#quickstart-with-balance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quickstart with balance
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reference-policy-and-actual-agents" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reference policy and actual agents
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#shared-budgets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Shared budgets
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#result-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Result files
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#visibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visibility
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trusted-local-tasks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trusted local tasks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#replay-boundaries-and-physical-validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Replay boundaries and physical validation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#harbor-and-reader-calibration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Harbor and reader calibration
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Harbor and reader calibration">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#harbor-isolation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Harbor isolation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reader-calibration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reader calibration
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related-guides" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Related guides
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="labdojo-eval">LabDojo Eval<a class="headerlink" href="#labdojo-eval" title="Permanent link">&para;</a></h1>
+<p>LabDojo v0.2.0 Research Preview introduces <strong>LabDojo Eval</strong> (Evaluation Protocol v0.1). It lets you initialize editable wet-lab tasks, run a reference policy or your own agent under shared resource budgets, and verify sealed trials by deterministic replay.</p>
+<p>Standalone evaluation needs only Python 3.11 or later, with no Docker or API key required. Follow <a href="../../getting-started/installation/">Installation</a> first. The four bundled templates (<code>balance</code>, <code>colorimeter</code>, <code>reader</code>, <code>queue</code>) are teaching examples showing the evaluation workflow. They carry no official benchmark scores and do not validate agreement with physical instruments. Official benchmarks and hidden tasks remain outside this preview.</p>
+<h2 id="quickstart-with-balance">Quickstart with <code>balance</code><a class="headerlink" href="#quickstart-with-balance" title="Permanent link">&para;</a></h2>
+<p>Start in an empty working directory and use a fresh output directory for each run.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>labdojo<span class="w"> </span><span class="nb">eval</span><span class="w"> </span>init<span class="w"> </span>scale<span class="w"> </span>--example<span class="w"> </span>balance
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>labdojo<span class="w"> </span><span class="nb">eval</span><span class="w"> </span>run<span class="w"> </span>scale<span class="w"> </span>--out<span class="w"> </span>scale-run<span class="w"> </span>--seed<span class="w"> </span><span class="m">11</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>labdojo<span class="w"> </span><span class="nb">eval</span><span class="w"> </span>verify<span class="w"> </span>scale-run
+</code></pre></div>
+<ol>
+<li><code>init</code> copies the <code>balance</code> template (<code>task.toml</code>, <code>instruction.md</code>, <code>instruction.zh.md</code>, <code>task.py</code>) into <code>scale/</code>.</li>
+<li><code>run</code> executes the trial with seed <code>11</code> and writes the sealed record to <code>scale-run/</code>. Pass <code>--lang zh</code> (or the default <code>--lang en</code>) to select the instruction language recorded in the trial.</li>
+<li><code>verify</code> replays <code>scale-run/</code> from its initial state and checks every recorded receipt, the final state digest, budget usage, and the score.</li>
+</ol>
+<p>With <code>--seed 11</code>, the built-in reference policy weighs the 100 mg reference weight once, reads 100 mg, and submits <code>{"offset_mg":0}</code>. Expect <code>strict_pass</code> to be <code>true</code> and <code>score</code> to be <code>1</code>, using 1 action, 1 read, and 2 simulated seconds.</p>
+<p>Run <code>labdojo eval list</code> to list all four templates (<code>balance</code>, <code>colorimeter</code>, <code>reader</code>, <code>queue</code>) and <code>labdojo eval check DIR</code> to validate a task before running it.</p>
+<h2 id="reference-policy-and-actual-agents">Reference policy and actual agents<a class="headerlink" href="#reference-policy-and-actual-agents" title="Permanent link">&para;</a></h2>
+<p>Without <code>--actions</code> or <code>--agent-command</code>, <code>labdojo eval run</code> executes <code>reference(view)</code> from <code>task.py</code> in <code>reference</code> mode. Use it only to verify task setup and scoring. Passing <code>--model</code> is rejected on a reference run.</p>
+<p>To evaluate an actual agent locally, write a one-turn adapter that reads one public view JSON from stdin and prints a single <code>action</code>, <code>stage</code>, or <code>submit</code> JSON object to stdout. Save the following minimal script as <code>agent.py</code> to test the adapter loop on <code>balance</code>. It decides strictly from public observations (<code>view["events"]</code> and <code>view["parameters"]</code>) and calls no real or paid model.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">json</span><span class="o">,</span><span class="w"> </span><span class="nn">sys</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">view</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">stdin</span><span class="p">)</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="k">if</span> <span class="ow">not</span> <span class="n">view</span><span class="p">[</span><span class="s2">"events"</span><span class="p">]:</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    <span class="n">decision</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"action"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"command"</span><span class="p">:</span> <span class="s2">"weigh"</span><span class="p">}}</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="k">else</span><span class="p">:</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>    <span class="n">reading</span> <span class="o">=</span> <span class="n">view</span><span class="p">[</span><span class="s2">"events"</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="s2">"observation"</span><span class="p">][</span><span class="s2">"reading_mg"</span><span class="p">]</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>    <span class="n">decision</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"submit"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"offset_mg"</span><span class="p">:</span> <span class="n">reading</span> <span class="o">-</span> <span class="n">view</span><span class="p">[</span><span class="s2">"parameters"</span><span class="p">][</span><span class="s2">"weight_mg"</span><span class="p">]}}</span>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="nb">print</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">decision</span><span class="p">))</span>
+</code></pre></div>
+<p>Run the local adapter with <code>--agent-command</code> and an operator-supplied <code>--model</code> label.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>labdojo<span class="w"> </span><span class="nb">eval</span><span class="w"> </span>run<span class="w"> </span>scale<span class="w"> </span>--out<span class="w"> </span>agent-run<span class="w"> </span>--seed<span class="w"> </span><span class="m">18</span><span class="w"> </span>--agent-command<span class="w"> </span><span class="s2">"python agent.py"</span><span class="w"> </span>--model<span class="w"> </span>demo/v1<span class="w"> </span>--limit<span class="w"> </span><span class="nv">model_calls</span><span class="o">=</span><span class="m">2</span>
+</code></pre></div>
+<p>Each turn launches the command once and sends the public view plus the <code>previous</code> receipt on stdin. Local adapter commands execute with your local user permissions, so never run untrusted agents directly on the host. Use Harbor with Docker for untrusted agents.</p>
+<details>
+<summary>Other runner modes (`interactive`, `script`, and `harbor`)</summary>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Command entry</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>interactive</code></td>
+<td><code>labdojo eval open</code> with <code>task</code>, <code>act</code>, <code>stage</code>, <code>resume</code>, <code>budget</code>, <code>submit</code> (<code>--run DIR</code>)</td>
+<td>Drives a persistent trial step by step for manual inspection or custom loops</td>
+</tr>
+<tr>
+<td><code>script</code></td>
+<td><code>labdojo eval run --actions plan.jsonl</code></td>
+<td>Replays a fixed one-decision-per-line JSONL plan</td>
+</tr>
+<tr>
+<td><code>harbor</code></td>
+<td><code>labdojo eval export-harbor</code></td>
+<td>Runs an agent inside an isolated Docker environment managed by Harbor with <code>--model</code> set at export</td>
+</tr>
+</tbody>
+</table>
+</details>
+<h2 id="shared-budgets">Shared budgets<a class="headerlink" href="#shared-budgets" title="Permanent link">&para;</a></h2>
+<p>All stages of a trial share one state and one budget defined under <code>[budget]</code> in <code>task.toml</code>.</p>
+<ul>
+<li>Required positive integer limits are <code>actions</code> (accepted operations), <code>time_s</code> (simulated seconds, supporting finite nonnegative fractional charges summed exactly before checking), and <code>wall_s</code> (real wall-clock seconds since launch, including pauses).</li>
+<li>Tasks may add nonnegative integer counters such as <code>reads</code> or <code>tips</code>. In <code>balance</code>, default limits are <code>actions = 2</code>, <code>reads = 2</code>, <code>time_s = 4</code>, and <code>wall_s = 600</code>.</li>
+<li>Override limits at launch with repeated <code>--limit RESOURCE=INTEGER</code> flags.</li>
+<li><code>model_calls</code> applies only to host-metered <code>--agent-command</code> runs. The host increments <code>model_calls</code> after the adapter starts and before sending input. A failed launch costs nothing, while a started process that errors or times out still consumes one call.</li>
+</ul>
+<p>All resource costs of an action are checked together. If any limit would be exceeded, the action is rejected without changing state, charging partial resources, or returning a new observation, so the agent may still attempt a cheaper action. Reaching <code>wall_s</code> seals the trial with status <code>timeout</code>.</p>
+<h2 id="result-files">Result files<a class="headerlink" href="#result-files" title="Permanent link">&para;</a></h2>
+<p>Each run creates a new output directory with <code>0700</code> permissions containing <code>record.json</code> and an internal <code>.lock</code> file. Both <code>run</code> and <code>verify</code> print the sealed report JSON with <code>strict_pass</code>, <code>score</code>, <code>status</code>, <code>details</code>, <code>resources</code>, <code>elapsed_ms</code>, <code>events</code>, <code>requests</code>, and <code>sha256</code>. Exit code <code>0</code> means the CLI command succeeded, not that the agent passed, so always inspect <code>strict_pass</code> and <code>score</code>.</p>
+<p>To aggregate verified runs across distinct seeds, use <code>labdojo eval metrics</code>.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>labdojo<span class="w"> </span><span class="nb">eval</span><span class="w"> </span>run<span class="w"> </span>scale<span class="w"> </span>--out<span class="w"> </span>scale-run-18<span class="w"> </span>--seed<span class="w"> </span><span class="m">18</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>labdojo<span class="w"> </span><span class="nb">eval</span><span class="w"> </span>metrics<span class="w"> </span>scale-run<span class="w"> </span>scale-run-18
+</code></pre></div>
+<p><code>metrics</code> only pools trials whose task snapshot, runtime, protocol, language, runner mode, model label, budget overrides, and calibration profile digest (or default uncalibrated setup) all match, counting each seed once. Wrong answers, timeouts, and missing submissions stay in the denominator for <code>pass_rate</code> and <code>mean_score</code>.</p>
+<details>
+<summary>Fields stored in `record.json`</summary>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>identity</code></td>
+<td>Protocol version, <code>runtime</code> fingerprint, <code>task_sha256</code>, <code>seed</code>, <code>lang</code>, <code>mode</code>, <code>model</code>, <code>overrides</code>, <code>trial_id</code>, <code>started_ms</code>, and frozen <code>profile</code> / <code>profile_sha256</code> when calibrated</td>
+</tr>
+<tr>
+<td><code>files</code></td>
+<td>Frozen snapshot of the task files</td>
+</tr>
+<tr>
+<td><code>journal</code></td>
+<td>Ordered list of timestamped (<code>at_ms</code>) requests and receipts</td>
+</tr>
+<tr>
+<td><code>state_sha256</code></td>
+<td>Digest of the final internal state</td>
+</tr>
+<tr>
+<td><code>report</code></td>
+<td>Grading report once sealed, or <code>null</code> while open</td>
+</tr>
+<tr>
+<td><code>sha256</code></td>
+<td>Canonical digest of the entire record</td>
+</tr>
+</tbody>
+</table>
+</details>
+<h2 id="visibility">Visibility<a class="headerlink" href="#visibility" title="Permanent link">&para;</a></h2>
+<p>Public views and private evaluator state stay strictly separated. See <a href="../../concepts/visibility-and-replay/">Visibility and Replay</a> for the simulator contract.</p>
+<ul>
+<li>Agents see only the public view (<code>protocol</code>, <code>task</code>, language-specific <code>instructions</code>, public <code>parameters</code>, <code>stage</code>, accepted <code>events</code>, <code>status</code>, <code>budget</code>, and in adapter mode <code>previous</code>).</li>
+<li>Hidden ground truth (such as <code>offset</code> in <code>balance</code> or host-side provenance in <code>identity.profile</code>) remains inside host state and <code>record.json</code>.</li>
+<li>Rejected actions reveal no observation, and <code>submit</code> seals the answer without disclosing the grade.</li>
+</ul>
+<p>Because <code>record.json</code> holds the seed, task source, and grader code, keep run directories on the host and never expose them to the agent.</p>
+<h2 id="trusted-local-tasks">Trusted local tasks<a class="headerlink" href="#trusted-local-tasks" title="Permanent link">&para;</a></h2>
+<p>Unmodified bundled templates run without extra trust flags because Eval verifies that <code>task.py</code> matches an installed template byte-for-byte.</p>
+<p>To customize a task locally, first initialize a new task directory from a template.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>labdojo<span class="w"> </span><span class="nb">eval</span><span class="w"> </span>init<span class="w"> </span>my-scale<span class="w"> </span>--example<span class="w"> </span>balance
+</code></pre></div>
+<p>Next, make your local edits inside <code>my-scale/</code> (for example updating <code>task.py</code> grading logic and updating <code>task.toml</code>, <code>instruction.md</code>, and <code>instruction.zh.md</code> to match). Review <code>my-scale/task.py</code> before running it, then explicitly pass <code>--trust-task my-scale</code> on <code>check</code>, <code>open</code>, <code>run</code>, <code>verify</code>, <code>metrics</code>, or <code>export-harbor</code>.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>labdojo<span class="w"> </span><span class="nb">eval</span><span class="w"> </span>check<span class="w"> </span>my-scale<span class="w"> </span>--trust-task<span class="w"> </span>my-scale
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>labdojo<span class="w"> </span><span class="nb">eval</span><span class="w"> </span>run<span class="w"> </span>my-scale<span class="w"> </span>--trust-task<span class="w"> </span>my-scale<span class="w"> </span>--out<span class="w"> </span>custom-11<span class="w"> </span>--seed<span class="w"> </span><span class="m">11</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>labdojo<span class="w"> </span><span class="nb">eval</span><span class="w"> </span>verify<span class="w"> </span>custom-11<span class="w"> </span>--trust-task<span class="w"> </span>my-scale
+</code></pre></div>
+<p><code>--trust-task DIR</code> executes <code>task.py</code> with your local user permissions and requires an exact match against the frozen four-file snapshot (<code>task.toml</code>, <code>instruction.md</code>, optional <code>instruction.zh.md</code>, <code>task.py</code>). Adjacent files stay out of the snapshot. Never trust an unreviewed archive from an unknown source, and keep the exact edited task files so later <code>verify</code> runs can match them.</p>
+<h2 id="replay-boundaries-and-physical-validation">Replay boundaries and physical validation<a class="headerlink" href="#replay-boundaries-and-physical-validation" title="Permanent link">&para;</a></h2>
+<p><code>labdojo eval verify</code> replays the sealed journal from the frozen task files, seed, optional frozen calibration profile, and recorded <code>at_ms</code> timestamps. It checks the record <code>sha256</code>, <code>runtime</code> fingerprint, every receipt, <code>state_sha256</code>, resource totals, and the recomputed <code>report</code>.</p>
+<p>Distinguish <strong>Eval replay</strong> from <strong>physical-instrument validation</strong>.</p>
+<ul>
+<li><strong>Eval replay</strong> proves deterministic consistency inside the simulator for the frozen task, runtime, and recorded inputs. It does not prove external provenance by itself (save the <code>sha256</code> separately and pass <code>--expected SHA256</code>), does not restart <code>--agent-command</code> processes, and cannot verify how an external model generated its decisions.</li>
+<li><strong>Physical-instrument validation</strong> measures agreement between simulated behavior and real laboratory hardware. Passing <code>eval verify</code>, passing file or device checks on a calibration profile, or replaying a synthetic profile never establishes physical accuracy, which requires independent real-instrument measurements.</li>
+</ul>
+<details>
+<summary>Additional replay constraints (runtime, wall time, open trials, author code)</summary>
+<ul>
+<li>Verification requires the same installed LabDojo runtime, and custom tasks require <code>--trust-task DIR</code> pointing to the matching local original.</li>
+<li>Replay checks <code>wall_s</code> against recorded <code>at_ms</code> timestamps, while live wall-clock duration can differ between local and Docker runs.</li>
+<li>If a trial stopped while still open, seal it explicitly with <code>labdojo eval verify DIR --finish</code> (recorded as <code>no_submission</code> with score <code>0</code>).</li>
+<li>Custom <code>start</code>, <code>step</code>, and <code>grade</code> functions must remain deterministic using finite JSON data with string keys, deriving randomness only from <code>seed</code> without system time, global randomness, or external file writes.</li>
+</ul>
+</details>
+<h2 id="harbor-and-reader-calibration">Harbor and reader calibration<a class="headerlink" href="#harbor-and-reader-calibration" title="Permanent link">&para;</a></h2>
+<h3 id="harbor-isolation">Harbor isolation<a class="headerlink" href="#harbor-isolation" title="Permanent link">&para;</a></h3>
+<p>Use <code>labdojo eval export-harbor</code> with Harbor and Docker when you need to isolate an agent from the host filesystem and grader code.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>labdojo<span class="w"> </span><span class="nb">eval</span><span class="w"> </span>export-harbor<span class="w"> </span>scale<span class="w"> </span>--out<span class="w"> </span>scale-harbor<span class="w"> </span>--seed<span class="w"> </span><span class="m">11</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>harbor<span class="w"> </span>run<span class="w"> </span>-p<span class="w"> </span>./scale-harbor<span class="w"> </span>-a<span class="w"> </span>oracle<span class="w"> </span>-e<span class="w"> </span>docker<span class="w"> </span>--jobs-dir<span class="w"> </span>./jobs<span class="w"> </span>--job-name<span class="w"> </span>scale-test
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>labdojo<span class="w"> </span><span class="nb">eval</span><span class="w"> </span>verify<span class="w"> </span>./jobs/scale-test/*/verifier
+</code></pre></div>
+<p>Export isolates the no-network simulator service (<code>lab</code>) from an unprivileged <code>main</code> container where the agent runs <code>labdojo eval task</code>, <code>act</code>, <code>stage</code>, <code>resume</code>, <code>budget</code>, and <code>submit</code> without <code>--run</code>. The verifier triggers replay and writes <code>record.json</code> and <code>reward.json</code>. Keep the export directory on the host because it holds verifier credentials, grader code, and an optional <code>oracle</code> solution (its <code>.gitignore</code> ignores all files by default). For a real agent, pass <code>--model</code> at export. Export rejects <code>model_calls</code> because the host cannot meter Harbor's own model requests.</p>
+<h3 id="reader-calibration">Reader calibration<a class="headerlink" href="#reader-calibration" title="Permanent link">&para;</a></h3>
+<p>Before running the calibrated <code>reader</code> example, generate a reader timing profile in a fresh directory (<code>eval-reader-demo</code>, avoiding any existing <code>reader-demo</code> directory created in <a href="../calibrate/">Calibrate</a>). If you already generated a compatible <code>profile.json</code> in <a href="../calibrate/">Calibrate</a>, you can pass that file path to <code>--profile</code> instead.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>labdojo<span class="w"> </span>calibrate<span class="w"> </span>demo<span class="w"> </span>--out<span class="w"> </span>eval-reader-demo
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>labdojo<span class="w"> </span><span class="nb">eval</span><span class="w"> </span>init<span class="w"> </span>reader-task<span class="w"> </span>--example<span class="w"> </span>reader
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>labdojo<span class="w"> </span><span class="nb">eval</span><span class="w"> </span>run<span class="w"> </span>reader-task<span class="w"> </span>--seed<span class="w"> </span><span class="m">11</span><span class="w"> </span>--profile<span class="w"> </span>eval-reader-demo/profile.json<span class="w"> </span>--out<span class="w"> </span>calibrated
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>labdojo<span class="w"> </span><span class="nb">eval</span><span class="w"> </span>verify<span class="w"> </span>calibrated
+</code></pre></div>
+<p>With the <code>reader</code> template or a custom task implementing <code>start_with_profile</code>, <code>--profile FILE</code> (<code>labdojo.reader-profile.v1</code>) works on <code>check</code>, <code>open</code>, <code>run</code>, and <code>export-harbor</code>. Sim checks the layout, reader ID, fixed-duration absorbance mode, and baseline duration before applying it, and Eval freezes the profile under <code>identity.profile</code> with <code>profile_sha256</code> so replay works without the original file. Profile checks and Eval replay verify simulation consistency, not physical-instrument accuracy. See <a href="../calibrate/">Calibrate</a> to fit local timing logs and inspect held-out errors.</p>
+<h2 id="related-guides">Related guides<a class="headerlink" href="#related-guides" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../calibrate/">Calibrate</a> explains how to fit and verify reader timing profiles before passing <code>--profile</code> to Eval.</li>
+<li><a href="../train/">Train</a> (in development) covers agent training workflows built on LabDojo.</li>
+<li><a href="../../getting-started/installation/">Installation</a> covers local environment setup for the public preview.</li>
+<li><a href="../../concepts/visibility-and-replay/">Visibility and Replay</a> describes the simulator visibility contract and strict replay design.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.indexes", "navigation.top", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../assets/brand.js" type="module"></script>
+      
+        <script src="../../assets/javascripts/wiki_lightbox.js"></script>
+      
+    
+  </body>
+</html>

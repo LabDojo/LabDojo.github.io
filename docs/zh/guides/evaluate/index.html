@@ -1,0 +1,2149 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Bilingual LabDojo developer documentation for wet-lab simulation, the CLI, and evaluation.">
+      
+      
+      
+      
+        <link rel="prev" href="../calibrate/">
+      
+      
+        <link rel="next" href="../train/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>LabDojo Eval - LabDojo</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/site-shell.css">
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/wiki_shell.css">
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/wiki_instruments.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#labdojo-eval" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+  
+  
+  
+  
+  <header class="md-header site-nav labdojo-doc-header" data-md-component="header">
+    <nav class="nav-inner" aria-label="网站导航">
+      <label class="md-header__button md-icon" for="__drawer" aria-label="文档侧栏">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+      </label>
+      <a class="wordmark" href="../../../../?lang=zh">
+        <img src="../../../assets/labdojo-lockup.png" width="1376" height="372" alt="LabDojo">
+      </a>
+      <ul class="nav-links">
+        <li><a href="../../../../?lang=zh#sim">仿真原理</a></li>
+        <li><a href="../../../../?lang=zh#modules">功能模块</a></li>
+        <li><a href="../../../../?lang=zh#instruments">仪器目录</a></li>
+        <li><a href="../../../../?lang=zh#samples">样品</a></li>
+        <li><a href="../../../../?lang=zh#architecture">3D 工作站</a></li>
+        <li><a href="../../../../?lang=zh#replay-entries">实验回放</a></li>
+        <li><a href="../../" aria-current="location">开发文档</a></li>
+      </ul>
+      <div class="nav-right">
+        <span class="company-slot">
+          <a class="company-link" href="https://ziran.science/" target="_blank" rel="noopener noreferrer" aria-label="Ziran Intelligence" lang="en">
+            <span class="company-name"><span class="company-ziran">Z<span>i</span>ran</span> Intelligence</span>
+          </a>
+        </span>
+        
+          <label class="md-header__button md-icon" for="__search" aria-label="搜索">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+          </label>
+          <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+        
+        
+          <a class="lang-toggle" href="../../../guides/evaluate/" hreflang="en"
+             aria-label="切换到英文">
+            <span class="lang-opt" aria-hidden="true">EN</span>
+            <span class="lang-sep" aria-hidden="true">/</span>
+            <span class="lang-opt is-active" aria-hidden="true">中文</span>
+          </a>
+        
+      </div>
+    </nav>
+  </header>
+
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../" title="LabDojo" class="md-nav__button md-logo" aria-label="LabDojo" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    LabDojo
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首页
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    快速开始
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    快速开始
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    安装与环境配置
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    快速上手
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/first-agent-run/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首次智能体运行
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    使用指南
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    使用指南
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../calibrate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LabDojo Calibrate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LabDojo Eval
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LabDojo Eval
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#balance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        用 balance 快速上手
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        参考策略与实际智能体
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        共享预算
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        结果文件
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        可见性
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        可信本地任务
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        回放边界与真机验证区分
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#harbor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Harbor 隔离与读板校准
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Harbor 隔离与读板校准">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#harbor_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Harbor 隔离
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        读板校准
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        相关指南
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../train/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LabDojo Train
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    核心概念
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    核心概念
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    架构总览
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/samples-and-clock/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    样品状态与时间积分
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/visibility-and-replay/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    可见性契约与严格回放
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/official-ops-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    官方操作模式模型
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    接口参考
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    接口参考
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../interfaces/cli-reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI 命令参考
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../interfaces/action-log-and-errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    动作日志与错误码
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../interfaces/transport-and-workcell/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    转运系统与工作站编排
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../instruments/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    仪器目录
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    仪器目录
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../instruments/liquid-and-plate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    移液、化合物与微孔板设备
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../instruments/nucleic-acid-and-cell/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    核酸、细胞与磁珠设备
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../instruments/analytical-and-protein/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    分析、合成、物化与蛋白表征设备
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../instruments/transport-and-arms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    转运平台与机械臂
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    开发指南
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    开发指南
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developer-guides/add-an-instrument/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    新增仪器仿真内核
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developer-guides/add-cli-and-mcp-adapter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI 适配器
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developer-guides/authoring-scenarios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    编写场景与评分器
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developer-guides/multi-instrument-workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    多仪器协同长链工作流
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developer-guides/custom-3d-assets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    自定义 3D 资产与可动部件
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    面板与回放
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    面板与回放
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../panel-and-replay/web-panel-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3D Web 面板使用指南
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../panel-and-replay/replay-studio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    回放工作室使用指南
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../panel-and-replay/panel-http-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    面板 HTTP API 参考
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    质量与贡献
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    质量与贡献
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quality-and-contributing/testing-and-gates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    测试体系与质量门禁
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quality-and-contributing/versioning-and-compat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    任务版本升级与历史兼容
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quality-and-contributing/faq-and-troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    常见问题与排查手册
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#balance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        用 balance 快速上手
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        参考策略与实际智能体
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        共享预算
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        结果文件
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        可见性
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        可信本地任务
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        回放边界与真机验证区分
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#harbor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Harbor 隔离与读板校准
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Harbor 隔离与读板校准">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#harbor_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Harbor 隔离
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        读板校准
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        相关指南
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="labdojo-eval">LabDojo Eval<a class="headerlink" href="#labdojo-eval" title="Permanent link">&para;</a></h1>
+<p>LabDojo v0.2.0 Research Preview 引入了 <strong>LabDojo Eval</strong>（Evaluation Protocol v0.1）。你可以用它初始化可编辑的湿实验评测任务，在共享资源预算下运行参考策略或自己的智能体，并通过确定性回放复验已封存的运行记录。</p>
+<p>独立评测只需要 Python 3.11 或更高版本，无需 Docker 或 API 密钥。请先完成<a href="../../getting-started/installation/">安装与环境配置</a>。随包提供的四个模板（<code>balance</code>、<code>colorimeter</code>、<code>reader</code>、<code>queue</code>）是演示评测流程的教学示例，不包含官方榜单成绩，也不代表仿真与真实仪器的一致性。官方基准与隐藏任务不在本次预览版范围内。</p>
+<h2 id="balance">用 <code>balance</code> 快速上手<a class="headerlink" href="#balance" title="Permanent link">&para;</a></h2>
+<p>请在空工作目录中操作，每次运行指定一个新的输出目录。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>labdojo<span class="w"> </span><span class="nb">eval</span><span class="w"> </span>init<span class="w"> </span>scale<span class="w"> </span>--example<span class="w"> </span>balance
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>labdojo<span class="w"> </span><span class="nb">eval</span><span class="w"> </span>run<span class="w"> </span>scale<span class="w"> </span>--out<span class="w"> </span>scale-run<span class="w"> </span>--seed<span class="w"> </span><span class="m">11</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>labdojo<span class="w"> </span><span class="nb">eval</span><span class="w"> </span>verify<span class="w"> </span>scale-run
+</code></pre></div>
+<ol>
+<li><code>init</code> 将 <code>balance</code> 模板（<code>task.toml</code>、<code>instruction.md</code>、<code>instruction.zh.md</code>、<code>task.py</code>）复制到 <code>scale/</code>。</li>
+<li><code>run</code> 使用种子 <code>11</code> 执行评测，并将封存记录写入 <code>scale-run/</code>。可通过 <code>--lang zh</code>（默认为 <code>--lang en</code>）指定记录到本次运行中的题面语言。</li>
+<li><code>verify</code> 从初始状态重放 <code>scale-run/</code>，核对每条已记录回执、终态摘要、预算消耗与最终得分。</li>
+</ol>
+<p>使用 <code>--seed 11</code> 时，内置参考策略会称量一次 100 mg 标准砝码，读到 100 mg，然后提交 <code>{"offset_mg":0}</code>。预期结果为 <code>strict_pass</code> 为 <code>true</code>、<code>score</code> 为 <code>1</code>，共消耗 1 次动作、1 次读数和 2 秒仿真时间。</p>
+<p>运行 <code>labdojo eval list</code> 可查看全部四个模板（<code>balance</code>、<code>colorimeter</code>、<code>reader</code>、<code>queue</code>），运行 <code>labdojo eval check DIR</code> 可在正式运行前校验任务目录。</p>
+<h2 id="_1">参考策略与实际智能体<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<p>不传 <code>--actions</code> 和 <code>--agent-command</code> 时，<code>labdojo eval run</code> 会以 <code>reference</code> 模式运行 <code>task.py</code> 中的 <code>reference(view)</code>。该模式仅用于检查任务配置与评分链路，不允许通过 <code>--model</code> 改标为模型。</p>
+<p>要在本地评测实际智能体，可编写单轮适配器脚本，从标准输入读取一条公开视图 JSON，并向标准输出打印单条 <code>action</code>、<code>stage</code> 或 <code>submit</code> JSON 决策。将下面最短的可运行脚本保存为 <code>agent.py</code>，即可在 <code>balance</code> 上测试适配器链路。它只依据公开观测（<code>view["events"]</code> 与 <code>view["parameters"]</code>）决策，不调用真实或付费模型。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">json</span><span class="o">,</span><span class="w"> </span><span class="nn">sys</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">view</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">stdin</span><span class="p">)</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="k">if</span> <span class="ow">not</span> <span class="n">view</span><span class="p">[</span><span class="s2">"events"</span><span class="p">]:</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    <span class="n">decision</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"action"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"command"</span><span class="p">:</span> <span class="s2">"weigh"</span><span class="p">}}</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="k">else</span><span class="p">:</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>    <span class="n">reading</span> <span class="o">=</span> <span class="n">view</span><span class="p">[</span><span class="s2">"events"</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="s2">"observation"</span><span class="p">][</span><span class="s2">"reading_mg"</span><span class="p">]</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>    <span class="n">decision</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"submit"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"offset_mg"</span><span class="p">:</span> <span class="n">reading</span> <span class="o">-</span> <span class="n">view</span><span class="p">[</span><span class="s2">"parameters"</span><span class="p">][</span><span class="s2">"weight_mg"</span><span class="p">]}}</span>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="nb">print</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">decision</span><span class="p">))</span>
+</code></pre></div>
+<p>通过 <code>--agent-command</code> 和运行者提供的 <code>--model</code> 标签运行该本地适配器。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>labdojo<span class="w"> </span><span class="nb">eval</span><span class="w"> </span>run<span class="w"> </span>scale<span class="w"> </span>--out<span class="w"> </span>agent-run<span class="w"> </span>--seed<span class="w"> </span><span class="m">18</span><span class="w"> </span>--agent-command<span class="w"> </span><span class="s2">"python agent.py"</span><span class="w"> </span>--model<span class="w"> </span>demo/v1<span class="w"> </span>--limit<span class="w"> </span><span class="nv">model_calls</span><span class="o">=</span><span class="m">2</span>
+</code></pre></div>
+<p>每轮都会启动一次命令，并通过标准输入传入公开视图与上一条回执 <code>previous</code>。本地适配器命令以当前本机用户权限运行，切勿在宿主机上直接运行不受信任的智能体，应改用 Harbor 与 Docker 隔离执行。</p>
+<details>
+<summary>其他运行模式（`interactive`、`script` 与 `harbor`）</summary>
+<table>
+<thead>
+<tr>
+<th>模式</th>
+<th>命令入口</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>interactive</code></td>
+<td><code>labdojo eval open</code> 配合 <code>task</code>、<code>act</code>、<code>stage</code>、<code>resume</code>、<code>budget</code>、<code>submit</code>（<code>--run DIR</code>）</td>
+<td>按步驱动持久化运行，适合手动排查或自定义循环</td>
+</tr>
+<tr>
+<td><code>script</code></td>
+<td><code>labdojo eval run --actions plan.jsonl</code></td>
+<td>按每行一条 JSON 决策重放固定脚本</td>
+</tr>
+<tr>
+<td><code>harbor</code></td>
+<td><code>labdojo eval export-harbor</code></td>
+<td>在 Harbor 管理的隔离 Docker 环境中运行智能体，并在导出时通过 <code>--model</code> 记录模型标签</td>
+</tr>
+</tbody>
+</table>
+</details>
+<h2 id="_2">共享预算<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<p>一次评测的所有阶段共用同一个状态和同一份预算，默认额度定义在 <code>task.toml</code> 的 <code>[budget]</code> 中。</p>
+<ul>
+<li>三项必填的正整数上限是 <code>actions</code>（已受理动作数）、<code>time_s</code>（仿真秒数，支持有限非负小数秒并由宿主精确累加后核对）和 <code>wall_s</code>（自启动起经过的实际墙钟秒数，包含暂停时间）。</li>
+<li>任务可以增加非负整数计数，例如 <code>reads</code> 或 <code>tips</code>。在 <code>balance</code> 中，默认上限为 <code>actions = 2</code>、<code>reads = 2</code>、<code>time_s = 4</code>、<code>wall_s = 600</code>。</li>
+<li>启动时可通过多次传入 <code>--limit RESOURCE=INTEGER</code> 覆盖额度。</li>
+<li><code>model_calls</code> 仅适用于宿主计量的 <code>--agent-command</code> 运行。适配器进程成功启动后、发送输入前，宿主会扣减一次 <code>model_calls</code>。进程启动失败不扣额度，启动后报错或超时仍计一次调用。</li>
+</ul>
+<p>每次动作的所有资源消耗会一起校验。若任一资源超出上限，该动作会被拒绝，状态不变、不扣除部分费用，也不返回新观测，智能体仍可尝试消耗更低的动作。达到 <code>wall_s</code> 上限后，运行会直接封存为 <code>timeout</code>。</p>
+<h2 id="_3">结果文件<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<p>每次运行都会以 <code>0700</code> 权限创建新的输出目录，包含 <code>record.json</code> 和内部锁文件 <code>.lock</code>。<code>run</code> 和 <code>verify</code> 都会打印封存后的报告 JSON，包含 <code>strict_pass</code>、<code>score</code>、<code>status</code>、<code>details</code>、<code>resources</code>、<code>elapsed_ms</code>、<code>events</code>、<code>requests</code> 和 <code>sha256</code>。命令退出码为 <code>0</code> 仅表示命令执行成功，不代表评测通过，务必检查 <code>strict_pass</code> 和 <code>score</code>。</p>
+<p>使用 <code>labdojo eval metrics</code> 可按不同种子汇总多份已复验的运行记录。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>labdojo<span class="w"> </span><span class="nb">eval</span><span class="w"> </span>run<span class="w"> </span>scale<span class="w"> </span>--out<span class="w"> </span>scale-run-18<span class="w"> </span>--seed<span class="w"> </span><span class="m">18</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>labdojo<span class="w"> </span><span class="nb">eval</span><span class="w"> </span>metrics<span class="w"> </span>scale-run<span class="w"> </span>scale-run-18
+</code></pre></div>
+<p>只有在任务快照、运行版本、协议版本、语言、运行模式、模型标签、预算覆盖以及校准配置摘要（或同为默认未校准配置）全部一致时，<code>metrics</code> 才允许合并统计，且每个种子只计一次。答错、超时和未交卷均计入 <code>pass_rate</code> 与 <code>mean_score</code> 的分母。</p>
+<details>
+<summary>`record.json` 顶层字段说明</summary>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>identity</code></td>
+<td>协议版本、<code>runtime</code> 指纹、<code>task_sha256</code>、<code>seed</code>、<code>lang</code>、<code>mode</code>、<code>model</code>、<code>overrides</code>、<code>trial_id</code>、<code>started_ms</code>，以及启用校准时封存的 <code>profile</code> 与 <code>profile_sha256</code></td>
+</tr>
+<tr>
+<td><code>files</code></td>
+<td>已冻结的任务文件快照</td>
+</tr>
+<tr>
+<td><code>journal</code></td>
+<td>按顺序记录的带时间戳（<code>at_ms</code>）请求与回执列表</td>
+</tr>
+<tr>
+<td><code>state_sha256</code></td>
+<td>最终内部状态的摘要</td>
+</tr>
+<tr>
+<td><code>report</code></td>
+<td>封存后的评分报告，未封存时为 <code>null</code></td>
+</tr>
+<tr>
+<td><code>sha256</code></td>
+<td>整份记录的规范化摘要</td>
+</tr>
+</tbody>
+</table>
+</details>
+<h2 id="_4">可见性<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<p>公开视图与评估方私有状态在评测全程严格隔离。仿真器整体契约见<a href="../../concepts/visibility-and-replay/">可见性契约与严格回放</a>。</p>
+<ul>
+<li>智能体只能收到公开视图（<code>protocol</code>、<code>task</code>、所选语言的 <code>instructions</code>、公开 <code>parameters</code>、<code>stage</code>、已受理 <code>events</code>、<code>status</code>、<code>budget</code>，以及适配器模式下的 <code>previous</code>）。</li>
+<li>隐藏真值（例如 <code>balance</code> 中的 <code>offset</code> 或 <code>identity.profile</code> 中的宿主侧校准来源信息）保留在宿主状态与 <code>record.json</code> 中。</li>
+<li>被拒绝的动作不会泄露任何观测，<code>submit</code> 只封存答案，不会向智能体公开评分结果。</li>
+</ul>
+<p>由于 <code>record.json</code> 包含随机种子、任务源码与评分代码，请将运行目录保存在宿主机一侧，不要暴露给智能体。</p>
+<h2 id="_5">可信本地任务<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<p>未修改 <code>task.py</code> 的内置模板无需额外信任参数，因为 Eval 会逐字节比对已安装的内置模板。</p>
+<p>要在本地自定义任务，请先从模板初始化新的任务目录。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>labdojo<span class="w"> </span><span class="nb">eval</span><span class="w"> </span>init<span class="w"> </span>my-scale<span class="w"> </span>--example<span class="w"> </span>balance
+</code></pre></div>
+<p>随后在 <code>my-scale/</code> 中完成本地修改（例如调整 <code>task.py</code> 的评分逻辑，并同步更新 <code>task.toml</code>、<code>instruction.md</code> 和 <code>instruction.zh.md</code>）。执行前先审查 <code>my-scale/task.py</code>，再向 <code>check</code>、<code>open</code>、<code>run</code>、<code>verify</code>、<code>metrics</code> 或 <code>export-harbor</code> 显式传入 <code>--trust-task my-scale</code>。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>labdojo<span class="w"> </span><span class="nb">eval</span><span class="w"> </span>check<span class="w"> </span>my-scale<span class="w"> </span>--trust-task<span class="w"> </span>my-scale
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>labdojo<span class="w"> </span><span class="nb">eval</span><span class="w"> </span>run<span class="w"> </span>my-scale<span class="w"> </span>--trust-task<span class="w"> </span>my-scale<span class="w"> </span>--out<span class="w"> </span>custom-11<span class="w"> </span>--seed<span class="w"> </span><span class="m">11</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>labdojo<span class="w"> </span><span class="nb">eval</span><span class="w"> </span>verify<span class="w"> </span>custom-11<span class="w"> </span>--trust-task<span class="w"> </span>my-scale
+</code></pre></div>
+<p><code>--trust-task DIR</code> 会以当前本地用户权限执行 <code>task.py</code>，并要求四文件快照（<code>task.toml</code>、<code>instruction.md</code>、可选的 <code>instruction.zh.md</code>、<code>task.py</code>）与封存记录完全一致。目录中的其他相邻文件不会进入快照。切勿信任未经审查的陌生来源归档，并保留修改后的原文件，以便后续 <code>verify</code> 复验比对。</p>
+<h2 id="_6">回放边界与真机验证区分<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
+<p><code>labdojo eval verify</code> 会使用冻结的任务文件、随机种子、可选的封存校准配置和记录的 <code>at_ms</code> 时间戳重放日志，核对整份记录的 <code>sha256</code>、<code>runtime</code> 指纹、每条回执、<code>state_sha256</code>、资源消耗汇总和重新计算的 <code>report</code>。</p>
+<p>请明确区分 <strong>Eval 回放</strong> 与 <strong>真机验证</strong>。</p>
+<ul>
+<li><strong>Eval 回放</strong> 只验证仿真器内部在给定冻结任务、运行时和已记录输入下的确定性一致性。记录内嵌的 <code>sha256</code> 本身不能证明来源可信（请另行保存摘要并用 <code>--expected SHA256</code> 校验），回放也不会重新启动 <code>--agent-command</code> 进程，无法验证外部模型如何产生决策。</li>
+<li><strong>真机验证</strong> 衡量的是仿真行为与真实实验室仪器之间的一致性。通过 <code>eval verify</code>、通过校准配置的文件或设备检查，或回放合成校准配置，都不能证明真机精度，真实仪器一致性仍需要独立实测。</li>
+</ul>
+<details>
+<summary>更多回放约束（运行时、墙钟耗时、未封存运行与作者代码）</summary>
+<ul>
+<li>复验必须使用同一版本的 LabDojo 运行时，自定义任务还必须通过 <code>--trust-task DIR</code> 指向完全一致的本地原文件。</li>
+<li>回放按记录的 <code>at_ms</code> 核对 <code>wall_s</code> 上限，而本地与 Docker 等不同环境的实际墙钟耗时可能存在差异。</li>
+<li>若评测在交卷前中止且仍处于开启状态，可用 <code>labdojo eval verify DIR --finish</code> 显式封存（记为 <code>no_submission</code> 且得分为 <code>0</code>）。</li>
+<li>自定义的 <code>start</code>、<code>step</code> 和 <code>grade</code> 函数必须保持确定性，只使用有限 JSON 数据和字符串键，所有随机性仅由 <code>seed</code> 派生，避免依赖系统时间、全局随机数或外部文件写入。</li>
+</ul>
+</details>
+<h2 id="harbor">Harbor 隔离与读板校准<a class="headerlink" href="#harbor" title="Permanent link">&para;</a></h2>
+<h3 id="harbor_1">Harbor 隔离<a class="headerlink" href="#harbor_1" title="Permanent link">&para;</a></h3>
+<p>需要把智能体与宿主机文件系统及评分代码隔离开时，可使用 <code>labdojo eval export-harbor</code> 配合 Harbor 和 Docker。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>labdojo<span class="w"> </span><span class="nb">eval</span><span class="w"> </span>export-harbor<span class="w"> </span>scale<span class="w"> </span>--out<span class="w"> </span>scale-harbor<span class="w"> </span>--seed<span class="w"> </span><span class="m">11</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>harbor<span class="w"> </span>run<span class="w"> </span>-p<span class="w"> </span>./scale-harbor<span class="w"> </span>-a<span class="w"> </span>oracle<span class="w"> </span>-e<span class="w"> </span>docker<span class="w"> </span>--jobs-dir<span class="w"> </span>./jobs<span class="w"> </span>--job-name<span class="w"> </span>scale-test
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>labdojo<span class="w"> </span><span class="nb">eval</span><span class="w"> </span>verify<span class="w"> </span>./jobs/scale-test/*/verifier
+</code></pre></div>
+<p>导出目录将无网络的仿真服务容器（<code>lab</code>）与普通权限的 <code>main</code> 容器分离，智能体在 <code>main</code> 中直接运行 <code>labdojo eval task</code>、<code>act</code>、<code>stage</code>、<code>resume</code>、<code>budget</code> 和 <code>submit</code>（无需 <code>--run</code>）。验证脚本会触发复验并写入 <code>record.json</code> 和 <code>reward.json</code>。导出目录包含验证凭证、评分代码和可选的 <code>oracle</code> 参考解（目录内的 <code>.gitignore</code> 默认忽略全部内容），请始终留在宿主机上，不要发给智能体。运行真实智能体时在导出阶段传入 <code>--model</code>。由于宿主机无法计量 Harbor 内部发起的模型请求，导出不接受 <code>model_calls</code>。</p>
+<h3 id="_7">读板校准<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
+<p>运行校准后的 <code>reader</code> 示例前，请先在新目录中生成读板耗时配置（使用 <code>eval-reader-demo</code>，避免与<a href="../calibrate/">读板校准</a>页已创建的 <code>reader-demo</code> 目录重名）。如果你已在<a href="../calibrate/">读板校准</a>页生成过兼容的 <code>profile.json</code>，也可直接将该文件路径传给 <code>--profile</code>。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>labdojo<span class="w"> </span>calibrate<span class="w"> </span>demo<span class="w"> </span>--out<span class="w"> </span>eval-reader-demo
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>labdojo<span class="w"> </span><span class="nb">eval</span><span class="w"> </span>init<span class="w"> </span>reader-task<span class="w"> </span>--example<span class="w"> </span>reader
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>labdojo<span class="w"> </span><span class="nb">eval</span><span class="w"> </span>run<span class="w"> </span>reader-task<span class="w"> </span>--seed<span class="w"> </span><span class="m">11</span><span class="w"> </span>--profile<span class="w"> </span>eval-reader-demo/profile.json<span class="w"> </span>--out<span class="w"> </span>calibrated
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>labdojo<span class="w"> </span><span class="nb">eval</span><span class="w"> </span>verify<span class="w"> </span>calibrated
+</code></pre></div>
+<p>对于 <code>reader</code> 模板或实现了 <code>start_with_profile</code> 的自定义任务，<code>check</code>、<code>open</code>、<code>run</code> 和 <code>export-harbor</code> 均接受 <code>--profile FILE</code>（<code>labdojo.reader-profile.v1</code>）。应用前，Sim 会核对工作站布局、读板仪 ID、固定耗时吸光度模式与原始读板耗时，Eval 则将配置及其 <code>profile_sha256</code> 封存在 <code>identity.profile</code> 中，复验不再依赖原文件。配置检查与 Eval 回放只验证仿真一致性，不能替代真机验证。如何拟合本地计时日志并查看留出误差，见<a href="../calibrate/">读板校准</a>。</p>
+<h2 id="_8">相关指南<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../calibrate/">读板校准</a>介绍如何拟合与校验读板耗时配置，再通过 <code>--profile</code> 接入 Eval。</li>
+<li><a href="../train/">智能体训练</a>（开发中）面向基于 LabDojo 的智能体训练流程。</li>
+<li><a href="../../getting-started/installation/">安装与环境配置</a>说明公开预览版的本地环境配置。</li>
+<li><a href="../../concepts/visibility-and-replay/">可见性契约与严格回放</a>介绍仿真器的可见性契约与严格回放机制。</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.sections", "navigation.indexes", "navigation.top", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../assets/brand.js" type="module"></script>
+      
+        <script src="../../../assets/javascripts/wiki_lightbox.js"></script>
+      
+    
+  </body>
+</html>

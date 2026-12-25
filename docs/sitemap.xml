@@ -1,1253 +1,1283 @@
 <?xml version='1.0' encoding='utf-8'?>
 <urlset xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://labdojo.github.io/docs/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/" />
+    <loc>https://labdojo.ziran.science/docs/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/concepts/architecture/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/concepts/architecture/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/concepts/architecture/" />
+    <loc>https://labdojo.ziran.science/docs/concepts/architecture/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/concepts/architecture/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/concepts/architecture/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/concepts/official-ops-model/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/concepts/official-ops-model/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/concepts/official-ops-model/" />
+    <loc>https://labdojo.ziran.science/docs/concepts/official-ops-model/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/concepts/official-ops-model/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/concepts/official-ops-model/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/concepts/samples-and-clock/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/concepts/samples-and-clock/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/concepts/samples-and-clock/" />
+    <loc>https://labdojo.ziran.science/docs/concepts/samples-and-clock/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/concepts/samples-and-clock/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/concepts/samples-and-clock/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/concepts/visibility-and-replay/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/concepts/visibility-and-replay/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/concepts/visibility-and-replay/" />
+    <loc>https://labdojo.ziran.science/docs/concepts/visibility-and-replay/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/concepts/visibility-and-replay/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/concepts/visibility-and-replay/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/developer-guides/add-an-instrument/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/developer-guides/add-an-instrument/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/developer-guides/add-an-instrument/" />
+    <loc>https://labdojo.ziran.science/docs/developer-guides/add-an-instrument/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/developer-guides/add-an-instrument/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/developer-guides/add-an-instrument/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/developer-guides/add-cli-and-mcp-adapter/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/developer-guides/add-cli-and-mcp-adapter/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/developer-guides/add-cli-and-mcp-adapter/" />
+    <loc>https://labdojo.ziran.science/docs/developer-guides/add-cli-and-mcp-adapter/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/developer-guides/add-cli-and-mcp-adapter/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/developer-guides/add-cli-and-mcp-adapter/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/developer-guides/authoring-scenarios/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/developer-guides/authoring-scenarios/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/developer-guides/authoring-scenarios/" />
+    <loc>https://labdojo.ziran.science/docs/developer-guides/authoring-scenarios/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/developer-guides/authoring-scenarios/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/developer-guides/authoring-scenarios/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/developer-guides/custom-3d-assets/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/developer-guides/custom-3d-assets/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/developer-guides/custom-3d-assets/" />
+    <loc>https://labdojo.ziran.science/docs/developer-guides/custom-3d-assets/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/developer-guides/custom-3d-assets/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/developer-guides/custom-3d-assets/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/developer-guides/multi-instrument-workflows/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/developer-guides/multi-instrument-workflows/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/developer-guides/multi-instrument-workflows/" />
+    <loc>https://labdojo.ziran.science/docs/developer-guides/multi-instrument-workflows/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/developer-guides/multi-instrument-workflows/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/developer-guides/multi-instrument-workflows/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/getting-started/first-agent-run/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/getting-started/first-agent-run/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/getting-started/first-agent-run/" />
+    <loc>https://labdojo.ziran.science/docs/getting-started/first-agent-run/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/getting-started/first-agent-run/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/getting-started/first-agent-run/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/getting-started/installation/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/getting-started/installation/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/getting-started/installation/" />
+    <loc>https://labdojo.ziran.science/docs/getting-started/installation/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/getting-started/installation/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/getting-started/installation/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/getting-started/quickstart/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/getting-started/quickstart/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/getting-started/quickstart/" />
+    <loc>https://labdojo.ziran.science/docs/getting-started/quickstart/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/getting-started/quickstart/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/getting-started/quickstart/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/" />
+    <loc>https://labdojo.ziran.science/docs/guides/calibrate/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/guides/calibrate/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/guides/calibrate/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/analytical-and-protein/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/analytical-and-protein/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/analytical-and-protein/" />
+    <loc>https://labdojo.ziran.science/docs/guides/evaluate/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/guides/evaluate/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/guides/evaluate/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/absorbance_reader/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/absorbance_reader/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/absorbance_reader/" />
+    <loc>https://labdojo.ziran.science/docs/guides/train/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/guides/train/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/guides/train/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/acoustic_dispenser/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/acoustic_dispenser/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/acoustic_dispenser/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/agilent_1260sfc/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/agilent_1260sfc/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/agilent_1260sfc/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/analytical-and-protein/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/analytical-and-protein/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/analytical-and-protein/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/agilent_1290infinity/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/agilent_1290infinity/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/agilent_1290infinity/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/absorbance_reader/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/absorbance_reader/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/absorbance_reader/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/agilent_5400/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/agilent_5400/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/agilent_5400/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/acoustic_dispenser/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/acoustic_dispenser/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/acoustic_dispenser/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/agilent_gc8890b/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/agilent_gc8890b/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/agilent_gc8890b/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/agilent_1260sfc/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/agilent_1260sfc/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/agilent_1260sfc/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/agilent_hplc1260/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/agilent_hplc1260/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/agilent_hplc1260/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/agilent_1290infinity/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/agilent_1290infinity/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/agilent_1290infinity/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/agilent_hs8697/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/agilent_hs8697/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/agilent_hs8697/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/agilent_5400/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/agilent_5400/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/agilent_5400/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/agilent_vspin_centrifuge/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/agilent_vspin_centrifuge/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/agilent_vspin_centrifuge/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/agilent_gc8890b/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/agilent_gc8890b/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/agilent_gc8890b/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/antonpaar_monowave400/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/antonpaar_monowave400/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/antonpaar_monowave400/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/agilent_hplc1260/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/agilent_hplc1260/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/agilent_hplc1260/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/arx_x5/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/arx_x5/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/arx_x5/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/agilent_hs8697/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/agilent_hs8697/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/agilent_hs8697/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/bd_facsariaiii/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/bd_facsariaiii/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/bd_facsariaiii/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/agilent_vspin_centrifuge/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/agilent_vspin_centrifuge/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/agilent_vspin_centrifuge/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/beckman_biomek_i5_i7/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/beckman_biomek_i5_i7/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/beckman_biomek_i5_i7/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/antonpaar_monowave400/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/antonpaar_monowave400/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/antonpaar_monowave400/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/binder_kbf/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/binder_kbf/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/binder_kbf/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/arx_x5/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/arx_x5/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/arx_x5/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/bionex_hig_centrifuge/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/bionex_hig_centrifuge/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/bionex_hig_centrifuge/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/bd_facsariaiii/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/bd_facsariaiii/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/bd_facsariaiii/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/biotage_extrahera/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/biotage_extrahera/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/biotage_extrahera/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/beckman_biomek_i5_i7/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/beckman_biomek_i5_i7/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/beckman_biomek_i5_i7/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/biotage_selekt/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/biotage_selekt/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/biotage_selekt/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/binder_kbf/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/binder_kbf/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/binder_kbf/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/buchi_lyo/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/buchi_lyo/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/buchi_lyo/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/bionex_hig_centrifuge/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/bionex_hig_centrifuge/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/bionex_hig_centrifuge/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/carterra_lsa_lsaxt/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/carterra_lsa_lsaxt/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/carterra_lsa_lsaxt/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/biotage_extrahera/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/biotage_extrahera/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/biotage_extrahera/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/cedex_hires/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/cedex_hires/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/cedex_hires/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/biotage_selekt/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/biotage_selekt/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/biotage_selekt/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/cell_imager/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/cell_imager/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/cell_imager/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/buchi_lyo/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/buchi_lyo/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/buchi_lyo/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/cem_libertyblue/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/cem_libertyblue/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/cem_libertyblue/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/carterra_lsa_lsaxt/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/carterra_lsa_lsaxt/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/carterra_lsa_lsaxt/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/centrifuge/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/centrifuge/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/centrifuge/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/cedex_hires/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/cedex_hires/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/cedex_hires/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/cytiva_biacoret200/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/cytiva_biacoret200/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/cytiva_biacoret200/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/cell_imager/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/cell_imager/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/cell_imager/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/cytiva_oligosynt/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/cytiva_oligosynt/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/cytiva_oligosynt/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/cem_libertyblue/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/cem_libertyblue/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/cem_libertyblue/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/elementar_varioel/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/elementar_varioel/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/elementar_varioel/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/centrifuge/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/centrifuge/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/centrifuge/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/gridion_mk1/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/gridion_mk1/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/gridion_mk1/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/cytiva_biacoret200/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/cytiva_biacoret200/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/cytiva_biacoret200/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/hamilton_microlab_star/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/hamilton_microlab_star/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/hamilton_microlab_star/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/cytiva_oligosynt/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/cytiva_oligosynt/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/cytiva_oligosynt/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/hte_96well_reactor/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/hte_96well_reactor/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/hte_96well_reactor/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/elementar_varioel/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/elementar_varioel/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/elementar_varioel/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/ignite/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/ignite/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/ignite/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/gridion_mk1/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/gridion_mk1/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/gridion_mk1/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/incubated_shaker/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/incubated_shaker/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/incubated_shaker/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/hamilton_microlab_star/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/hamilton_microlab_star/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/hamilton_microlab_star/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/inheco_scila_odtc_thermoshake/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/inheco_scila_odtc_thermoshake/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/inheco_scila_odtc_thermoshake/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/hte_96well_reactor/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/hte_96well_reactor/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/hte_96well_reactor/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/integra_viaflo_96/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/integra_viaflo_96/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/integra_viaflo_96/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/ignite/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/ignite/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/ignite/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/kingfisher_flex/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/kingfisher_flex/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/kingfisher_flex/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/incubated_shaker/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/incubated_shaker/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/incubated_shaker/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/liconic_stx44_dc2sa/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/liconic_stx44_dc2sa/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/liconic_stx44_dc2sa/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/inheco_scila_odtc_thermoshake/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/inheco_scila_odtc_thermoshake/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/inheco_scila_odtc_thermoshake/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/liconic_stx44_dfsa/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/liconic_stx44_dfsa/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/liconic_stx44_dfsa/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/integra_viaflo_96/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/integra_viaflo_96/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/integra_viaflo_96/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/liquid_handler/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/liquid_handler/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/liquid_handler/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/kingfisher_flex/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/kingfisher_flex/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/kingfisher_flex/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/liquid_handler_8ch/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/liquid_handler_8ch/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/liquid_handler_8ch/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/liconic_stx44_dc2sa/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/liconic_stx44_dc2sa/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/liconic_stx44_dc2sa/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/liquid_handler_96/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/liquid_handler_96/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/liquid_handler_96/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/liconic_stx44_dfsa/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/liconic_stx44_dfsa/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/liconic_stx44_dfsa/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/maglev_line/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/maglev_line/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/maglev_line/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/liquid_handler/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/liquid_handler/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/liquid_handler/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/malvern_peaqdsc_automated/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/malvern_peaqdsc_automated/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/malvern_peaqdsc_automated/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/liquid_handler_8ch/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/liquid_handler_8ch/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/liquid_handler_8ch/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/malvern_peaqitc_automated/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/malvern_peaqitc_automated/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/malvern_peaqitc_automated/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/liquid_handler_96/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/liquid_handler_96/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/liquid_handler_96/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/mermade_192e/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/mermade_192e/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/mermade_192e/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/maglev_line/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/maglev_line/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/maglev_line/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/metrohm_899/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/metrohm_899/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/metrohm_899/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/malvern_peaqdsc_automated/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/malvern_peaqdsc_automated/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/malvern_peaqdsc_automated/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/metrohm_omnis/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/metrohm_omnis/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/metrohm_omnis/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/malvern_peaqitc_automated/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/malvern_peaqitc_automated/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/malvern_peaqitc_automated/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/microvolume_uv/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/microvolume_uv/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/microvolume_uv/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/mermade_192e/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/mermade_192e/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/mermade_192e/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/mt_mp70/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/mt_mp70/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/mt_mp70/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/metrohm_899/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/metrohm_899/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/metrohm_899/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/nephelostar_plus/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/nephelostar_plus/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/nephelostar_plus/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/metrohm_omnis/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/metrohm_omnis/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/metrohm_omnis/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/pf400_ext_z1160/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/pf400_ext_z1160/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/pf400_ext_z1160/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/microvolume_uv/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/microvolume_uv/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/microvolume_uv/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/pf400_z1160/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/pf400_z1160/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/pf400_z1160/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/mt_mp70/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/mt_mp70/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/mt_mp70/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/pf400_z750/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/pf400_z750/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/pf400_z750/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/nephelostar_plus/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/nephelostar_plus/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/nephelostar_plus/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/planar_motor_platform/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/planar_motor_platform/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/planar_motor_platform/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/pf400_ext_z1160/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/pf400_ext_z1160/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/pf400_ext_z1160/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/plate_hotel/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/plate_hotel/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/plate_hotel/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/pf400_z1160/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/pf400_z1160/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/pf400_z1160/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/plate_incubator/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/plate_incubator/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/plate_incubator/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/pf400_z750/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/pf400_z750/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/pf400_z750/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/plate_mover/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/plate_mover/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/plate_mover/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/planar_motor_platform/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/planar_motor_platform/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/planar_motor_platform/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/plate_peeler/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/plate_peeler/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/plate_peeler/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/plate_hotel/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/plate_hotel/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/plate_hotel/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/plate_sealer/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/plate_sealer/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/plate_sealer/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/plate_incubator/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/plate_incubator/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/plate_incubator/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/plate_shaker/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/plate_shaker/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/plate_shaker/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/plate_mover/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/plate_mover/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/plate_mover/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/plate_washer/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/plate_washer/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/plate_washer/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/plate_peeler/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/plate_peeler/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/plate_peeler/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/powder_dosing_station/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/powder_dosing_station/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/powder_dosing_station/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/plate_sealer/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/plate_sealer/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/plate_sealer/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/protein_bli/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/protein_bli/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/protein_bli/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/plate_shaker/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/plate_shaker/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/plate_shaker/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/protein_nanodsf/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/protein_nanodsf/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/protein_nanodsf/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/plate_washer/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/plate_washer/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/plate_washer/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/protein_sec/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/protein_sec/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/protein_sec/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/powder_dosing_station/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/powder_dosing_station/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/powder_dosing_station/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/proteinsimple_maurice/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/proteinsimple_maurice/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/proteinsimple_maurice/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/protein_bli/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/protein_bli/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/protein_bli/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/qpcr_cycler/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/qpcr_cycler/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/qpcr_cycler/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/protein_nanodsf/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/protein_nanodsf/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/protein_nanodsf/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/qubit_flex/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/qubit_flex/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/qubit_flex/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/protein_sec/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/protein_sec/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/protein_sec/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/radleys_mya4/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/radleys_mya4/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/radleys_mya4/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/proteinsimple_maurice/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/proteinsimple_maurice/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/proteinsimple_maurice/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/rail_arm/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/rail_arm/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/rail_arm/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/qpcr_cycler/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/qpcr_cycler/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/qpcr_cycler/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/reagent_dispenser/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/reagent_dispenser/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/reagent_dispenser/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/qubit_flex/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/qubit_flex/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/qubit_flex/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/revvity_labchip_gxii_touch/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/revvity_labchip_gxii_touch/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/revvity_labchip_gxii_touch/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/radleys_mya4/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/radleys_mya4/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/radleys_mya4/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/rgb_imager/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/rgb_imager/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/rgb_imager/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/rail_arm/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/rail_arm/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/rail_arm/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/rigaku_xrd/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/rigaku_xrd/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/rigaku_xrd/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/reagent_dispenser/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/reagent_dispenser/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/reagent_dispenser/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/sciex_pa800/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/sciex_pa800/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/sciex_pa800/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/revvity_labchip_gxii_touch/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/revvity_labchip_gxii_touch/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/revvity_labchip_gxii_touch/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/seqstudio/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/seqstudio/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/seqstudio/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/rgb_imager/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/rgb_imager/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/rgb_imager/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/shimadzu_icpms2030/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/shimadzu_icpms2030/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/shimadzu_icpms2030/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/rigaku_xrd/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/rigaku_xrd/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/rigaku_xrd/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/shimadzu_tocl/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/shimadzu_tocl/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/shimadzu_tocl/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/sciex_pa800/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/sciex_pa800/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/sciex_pa800/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/sms_dvs/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/sms_dvs/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/sms_dvs/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/seqstudio/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/seqstudio/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/seqstudio/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/spt_dragonfly_discovery/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/spt_dragonfly_discovery/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/spt_dragonfly_discovery/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/shimadzu_icpms2030/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/shimadzu_icpms2030/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/shimadzu_icpms2030/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/spt_mosquito_hv/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/spt_mosquito_hv/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/spt_mosquito_hv/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/shimadzu_tocl/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/shimadzu_tocl/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/shimadzu_tocl/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/syrris_asiadiscovery/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/syrris_asiadiscovery/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/syrris_asiadiscovery/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/sms_dvs/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/sms_dvs/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/sms_dvs/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/ta_dsc2500/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/ta_dsc2500/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/ta_dsc2500/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/spt_dragonfly_discovery/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/spt_dragonfly_discovery/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/spt_dragonfly_discovery/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/ta_tga5500/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/ta_tga5500/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/ta_tga5500/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/spt_mosquito_hv/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/spt_mosquito_hv/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/spt_mosquito_hv/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/tecan_fluent_evo/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/tecan_fluent_evo/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/tecan_fluent_evo/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/syrris_asiadiscovery/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/syrris_asiadiscovery/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/syrris_asiadiscovery/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/telesis_bioxp_9600/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/telesis_bioxp_9600/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/telesis_bioxp_9600/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/ta_dsc2500/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/ta_dsc2500/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/ta_dsc2500/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/thermo_cytomat_incubator/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/thermo_cytomat_incubator/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/thermo_cytomat_incubator/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/ta_tga5500/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/ta_tga5500/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/ta_tga5500/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/thermo_dionexintegrion/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/thermo_dionexintegrion/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/thermo_dionexintegrion/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/tecan_fluent_evo/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/tecan_fluent_evo/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/tecan_fluent_evo/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/thermo_orbitrapexploris/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/thermo_orbitrapexploris/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/thermo_orbitrapexploris/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/telesis_bioxp_9600/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/telesis_bioxp_9600/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/telesis_bioxp_9600/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/tube_decapper/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/tube_decapper/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/tube_decapper/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/thermo_cytomat_incubator/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/thermo_cytomat_incubator/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/thermo_cytomat_incubator/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/ufactory_xarm6/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/ufactory_xarm6/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/ufactory_xarm6/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/thermo_dionexintegrion/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/thermo_dionexintegrion/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/thermo_dionexintegrion/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/unchained_aunty/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/unchained_aunty/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/unchained_aunty/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/thermo_orbitrapexploris/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/thermo_orbitrapexploris/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/thermo_orbitrapexploris/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/unchained_big_tuna/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/unchained_big_tuna/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/unchained_big_tuna/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/tube_decapper/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/tube_decapper/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/tube_decapper/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/unchained_lunatic/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/unchained_lunatic/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/unchained_lunatic/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/ufactory_xarm6/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/ufactory_xarm6/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/ufactory_xarm6/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/unchained_stunner/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/unchained_stunner/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/unchained_stunner/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/unchained_aunty/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/unchained_aunty/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/unchained_aunty/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/unchained_sunscreen/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/unchained_sunscreen/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/unchained_sunscreen/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/unchained_big_tuna/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/unchained_big_tuna/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/unchained_big_tuna/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/unchained_uncle/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/unchained_uncle/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/unchained_uncle/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/unchained_lunatic/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/unchained_lunatic/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/unchained_lunatic/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/vacuum_concentrator/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/vacuum_concentrator/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/vacuum_concentrator/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/unchained_stunner/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/unchained_stunner/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/unchained_stunner/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/waters_halo_aura_plus/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/waters_halo_aura_plus/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/waters_halo_aura_plus/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/unchained_sunscreen/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/unchained_sunscreen/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/unchained_sunscreen/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/devices/wyatt_dynapro_pr3/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/wyatt_dynapro_pr3/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/wyatt_dynapro_pr3/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/unchained_uncle/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/unchained_uncle/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/unchained_uncle/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/liquid-and-plate/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/liquid-and-plate/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/liquid-and-plate/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/vacuum_concentrator/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/vacuum_concentrator/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/vacuum_concentrator/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/nucleic-acid-and-cell/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/nucleic-acid-and-cell/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/nucleic-acid-and-cell/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/waters_halo_aura_plus/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/waters_halo_aura_plus/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/waters_halo_aura_plus/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/instruments/transport-and-arms/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/transport-and-arms/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/transport-and-arms/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/devices/wyatt_dynapro_pr3/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/wyatt_dynapro_pr3/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/wyatt_dynapro_pr3/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/interfaces/action-log-and-errors/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/interfaces/action-log-and-errors/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/interfaces/action-log-and-errors/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/liquid-and-plate/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/liquid-and-plate/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/liquid-and-plate/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/interfaces/cli-reference/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/interfaces/cli-reference/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/interfaces/cli-reference/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/nucleic-acid-and-cell/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/nucleic-acid-and-cell/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/nucleic-acid-and-cell/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/interfaces/transport-and-workcell/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/interfaces/transport-and-workcell/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/interfaces/transport-and-workcell/" />
+    <loc>https://labdojo.ziran.science/docs/instruments/transport-and-arms/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/transport-and-arms/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/transport-and-arms/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/panel-and-replay/panel-http-api/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/panel-and-replay/panel-http-api/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/panel-and-replay/panel-http-api/" />
+    <loc>https://labdojo.ziran.science/docs/interfaces/action-log-and-errors/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/interfaces/action-log-and-errors/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/interfaces/action-log-and-errors/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/panel-and-replay/replay-studio/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/panel-and-replay/replay-studio/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/panel-and-replay/replay-studio/" />
+    <loc>https://labdojo.ziran.science/docs/interfaces/cli-reference/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/interfaces/cli-reference/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/interfaces/cli-reference/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/panel-and-replay/web-panel-guide/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/panel-and-replay/web-panel-guide/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/panel-and-replay/web-panel-guide/" />
+    <loc>https://labdojo.ziran.science/docs/interfaces/transport-and-workcell/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/interfaces/transport-and-workcell/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/interfaces/transport-and-workcell/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/quality-and-contributing/faq-and-troubleshooting/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/quality-and-contributing/faq-and-troubleshooting/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/quality-and-contributing/faq-and-troubleshooting/" />
+    <loc>https://labdojo.ziran.science/docs/panel-and-replay/panel-http-api/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/panel-and-replay/panel-http-api/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/panel-and-replay/panel-http-api/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/quality-and-contributing/testing-and-gates/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/quality-and-contributing/testing-and-gates/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/quality-and-contributing/testing-and-gates/" />
+    <loc>https://labdojo.ziran.science/docs/panel-and-replay/replay-studio/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/panel-and-replay/replay-studio/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/panel-and-replay/replay-studio/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/quality-and-contributing/versioning-and-compat/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/quality-and-contributing/versioning-and-compat/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/quality-and-contributing/versioning-and-compat/" />
+    <loc>https://labdojo.ziran.science/docs/panel-and-replay/web-panel-guide/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/panel-and-replay/web-panel-guide/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/panel-and-replay/web-panel-guide/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/" />
+    <loc>https://labdojo.ziran.science/docs/quality-and-contributing/faq-and-troubleshooting/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/quality-and-contributing/faq-and-troubleshooting/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/quality-and-contributing/faq-and-troubleshooting/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/concepts/architecture/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/concepts/architecture/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/concepts/architecture/" />
+    <loc>https://labdojo.ziran.science/docs/quality-and-contributing/testing-and-gates/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/quality-and-contributing/testing-and-gates/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/quality-and-contributing/testing-and-gates/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/concepts/official-ops-model/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/concepts/official-ops-model/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/concepts/official-ops-model/" />
+    <loc>https://labdojo.ziran.science/docs/quality-and-contributing/versioning-and-compat/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/quality-and-contributing/versioning-and-compat/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/quality-and-contributing/versioning-and-compat/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/concepts/samples-and-clock/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/concepts/samples-and-clock/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/concepts/samples-and-clock/" />
+    <loc>https://labdojo.ziran.science/docs/zh/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/concepts/visibility-and-replay/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/concepts/visibility-and-replay/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/concepts/visibility-and-replay/" />
+    <loc>https://labdojo.ziran.science/docs/zh/concepts/architecture/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/concepts/architecture/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/concepts/architecture/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/developer-guides/add-an-instrument/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/developer-guides/add-an-instrument/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/developer-guides/add-an-instrument/" />
+    <loc>https://labdojo.ziran.science/docs/zh/concepts/official-ops-model/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/concepts/official-ops-model/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/concepts/official-ops-model/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/developer-guides/add-cli-and-mcp-adapter/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/developer-guides/add-cli-and-mcp-adapter/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/developer-guides/add-cli-and-mcp-adapter/" />
+    <loc>https://labdojo.ziran.science/docs/zh/concepts/samples-and-clock/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/concepts/samples-and-clock/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/concepts/samples-and-clock/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/developer-guides/authoring-scenarios/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/developer-guides/authoring-scenarios/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/developer-guides/authoring-scenarios/" />
+    <loc>https://labdojo.ziran.science/docs/zh/concepts/visibility-and-replay/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/concepts/visibility-and-replay/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/concepts/visibility-and-replay/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/developer-guides/custom-3d-assets/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/developer-guides/custom-3d-assets/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/developer-guides/custom-3d-assets/" />
+    <loc>https://labdojo.ziran.science/docs/zh/developer-guides/add-an-instrument/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/developer-guides/add-an-instrument/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/developer-guides/add-an-instrument/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/developer-guides/multi-instrument-workflows/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/developer-guides/multi-instrument-workflows/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/developer-guides/multi-instrument-workflows/" />
+    <loc>https://labdojo.ziran.science/docs/zh/developer-guides/add-cli-and-mcp-adapter/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/developer-guides/add-cli-and-mcp-adapter/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/developer-guides/add-cli-and-mcp-adapter/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/getting-started/first-agent-run/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/getting-started/first-agent-run/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/getting-started/first-agent-run/" />
+    <loc>https://labdojo.ziran.science/docs/zh/developer-guides/authoring-scenarios/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/developer-guides/authoring-scenarios/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/developer-guides/authoring-scenarios/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/getting-started/installation/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/getting-started/installation/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/getting-started/installation/" />
+    <loc>https://labdojo.ziran.science/docs/zh/developer-guides/custom-3d-assets/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/developer-guides/custom-3d-assets/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/developer-guides/custom-3d-assets/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/getting-started/quickstart/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/getting-started/quickstart/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/getting-started/quickstart/" />
+    <loc>https://labdojo.ziran.science/docs/zh/developer-guides/multi-instrument-workflows/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/developer-guides/multi-instrument-workflows/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/developer-guides/multi-instrument-workflows/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/" />
+    <loc>https://labdojo.ziran.science/docs/zh/getting-started/first-agent-run/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/getting-started/first-agent-run/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/getting-started/first-agent-run/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/analytical-and-protein/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/analytical-and-protein/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/analytical-and-protein/" />
+    <loc>https://labdojo.ziran.science/docs/zh/getting-started/installation/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/getting-started/installation/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/getting-started/installation/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/absorbance_reader/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/absorbance_reader/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/absorbance_reader/" />
+    <loc>https://labdojo.ziran.science/docs/zh/getting-started/quickstart/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/getting-started/quickstart/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/getting-started/quickstart/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/acoustic_dispenser/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/acoustic_dispenser/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/acoustic_dispenser/" />
+    <loc>https://labdojo.ziran.science/docs/zh/guides/calibrate/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/guides/calibrate/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/guides/calibrate/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/agilent_1260sfc/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/agilent_1260sfc/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/agilent_1260sfc/" />
+    <loc>https://labdojo.ziran.science/docs/zh/guides/evaluate/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/guides/evaluate/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/guides/evaluate/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/agilent_1290infinity/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/agilent_1290infinity/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/agilent_1290infinity/" />
+    <loc>https://labdojo.ziran.science/docs/zh/guides/train/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/guides/train/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/guides/train/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/agilent_5400/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/agilent_5400/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/agilent_5400/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/agilent_gc8890b/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/agilent_gc8890b/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/agilent_gc8890b/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/analytical-and-protein/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/analytical-and-protein/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/analytical-and-protein/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/agilent_hplc1260/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/agilent_hplc1260/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/agilent_hplc1260/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/absorbance_reader/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/absorbance_reader/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/absorbance_reader/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/agilent_hs8697/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/agilent_hs8697/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/agilent_hs8697/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/acoustic_dispenser/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/acoustic_dispenser/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/acoustic_dispenser/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/agilent_vspin_centrifuge/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/agilent_vspin_centrifuge/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/agilent_vspin_centrifuge/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/agilent_1260sfc/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/agilent_1260sfc/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/agilent_1260sfc/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/antonpaar_monowave400/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/antonpaar_monowave400/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/antonpaar_monowave400/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/agilent_1290infinity/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/agilent_1290infinity/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/agilent_1290infinity/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/arx_x5/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/arx_x5/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/arx_x5/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/agilent_5400/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/agilent_5400/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/agilent_5400/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/bd_facsariaiii/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/bd_facsariaiii/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/bd_facsariaiii/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/agilent_gc8890b/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/agilent_gc8890b/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/agilent_gc8890b/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/beckman_biomek_i5_i7/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/beckman_biomek_i5_i7/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/beckman_biomek_i5_i7/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/agilent_hplc1260/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/agilent_hplc1260/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/agilent_hplc1260/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/binder_kbf/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/binder_kbf/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/binder_kbf/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/agilent_hs8697/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/agilent_hs8697/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/agilent_hs8697/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/bionex_hig_centrifuge/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/bionex_hig_centrifuge/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/bionex_hig_centrifuge/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/agilent_vspin_centrifuge/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/agilent_vspin_centrifuge/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/agilent_vspin_centrifuge/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/biotage_extrahera/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/biotage_extrahera/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/biotage_extrahera/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/antonpaar_monowave400/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/antonpaar_monowave400/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/antonpaar_monowave400/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/biotage_selekt/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/biotage_selekt/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/biotage_selekt/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/arx_x5/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/arx_x5/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/arx_x5/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/buchi_lyo/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/buchi_lyo/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/buchi_lyo/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/bd_facsariaiii/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/bd_facsariaiii/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/bd_facsariaiii/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/carterra_lsa_lsaxt/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/carterra_lsa_lsaxt/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/carterra_lsa_lsaxt/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/beckman_biomek_i5_i7/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/beckman_biomek_i5_i7/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/beckman_biomek_i5_i7/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/cedex_hires/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/cedex_hires/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/cedex_hires/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/binder_kbf/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/binder_kbf/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/binder_kbf/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/cell_imager/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/cell_imager/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/cell_imager/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/bionex_hig_centrifuge/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/bionex_hig_centrifuge/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/bionex_hig_centrifuge/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/cem_libertyblue/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/cem_libertyblue/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/cem_libertyblue/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/biotage_extrahera/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/biotage_extrahera/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/biotage_extrahera/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/centrifuge/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/centrifuge/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/centrifuge/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/biotage_selekt/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/biotage_selekt/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/biotage_selekt/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/cytiva_biacoret200/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/cytiva_biacoret200/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/cytiva_biacoret200/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/buchi_lyo/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/buchi_lyo/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/buchi_lyo/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/cytiva_oligosynt/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/cytiva_oligosynt/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/cytiva_oligosynt/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/carterra_lsa_lsaxt/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/carterra_lsa_lsaxt/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/carterra_lsa_lsaxt/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/elementar_varioel/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/elementar_varioel/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/elementar_varioel/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/cedex_hires/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/cedex_hires/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/cedex_hires/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/gridion_mk1/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/gridion_mk1/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/gridion_mk1/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/cell_imager/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/cell_imager/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/cell_imager/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/hamilton_microlab_star/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/hamilton_microlab_star/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/hamilton_microlab_star/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/cem_libertyblue/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/cem_libertyblue/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/cem_libertyblue/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/hte_96well_reactor/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/hte_96well_reactor/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/hte_96well_reactor/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/centrifuge/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/centrifuge/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/centrifuge/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/ignite/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/ignite/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/ignite/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/cytiva_biacoret200/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/cytiva_biacoret200/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/cytiva_biacoret200/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/incubated_shaker/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/incubated_shaker/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/incubated_shaker/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/cytiva_oligosynt/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/cytiva_oligosynt/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/cytiva_oligosynt/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/inheco_scila_odtc_thermoshake/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/inheco_scila_odtc_thermoshake/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/inheco_scila_odtc_thermoshake/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/elementar_varioel/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/elementar_varioel/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/elementar_varioel/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/integra_viaflo_96/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/integra_viaflo_96/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/integra_viaflo_96/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/gridion_mk1/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/gridion_mk1/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/gridion_mk1/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/kingfisher_flex/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/kingfisher_flex/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/kingfisher_flex/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/hamilton_microlab_star/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/hamilton_microlab_star/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/hamilton_microlab_star/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/liconic_stx44_dc2sa/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/liconic_stx44_dc2sa/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/liconic_stx44_dc2sa/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/hte_96well_reactor/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/hte_96well_reactor/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/hte_96well_reactor/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/liconic_stx44_dfsa/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/liconic_stx44_dfsa/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/liconic_stx44_dfsa/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/ignite/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/ignite/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/ignite/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/liquid_handler/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/liquid_handler/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/liquid_handler/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/incubated_shaker/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/incubated_shaker/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/incubated_shaker/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/liquid_handler_8ch/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/liquid_handler_8ch/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/liquid_handler_8ch/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/inheco_scila_odtc_thermoshake/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/inheco_scila_odtc_thermoshake/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/inheco_scila_odtc_thermoshake/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/liquid_handler_96/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/liquid_handler_96/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/liquid_handler_96/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/integra_viaflo_96/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/integra_viaflo_96/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/integra_viaflo_96/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/maglev_line/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/maglev_line/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/maglev_line/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/kingfisher_flex/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/kingfisher_flex/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/kingfisher_flex/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/malvern_peaqdsc_automated/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/malvern_peaqdsc_automated/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/malvern_peaqdsc_automated/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/liconic_stx44_dc2sa/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/liconic_stx44_dc2sa/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/liconic_stx44_dc2sa/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/malvern_peaqitc_automated/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/malvern_peaqitc_automated/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/malvern_peaqitc_automated/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/liconic_stx44_dfsa/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/liconic_stx44_dfsa/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/liconic_stx44_dfsa/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/mermade_192e/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/mermade_192e/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/mermade_192e/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/liquid_handler/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/liquid_handler/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/liquid_handler/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/metrohm_899/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/metrohm_899/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/metrohm_899/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/liquid_handler_8ch/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/liquid_handler_8ch/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/liquid_handler_8ch/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/metrohm_omnis/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/metrohm_omnis/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/metrohm_omnis/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/liquid_handler_96/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/liquid_handler_96/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/liquid_handler_96/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/microvolume_uv/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/microvolume_uv/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/microvolume_uv/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/maglev_line/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/maglev_line/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/maglev_line/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/mt_mp70/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/mt_mp70/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/mt_mp70/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/malvern_peaqdsc_automated/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/malvern_peaqdsc_automated/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/malvern_peaqdsc_automated/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/nephelostar_plus/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/nephelostar_plus/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/nephelostar_plus/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/malvern_peaqitc_automated/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/malvern_peaqitc_automated/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/malvern_peaqitc_automated/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/pf400_ext_z1160/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/pf400_ext_z1160/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/pf400_ext_z1160/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/mermade_192e/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/mermade_192e/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/mermade_192e/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/pf400_z1160/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/pf400_z1160/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/pf400_z1160/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/metrohm_899/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/metrohm_899/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/metrohm_899/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/pf400_z750/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/pf400_z750/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/pf400_z750/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/metrohm_omnis/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/metrohm_omnis/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/metrohm_omnis/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/planar_motor_platform/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/planar_motor_platform/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/planar_motor_platform/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/microvolume_uv/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/microvolume_uv/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/microvolume_uv/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/plate_hotel/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/plate_hotel/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/plate_hotel/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/mt_mp70/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/mt_mp70/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/mt_mp70/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/plate_incubator/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/plate_incubator/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/plate_incubator/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/nephelostar_plus/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/nephelostar_plus/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/nephelostar_plus/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/plate_mover/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/plate_mover/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/plate_mover/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/pf400_ext_z1160/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/pf400_ext_z1160/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/pf400_ext_z1160/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/plate_peeler/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/plate_peeler/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/plate_peeler/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/pf400_z1160/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/pf400_z1160/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/pf400_z1160/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/plate_sealer/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/plate_sealer/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/plate_sealer/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/pf400_z750/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/pf400_z750/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/pf400_z750/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/plate_shaker/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/plate_shaker/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/plate_shaker/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/planar_motor_platform/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/planar_motor_platform/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/planar_motor_platform/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/plate_washer/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/plate_washer/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/plate_washer/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/plate_hotel/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/plate_hotel/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/plate_hotel/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/powder_dosing_station/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/powder_dosing_station/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/powder_dosing_station/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/plate_incubator/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/plate_incubator/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/plate_incubator/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/protein_bli/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/protein_bli/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/protein_bli/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/plate_mover/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/plate_mover/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/plate_mover/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/protein_nanodsf/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/protein_nanodsf/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/protein_nanodsf/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/plate_peeler/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/plate_peeler/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/plate_peeler/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/protein_sec/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/protein_sec/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/protein_sec/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/plate_sealer/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/plate_sealer/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/plate_sealer/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/proteinsimple_maurice/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/proteinsimple_maurice/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/proteinsimple_maurice/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/plate_shaker/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/plate_shaker/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/plate_shaker/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/qpcr_cycler/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/qpcr_cycler/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/qpcr_cycler/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/plate_washer/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/plate_washer/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/plate_washer/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/qubit_flex/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/qubit_flex/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/qubit_flex/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/powder_dosing_station/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/powder_dosing_station/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/powder_dosing_station/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/radleys_mya4/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/radleys_mya4/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/radleys_mya4/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/protein_bli/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/protein_bli/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/protein_bli/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/rail_arm/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/rail_arm/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/rail_arm/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/protein_nanodsf/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/protein_nanodsf/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/protein_nanodsf/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/reagent_dispenser/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/reagent_dispenser/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/reagent_dispenser/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/protein_sec/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/protein_sec/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/protein_sec/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/revvity_labchip_gxii_touch/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/revvity_labchip_gxii_touch/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/revvity_labchip_gxii_touch/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/proteinsimple_maurice/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/proteinsimple_maurice/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/proteinsimple_maurice/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/rgb_imager/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/rgb_imager/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/rgb_imager/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/qpcr_cycler/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/qpcr_cycler/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/qpcr_cycler/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/rigaku_xrd/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/rigaku_xrd/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/rigaku_xrd/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/qubit_flex/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/qubit_flex/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/qubit_flex/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/sciex_pa800/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/sciex_pa800/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/sciex_pa800/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/radleys_mya4/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/radleys_mya4/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/radleys_mya4/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/seqstudio/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/seqstudio/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/seqstudio/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/rail_arm/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/rail_arm/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/rail_arm/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/shimadzu_icpms2030/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/shimadzu_icpms2030/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/shimadzu_icpms2030/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/reagent_dispenser/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/reagent_dispenser/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/reagent_dispenser/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/shimadzu_tocl/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/shimadzu_tocl/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/shimadzu_tocl/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/revvity_labchip_gxii_touch/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/revvity_labchip_gxii_touch/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/revvity_labchip_gxii_touch/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/sms_dvs/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/sms_dvs/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/sms_dvs/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/rgb_imager/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/rgb_imager/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/rgb_imager/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/spt_dragonfly_discovery/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/spt_dragonfly_discovery/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/spt_dragonfly_discovery/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/rigaku_xrd/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/rigaku_xrd/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/rigaku_xrd/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/spt_mosquito_hv/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/spt_mosquito_hv/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/spt_mosquito_hv/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/sciex_pa800/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/sciex_pa800/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/sciex_pa800/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/syrris_asiadiscovery/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/syrris_asiadiscovery/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/syrris_asiadiscovery/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/seqstudio/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/seqstudio/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/seqstudio/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/ta_dsc2500/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/ta_dsc2500/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/ta_dsc2500/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/shimadzu_icpms2030/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/shimadzu_icpms2030/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/shimadzu_icpms2030/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/ta_tga5500/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/ta_tga5500/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/ta_tga5500/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/shimadzu_tocl/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/shimadzu_tocl/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/shimadzu_tocl/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/tecan_fluent_evo/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/tecan_fluent_evo/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/tecan_fluent_evo/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/sms_dvs/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/sms_dvs/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/sms_dvs/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/telesis_bioxp_9600/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/telesis_bioxp_9600/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/telesis_bioxp_9600/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/spt_dragonfly_discovery/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/spt_dragonfly_discovery/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/spt_dragonfly_discovery/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/thermo_cytomat_incubator/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/thermo_cytomat_incubator/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/thermo_cytomat_incubator/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/spt_mosquito_hv/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/spt_mosquito_hv/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/spt_mosquito_hv/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/thermo_dionexintegrion/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/thermo_dionexintegrion/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/thermo_dionexintegrion/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/syrris_asiadiscovery/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/syrris_asiadiscovery/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/syrris_asiadiscovery/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/thermo_orbitrapexploris/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/thermo_orbitrapexploris/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/thermo_orbitrapexploris/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/ta_dsc2500/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/ta_dsc2500/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/ta_dsc2500/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/tube_decapper/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/tube_decapper/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/tube_decapper/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/ta_tga5500/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/ta_tga5500/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/ta_tga5500/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/ufactory_xarm6/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/ufactory_xarm6/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/ufactory_xarm6/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/tecan_fluent_evo/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/tecan_fluent_evo/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/tecan_fluent_evo/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/unchained_aunty/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/unchained_aunty/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/unchained_aunty/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/telesis_bioxp_9600/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/telesis_bioxp_9600/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/telesis_bioxp_9600/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/unchained_big_tuna/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/unchained_big_tuna/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/unchained_big_tuna/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/thermo_cytomat_incubator/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/thermo_cytomat_incubator/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/thermo_cytomat_incubator/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/unchained_lunatic/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/unchained_lunatic/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/unchained_lunatic/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/thermo_dionexintegrion/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/thermo_dionexintegrion/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/thermo_dionexintegrion/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/unchained_stunner/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/unchained_stunner/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/unchained_stunner/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/thermo_orbitrapexploris/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/thermo_orbitrapexploris/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/thermo_orbitrapexploris/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/unchained_sunscreen/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/unchained_sunscreen/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/unchained_sunscreen/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/tube_decapper/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/tube_decapper/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/tube_decapper/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/unchained_uncle/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/unchained_uncle/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/unchained_uncle/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/ufactory_xarm6/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/ufactory_xarm6/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/ufactory_xarm6/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/vacuum_concentrator/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/vacuum_concentrator/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/vacuum_concentrator/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/unchained_aunty/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/unchained_aunty/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/unchained_aunty/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/waters_halo_aura_plus/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/waters_halo_aura_plus/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/waters_halo_aura_plus/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/unchained_big_tuna/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/unchained_big_tuna/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/unchained_big_tuna/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/devices/wyatt_dynapro_pr3/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/devices/wyatt_dynapro_pr3/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/devices/wyatt_dynapro_pr3/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/unchained_lunatic/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/unchained_lunatic/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/unchained_lunatic/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/liquid-and-plate/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/liquid-and-plate/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/liquid-and-plate/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/unchained_stunner/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/unchained_stunner/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/unchained_stunner/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/nucleic-acid-and-cell/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/nucleic-acid-and-cell/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/nucleic-acid-and-cell/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/unchained_sunscreen/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/unchained_sunscreen/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/unchained_sunscreen/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/instruments/transport-and-arms/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/instruments/transport-and-arms/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/instruments/transport-and-arms/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/unchained_uncle/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/unchained_uncle/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/unchained_uncle/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/interfaces/action-log-and-errors/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/interfaces/action-log-and-errors/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/interfaces/action-log-and-errors/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/vacuum_concentrator/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/vacuum_concentrator/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/vacuum_concentrator/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/interfaces/cli-reference/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/interfaces/cli-reference/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/interfaces/cli-reference/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/waters_halo_aura_plus/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/waters_halo_aura_plus/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/waters_halo_aura_plus/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/interfaces/transport-and-workcell/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/interfaces/transport-and-workcell/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/interfaces/transport-and-workcell/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/devices/wyatt_dynapro_pr3/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/devices/wyatt_dynapro_pr3/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/devices/wyatt_dynapro_pr3/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/panel-and-replay/panel-http-api/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/panel-and-replay/panel-http-api/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/panel-and-replay/panel-http-api/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/liquid-and-plate/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/liquid-and-plate/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/liquid-and-plate/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/panel-and-replay/replay-studio/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/panel-and-replay/replay-studio/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/panel-and-replay/replay-studio/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/nucleic-acid-and-cell/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/nucleic-acid-and-cell/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/nucleic-acid-and-cell/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/panel-and-replay/web-panel-guide/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/panel-and-replay/web-panel-guide/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/panel-and-replay/web-panel-guide/" />
+    <loc>https://labdojo.ziran.science/docs/zh/instruments/transport-and-arms/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/instruments/transport-and-arms/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/instruments/transport-and-arms/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/quality-and-contributing/faq-and-troubleshooting/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/quality-and-contributing/faq-and-troubleshooting/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/quality-and-contributing/faq-and-troubleshooting/" />
+    <loc>https://labdojo.ziran.science/docs/zh/interfaces/action-log-and-errors/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/interfaces/action-log-and-errors/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/interfaces/action-log-and-errors/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/quality-and-contributing/testing-and-gates/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/quality-and-contributing/testing-and-gates/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/quality-and-contributing/testing-and-gates/" />
+    <loc>https://labdojo.ziran.science/docs/zh/interfaces/cli-reference/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/interfaces/cli-reference/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/interfaces/cli-reference/" />
   </url>
   <url>
-    <loc>https://labdojo.github.io/docs/zh/quality-and-contributing/versioning-and-compat/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.github.io/docs/quality-and-contributing/versioning-and-compat/" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.github.io/docs/zh/quality-and-contributing/versioning-and-compat/" />
+    <loc>https://labdojo.ziran.science/docs/zh/interfaces/transport-and-workcell/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/interfaces/transport-and-workcell/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/interfaces/transport-and-workcell/" />
+  </url>
+  <url>
+    <loc>https://labdojo.ziran.science/docs/zh/panel-and-replay/panel-http-api/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/panel-and-replay/panel-http-api/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/panel-and-replay/panel-http-api/" />
+  </url>
+  <url>
+    <loc>https://labdojo.ziran.science/docs/zh/panel-and-replay/replay-studio/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/panel-and-replay/replay-studio/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/panel-and-replay/replay-studio/" />
+  </url>
+  <url>
+    <loc>https://labdojo.ziran.science/docs/zh/panel-and-replay/web-panel-guide/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/panel-and-replay/web-panel-guide/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/panel-and-replay/web-panel-guide/" />
+  </url>
+  <url>
+    <loc>https://labdojo.ziran.science/docs/zh/quality-and-contributing/faq-and-troubleshooting/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/quality-and-contributing/faq-and-troubleshooting/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/quality-and-contributing/faq-and-troubleshooting/" />
+  </url>
+  <url>
+    <loc>https://labdojo.ziran.science/docs/zh/quality-and-contributing/testing-and-gates/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/quality-and-contributing/testing-and-gates/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/quality-and-contributing/testing-and-gates/" />
+  </url>
+  <url>
+    <loc>https://labdojo.ziran.science/docs/zh/quality-and-contributing/versioning-and-compat/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://labdojo.ziran.science/docs/quality-and-contributing/versioning-and-compat/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://labdojo.ziran.science/docs/zh/quality-and-contributing/versioning-and-compat/" />
   </url>
 </urlset>
