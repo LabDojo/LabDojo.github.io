@@ -1743,7 +1743,7 @@
 
 
 <h1 id="installation">Installation<a class="headerlink" href="#installation" title="Permanent link">&para;</a></h1>
-<p><a href="https://github.com/LabDojo/LabDojo">LabDojo v0.2.0 Research Preview</a> includes the simulator source, CLI, examples, 3D panel, and <a href="../../guides/evaluate/">LabDojo Eval</a> for custom task evaluation. The <a href="../../guides/calibrate/">LabDojo Calibrate</a> example uses plate reader timing to show how to fit and validate simulation parameters. <a href="../../guides/train/">LabDojo Train</a> is under development and is not included in this preview. You can install the preview without private repository access or an API key. Official benchmark packs, hidden scenarios and grading tools remain outside this release.</p>
+<p><a href="https://github.com/LabDojo/LabDojo">LabDojo v0.3.0 Research Preview</a> includes the simulator source, CLI, examples, 3D panel, <a href="../../guides/evaluate/">LabDojo Eval</a> for custom task evaluation, and <a href="../../guides/train/">LabDojo Train</a> for audited demonstrations and native TRL or verl training on the synthetic <code>dispatch</code> task. The <a href="../../guides/calibrate/">LabDojo Calibrate</a> example uses plate reader timing to show how to fit and validate simulation parameters. You can install the preview without private repository access or an API key. Official benchmark packs, hidden scenarios and grading tools remain outside this release.</p>
 <p>You can explore the <a href="../../instruments/">instrument catalog</a>, <a href="../../concepts/architecture/">architecture</a>, <a href="../../concepts/samples-and-clock/">sample clock</a> and <a href="../../concepts/visibility-and-replay/">replay contract</a> without installing anything.</p>
 <h2 id="install-the-public-preview">Install the public preview<a class="headerlink" href="#install-the-public-preview" title="Permanent link">&para;</a></h2>
 <p>Use Python 3.11 or later on macOS or Linux. Download and extract the <a href="https://github.com/LabDojo/LabDojo">public repository</a> or clone it with Git. In the project root, next to <code>pyproject.toml</code>, run the following commands.</p>
@@ -1756,8 +1756,8 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>labdojo<span class="w"> </span>--version
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>labdojo<span class="w"> </span>check
 </code></pre></div>
-<p>Look for <code>LabDojo 0.2.0 Research Preview</code> and a successful exit. The checks cover the local installation and examples. They do not establish agreement with physical instruments. Wiki build tools are only needed for documentation maintenance.</p>
-<p>Continue to the <a href="../quickstart/">quickstart</a> to run the dye example or start an interactive session, or try <a href="../../guides/evaluate/">LabDojo Eval</a> and <a href="../../guides/calibrate/">LabDojo Calibrate</a>. You can also open the <a href="../../panel-and-replay/web-panel-guide/">3D panel</a>.</p>
+<p>Look for <code>LabDojo 0.3.0 Research Preview</code> and a successful exit. The checks cover the local installation and examples. They do not establish agreement with physical instruments. Wiki build tools are only needed for documentation maintenance.</p>
+<p>Continue to the <a href="../quickstart/">quickstart</a> to run the dye example or start an interactive session, or try <a href="../../guides/evaluate/">LabDojo Eval</a>, <a href="../../guides/calibrate/">LabDojo Calibrate</a> and <a href="../../guides/train/">LabDojo Train</a>. You can also open the <a href="../../panel-and-replay/web-panel-guide/">3D panel</a>.</p>
 <h2 id="optional-dependencies">Optional dependencies<a class="headerlink" href="#optional-dependencies" title="Permanent link">&para;</a></h2>
 <p>The basic examples need only the installation above. Install extras in the same virtual environment if needed.</p>
 <table>
@@ -1786,6 +1786,7 @@
 </tr>
 </tbody>
 </table>
+<p>For native TRL (<code>.[train-trl]</code>) or verl (<code>.[train]</code>) training, create a separate Python 3.12 virtual environment as described in <a href="../../guides/train/">LabDojo Train</a>.</p>
 <h2 id="license-and-attribution">License and attribution<a class="headerlink" href="#license-and-attribution" title="Permanent link">&para;</a></h2>
 <p>The original software uses PolyForm Noncommercial 1.0.0. Third-party models retain their own licenses and attribution requirements. See the <a href="https://github.com/LabDojo/LabDojo/blob/main/LICENSE">license</a> and <a href="https://github.com/LabDojo/LabDojo#license">credits</a>.</p>
 

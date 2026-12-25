@@ -557,10 +557,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#quickstart-with-collect-and-verify" class="md-nav__link">
+  <a href="#training-environments" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Quickstart with collect and verify
+        Training environments
       
     </span>
   </a>
@@ -568,10 +568,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#optional-training-dependencies" class="md-nav__link">
+  <a href="#demonstrations-and-splits-with-labdojo-data" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Optional training dependencies
+        Demonstrations and splits with labdojo data
       
     </span>
   </a>
@@ -579,10 +579,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#small-policy-training-with-fit" class="md-nav__link">
+  <a href="#native-trl-sft-and-grpo-on-cpu" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Small policy training with fit
+        Native TRL SFT and GRPO on CPU
       
     </span>
   </a>
@@ -590,10 +590,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#multi-turn-verl-commands" class="md-nav__link">
+  <a href="#native-verl-sft-and-grpo" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Multi-turn verl commands
+        Native verl SFT and GRPO
+
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#sampling-numeric-fit-and-compatibility-commands" class="md-nav__link">
+    <span class="md-ellipsis">
+
+        Sampling, numeric fit, and compatibility commands
       
     </span>
   </a>
@@ -1693,10 +1704,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#quickstart-with-collect-and-verify" class="md-nav__link">
+  <a href="#training-environments" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Quickstart with collect and verify
+        Training environments
       
     </span>
   </a>
@@ -1704,10 +1715,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#optional-training-dependencies" class="md-nav__link">
+  <a href="#demonstrations-and-splits-with-labdojo-data" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Optional training dependencies
+        Demonstrations and splits with labdojo data
       
     </span>
   </a>
@@ -1715,10 +1726,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#small-policy-training-with-fit" class="md-nav__link">
+  <a href="#native-trl-sft-and-grpo-on-cpu" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Small policy training with fit
+        Native TRL SFT and GRPO on CPU
       
     </span>
   </a>
@@ -1726,10 +1737,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#multi-turn-verl-commands" class="md-nav__link">
+  <a href="#native-verl-sft-and-grpo" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Multi-turn verl commands
+        Native verl SFT and GRPO
+
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#sampling-numeric-fit-and-compatibility-commands" class="md-nav__link">
+    <span class="md-ellipsis">
+
+        Sampling, numeric fit, and compatibility commands
       
     </span>
   </a>
@@ -1765,131 +1787,113 @@
 
 
 <h1 id="labdojo-train">LabDojo Train<a class="headerlink" href="#labdojo-train" title="Permanent link">&para;</a></h1>
-<div class="admonition warning">
-<p class="admonition-title">In development</p>
-<p>LabDojo Train is currently under development. The public v0.2.0 release does not include the <code>labdojo train</code> entry point. Commands on this page require the development CLI installed from the root of a development source tree that includes Train, and every <code>--out</code> path must point to a new directory.</p>
-</div>
-<p>LabDojo Train reuses the Eval session engine for trajectory sampling, host verification, and policy updates. In the synthetic empty-carrier routing task <code>dispatch</code>, the policy inspects public wait, service, and delay numbers, submits a route choice, and earns terminal reward <code>1</code> only after strict host verification passes.</p>
+<p>LabDojo v0.3.0 Research Preview introduces <strong>LabDojo Train</strong> (<code>labdojo data</code> and <code>labdojo train</code>) for the synthetic <code>dispatch</code> task. Run these examples from the v0.3.0 repository root after installing the CLI, and use a new output directory for each run.</p>
+<p>In the synthetic <code>dispatch</code> task, an agent picks the faster of two routes for an empty carrier. It inspects the wait, service, and delay times for routes A and B, then submits the route with the shorter total time. LabDojo replays the episode and awards <code>1</code> only if the agent inspected the routes, submitted a valid answer, and picked the faster route.</p>
+<p>LabDojo provides the environment, filters demonstrations, and verifies trajectories. The native <a href="https://huggingface.co/docs/trl/grpo_trainer">TRL 1.20.0</a> and <a href="https://github.com/verl-project/verl/releases/tag/v0.10.0">verl 0.10.0</a> trainers load models, sample responses, compute losses, and save checkpoints.</p>
 <table>
 <thead>
 <tr>
 <th>Path</th>
-<th>Execution target</th>
-<th>Verification status</th>
+<th>Primary entry</th>
+<th>Role</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>collect</code> and <code>verify</code></td>
-<td>Python standard library worker pool and host replay</td>
-<td>Built-in tasks <code>dispatch</code>, <code>balance</code>, <code>queue</code>, <code>reader</code>, and <code>colorimeter</code></td>
+<td>Data pipeline</td>
+<td><code>labdojo data</code></td>
+<td>Generate, filter, verify, split, and score <code>dispatch</code> demonstrations</td>
 </tr>
 <tr>
-<td>Default CPU <code>fit</code></td>
-<td><code>--device cpu</code> (single process or <code>Gloo</code> multi-process)</td>
-<td>Verified locally on synthetic <code>dispatch</code> with fixed inspect step and no LLM weights</td>
+<td>TRL native</td>
+<td><code>examples.trl.sft</code>, <code>examples.trl.grpo</code></td>
+<td>CPU <code>SFTTrainer</code> (JSON or tool chat) and <code>GRPOTrainer</code> (tool chat via <code>LabDojoEnv</code>)</td>
 </tr>
 <tr>
-<td>Optional CUDA <code>fit</code></td>
-<td><code>--device cuda</code> (single-node dual-GPU via <code>torchrun</code> and <code>NCCL</code>)</td>
-<td>Verified on a single two-GPU Linux node with the same small numeric routing policy</td>
+<td>verl native</td>
+<td><code>verl.trainer.sft_trainer</code>, <code>python -m verl.trainer.main_ppo</code></td>
+<td>JSON chat SFT and multi-turn GRPO via <code>LabDojoAgentLoop</code></td>
 </tr>
 <tr>
-<td><code>prepare-verl</code> and <code>verl</code></td>
-<td>Multi-turn JSON chat policies with <code>verl AgentLoop</code>, FSDP, and vLLM</td>
-<td>Data loading, config, <code>AgentLoop</code>, and one local small-Transformer step checked, multi-node and GPU cluster runs unexecuted</td>
+<td>Sampling and numeric <code>fit</code></td>
+<td><code>labdojo train</code></td>
+<td>Worker pool rollouts, 6-feature numeric <code>fit</code> (CPU or CUDA), and legacy <code>verl</code> helper</td>
 </tr>
 </tbody>
 </table>
-<h2 id="quickstart-with-collect-and-verify">Quickstart with collect and verify<a class="headerlink" href="#quickstart-with-collect-and-verify" title="Permanent link">&para;</a></h2>
-<p>Install the development CLI from the root of a development source tree that includes Train (for example <code>python -m pip install -e .</code> inside an activated virtual environment). This base installation uses only the Python standard library and covers <code>collect</code> and <code>verify</code> without installing optional training dependencies.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>labdojo<span class="w"> </span>train<span class="w"> </span>collect<span class="w"> </span>--task<span class="w"> </span>dispatch<span class="w"> </span>--seeds<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="m">3</span><span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span>--policy<span class="w"> </span>random<span class="w"> </span>--workers<span class="w"> </span><span class="m">4</span><span class="w"> </span>--group-size<span class="w"> </span><span class="m">4</span><span class="w"> </span>--out<span class="w"> </span>runs/dispatch
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>labdojo<span class="w"> </span>train<span class="w"> </span>verify<span class="w"> </span>runs/dispatch
+<h2 id="training-environments">Training environments<a class="headerlink" href="#training-environments" title="Permanent link">&para;</a></h2>
+<p>Install the base CLI (<code>python -m pip install .</code> or <code>python -m pip install -e .</code> from the repository root) to run stdlib-only raw archive checks (<code>labdojo data generate</code>, <code>labdojo data verify</code>) and sampling (<code>labdojo train collect</code>, <code>labdojo train verify</code>). Exporting Parquet files (<code>prepare-sft</code>, <code>prepare-rl</code>) or running trainers requires a separate Python 3.12 virtual environment.</p>
+<p>Choose one of the two optional environments below according to the trainer you want to run, and keep them separate from each other and from the main project environment.</p>
+<p>For native TRL (<code>trl==1.20.0</code>, <code>transformers==5.18.0</code>, <code>torch&gt;=2.8</code>, <code>safetensors</code>, <code>pyarrow</code>), create <code>.venv-trl</code>.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>python3.12<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv-trl
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nb">source</span><span class="w"> </span>.venv-trl/bin/activate
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s1">'.[train-trl]'</span>
 </code></pre></div>
-<p><code>collect</code> launches one isolated worker process per attempt across the requested seeds in the <code>dev</code> or <code>public</code> split, freezing scenario, budget, language, profile, and policy version within each group. Run the default <code>reference</code> policy first to check solvability before generating larger batches. The <code>dispatch</code> task supports <code>reference</code>, <code>random</code>, and <code>fixed</code>, whereas <code>balance</code>, <code>queue</code>, <code>reader</code>, and <code>colorimeter</code> use <code>reference</code> (with optional <code>--profile</code> on <code>reader</code> for a local timing profile). Any timed-out, crashed, or failed-verification group is dropped as a whole with exit code <code>1</code>, while invalid arguments or runtime errors return <code>2</code>.</p>
-<p><code>verify</code> replays sealed host records against <code>manifest.json</code> and public <code>samples.jsonl</code>. To check content integrity across runs or hosts, save the <code>manifest_sha256</code> digest printed by <code>collect</code> and pass it to <code>verify</code> via <code>--expected</code>.</p>
-<table>
-<thead>
-<tr>
-<th>Flag</th>
-<th>Default</th>
-<th>Purpose</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>--task</code></td>
-<td><code>dispatch</code></td>
-<td>Built-in task (<code>dispatch</code>, <code>balance</code>, <code>queue</code>, <code>reader</code>, <code>colorimeter</code>)</td>
-</tr>
-<tr>
-<td><code>--seeds</code></td>
-<td><code>0 1 2 3</code></td>
-<td>Space-separated scenario seeds</td>
-</tr>
-<tr>
-<td><code>--split</code></td>
-<td><code>dev</code></td>
-<td>Allowed seed partition (<code>dev</code> or <code>public</code>)</td>
-</tr>
-<tr>
-<td><code>--group-size</code></td>
-<td><code>4</code></td>
-<td>Trajectories sampled per scenario group</td>
-</tr>
-<tr>
-<td><code>--policy</code></td>
-<td><code>reference</code></td>
-<td>Trusted baseline policy (<code>reference</code>, <code>random</code>, or <code>fixed</code>)</td>
-</tr>
-<tr>
-<td><code>--workers</code></td>
-<td><code>2</code></td>
-<td>Parallel worker processes</td>
-</tr>
-<tr>
-<td><code>--time-s</code></td>
-<td>unset</td>
-<td>Optional simulation time budget in seconds</td>
-</tr>
-<tr>
-<td><code>--profile</code></td>
-<td>unset</td>
-<td>Verified local timing profile path for <code>reader</code></td>
-</tr>
-<tr>
-<td><code>--out</code></td>
-<td>required</td>
-<td>New output directory for public and host artifacts</td>
-</tr>
-</tbody>
-</table>
-<h2 id="optional-training-dependencies">Optional training dependencies<a class="headerlink" href="#optional-training-dependencies" title="Permanent link">&para;</a></h2>
-<p>Base sampling and verification work with the base editable installation above. Policy training (<code>fit</code>, <code>prepare-verl</code>, and <code>verl</code>) requires optional training dependencies installed from the same development source root in a separate Python 3.12 virtual environment so the main project environment stays clean. CPU <code>fit</code> installs PyTorch and <a href="https://github.com/verl-project/verl/releases/tag/v0.10.0">verl 0.10.0</a> without downloading model weights. Optional CUDA <code>fit</code> requires a CUDA-enabled PyTorch build with <code>NCCL</code> on Linux. Multi-turn <code>verl</code> training additionally requires Linux GPU hosts with CUDA, vLLM, <code>verl 0.10.0</code>, a local trusted Hugging Face chat model directory, and <code>RAY_ADDRESS</code> for multi-node clusters.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>python3.12<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv-train
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nb">source</span><span class="w"> </span>.venv-train/bin/activate
+<p>For native verl and <code>labdojo train fit</code> (<code>verl==0.10.0</code>, <code>torch&gt;=2.8</code>, <code>safetensors</code>, <code>pyarrow</code>), create <code>.venv-verl</code>. Optional CUDA runs require a CUDA-enabled PyTorch build with <code>NCCL</code> on Linux, and multi-turn <code>verl</code> execution also needs vLLM plus an authorized <code>RAY_ADDRESS</code> for multi-node clusters.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>python3.12<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv-verl
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nb">source</span><span class="w"> </span>.venv-verl/bin/activate
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s1">'.[train]'</span>
 </code></pre></div>
-<h2 id="small-policy-training-with-fit">Small policy training with fit<a class="headerlink" href="#small-policy-training-with-fit" title="Permanent link">&para;</a></h2>
-<p>The <code>fit</code> command trains a lightweight <code>dispatch</code> routing policy with <code>verl</code> GRPO advantage estimation and policy loss. Inspection is fixed, so the model learns route selection from six public numbers covering wait, service, and delay without seeing total duration or the optimal route label. By default it selects 128 training scenarios and 64 high-delay validation scenarios from 1,000 development seeds, treating route-name swaps as identical conditions and holding out scenarios with at least one route delay of 26 synthetic seconds. Defaults use 16 steps, <code>--batch-size 8</code>, <code>--group-size 4</code>, and <code>--learning-rate 0.03</code>. Tied groups contribute zero relative advantage. In multi-process runs, global <code>--batch-size</code> must be divisible by process count and each complete scenario group stays on one process.</p>
-<p>Default CPU runs work in a single process or across local processes with <code>Gloo</code> (<code>lo0</code> on macOS, typically <code>lo</code> on Linux).</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>labdojo<span class="w"> </span>train<span class="w"> </span>fit<span class="w"> </span>--out<span class="w"> </span>runs/fit
+<h2 id="demonstrations-and-splits-with-labdojo-data">Demonstrations and splits with labdojo data<a class="headerlink" href="#demonstrations-and-splits-with-labdojo-data" title="Permanent link">&para;</a></h2>
+<p>Generate audited demonstrations on <code>dispatch</code>, export SFT Parquet data, verify both artifacts together, and record scripted baselines on the separate high-delay split.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>labdojo<span class="w"> </span>data<span class="w"> </span>generate<span class="w"> </span>--out<span class="w"> </span>runs/demos
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>labdojo<span class="w"> </span>data<span class="w"> </span>prepare-sft<span class="w"> </span>runs/demos<span class="w"> </span>--out<span class="w"> </span>runs/sft-data
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>labdojo<span class="w"> </span>data<span class="w"> </span>verify<span class="w"> </span>runs/demos<span class="w"> </span>--sft-data<span class="w"> </span>runs/sft-data
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>labdojo<span class="w"> </span>data<span class="w"> </span>assess<span class="w"> </span>runs/demos<span class="w"> </span>--out<span class="w"> </span>runs/baselines
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nv">GLOO_SOCKET_IFNAME</span><span class="o">=</span>lo0<span class="w"> </span>python<span class="w"> </span>-m<span class="w"> </span>torch.distributed.run<span class="w"> </span>--nnodes<span class="o">=</span><span class="m">1</span><span class="w"> </span>--nproc-per-node<span class="o">=</span><span class="m">2</span><span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">  </span>--master-addr<span class="o">=</span><span class="m">127</span>.0.0.1<span class="w"> </span>--master-port<span class="o">=</span><span class="m">29643</span><span class="w"> </span>--local-addr<span class="o">=</span><span class="m">127</span>.0.0.1<span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">  </span>-m<span class="w"> </span>labdojo.train<span class="w"> </span>fit<span class="w"> </span>--out<span class="w"> </span>runs/ddp
+<p>By default, <code>generate</code> runs four scripted policies on 32 training scenarios and sets aside 8 high-delay scenarios for validation. Customize the split with <code>--seed</code> (default <code>17</code>), <code>--train-size</code>, and <code>--validation-size</code>.</p>
+<p><code>verified</code> counts trajectories that reproduce their recorded outcomes. <code>passed</code> counts successful attempts. An incorrect route choice can replay perfectly. LabDojo filters redundant actions and duplicate examples out of successful attempts. The remaining count is <code>selected</code>. With the defaults, 128 trajectories replay consistently, 106 pass, and 32 are selected.</p>
+<p><code>prepare-sft</code> writes training dialogues with one inspection and one submission to <code>runs/sft-data/train.parquet</code> (one <code>messages</code> column) and creates <code>recipe.json</code>. Keep <code>runs/demos</code> and save <code>manifest_sha256</code> separately. The trainers can then verify the source archive and check every Parquet row with <code>--source</code> and the optional <code>--expected</code> digest.</p>
+<p>To replace scripted teachers with a local trusted chat model or a trusted local JSON adapter, pass <code>--model /models/teacher --teacher-id local-teacher --device cpu --max-calls 128</code> or <code>--teacher-command</code> with <code>--attempts</code> and <code>--timeout-s</code> to <code>labdojo data generate</code>. Command adapters launch one process per decision, inherit only <code>PATH</code>, and still run with local user permissions, so run only trusted programs. <code>verify</code> never re-invokes teachers, and incomplete directories from timeouts or exhausted <code>--max-calls</code> must be discarded.</p>
+<h2 id="native-trl-sft-and-grpo-on-cpu">Native TRL SFT and GRPO on CPU<a class="headerlink" href="#native-trl-sft-and-grpo-on-cpu" title="Permanent link">&para;</a></h2>
+<p>Run the scripts below inside <code>.venv-trl</code> from the repository root. <code>examples.trl.sft</code> wraps native <code>SFTTrainer</code> (<code>assistant_only_loss=True</code>), and <code>examples.trl.grpo</code> wraps native <code>GRPOTrainer</code> using the experimental <code>environment_factory</code> hook to create <code>LabDojoEnv</code> with two live rollouts per scenario group.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>python<span class="w"> </span>-m<span class="w"> </span>examples.trl.tiny_model<span class="w"> </span>--source<span class="w"> </span>runs/demos<span class="w"> </span>--data<span class="w"> </span>runs/sft-data<span class="w"> </span>--out<span class="w"> </span>runs/base<span class="w"> </span>--tools
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>python<span class="w"> </span>-m<span class="w"> </span>examples.trl.sft<span class="w"> </span>--source<span class="w"> </span>runs/demos<span class="w"> </span>--data<span class="w"> </span>runs/sft-data<span class="w"> </span>--model<span class="w"> </span>runs/base<span class="w"> </span>--out<span class="w"> </span>runs/student<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">  </span>--tools<span class="w"> </span>--learning-rate<span class="w"> </span><span class="m">0</span>.003<span class="w"> </span>--batch-size<span class="w"> </span><span class="m">4</span><span class="w"> </span>--max-steps<span class="w"> </span><span class="m">128</span><span class="w"> </span>--run
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>python<span class="w"> </span>-m<span class="w"> </span>examples.trl.grpo<span class="w"> </span>--source<span class="w"> </span>runs/demos<span class="w"> </span>--model<span class="w"> </span>runs/student<span class="w"> </span>--output<span class="w"> </span>runs/rl-model<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">  </span>--max-steps<span class="w"> </span><span class="m">8</span><span class="w"> </span>--temperature<span class="w"> </span><span class="m">0</span>.2<span class="w"> </span>--max-completion-length<span class="w"> </span><span class="m">448</span><span class="w"> </span>--run
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>python<span class="w"> </span>-m<span class="w"> </span>examples.trl.grpo<span class="w"> </span>--source<span class="w"> </span>runs/demos<span class="w"> </span>--model<span class="w"> </span>runs/rl-model<span class="w"> </span>--output<span class="w"> </span>runs/eval<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="w">  </span>--temperature<span class="w"> </span><span class="m">0</span>.2<span class="w"> </span>--max-completion-length<span class="w"> </span><span class="m">448</span><span class="w"> </span>--evaluate
 </code></pre></div>
-<p>Optional CUDA training runs the same small policy on Linux GPUs. The single-node dual-GPU command below binds one visible GPU per process via <code>LOCAL_RANK</code>, synchronizes gradients and checks weight agreement over <code>NCCL</code>, and caps PyTorch per-process CUDA memory allocations at 2% (excluding CUDA context and driver overhead).</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>python<span class="w"> </span>-m<span class="w"> </span>torch.distributed.run<span class="w"> </span>--standalone<span class="w"> </span>--nproc-per-node<span class="o">=</span><span class="m">2</span><span class="w"> </span>-m<span class="w"> </span>labdojo.train<span class="w"> </span>fit<span class="w"> </span>--device<span class="w"> </span>cuda<span class="w"> </span>--steps<span class="w"> </span><span class="m">4</span><span class="w"> </span>--train-size<span class="w"> </span><span class="m">32</span><span class="w"> </span>--validation-size<span class="w"> </span><span class="m">16</span><span class="w"> </span>--batch-size<span class="w"> </span><span class="m">4</span><span class="w"> </span>--group-size<span class="w"> </span><span class="m">4</span><span class="w"> </span>--out<span class="w"> </span>runs/gpu
+<p><code>tiny_model</code> and <code>examples.trl.sft</code> require <code>--source</code>, replay the original archive, and verify <code>train.parquet</code> and <code>recipe.json</code> row-by-row. <code>examples.trl.grpo</code> samples directly from <code>LabDojoEnv</code> instead of reading SFT Parquet. Its <code>--source</code> flag is optional and only verifies the archive to reuse the exact same train and validation split (omitting <code>--source</code> builds a fresh split).</p>
+<p>Without <code>--run</code>, <code>examples.trl.sft</code> runs preflight only (checking <code>--source</code>, Parquet rows, assistant-only loss masks, sequence lengths, and local model metadata without updating weights). Without <code>--run</code> or <code>--evaluate</code>, <code>examples.trl.grpo</code> runs preflight only (checking the split, local model, and <code>LabDojoEnv</code> prompt plus completion budget without reading SFT Parquet, creating <code>--output</code>, or updating weights). Passing <code>--run</code> runs CPU optimization and saves weights. Passing <code>--evaluate</code> alone samples the held-out high-delay split with TRL and prints metrics without updating weights.</p>
+<p><code>tiny_model</code> creates a disposable randomly initialized CPU test model from training messages only. For a real local model, skip <code>tiny_model</code> and pass an existing local safetensors chat-model directory (<code>local_files_only=True</code>, <code>trust_remote_code=False</code>) with a matching chat template and tool-calling support. To train a JSON-dialogue model instead, omit <code>--tools</code> in the first two commands with fresh directories (<code>--out runs/json-base</code> for <code>tiny_model</code>, then <code>--model runs/json-base --out runs/json-student</code> for <code>sft</code>), and run greedy held-out scoring with <code>labdojo data assess runs/demos --model runs/json-student --out runs/json-check</code>. Tool and JSON protocols sample differently, so do not compare their pass rates directly.</p>
+<h2 id="native-verl-sft-and-grpo">Native verl SFT and GRPO<a class="headerlink" href="#native-verl-sft-and-grpo" title="Permanent link">&para;</a></h2>
+<p>Activate <code>.venv-verl</code> and replace <code>/models/chat</code> with a trusted local chat model that supports JSON responses. The first command prepares training and validation data, registers the <code>AgentLoop</code>, and writes the Hydra configuration. The second invokes the native verl trainer to load and print that configuration.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>labdojo<span class="w"> </span>data<span class="w"> </span>prepare-rl<span class="w"> </span>runs/demos<span class="w"> </span>--out<span class="w"> </span>runs/rl<span class="w"> </span>--gpus<span class="w"> </span><span class="m">2</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>python<span class="w"> </span>-m<span class="w"> </span>verl.trainer.main_ppo<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">  </span>--config-dir<span class="w"> </span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">/runs/rl/config"</span><span class="w"> </span>--config-name<span class="w"> </span>labdojo_grpo<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">  </span>actor_rollout_ref.model.path<span class="o">=</span>/models/chat<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="w">  </span>algorithm.adv_estimator<span class="o">=</span>grpo<span class="w"> </span>actor_rollout_ref.rollout.n<span class="o">=</span><span class="m">4</span><span class="w"> </span>--cfg<span class="w"> </span>job<span class="w"> </span>--resolve
 </code></pre></div>
-<h2 id="multi-turn-verl-commands">Multi-turn verl commands<a class="headerlink" href="#multi-turn-verl-commands" title="Permanent link">&para;</a></h2>
-<p>For multi-turn chat policies on <code>dispatch</code>, <code>prepare-verl</code> writes Parquet scenario files and a <a href="https://verl.readthedocs.io/en/latest/advance/agent_loop.html">verl AgentLoop</a> configuration, and <code>verl</code> prints the distributed launch argument array for FSDP and vLLM. Unlike <code>fit</code>, the chat model generates up to four JSON decision turns per episode, receives public receipts as next-turn context with loss mask <code>0</code>, and gets host-verified reward on the final model token. Syntax errors consume a turn, while generation or verification errors abort the rollout.</p>
-<p>The example below assumes <code>/models/chat</code> already points to a local trusted Hugging Face chat model directory (and on multi-node clusters, every node must import the same development package and access identical absolute data, model, and output paths).</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>labdojo<span class="w"> </span>train<span class="w"> </span>prepare-verl<span class="w"> </span>--out<span class="w"> </span>runs/verl
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>labdojo<span class="w"> </span>train<span class="w"> </span>verl<span class="w"> </span>runs/verl<span class="w"> </span>--model<span class="w"> </span>/models/chat<span class="w"> </span>--nodes<span class="w"> </span><span class="m">2</span><span class="w"> </span>--gpus<span class="w"> </span><span class="m">4</span>
+<p>Omitting <code>runs/demos</code> in <code>prepare-rl</code> creates a fresh split without a demonstration archive. The <code>main_ppo</code> command above resolves and prints the Hydra config without starting training. Remove <code>--cfg job --resolve</code> to train only after confirming Linux, CUDA, vLLM, context limits (defaults reserve 1536 prompt tokens and 1024 response tokens), and GPU capacity. For multi-node runs, pass <code>--nodes</code> and <code>--gpus</code> to <code>prepare-rl</code>, set an authorized <code>RAY_ADDRESS</code> on the driver node, and keep identical absolute paths to the package, data, model, and outputs across nodes.</p>
+<p>You can also preflight <code>verl.trainer.sft_trainer</code> and <code>verl.trainer.main_ppo</code> through the wrapper scripts below. Both default to preflight only and execute only when <code>--run</code> is appended at the end with complete local weights and enough visible CUDA GPUs.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nv">GPUS</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="nv">BATCH_SIZE</span><span class="o">=</span><span class="m">4</span><span class="w"> </span>bash<span class="w"> </span>examples/verl/sft.sh<span class="w"> </span>--source<span class="w"> </span>runs/demos<span class="w"> </span>runs/sft-data<span class="w"> </span>/models/chat<span class="w"> </span>runs/verl-sft
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="nv">GPUS</span><span class="o">=</span><span class="m">2</span><span class="w"> </span>bash<span class="w"> </span>examples/verl/grpo.sh<span class="w"> </span>runs/rl<span class="w"> </span>/models/chat
 </code></pre></div>
-<p>Without <code>--run</code>, the <code>verl</code> command only prints the launch arguments and does not start training. Add <code>--run</code> only on configured Linux GPU hosts with CUDA, vLLM, <code>verl 0.10.0</code>, and an authorized <code>RAY_ADDRESS</code> when spanning multiple nodes.</p>
+<p>The model directory must include <code>config.json</code> and <code>tokenizer_config.json</code> and must not depend on <code>auto_map</code> remote code. The default context budget is 2560 tokens. The tiny example model supports only 2048. Use a JSON chat model with enough context and keep the TRL tool-calling model for tool-based runs.</p>
+<p><code>examples/verl/sft.sh</code> verifies the demonstrations with <code>--source</code> and requires a training row count divisible by <code>BATCH_SIZE</code>. To continue from verl SFT into GRPO, check that <code>checkpoints/global_step_N/huggingface</code> contains both model and tokenizer files, then use that directory in place of <code>/models/chat</code>.</p>
+<p><code>LabDojoAgentLoop</code> accepts up to four JSON turns per episode, counting syntax errors as turns. It masks environment responses out of the loss and places the verified reward on the last model token. Serving or verification failures abort the run.</p>
+<h2 id="sampling-numeric-fit-and-compatibility-commands">Sampling, numeric fit, and compatibility commands<a class="headerlink" href="#sampling-numeric-fit-and-compatibility-commands" title="Permanent link">&para;</a></h2>
+<p>The standalone <code>labdojo train</code> commands remain available for grouped sampling, small numeric policy optimization, and legacy verl command generation.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>labdojo<span class="w"> </span>train<span class="w"> </span>collect<span class="w"> </span>--task<span class="w"> </span>dispatch<span class="w"> </span>--seeds<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="m">3</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">  </span>--policy<span class="w"> </span>random<span class="w"> </span>--workers<span class="w"> </span><span class="m">4</span><span class="w"> </span>--group-size<span class="w"> </span><span class="m">4</span><span class="w"> </span>--out<span class="w"> </span>runs/dispatch
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>labdojo<span class="w"> </span>train<span class="w"> </span>verify<span class="w"> </span>runs/dispatch
+</code></pre></div>
+<p><code>collect</code> runs isolated worker processes on <code>dev</code> or <code>public</code> splits across built-in tasks (<code>dispatch</code>, <code>balance</code>, <code>queue</code>, <code>reader</code>, <code>colorimeter</code>, with optional <code>--profile</code> on <code>reader</code>), dropping failed or timed-out groups with exit code <code>1</code> (<code>2</code> on argument or runtime error). <code>verify</code> replays sealed host records against <code>manifest.json</code> and <code>samples.jsonl</code> (pass <code>manifest_sha256</code> via <code>--expected</code> to check content integrity).</p>
+<p>The small numeric policy <code>fit</code> fixes inspection and learns <code>dispatch</code> route selection from six public wait, service, and delay numbers (128 train and 64 high-delay validation scenarios by default, 16 steps, <code>--batch-size 8</code>, <code>--group-size 4</code>, <code>--learning-rate 0.03</code>). Default CPU runs support single-process execution or local <code>Gloo</code> sync (<code>lo0</code> on macOS, typically <code>lo</code> on Linux), and optional Linux CUDA runs bind one GPU per <code>LOCAL_RANK</code>, sync over <code>NCCL</code>, and cap PyTorch per-process CUDA allocations at 2% (excluding CUDA context and driver overhead).</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>labdojo<span class="w"> </span>train<span class="w"> </span>fit<span class="w"> </span>--out<span class="w"> </span>runs/fit
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="nv">GLOO_SOCKET_IFNAME</span><span class="o">=</span>lo0<span class="w"> </span>python<span class="w"> </span>-m<span class="w"> </span>torch.distributed.run<span class="w"> </span>--nnodes<span class="o">=</span><span class="m">1</span><span class="w"> </span>--nproc-per-node<span class="o">=</span><span class="m">2</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">  </span>--master-addr<span class="o">=</span><span class="m">127</span>.0.0.1<span class="w"> </span>--master-port<span class="o">=</span><span class="m">29643</span><span class="w"> </span>--local-addr<span class="o">=</span><span class="m">127</span>.0.0.1<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">  </span>-m<span class="w"> </span>labdojo.train<span class="w"> </span>fit<span class="w"> </span>--out<span class="w"> </span>runs/ddp
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>python<span class="w"> </span>-m<span class="w"> </span>torch.distributed.run<span class="w"> </span>--standalone<span class="w"> </span>--nproc-per-node<span class="o">=</span><span class="m">2</span><span class="w"> </span>-m<span class="w"> </span>labdojo.train<span class="w"> </span>fit<span class="w"> </span>--device<span class="w"> </span>cuda<span class="w"> </span>--steps<span class="w"> </span><span class="m">4</span><span class="w"> </span>--train-size<span class="w"> </span><span class="m">32</span><span class="w"> </span>--validation-size<span class="w"> </span><span class="m">16</span><span class="w"> </span>--batch-size<span class="w"> </span><span class="m">4</span><span class="w"> </span>--group-size<span class="w"> </span><span class="m">4</span><span class="w"> </span>--out<span class="w"> </span>runs/gpu
+</code></pre></div>
+<p>Legacy <code>prepare-verl</code> and <code>verl</code> commands remain supported for compatibility and print launch arguments without executing unless <code>--run</code> is added.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>labdojo<span class="w"> </span>train<span class="w"> </span>prepare-verl<span class="w"> </span>--out<span class="w"> </span>runs/verl
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>labdojo<span class="w"> </span>train<span class="w"> </span>verl<span class="w"> </span>runs/verl<span class="w"> </span>--model<span class="w"> </span>/models/chat<span class="w"> </span>--nodes<span class="w"> </span><span class="m">2</span><span class="w"> </span>--gpus<span class="w"> </span><span class="m">4</span>
+</code></pre></div>
 <h2 id="outputs-and-boundaries">Outputs and boundaries<a class="headerlink" href="#outputs-and-boundaries" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -1901,38 +1905,38 @@
 </thead>
 <tbody>
 <tr>
-<td><code>samples.jsonl</code></td>
-<td><code>collect</code></td>
-<td>Public training records with group ID, initial prompt, cumulative pre-decision cost, previous public receipt, action, and terminal reward</td>
+<td><code>runs/demos/</code></td>
+<td><code>labdojo data generate</code></td>
+<td>Host-sealed teacher archive and <code>manifest.json</code>, kept off model inputs</td>
 </tr>
 <tr>
-<td><code>manifest.json</code></td>
-<td><code>collect</code></td>
-<td>Host-side batch manifest and verification metadata, kept off model inputs</td>
+<td><code>train.parquet</code>, <code>recipe.json</code></td>
+<td><code>labdojo data prepare-sft</code></td>
+<td>Audited one-inspect, one-submit <code>messages</code> column and digest recipe for TRL or verl SFT</td>
 </tr>
 <tr>
-<td><code>private/</code></td>
-<td><code>collect</code></td>
-<td>Host-side scorer source and sealed session logs, never exposed to models</td>
+<td><code>runs/rl/</code></td>
+<td><code>labdojo data prepare-rl</code></td>
+<td>Split Parquet files, <code>AgentLoop</code> registration, and Hydra config for <code>verl</code></td>
 </tr>
 <tr>
-<td><code>policy.safetensors</code></td>
-<td><code>fit</code></td>
-<td>Saved weights for the small routing policy</td>
+<td><code>samples.jsonl</code>, <code>manifest.json</code>, <code>private/</code></td>
+<td><code>labdojo train collect</code></td>
+<td>Public training records plus host-only manifest, scorer source, and sealed logs</td>
 </tr>
 <tr>
-<td><code>report.json</code></td>
-<td><code>fit</code></td>
-<td>Device, backend, accelerator metadata, peak allocated CUDA bytes, rank agreement, per-step metrics, and held-out validation checks for fixed route A, reference policy, pre-training, and reloaded weights</td>
+<td><code>policy.safetensors</code>, <code>report.json</code></td>
+<td><code>labdojo train fit</code></td>
+<td>Saved small-policy weights, device and backend metadata, and held-out validation metrics</td>
 </tr>
 </tbody>
 </table>
 <ul>
-<li>Separate rewards from model inputs during training, and never pass <code>manifest.json</code> or <code>private/</code> to a model.</li>
-<li>Treat <code>manifest_sha256</code> with <code>verify --expected</code> as a content integrity check only, not proof of origin or authorship.</li>
-<li>Treat the worker pool as session and lifecycle isolation, not a sandbox for untrusted code. Run only trusted built-in tasks and local policies, and parse model outputs strictly as JSON.</li>
-<li>Sample only from <code>dev</code> and explicitly specified <code>public</code> splits. Tasks requiring <code>model_calls</code> billing are unsupported, and training rollouts stay outside formal <a href="../evaluate/">LabDojo Eval</a> records without bypassing duplicate-seed checks.</li>
-<li>Local testing covers CPU <code>fit</code> and single-node dual-GPU CUDA <code>fit</code> on synthetic <code>dispatch</code> (checkpoint save, reload, and high-delay held-out checks). Multi-node and GPU cluster large-model training have not been executed, and no GPU large-model accuracy or scaling gains are promised.</li>
+<li>Keep rewards separate from model inputs, and never pass <code>manifest.json</code>, <code>private/</code>, or host archive directories to a model.</li>
+<li>Treat <code>manifest_sha256</code> with <code>--expected</code> as a content integrity check only, not proof of teacher identity or origin.</li>
+<li>Worker pools and command adapters isolate process lifecycles, not untrusted code. Run only trusted built-in tasks, local models without remote code, and trusted adapters.</li>
+<li>Sampling accepts only <code>dev</code> and explicitly specified <code>public</code> splits. Training rollouts remain separate from formal <a href="../evaluate/">LabDojo Eval</a> records and do not bypass duplicate-seed checks.</li>
+<li>Verified scope covers synthetic <code>dispatch</code> only (CPU TRL smoke runs on a tiny random model, CPU and single-node two-GPU CUDA numeric <code>fit</code>, and verl preflight plus a single local small-Transformer step). Multi-node GPU LLM training has not been run, and no GPU LLM convergence or capability gain is claimed.</li>
 </ul>
 
 

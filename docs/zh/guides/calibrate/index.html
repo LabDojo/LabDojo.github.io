@@ -1793,8 +1793,8 @@
 </tbody>
 </table>
 <h2 id="_1">以读板耗时为例<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
-<p>在公开版 v0.2.0 中，我们用吸光度读板仪演示校准流程。读板仪采用固定计时模式，目标是从批次日志中估算单次读板耗时（<code>seconds_per_read</code>），检验误差，再将校准配置用于本地工作站和 LabDojo Eval。</p>
-<p>请激活已安装 LabDojo v0.2.0 的 Python 3.11 或更高版本环境。示例使用合成数据，所有 <code>labdojo calibrate</code> 命令均可离线运行。</p>
+<p>从公开版 v0.2.0 起，预览版用吸光度读板仪演示校准流程。读板仪采用固定计时模式，目标是从批次日志中估算单次读板耗时（<code>seconds_per_read</code>），检验误差，再将校准配置用于本地工作站和 LabDojo Eval。</p>
+<p>请激活已安装 LabDojo Research Preview（v0.2.0 及以上）的 Python 3.11 或更高版本环境。示例使用合成数据，所有 <code>labdojo calibrate</code> 命令均可离线运行。</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>labdojo<span class="w"> </span>calibrate<span class="w"> </span>demo<span class="w"> </span>--out<span class="w"> </span>reader-demo
 </code></pre></div>
 <p>演示会在新建的 <code>reader-demo</code> 目录中写入四个 JSON 文件（<code>train.json</code>、<code>holdout.json</code>、<code>profile.json</code> 和 <code>report.json</code>）。它仅用三批合成训练数据（<code>batch-1</code> 至 <code>batch-3</code>）拟合出单次耗时 <code>5.5</code> s，在三批更晚日期的留出数据（<code>batch-4</code> 至 <code>batch-6</code>）上检验误差，并在加载配置前后各运行一次内置 <code>dye-workcell</code>。</p>
@@ -2018,7 +2018,7 @@
 <p>对于通过 <code>start_with_profile</code> 接入配置的任务，Eval 的 <code>check</code>、<code>open</code>、<code>run</code> 和 <code>export-harbor</code> 均接受 <code>--profile FILE</code>。宿主会将完整配置冻结在 <code>record.json</code> 的 <code>identity.profile</code> 中，并在报告中记录 <code>profile_schema</code>、<code>profile_source</code> 与规范化 JSON 摘要 <code>profile_sha256</code>。执行 <code>labdojo eval verify calibrated</code> 直接基于封存快照重放复验，原文件 <code>reader-demo/profile.json</code> 移动或删除后仍可复验。使用 <code>labdojo eval metrics</code> 汇总时，只应合并 <code>profile_sha256</code> 一致的记录（或全部使用默认配置的记录）。</p>
 <h2 id="_4">读板示例的适用范围<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
 <ul>
-<li>公开版 v0.2.0 的 <code>labdojo calibrate</code> 命令针对指定的 <code>absorbance_reader</code> 实例拟合 <strong>单次读板耗时</strong>（<code>seconds_per_read</code>）。取值范围为 <code>0.000001</code> 至 <code>86400</code> 秒，<code>mode</code> 为 <code>fixed</code>，<code>unit</code> 为 <code>s</code>。</li>
+<li>在公开预览版中，<code>labdojo calibrate</code> 命令针对指定的 <code>absorbance_reader</code> 实例拟合 <strong>单次读板耗时</strong>（<code>seconds_per_read</code>）。取值范围为 <code>0.000001</code> 至 <code>86400</code> 秒，<code>mode</code> 为 <code>fixed</code>，<code>unit</code> 为 <code>s</code>。</li>
 <li><strong>严格校验作用范围</strong>。构造工作站前，加载器会核对 <code>layout_id</code>、<code>device_id</code>、<code>asset</code> 与 <code>baseline_seconds_per_read</code>，并要求工作流中至少包含一条面向该设备的 <code>read_absorbance</code> 步骤。</li>
 <li><strong>排除其他计时模型与未建模因素</strong>。按孔定时光学模式（<code>timed = true</code>）、荧光读板、单次读板选项（<code>flashes</code>、<code>read_order</code>、<code>pathcheck</code>）、排队等待、设备准备开销、机械臂转运耗时、光学偏置和检测器噪声均不在本流程范围内。</li>
 <li><strong>合成数据边界</strong>。演示使用合成计时数据。通过 <code>fit</code>、<code>verify</code> 或 <code>run</code> 仅检查格式与作用范围完整性，不能证明真机精度。确认与真实仪器的一致性须通过独立实测完成。</li>

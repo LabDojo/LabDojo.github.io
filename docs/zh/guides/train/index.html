@@ -557,43 +557,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#collect-verify" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        用 collect 和 verify 快速上手
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        可选训练依赖
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#fit" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        用 fit 训练小策略
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#verl" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        verl 多轮文本训练命令
+        训练环境安装
       
     </span>
   </a>
@@ -602,6 +569,50 @@
       
         <li class="md-nav__item">
   <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        生成和复验示范数据
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cpu-trl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        在 CPU 上用 TRL 训练
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#verl-sft-grpo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        用 verl 做 SFT 和 GRPO
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+
+        采样、数值小策略与兼容命令
+
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
         输出产物与可信边界
@@ -1693,43 +1704,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#collect-verify" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        用 collect 和 verify 快速上手
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        可选训练依赖
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#fit" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        用 fit 训练小策略
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#verl" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        verl 多轮文本训练命令
+        训练环境安装
       
     </span>
   </a>
@@ -1738,6 +1716,50 @@
       
         <li class="md-nav__item">
   <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        生成和复验示范数据
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cpu-trl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        在 CPU 上用 TRL 训练
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#verl-sft-grpo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        用 verl 做 SFT 和 GRPO
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+
+        采样、数值小策略与兼容命令
+
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
         输出产物与可信边界
@@ -1765,132 +1787,114 @@
 
 
 <h1 id="labdojo-train">LabDojo Train<a class="headerlink" href="#labdojo-train" title="Permanent link">&para;</a></h1>
-<div class="admonition warning">
-<p class="admonition-title">开发中</p>
-<p>LabDojo Train 当前处于开发中。公开版本 v0.2.0 未包含 <code>labdojo train</code> 入口。本页命令要求先在包含 Train 的开发源码根目录安装开发版 CLI，且所有 <code>--out</code> 路径都必须指向尚未存在的新目录。</p>
-</div>
-<p>LabDojo Train 复用 Eval 会话引擎完成轨迹采样、宿主复验与策略更新。在合成空载路线任务 <code>dispatch</code> 中，策略查看公开的等待、服务与延迟数值并提交路线选择，只有宿主严格复验通过才获得终局奖励 <code>1</code>。</p>
+<p>LabDojo v0.3.0 Research Preview 正式提供 <strong>LabDojo Train</strong>（<code>labdojo data</code> 与 <code>labdojo train</code>），覆盖合成任务 <code>dispatch</code>。安装 v0.3.0 CLI 后在仓库根目录运行本页示例，每次运行都使用新的输出目录。</p>
+<p>在合成任务 <code>dispatch</code> 中，智能体要给空载小车选一条更快的路线。它先查询 A、B 两条路线的等待、处理和延迟时间，再提交总耗时更短的一条。LabDojo 会重放每次决策，确认智能体查过耗时、提交格式正确且选对路线后，才给出奖励 <code>1</code>。</p>
+<p>LabDojo 提供仿真环境，筛选示范并复验轨迹。<a href="https://huggingface.co/docs/trl/grpo_trainer">TRL 1.20.0</a> 和 <a href="https://github.com/verl-project/verl/releases/tag/v0.10.0">verl 0.10.0</a> 的原生训练器负责加载模型、采样、计算损失和保存权重。</p>
 <table>
 <thead>
 <tr>
 <th>路径</th>
-<th>运行载体</th>
-<th>实测状态</th>
+<th>主要入口</th>
+<th>职责</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>collect</code> 与 <code>verify</code></td>
-<td>Python 标准库进程池与宿主重放</td>
-<td>支持内置任务 <code>dispatch</code>、<code>balance</code>、<code>queue</code>、<code>reader</code> 与 <code>colorimeter</code></td>
+<td>数据流水线</td>
+<td><code>labdojo data</code></td>
+<td>生成、筛选、复验、分区与评估 <code>dispatch</code> 示范</td>
 </tr>
 <tr>
-<td>默认 CPU <code>fit</code></td>
-<td><code>--device cpu</code>（单进程或 <code>Gloo</code> 多进程）</td>
-<td>已在合成 <code>dispatch</code> 本地实测，固定执行查看步骤，不下载大模型权重</td>
+<td>TRL 原生</td>
+<td><code>examples.trl.sft</code>、<code>examples.trl.grpo</code></td>
+<td>CPU <code>SFTTrainer</code>（JSON 或工具对话）与基于 <code>LabDojoEnv</code> 的 <code>GRPOTrainer</code>（工具对话）</td>
 </tr>
 <tr>
-<td>可选 CUDA <code>fit</code></td>
-<td><code>--device cuda</code>（单机双卡 <code>torchrun</code> 与 <code>NCCL</code>）</td>
-<td>已在单机双卡 Linux 实测，训练同一小型数值路由策略</td>
+<td>verl 原生</td>
+<td><code>verl.trainer.sft_trainer</code>、<code>python -m verl.trainer.main_ppo</code></td>
+<td>JSON 对话 SFT 与基于 <code>LabDojoAgentLoop</code> 的多轮 GRPO</td>
 </tr>
 <tr>
-<td><code>prepare-verl</code> 与 <code>verl</code></td>
-<td>基于 <code>verl AgentLoop</code>、FSDP 与 vLLM 的多轮 JSON 对话策略</td>
-<td>仅验证数据加载、配置、<code>AgentLoop</code> 与本地小型 Transformer 单步更新，尚未跑多机与 GPU 集群大模型训练</td>
+<td>采样与数值 <code>fit</code></td>
+<td><code>labdojo train</code></td>
+<td>进程池采样、6 维数值小策略 <code>fit</code>（CPU 或 CUDA）及兼容 <code>verl</code> 入口</td>
 </tr>
 </tbody>
 </table>
-<h2 id="collect-verify">用 collect 和 verify 快速上手<a class="headerlink" href="#collect-verify" title="Permanent link">&para;</a></h2>
-<p>先在包含 Train 的开发源码根目录安装开发版 CLI（例如在已激活的虚拟环境中执行 <code>python -m pip install -e .</code>）。该基础安装仅依赖 Python 标准库，即可运行 <code>collect</code> 与 <code>verify</code>，无需安装可选训练依赖。</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>labdojo<span class="w"> </span>train<span class="w"> </span>collect<span class="w"> </span>--task<span class="w"> </span>dispatch<span class="w"> </span>--seeds<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="m">3</span><span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span>--policy<span class="w"> </span>random<span class="w"> </span>--workers<span class="w"> </span><span class="m">4</span><span class="w"> </span>--group-size<span class="w"> </span><span class="m">4</span><span class="w"> </span>--out<span class="w"> </span>runs/dispatch
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>labdojo<span class="w"> </span>train<span class="w"> </span>verify<span class="w"> </span>runs/dispatch
+<h2 id="_1">训练环境安装<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<p>在仓库根目录安装基础 CLI（<code>python -m pip install .</code> 或 <code>python -m pip install -e .</code>），即可仅靠 Python 标准库运行原始档案生成与复验（<code>labdojo data generate</code>、<code>labdojo data verify</code>）以及分组采样（<code>labdojo train collect</code>、<code>labdojo train verify</code>）。导出 Parquet（<code>prepare-sft</code>、<code>prepare-rl</code>）或运行训练器需要单独的 Python 3.12 虚拟环境。</p>
+<p>以下两套可选环境按所选训练器二选一安装，彼此隔离，且不要装入项目主环境。</p>
+<p>使用 TRL 原生训练器（<code>trl==1.20.0</code>、<code>transformers==5.18.0</code>、<code>torch&gt;=2.8</code>、<code>safetensors</code>、<code>pyarrow</code>）时创建 <code>.venv-trl</code>。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>python3.12<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv-trl
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nb">source</span><span class="w"> </span>.venv-trl/bin/activate
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s1">'.[train-trl]'</span>
 </code></pre></div>
-<p><code>collect</code> 为 <code>dev</code> 或 <code>public</code> 分区中的每次尝试启动独立工作进程，同组内冻结场景、预算、语言、配置与策略版本。批量采样前建议先跑默认 <code>reference</code> 策略确认可解性。<code>dispatch</code> 支持 <code>reference</code>、<code>random</code> 与 <code>fixed</code>，其余任务（<code>balance</code>、<code>queue</code>、<code>reader</code> 与 <code>colorimeter</code>）使用 <code>reference</code>，其中 <code>reader</code> 可通过 <code>--profile</code> 指定本地计时配置。超时、崩溃或复验失败的分组整组剔除并返回退出码 <code>1</code>，参数或运行异常返回 <code>2</code>。</p>
-<p><code>verify</code> 重放宿主封存记录并核验 <code>manifest.json</code> 与公开 <code>samples.jsonl</code> 的一致性。如需跨次或跨机校验内容是否被改动，可保存 <code>collect</code> 输出的 <code>manifest_sha256</code> 摘要，并在执行 <code>verify</code> 时通过 <code>--expected</code> 传入。</p>
-<table>
-<thead>
-<tr>
-<th>参数</th>
-<th>默认值</th>
-<th>说明</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>--task</code></td>
-<td><code>dispatch</code></td>
-<td>内置任务（<code>dispatch</code>、<code>balance</code>、<code>queue</code>、<code>reader</code>、<code>colorimeter</code>）</td>
-</tr>
-<tr>
-<td><code>--seeds</code></td>
-<td><code>0 1 2 3</code></td>
-<td>空格分隔的场景种子</td>
-</tr>
-<tr>
-<td><code>--split</code></td>
-<td><code>dev</code></td>
-<td>允许采样的分区（<code>dev</code> 或 <code>public</code>）</td>
-</tr>
-<tr>
-<td><code>--group-size</code></td>
-<td><code>4</code></td>
-<td>每个场景组采集的轨迹条数</td>
-</tr>
-<tr>
-<td><code>--policy</code></td>
-<td><code>reference</code></td>
-<td>可信基线策略（<code>reference</code>、<code>random</code> 或 <code>fixed</code>）</td>
-</tr>
-<tr>
-<td><code>--workers</code></td>
-<td><code>2</code></td>
-<td>并行工作进程数</td>
-</tr>
-<tr>
-<td><code>--time-s</code></td>
-<td>未设置</td>
-<td>可选的仿真时间预算（秒）</td>
-</tr>
-<tr>
-<td><code>--profile</code></td>
-<td>未设置</td>
-<td><code>reader</code> 使用的本地计时配置路径</td>
-</tr>
-<tr>
-<td><code>--out</code></td>
-<td>必填</td>
-<td>存放公开与宿主产物的新目录</td>
-</tr>
-</tbody>
-</table>
-<h2 id="_1">可选训练依赖<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
-<p>基础采样与复验使用上述基础安装即可。策略训练（<code>fit</code>、<code>prepare-verl</code> 与 <code>verl</code>）则需要在同一开发源码根目录中新建独立的 Python 3.12 虚拟环境安装可选训练依赖，以保留项目原有环境。CPU <code>fit</code> 安装 PyTorch 与 <a href="https://github.com/verl-project/verl/releases/tag/v0.10.0">verl 0.10.0</a>，不会下载模型权重。可选 CUDA <code>fit</code> 需要 Linux 下带 CUDA 与 <code>NCCL</code> 支持的 PyTorch。多轮 <code>verl</code> 训练还需具备 CUDA、vLLM、<code>verl 0.10.0</code> 的 Linux GPU 主机、本地可信 Hugging Face 对话模型目录，以及多节点下的 <code>RAY_ADDRESS</code>。</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>python3.12<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv-train
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nb">source</span><span class="w"> </span>.venv-train/bin/activate
+<p>使用 verl 或 <code>labdojo train fit</code> 时创建 <code>.venv-verl</code>。依赖包括 <code>verl==0.10.0</code>、<code>torch&gt;=2.8</code>、<code>safetensors</code> 和 <code>pyarrow</code>。GPU 训练需要 Linux 和支持 CUDA、NCCL 的 PyTorch。运行多轮 GRPO 还需要 vLLM。多节点训练时另行设置已获授权的 <code>RAY_ADDRESS</code>。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>python3.12<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv-verl
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nb">source</span><span class="w"> </span>.venv-verl/bin/activate
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s1">'.[train]'</span>
 </code></pre></div>
-<h2 id="fit">用 fit 训练小策略<a class="headerlink" href="#fit" title="Permanent link">&para;</a></h2>
-<p><code>fit</code> 使用 <code>verl</code> 的 GRPO 优势估计与策略损失训练轻量级 <code>dispatch</code> 选路策略。查看步骤固定执行，模型仅根据等待、服务与延迟六个公开数值选路，不接触总耗时与最优答案。默认从 1,000 个开发种子中抽取 128 个训练场景与 64 个高延迟验证场景，仅交换路线名称视为同一工况，验证集至少一条路线延迟达到 26 个合成秒。默认运行 16 步、<code>--batch-size 8</code>、<code>--group-size 4</code>、学习率 <code>0.03</code>，整组同分不提供相对优势。多进程运行时，全局 <code>--batch-size</code> 必须能被进程数整除，同一场景的完整采样组留在同一进程内。</p>
-<p>默认 CPU 路径支持单进程运行，也支持基于 <code>Gloo</code> 的本地多进程同步（macOS 指定 <code>lo0</code>，Linux 通常为 <code>lo</code>）。</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>labdojo<span class="w"> </span>train<span class="w"> </span>fit<span class="w"> </span>--out<span class="w"> </span>runs/fit
+<h2 id="_2">生成和复验示范数据<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<p>下面四条命令依次生成示范、导出 SFT 数据、核对原始记录和 Parquet，再在独立的高延迟场景上评估脚本策略。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>labdojo<span class="w"> </span>data<span class="w"> </span>generate<span class="w"> </span>--out<span class="w"> </span>runs/demos
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>labdojo<span class="w"> </span>data<span class="w"> </span>prepare-sft<span class="w"> </span>runs/demos<span class="w"> </span>--out<span class="w"> </span>runs/sft-data
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>labdojo<span class="w"> </span>data<span class="w"> </span>verify<span class="w"> </span>runs/demos<span class="w"> </span>--sft-data<span class="w"> </span>runs/sft-data
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>labdojo<span class="w"> </span>data<span class="w"> </span>assess<span class="w"> </span>runs/demos<span class="w"> </span>--out<span class="w"> </span>runs/baselines
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nv">GLOO_SOCKET_IFNAME</span><span class="o">=</span>lo0<span class="w"> </span>python<span class="w"> </span>-m<span class="w"> </span>torch.distributed.run<span class="w"> </span>--nnodes<span class="o">=</span><span class="m">1</span><span class="w"> </span>--nproc-per-node<span class="o">=</span><span class="m">2</span><span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">  </span>--master-addr<span class="o">=</span><span class="m">127</span>.0.0.1<span class="w"> </span>--master-port<span class="o">=</span><span class="m">29643</span><span class="w"> </span>--local-addr<span class="o">=</span><span class="m">127</span>.0.0.1<span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">  </span>-m<span class="w"> </span>labdojo.train<span class="w"> </span>fit<span class="w"> </span>--out<span class="w"> </span>runs/ddp
+<p><code>generate</code> 默认用四种脚本策略跑 32 个训练场景，另留 8 个高延迟场景做验证。可用 <code>--seed</code>（默认 <code>17</code>）、<code>--train-size</code> 和 <code>--validation-size</code> 调整划分。</p>
+<p>看输出时，<code>verified</code> 表示能重放出相同结果的轨迹数，<code>passed</code> 表示成功完成任务的轨迹数。选错路线的轨迹也能通过复验。LabDojo 从成功轨迹中去掉多余操作和重复示范，<code>selected</code> 是最终保留的数量。默认配置下，128 条轨迹均可复验，106 条成功，最终保留 32 条示范。</p>
+<p><code>prepare-sft</code> 只把训练集里一次查询、一次提交的对话写入 <code>runs/sft-data/train.parquet</code>（仅含 <code>messages</code> 列），并生成 <code>recipe.json</code>。请保留 <code>runs/demos</code>，另存 <code>manifest_sha256</code>。后续传入 <code>--source</code> 和可选的 <code>--expected</code> 可以复验原始档案并逐行核对 Parquet。</p>
+<p>若改用本地可信对话模型或本地可信 JSON 适配器替代脚本教师，可向 <code>labdojo data generate</code> 传入 <code>--model /models/teacher --teacher-id local-teacher --device cpu --max-calls 128</code>，或配合 <code>--attempts</code> 与 <code>--timeout-s</code> 传入 <code>--teacher-command</code>。命令适配器每次决策启动一个进程，只继承 <code>PATH</code> 但仍拥有当前本机用户权限，只能运行可信程序。<code>verify</code> 不会再次调用教师，超时或耗尽 <code>--max-calls</code> 留下的未完成目录不可使用。</p>
+<h2 id="cpu-trl">在 CPU 上用 TRL 训练<a class="headerlink" href="#cpu-trl" title="Permanent link">&para;</a></h2>
+<p>在仓库根目录激活 <code>.venv-trl</code> 后运行以下命令。<code>examples.trl.sft</code> 封装原生 <code>SFTTrainer</code>（<code>assistant_only_loss=True</code>），<code>examples.trl.grpo</code> 封装原生 <code>GRPOTrainer</code>，通过实验接口 <code>environment_factory</code> 创建 <code>LabDojoEnv</code> 并按每组两条实时采样。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>python<span class="w"> </span>-m<span class="w"> </span>examples.trl.tiny_model<span class="w"> </span>--source<span class="w"> </span>runs/demos<span class="w"> </span>--data<span class="w"> </span>runs/sft-data<span class="w"> </span>--out<span class="w"> </span>runs/base<span class="w"> </span>--tools
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>python<span class="w"> </span>-m<span class="w"> </span>examples.trl.sft<span class="w"> </span>--source<span class="w"> </span>runs/demos<span class="w"> </span>--data<span class="w"> </span>runs/sft-data<span class="w"> </span>--model<span class="w"> </span>runs/base<span class="w"> </span>--out<span class="w"> </span>runs/student<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">  </span>--tools<span class="w"> </span>--learning-rate<span class="w"> </span><span class="m">0</span>.003<span class="w"> </span>--batch-size<span class="w"> </span><span class="m">4</span><span class="w"> </span>--max-steps<span class="w"> </span><span class="m">128</span><span class="w"> </span>--run
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>python<span class="w"> </span>-m<span class="w"> </span>examples.trl.grpo<span class="w"> </span>--source<span class="w"> </span>runs/demos<span class="w"> </span>--model<span class="w"> </span>runs/student<span class="w"> </span>--output<span class="w"> </span>runs/rl-model<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">  </span>--max-steps<span class="w"> </span><span class="m">8</span><span class="w"> </span>--temperature<span class="w"> </span><span class="m">0</span>.2<span class="w"> </span>--max-completion-length<span class="w"> </span><span class="m">448</span><span class="w"> </span>--run
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>python<span class="w"> </span>-m<span class="w"> </span>examples.trl.grpo<span class="w"> </span>--source<span class="w"> </span>runs/demos<span class="w"> </span>--model<span class="w"> </span>runs/rl-model<span class="w"> </span>--output<span class="w"> </span>runs/eval<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="w">  </span>--temperature<span class="w"> </span><span class="m">0</span>.2<span class="w"> </span>--max-completion-length<span class="w"> </span><span class="m">448</span><span class="w"> </span>--evaluate
 </code></pre></div>
-<p>可选 CUDA 路径在 Linux GPU 上训练同一小型策略。以下单机双卡示例按 <code>LOCAL_RANK</code> 为每个进程绑定一张可见显卡，经 <code>NCCL</code> 同步梯度并校验各进程权重哈希一致，同时将每个进程的 PyTorch 显存分配上限设为 2%（不含 CUDA 上下文与驱动开销）。</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>python<span class="w"> </span>-m<span class="w"> </span>torch.distributed.run<span class="w"> </span>--standalone<span class="w"> </span>--nproc-per-node<span class="o">=</span><span class="m">2</span><span class="w"> </span>-m<span class="w"> </span>labdojo.train<span class="w"> </span>fit<span class="w"> </span>--device<span class="w"> </span>cuda<span class="w"> </span>--steps<span class="w"> </span><span class="m">4</span><span class="w"> </span>--train-size<span class="w"> </span><span class="m">32</span><span class="w"> </span>--validation-size<span class="w"> </span><span class="m">16</span><span class="w"> </span>--batch-size<span class="w"> </span><span class="m">4</span><span class="w"> </span>--group-size<span class="w"> </span><span class="m">4</span><span class="w"> </span>--out<span class="w"> </span>runs/gpu
+<p><code>tiny_model</code> 与 <code>examples.trl.sft</code> 必须传入 <code>--source</code>，会重放原始档案并逐行核对 <code>train.parquet</code> 与 <code>recipe.json</code>。<code>examples.trl.grpo</code> 直接从 <code>LabDojoEnv</code> 采样，不读取 SFT Parquet。GRPO 的 <code>--source</code> 为可选参数，仅用于复验原始档案并复用同一训练与留出划分（省略 <code>--source</code> 则按新划分运行）。</p>
+<p>不加 <code>--run</code> 时，<code>examples.trl.sft</code> 仅做预检（核对 <code>--source</code>、Parquet 行数据、助手损失掩码、序列长度与本地模型元数据，不更新权重）。同时不加 <code>--run</code> 与 <code>--evaluate</code> 时，<code>examples.trl.grpo</code> 仅做预检（核对划分、本地模型与 <code>LabDojoEnv</code> 提示及回复长度预算，不读 SFT Parquet，也不创建 <code>--output</code> 或更新权重）。加上 <code>--run</code> 才执行 CPU 训练并保存权重。单独加 <code>--evaluate</code> 则用 TRL 在高延迟留出集采样评估并输出指标，不更新权重。</p>
+<p><code>tiny_model</code> 只用训练消息构建一次性的随机初始化 CPU 测试模型。接入真实本地模型时跳过 <code>tiny_model</code>，直接传入已存在的本地 safetensors 对话模型目录（强制 <code>local_files_only=True</code>、<code>trust_remote_code=False</code>），且须具备匹配的聊天模板与工具调用能力。若要训练 JSON 对话模型，前两步去掉 <code>--tools</code> 并使用新目录（<code>tiny_model</code> 用 <code>--out runs/json-base</code>，<code>sft</code> 用 <code>--model runs/json-base --out runs/json-student</code>），再用 <code>labdojo data assess runs/demos --model runs/json-student --out runs/json-check</code> 在留出集做贪心评估。工具对话与 JSON 对话的采样协议不同，不能直接比较通过率。</p>
+<h2 id="verl-sft-grpo">用 verl 做 SFT 和 GRPO<a class="headerlink" href="#verl-sft-grpo" title="Permanent link">&para;</a></h2>
+<p>激活 <code>.venv-verl</code>，将 <code>/models/chat</code> 换成可信的本地 JSON 对话模型目录。第一条命令准备训练与验证数据、注册 <code>AgentLoop</code> 并生成 Hydra 配置。第二条命令让 verl 的原生训练入口读取并打印配置。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>labdojo<span class="w"> </span>data<span class="w"> </span>prepare-rl<span class="w"> </span>runs/demos<span class="w"> </span>--out<span class="w"> </span>runs/rl<span class="w"> </span>--gpus<span class="w"> </span><span class="m">2</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>python<span class="w"> </span>-m<span class="w"> </span>verl.trainer.main_ppo<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">  </span>--config-dir<span class="w"> </span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">/runs/rl/config"</span><span class="w"> </span>--config-name<span class="w"> </span>labdojo_grpo<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">  </span>actor_rollout_ref.model.path<span class="o">=</span>/models/chat<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="w">  </span>algorithm.adv_estimator<span class="o">=</span>grpo<span class="w"> </span>actor_rollout_ref.rollout.n<span class="o">=</span><span class="m">4</span><span class="w"> </span>--cfg<span class="w"> </span>job<span class="w"> </span>--resolve
 </code></pre></div>
-<h2 id="verl">verl 多轮文本训练命令<a class="headerlink" href="#verl" title="Permanent link">&para;</a></h2>
-<p>面向 <code>dispatch</code> 的多轮文本对话策略时，<code>prepare-verl</code> 生成 Parquet 场景文件与 <a href="https://verl.readthedocs.io/en/latest/advance/agent_loop.html">verl AgentLoop</a> 配置，<code>verl</code> 输出对接 FSDP 与 vLLM 的分布式启动参数数组。与 <code>fit</code> 不同，对话模型每局最多生成四次 JSON 决策，公开回执作为下一轮上下文输入且对应位置损失掩码为 <code>0</code>，宿主复验后的终局奖励仅落在最后一个模型 token 上。语法错误消耗一次机会，生成或复验异常会直接报错。</p>
-<p>以下示例以 <code>/models/chat</code> 目录已存在本地可信 Hugging Face 对话模型为前提（多节点集群还要求每个节点能导入同一开发版包，并访问一致的数据、模型与输出绝对路径）。</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>labdojo<span class="w"> </span>train<span class="w"> </span>prepare-verl<span class="w"> </span>--out<span class="w"> </span>runs/verl
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>labdojo<span class="w"> </span>train<span class="w"> </span>verl<span class="w"> </span>runs/verl<span class="w"> </span>--model<span class="w"> </span>/models/chat<span class="w"> </span>--nodes<span class="w"> </span><span class="m">2</span><span class="w"> </span>--gpus<span class="w"> </span><span class="m">4</span>
+<p><code>prepare-rl</code> 省略 <code>runs/demos</code> 时可不依赖示范档案直接生成新划分。上述 <code>main_ppo</code> 命令只解析并打印 Hydra 配置，不会启动训练。仅在确认 Linux、CUDA、vLLM、上下文长度（默认提示 1536、回复 1024 token）与显存资源后再去掉 <code>--cfg job --resolve</code> 实际训练。多节点时在 <code>prepare-rl</code> 指定 <code>--nodes</code> 与 <code>--gpus</code>，在驱动节点配置已授权 <code>RAY_ADDRESS</code>，并确保各节点导入同一版本的 LabDojo 包且数据、模型与输出绝对路径一致。</p>
+<p>也可以通过下方封装脚本预检 <code>verl.trainer.sft_trainer</code> 与 <code>verl.trainer.main_ppo</code>。两条命令默认只做预检，末尾附加 <code>--run</code> 且具备完整本地权重与足够可见 CUDA 显卡时才真正启动训练。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nv">GPUS</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="nv">BATCH_SIZE</span><span class="o">=</span><span class="m">4</span><span class="w"> </span>bash<span class="w"> </span>examples/verl/sft.sh<span class="w"> </span>--source<span class="w"> </span>runs/demos<span class="w"> </span>runs/sft-data<span class="w"> </span>/models/chat<span class="w"> </span>runs/verl-sft
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="nv">GPUS</span><span class="o">=</span><span class="m">2</span><span class="w"> </span>bash<span class="w"> </span>examples/verl/grpo.sh<span class="w"> </span>runs/rl<span class="w"> </span>/models/chat
 </code></pre></div>
-<p>未附加 <code>--run</code> 时，<code>verl</code> 命令仅打印启动参数而不会实际执行。仅在完成 Linux、CUDA、vLLM 与 <code>verl 0.10.0</code> 配置（多节点同时配置已授权 <code>RAY_ADDRESS</code>）的 GPU 主机上再加 <code>--run</code> 启动。</p>
-<h2 id="_2">输出产物与可信边界<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<p>模型目录应包含 <code>config.json</code>、<code>tokenizer_config.json</code>，并且不依赖 <code>auto_map</code> 远程代码。默认总上下文预算是 2560 个 token，示例中的小模型只有 2048 个 token。换用上下文足够的 JSON 对话模型，避免直接使用 TRL 示例产出的工具调用模型。</p>
+<p><code>examples/verl/sft.sh</code> 通过 <code>--source</code> 复验示范，训练行数须能被 <code>BATCH_SIZE</code> 整除。用 verl 的 SFT 结果继续 GRPO 时，先检查 <code>checkpoints/global_step_N/huggingface</code> 里的模型和分词器文件是否齐全，再用这个路径替换 <code>/models/chat</code>。</p>
+<p>每局 <code>LabDojoAgentLoop</code> 最多接收四轮 JSON 决策，语法错误也会占用一轮。环境回执不计入损失，复验后的奖励只写到最后一个模型 token 上。生成服务或复验出错会中止本次运行。</p>
+<h2 id="_3">采样、数值小策略与兼容命令<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<p>独立的 <code>labdojo train</code> 子命令继续保留，用于分组采样、小型数值选路策略训练及旧版 verl 命令兼容。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>labdojo<span class="w"> </span>train<span class="w"> </span>collect<span class="w"> </span>--task<span class="w"> </span>dispatch<span class="w"> </span>--seeds<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="m">3</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">  </span>--policy<span class="w"> </span>random<span class="w"> </span>--workers<span class="w"> </span><span class="m">4</span><span class="w"> </span>--group-size<span class="w"> </span><span class="m">4</span><span class="w"> </span>--out<span class="w"> </span>runs/dispatch
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>labdojo<span class="w"> </span>train<span class="w"> </span>verify<span class="w"> </span>runs/dispatch
+</code></pre></div>
+<p><code>collect</code> 在 <code>dev</code> 或 <code>public</code> 分区用独立进程采样内置任务（<code>dispatch</code>、<code>balance</code>、<code>queue</code>、<code>reader</code>、<code>colorimeter</code>，<code>reader</code> 支持 <code>--profile</code>），超时、崩溃或复验失败的分组整组剔除并返回退出码 <code>1</code>（参数或运行异常返回 <code>2</code>）。<code>verify</code> 重放宿主封存记录并核验 <code>manifest.json</code> 与 <code>samples.jsonl</code>（可用 <code>--expected</code> 传入 <code>manifest_sha256</code> 校验内容完整性）。</p>
+<p>小型数值策略 <code>fit</code> 固定执行查看步骤，仅依据等待、服务与延迟六个公开数值学习 <code>dispatch</code> 选路（默认 128 个训练场景与 64 个高延迟验证场景、16 步、<code>--batch-size 8</code>、<code>--group-size 4</code>、学习率 <code>0.03</code>）。默认 CPU 路径支持单进程与 <code>Gloo</code> 多进程同步（macOS 用 <code>lo0</code>，Linux 通常用 <code>lo</code>），可选 Linux CUDA 路径按 <code>LOCAL_RANK</code> 每进程绑定一张显卡、经 <code>NCCL</code> 同步并将 PyTorch 每进程显存分配上限设为 2%（不含 CUDA 上下文与驱动开销）。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>labdojo<span class="w"> </span>train<span class="w"> </span>fit<span class="w"> </span>--out<span class="w"> </span>runs/fit
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="nv">GLOO_SOCKET_IFNAME</span><span class="o">=</span>lo0<span class="w"> </span>python<span class="w"> </span>-m<span class="w"> </span>torch.distributed.run<span class="w"> </span>--nnodes<span class="o">=</span><span class="m">1</span><span class="w"> </span>--nproc-per-node<span class="o">=</span><span class="m">2</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">  </span>--master-addr<span class="o">=</span><span class="m">127</span>.0.0.1<span class="w"> </span>--master-port<span class="o">=</span><span class="m">29643</span><span class="w"> </span>--local-addr<span class="o">=</span><span class="m">127</span>.0.0.1<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">  </span>-m<span class="w"> </span>labdojo.train<span class="w"> </span>fit<span class="w"> </span>--out<span class="w"> </span>runs/ddp
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>python<span class="w"> </span>-m<span class="w"> </span>torch.distributed.run<span class="w"> </span>--standalone<span class="w"> </span>--nproc-per-node<span class="o">=</span><span class="m">2</span><span class="w"> </span>-m<span class="w"> </span>labdojo.train<span class="w"> </span>fit<span class="w"> </span>--device<span class="w"> </span>cuda<span class="w"> </span>--steps<span class="w"> </span><span class="m">4</span><span class="w"> </span>--train-size<span class="w"> </span><span class="m">32</span><span class="w"> </span>--validation-size<span class="w"> </span><span class="m">16</span><span class="w"> </span>--batch-size<span class="w"> </span><span class="m">4</span><span class="w"> </span>--group-size<span class="w"> </span><span class="m">4</span><span class="w"> </span>--out<span class="w"> </span>runs/gpu
+</code></pre></div>
+<p>旧版兼容命令 <code>prepare-verl</code> 与 <code>verl</code> 仍可使用，未加 <code>--run</code> 时只打印启动参数数组，不会实际执行。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>labdojo<span class="w"> </span>train<span class="w"> </span>prepare-verl<span class="w"> </span>--out<span class="w"> </span>runs/verl
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>labdojo<span class="w"> </span>train<span class="w"> </span>verl<span class="w"> </span>runs/verl<span class="w"> </span>--model<span class="w"> </span>/models/chat<span class="w"> </span>--nodes<span class="w"> </span><span class="m">2</span><span class="w"> </span>--gpus<span class="w"> </span><span class="m">4</span>
+</code></pre></div>
+<h2 id="_4">输出产物与可信边界<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
@@ -1901,38 +1905,38 @@
 </thead>
 <tbody>
 <tr>
-<td><code>samples.jsonl</code></td>
-<td><code>collect</code></td>
-<td>公开训练记录，含组标识、初始题面、决策前累计消耗、上一步公开回执、动作与终局奖励</td>
+<td><code>runs/demos/</code></td>
+<td><code>labdojo data generate</code></td>
+<td>宿主封存的教师示范档案与 <code>manifest.json</code>，不传入模型</td>
 </tr>
 <tr>
-<td><code>manifest.json</code></td>
-<td><code>collect</code></td>
-<td>宿主侧批次清单与核验元数据，不传入模型</td>
+<td><code>train.parquet</code>、<code>recipe.json</code></td>
+<td><code>labdojo data prepare-sft</code></td>
+<td>经复验筛选的一查一交 <code>messages</code> 列与摘要配方，供 TRL 或 verl SFT 使用</td>
 </tr>
 <tr>
-<td><code>private/</code></td>
-<td><code>collect</code></td>
-<td>宿主侧裁判源码与封存会话日志，不向模型暴露</td>
+<td><code>runs/rl/</code></td>
+<td><code>labdojo data prepare-rl</code></td>
+<td>供 <code>verl</code> 使用的划分 Parquet、<code>AgentLoop</code> 注册与 Hydra 配置</td>
 </tr>
 <tr>
-<td><code>policy.safetensors</code></td>
-<td><code>fit</code></td>
-<td>小型选路策略保存的权重文件</td>
+<td><code>samples.jsonl</code>、<code>manifest.json</code>、<code>private/</code></td>
+<td><code>labdojo train collect</code></td>
+<td>公开训练记录及宿主侧清单、裁判源码与封存日志</td>
 </tr>
 <tr>
-<td><code>report.json</code></td>
-<td><code>fit</code></td>
-<td>设备、通信后端、显卡信息、CUDA 峰值分配字节、多卡权重一致标记、各步指标，以及固定选 A、参考策略、训练前与重载权重的留出验证结果</td>
+<td><code>policy.safetensors</code>、<code>report.json</code></td>
+<td><code>labdojo train fit</code></td>
+<td>数值小策略权重、设备与通信后端信息及留出验证指标</td>
 </tr>
 </tbody>
 </table>
 <ul>
-<li>训练阶段必须将奖励与模型输入分开，且不得把 <code>manifest.json</code> 或 <code>private/</code> 交给模型。</li>
-<li><code>verify --expected</code> 核对 <code>manifest_sha256</code> 仅检验内容完整性，不证明来源或签署身份。</li>
-<li>工作进程池仅提供会话与生命周期隔离，不防御不可信代码。只运行可信内置任务与本地策略，模型输出一律按 JSON 解析。</li>
-<li>采样仅接受 <code>dev</code> 与明确指定的 <code>public</code> 分区。需要 <code>model_calls</code> 计费的任务暂未接入，训练采样记录不计入正式 <a href="../evaluate/">LabDojo Eval</a> 评测，也不绕过重复种子拒绝规则。</li>
-<li>实测范围仅覆盖合成 <code>dispatch</code> 上的默认 CPU <code>fit</code> 与单机双卡 CUDA <code>fit</code>（含权重保存、重载与高延迟留出验证）。多机与 GPU 集群大模型训练尚未实跑，不承诺 GPU 大模型训练效果或扩展收益。</li>
+<li>训练阶段必须将奖励与模型输入分开，不得把 <code>manifest.json</code>、<code>private/</code> 或宿主示范档案目录交给模型。</li>
+<li><code>--expected</code> 核对 <code>manifest_sha256</code> 仅检验内容完整性，不能证明教师身份或来源。</li>
+<li>进程池与命令适配器只隔离进程生命周期，不防御不可信代码。只运行可信内置任务、不含远程代码的本地模型与可信适配器。</li>
+<li>采样仅接受 <code>dev</code> 与明确指定的 <code>public</code> 分区。训练采样记录与正式 <a href="../evaluate/">LabDojo Eval</a> 评测隔离，不绕过重复种子拒绝规则。</li>
+<li>当前已验证范围仅覆盖合成 <code>dispatch</code>（本地 CPU 随机初始化小模型 TRL 冒烟、CPU 与单机双卡 CUDA 数值 <code>fit</code>，以及 verl 预检与单步小 Transformer 验证）。多机 GPU 大模型训练尚未实跑，不承诺大模型收敛或能力提升。</li>
 </ul>
 
 
