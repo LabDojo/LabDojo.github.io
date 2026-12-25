@@ -504,7 +504,7 @@
   <a href="#run-the-synthetic-demo" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Run the synthetic demo
+        Example · Plate reader timing
       
     </span>
   </a>
@@ -548,7 +548,7 @@
   <a href="#scope-and-boundaries" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Scope and boundaries
+        Scope of the plate reader example
       
     </span>
   </a>
@@ -1696,7 +1696,7 @@
   <a href="#run-the-synthetic-demo" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Run the synthetic demo
+        Example · Plate reader timing
       
     </span>
   </a>
@@ -1740,7 +1740,7 @@
   <a href="#scope-and-boundaries" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Scope and boundaries
+        Scope of the plate reader example
       
     </span>
   </a>
@@ -1765,10 +1765,36 @@
 
 
 <h1 id="labdojo-calibrate">LabDojo Calibrate<a class="headerlink" href="#labdojo-calibrate" title="Permanent link">&para;</a></h1>
-<p>LabDojo v0.2.0 provides plate reader timing calibration for fixed-duration absorbance reads. It fits a single per-read duration (<code>seconds_per_read</code>) from batch timing logs, checks the estimate on later independent batches, and applies the resulting profile to a local workcell or an evaluation task.</p>
-<p>The walkthrough below uses synthetic timings. Synthetic data does not prove accuracy on physical instruments, which still requires independent measurements on real hardware.</p>
-<h2 id="run-the-synthetic-demo">Run the synthetic demo<a class="headerlink" href="#run-the-synthetic-demo" title="Permanent link">&para;</a></h2>
-<p>Work from an activated Python 3.11+ environment with LabDojo v0.2.0 installed. Every <code>labdojo calibrate</code> command runs offline.</p>
+<p>LabDojo Calibrate fits instrument, sample and workcell models to experimental data. It then compares predictions from the original and calibrated models against independent measurements to see how much the error changes.</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Example parameters in the development version</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Instrument response</td>
+<td>Plate reader gain and bias, zero drift in a balance</td>
+</tr>
+<tr>
+<td>Initial sample state</td>
+<td>Volume, dye amount, bead count and starting temperature</td>
+</tr>
+<tr>
+<td>Sample dynamics</td>
+<td>The time constant for sample heating or cooling</td>
+</tr>
+<tr>
+<td>Workcell operations</td>
+<td>Dispatch, plate transfer and fault recovery times</td>
+</tr>
+</tbody>
+</table>
+<h2 id="run-the-synthetic-demo">Example · Plate reader timing<a class="headerlink" href="#run-the-synthetic-demo" title="Permanent link">&para;</a></h2>
+<p>The public v0.2.0 release demonstrates this workflow with an absorbance plate reader in fixed-duration mode. You’ll estimate the time per read (<code>seconds_per_read</code>) from batch logs, check the prediction error and apply the resulting profile to a local workcell and LabDojo Eval.</p>
+<p>Activate a Python 3.11 or later environment with LabDojo v0.2.0 installed. The example uses synthetic data. All <code>labdojo calibrate</code> commands run offline.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>labdojo<span class="w"> </span>calibrate<span class="w"> </span>demo<span class="w"> </span>--out<span class="w"> </span>reader-demo
 </code></pre></div>
 <p>The demo writes four JSON files (<code>train.json</code>, <code>holdout.json</code>, <code>profile.json</code>, <code>report.json</code>) into a new <code>reader-demo</code> directory. It fits <code>5.5</code> s per read from three synthetic training batches (<code>batch-1</code> to <code>batch-3</code>), checks errors on three later holdout batches (<code>batch-4</code> to <code>batch-6</code>), and runs the bundled <code>dye-workcell</code> before and after loading the profile.</p>
@@ -1990,9 +2016,9 @@
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>labdojo<span class="w"> </span><span class="nb">eval</span><span class="w"> </span>run<span class="w"> </span>reader-task<span class="w"> </span>--seed<span class="w"> </span><span class="m">11</span><span class="w"> </span>--limit<span class="w"> </span><span class="nv">time_s</span><span class="o">=</span><span class="m">10</span><span class="w"> </span>--profile<span class="w"> </span>reader-demo/profile.json<span class="w"> </span>--out<span class="w"> </span>calibrated-tight
 </code></pre></div>
 <p>Eval accepts <code>--profile FILE</code> in <code>check</code>, <code>open</code>, <code>run</code>, and <code>export-harbor</code> for tasks opting in via <code>start_with_profile</code>. The host freezes the full profile under <code>identity.profile</code> in <code>record.json</code> and records <code>profile_schema</code>, <code>profile_source</code>, and canonical JSON <code>profile_sha256</code> in reports. <code>labdojo eval verify calibrated</code> replays from that snapshot even after <code>reader-demo/profile.json</code> is moved or deleted. When aggregating with <code>labdojo eval metrics</code>, pool only trials that share the same <code>profile_sha256</code> (or all default runs).</p>
-<h2 id="scope-and-boundaries">Scope and boundaries<a class="headerlink" href="#scope-and-boundaries" title="Permanent link">&para;</a></h2>
+<h2 id="scope-and-boundaries">Scope of the plate reader example<a class="headerlink" href="#scope-and-boundaries" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>Single fixed absorbance parameter</strong>. In v0.2.0, Calibrate adjusts only <code>seconds_per_read</code> (<code>0.000001</code> to <code>86400</code> s) on one matching <code>absorbance_reader</code> instance (<code>mode</code> set to <code>fixed</code>, <code>unit</code> set to <code>s</code>).</li>
+<li>In the public v0.2.0 release, <code>labdojo calibrate</code> fits <strong>time per read</strong> (<code>seconds_per_read</code>) for a specific <code>absorbance_reader</code> instance. The valid range is <code>0.000001</code> to <code>86400</code> seconds, with <code>mode</code> set to <code>fixed</code> and <code>unit</code> set to <code>s</code>.</li>
 <li><strong>Strict scope verification</strong>. Before building a workcell, the loader checks <code>layout_id</code>, <code>device_id</code>, <code>asset</code>, and <code>baseline_seconds_per_read</code>, and requires at least one <code>read_absorbance</code> step targeting that device.</li>
 <li><strong>Excluded timing models and effects</strong>. Timed reader optics (<code>timed = true</code>), fluorescence reads, per-read options (<code>flashes</code>, <code>read_order</code>, <code>pathcheck</code>), queue delays, setup overhead, robot transfers, optical bias, and detector noise are outside this workflow.</li>
 <li><strong>Synthetic data boundary</strong>. The demo uses synthetic timings. Passing <code>fit</code>, <code>verify</code>, or <code>run</code> checks format and scope integrity only and does not establish accuracy on physical instruments. Validate physical agreement with independent hardware measurements.</li>
